@@ -2,9 +2,15 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "333b53fdb57f02c790c0ca42efa6360ca08f202beddcbdba0d1bbc9495c5ea4a",
+  "captionSha256": "7b459bd86cdc20e7d939b9e5b50e8f25a00e19824db4b4475383ab792a792e31",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
+  "acousticCache": {
+    "reusedExactWindows": 79,
+    "newlyComputedWindows": 0,
+    "previousGapFileSha256": "8b499bcaf254426042be0985a6dd40893e2a51e6949b7cd9125109ef2c27deca",
+    "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
+  },
   "passages": [
     {
       "start": 0,
