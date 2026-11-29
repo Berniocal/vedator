@@ -48,6 +48,10 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
           python -m pip install --disable-pip-version-check transformers==4.45.2 'numpy<2'
+      - name: Refresh current branch and previous completed acoustic cache before computing
+        run: |
+          git pull --ff-only origin "${GITHUB_REF_NAME}"
+          git rev-parse HEAD
       - name: Preserve unforced CTC beginning and ending evidence
         run: python tools/check-episode13-ctc-endpoints.py
       - name: Align only a completely reviewed bilingual text
