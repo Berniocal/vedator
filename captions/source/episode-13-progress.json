@@ -1,0 +1,38 @@
+{
+  "episode": 13,
+  "title": "Vedátorský podcast 13 - Slnko, seno a pár faktov",
+  "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
+  "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
+  "baseMainSha": "9d17527ba1389c771184b2a61ebd5ebb45ed7b7a",
+  "status": "authenticated-original-audio-source-ASR-pending",
+  "registered": false,
+  "deployed": false,
+  "editorialReviewComplete": false,
+  "completeCzechEditorialReview": false,
+  "acousticAlignmentPerformed": false,
+  "mobileLayoutVerified": false,
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "audioBytes": 70489725,
+  "duration": 2142.275918,
+  "previousCompleteEpisodes": {
+    "11": "live JSON and both SRT verified in current successful deploy 46148394374",
+    "12": "live JSON and both SRT verified in current successful deploy 46148394374; 1271 cues; unchanged"
+  },
+  "repositoryInstructions": {
+    "AGENTS.md": "absent in repository and ancestors",
+    "V2-MAINTENANCE.md": "read",
+    "captions/README.md": "read",
+    "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
+  },
+  "nextSteps": [
+    "Keep working on episode 13; do not start episode 14.",
+    "Complete and freeze full faster-whisper large-v3-turbo Slovak word-timed ASR; preserve original audio hash and all source words.",
+    "Read all Slovak source groups, create own complete Czech translation and semantic short cue segmentation; examine independent large-v3 checks and request further no-VAD windows for every suspect gap/name/number.",
+    "CTC-align reviewed Slovak with comodoro/wav2vec2-xls-r-300m-sk-cv8, preserve characters, review all low scores, gaps, distributed anchors and endpoints.",
+    "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
+    "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
+    "Register only fully checked captions; add exact RSS seek index; run source/JSON/SRT validation, caption-clock, V2/PWA CI on exact head; merge with expected SHA; verify Pages and production asset hashes."
+  ]
+}
