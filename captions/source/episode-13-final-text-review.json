@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "7053f810dda032a443cd76e7f94a63e12f7b3a172d5870559a3555f8f7a353ce",
+  "editorialTsvSha256": "5796a583e34bc1a7084f5aa32500418cd789bf82a1e347ff99dd47220af6995d",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -698,6 +698,12 @@
     {
       "sourceCues": "491-494",
       "reason": "Both independent pass1 and3 confirm off-mic No,dobre, latter2136.96-2137.68; restore with explicit zero-width source lineage and extended final group. No human listening claimed."
+    },
+    {
+      "sourceCues": "142-146",
+      "language": "cs",
+      "reason": "Verified standard Czech tisícinásobek (333tisícinásobek), retaining exactly333000 times Earth mass; no Slovak text, segmentation or acoustic target changed.",
+      "reference": "https://dotazy.ujc.cas.cz/odpovedi/?detail_polozka=742&filter=1&items=20&page=1"
     }
   ],
   "note": "Entire source Slovak and all own bilingual parts read. Spoken numbers, historical statements, negatives, repeats and self-repairs retained; bounded unresolved words are explicitly marked after independent no-VAD ASR and neutral CTC comparisons. Explicit phonetic targets are timing aids, not assertions of unintelligible content. This completes the full linguistic reading, not final acoustic, mobile or publication approval. Every character boundary/low score/gap/anchor and layout must still be reviewed; acoustic findings may require further editorial correction.",

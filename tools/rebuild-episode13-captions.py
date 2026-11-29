@@ -132,14 +132,22 @@ def main():
         windows=[(0,cues[0]['start'],'pre-roll')]
         windows += [(cues[i-1]['end'],cues[i]['start'],'between-'+str(i)+'-'+str(i+1)) for i in range(1,len(cues)) if cues[i]['start']-cues[i-1]['end']>1.5]
         windows.append((cues[-1]['end'],duration,'final-tail'))
-        probes=[]
+        probes=[];reused=0;computed=0
+        acoustic_cache={(p['start'],p['end']):p for p in old_gaps.get('passages',[])} if old_gaps.get('audioSha256')==SHA and old_gaps.get('model')==MODEL and old_gaps.get('forcedTranscript') is False else {}
+        previous_gap_sha=hashlib.sha256(gap_file.read_bytes()).hexdigest() if gap_file.exists() else None
         for a,b,label in windows:
+            cached=acoustic_cache.get((round(a,3),round(b,3)))
+            if cached:
+                probes.append({**cached,'label':label});reused+=1
+                print('GAP-CACHE',label,round(a,3),round(b,3),repr(cached['text']),flush=True)
+                continue
+            computed+=1
             inp=p(wave[int(a*16000):int(b*16000)],sampling_rate=16000,return_tensors='pt',padding=True)
             with torch.inference_mode():logits=m(**inp).logits
             decode=p.batch_decode(logits.argmax(-1))[0]
             probes.append({'start':round(a,3),'end':round(b,3),'label':label,'text':decode})
             print('GAP',label,round(a,3),round(b,3),repr(decode),flush=True)
-        write(gap_file,{'episode':13,'model':MODEL,'audioSha256':SHA,'captionSha256':caption_hash,'forcedTranscript':False,'status':'unforced-gap-probes-awaiting-editorial-audit','passages':probes})
+        write(gap_file,{'episode':13,'model':MODEL,'audioSha256':SHA,'captionSha256':caption_hash,'forcedTranscript':False,'status':'unforced-gap-probes-awaiting-editorial-audit','acousticCache':{'reusedExactWindows':reused,'newlyComputedWindows':computed,'previousGapFileSha256':previous_gap_sha,'rule':'Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference.'},'passages':probes})
     for lang in ['sk','cs']:
         (OUT/f'episode-13.{lang}.srt').write_text('\n\n'.join(f"{i}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['text'][lang]}" for i,c in enumerate(cues,1))+'\n')
     low=[{k:v for k,v in a.items() if k!='characters'} for a in audits if a['meanCharacterScore']<.35]
