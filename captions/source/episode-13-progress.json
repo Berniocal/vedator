@@ -4,7 +4,7 @@
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
   "baseMainSha": "9d17527ba1389c771184b2a61ebd5ebb45ed7b7a",
-  "status": "full-source-ASR-running-original-audio-and-official-video-identity-verified",
+  "status": "complete-source-ASR-frozen-initial-Slovak-reading-done-independent-editorial-windows-running",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": false,
@@ -45,5 +45,11 @@
     "durationSeconds": 2142,
     "directAudioCompared": false,
     "limitation": "Watch page and oEmbed succeeded; neither audio format exposes a directly downloadable URL. Same full title/channel and rounded duration establish identity, not acoustic matching edits or a time shift."
-  }
+  },
+  "asrWords": 4808,
+  "sourceCueCount": 494,
+  "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
+  "allSourceWordsContiguouslyCovered": true,
+  "initialEntireSlovakSourceRead": true,
+  "editorialIndependentWindowsRequested": 27
 }
