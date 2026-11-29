@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "status": "full-own-bilingual-draft-with-explicit-uncertainty-awaiting-canonical-editorial-and-acoustic-review",
+  "status": "complete-canonical-bilingual-linguistic-reading-awaiting-actual-final-acoustic-alignment-and-mobile-review",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "sourceGroupsTotal": 494,
   "sourceWordsTotal": 4808,
@@ -14,10 +14,11 @@
       "matchingShortParts": 112,
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true,
+      "provisional": false,
+      "independentReviewPending": false,
       "representedSourceGroups": 60,
-      "deferredSourceCueRanges": []
+      "deferredSourceCueRanges": [],
+      "pendingIndependentDecisions": []
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-02.tsv",
@@ -28,10 +29,11 @@
       "matchingShortParts": 114,
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true,
+      "provisional": false,
+      "independentReviewPending": false,
       "representedSourceGroups": 60,
-      "deferredSourceCueRanges": []
+      "deferredSourceCueRanges": [],
+      "pendingIndependentDecisions": []
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-03.tsv",
@@ -42,23 +44,11 @@
       "representedSourceGroups": 60,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 126,
-      "pendingIndependentDecisions": [
-        133,
-        139,
-        142,
-        144,
-        145,
-        147,
-        148,
-        175,
-        163,
-        164,
-        165
-      ],
+      "pendingIndependentDecisions": [],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true
+      "provisional": false,
+      "independentReviewPending": false
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-04.tsv",
@@ -69,22 +59,7 @@
       "representedSourceGroups": 60,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 107,
-      "pendingIndependentDecisions": [
-        187,
-        197,
-        198,
-        199,
-        209,
-        217,
-        220,
-        229,
-        230,
-        235,
-        232,
-        233,
-        234,
-        240
-      ],
+      "pendingIndependentDecisions": [],
       "recoveredParts": [
         {
           "sourceRow": "181",
@@ -104,8 +79,8 @@
       ],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true
+      "provisional": false,
+      "independentReviewPending": false
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-05.tsv",
@@ -116,21 +91,11 @@
       "representedSourceGroups": 60,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 114,
-      "pendingIndependentDecisions": [
-        241,
-        242,
-        254,
-        257,
-        258,
-        263,
-        265,
-        287,
-        299
-      ],
+      "pendingIndependentDecisions": [],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true
+      "provisional": false,
+      "independentReviewPending": false
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-06.tsv",
@@ -141,23 +106,11 @@
       "representedSourceGroups": 59,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 114,
-      "pendingIndependentDecisions": [
-        301,
-        302,
-        303,
-        304,
-        325,
-        350,
-        351,
-        352,
-        353,
-        355,
-        356
-      ],
+      "pendingIndependentDecisions": [],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true
+      "provisional": false,
+      "independentReviewPending": false
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-07.tsv",
@@ -168,18 +121,11 @@
       "representedSourceGroups": 61,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 124,
-      "pendingIndependentDecisions": [
-        378,
-        384,
-        409,
-        415,
-        416,
-        417
-      ],
+      "pendingIndependentDecisions": [],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true
+      "provisional": false,
+      "independentReviewPending": false
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-08.tsv",
@@ -190,22 +136,11 @@
       "representedSourceGroups": 74,
       "deferredSourceCueRanges": [],
       "matchingShortParts": 150,
-      "pendingIndependentDecisions": [
-        423,
-        424,
-        439,
-        444,
-        460,
-        476,
-        478,
-        494,
-        455,
-        456
-      ],
+      "pendingIndependentDecisions": [],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
-      "provisional": true,
-      "independentReviewPending": true,
+      "provisional": false,
+      "independentReviewPending": false,
       "additionalUnrepresentedSpeech": [
         {
           "sourceGroup": 423,
@@ -214,30 +149,15 @@
       ]
     }
   ],
-  "completeSlovakEditorialReview": false,
-  "completeCzechEditorialReview": false,
+  "completeSlovakEditorialReview": true,
+  "completeCzechEditorialReview": true,
   "finalAcousticAlignmentPerformed": false,
   "finalMobileLayoutVerified": false,
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "All494 source groups now represented in961 own SK/CZ candidate blocks, including explicitly bounded uncertainty. Check full canonical working TSV and explicit phonetic proxies/number expansions, resolve source-word attribution with recovered-speech overrides, perform complete canonical reread, then generate edited data and actual final CTC. No registration or acoustic/mobile approval yet.",
-  "unsettledFirstChunkSourceGroups": [
-    1,
-    6,
-    7,
-    15,
-    31,
-    37,
-    40,
-    53,
-    57
-  ],
-  "unsettledSecondChunkSourceGroups": [
-    61,
-    67,
-    70,
-    97,
-    99
-  ]
+  "next": "Run prepare-episode13-edited and actual comodoro character alignment. Inspect every low score/boundary character, unforced gap, distributed anchor and endpoint against the78 preserved independent ASR windows. Resolve any mismatched words/phonetic targets and rerun changed groups before mobile layout and registration.",
+  "unsettledFirstChunkSourceGroups": [],
+  "unsettledSecondChunkSourceGroups": [],
+  "canonicalTsvSha256": "7053f810dda032a443cd76e7f94a63e12f7b3a172d5870559a3555f8f7a353ce"
 }

@@ -1,0 +1,707 @@
+{
+  "episode": 13,
+  "editorialTsvSha256": "7053f810dda032a443cd76e7f94a63e12f7b3a172d5870559a3555f8f7a353ce",
+  "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
+  "completeSlovakEditorialReview": true,
+  "completeCzechEditorialReview": true,
+  "reviewer": "assistant-model-assisted-full-text-editorial-review-and-own-Czech-translation",
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "sourceGroupsRead": 494,
+  "sourceWordsAttributed": 4808,
+  "cueCount": 961,
+  "independentLargeV3Windows": 78,
+  "independentEvidenceFiles": [
+    "captions/source/episode-13-extra-checks.sk.json",
+    "captions/source/episode-13-followup-1-checks.sk.json",
+    "captions/source/episode-13-followup-2-checks.sk.json",
+    "captions/source/episode-13-followup-3-checks.sk.json"
+  ],
+  "unintelligibleSourceGroups": [
+    1,
+    128,
+    147,
+    233,
+    312,
+    316,
+    348,
+    395,
+    411,
+    423,
+    469,
+    486
+  ],
+  "groupOverrides": {
+    "1": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      },
+      "end": 16.3,
+      "sourceWordEnds": {
+        "1": 4
+      },
+      "recoveredSpeech": {
+        "2": {
+          "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+          "reason": "Primary source omits speech after posledný; independent words15.46-16.1 conflict with CTC, so explicitly marked unintelligible rather than guessed.",
+          "independentWordWindow": [
+            15.46,
+            16.1
+          ]
+        }
+      }
+    },
+    "181": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      },
+      "start": 785.3,
+      "sourceWordEnds": {
+        "1": 1747
+      },
+      "recoveredSpeech": {
+        "1": {
+          "evidence": "captions/source/episode-13-extra-checks.sk.json",
+          "reason": "Independent no-VAD large-v3 recovers complete spoken English Fact of the year, absent from primary source.",
+          "independentWordWindow": [
+            785.62,
+            786.84
+          ]
+        }
+      }
+    },
+    "411": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "486": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "2": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "10-13": {
+      "alignmentDecisions": {
+        "5": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "37-41": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "7": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "42-44": {
+      "alignmentDecisions": {
+        "6": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "57-60": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "70-72": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "81-84": {
+      "alignmentDecisions": {
+        "5": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "85-87": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "93-97": {
+      "alignmentDecisions": {
+        "5": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "98-101": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "105-111": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "126-127": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "128-129": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "142-146": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "7": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "8": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "9": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "147-149": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "158-162": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "8": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "174-178": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "179-180": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "182-188": {
+      "alignmentDecisions": {
+        "5": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "10": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "11": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "197-201": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "4": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "209-211": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "212-215": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "228-231": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "5": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "232-234": {
+      "alignmentDecisions": {
+        "5": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "257-261": {
+      "alignmentDecisions": {
+        "6": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "262-264": {
+      "alignmentDecisions": {
+        "6": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "304-308": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "8": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      },
+      "end": 1333.3,
+      "sourceWordEnds": {
+        "8": 2951
+      },
+      "recoveredSpeech": {
+        "6": {
+          "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+          "reason": "Both overlapping independent contexts recover Akože before A myslím si; surrounding source words remain attributed.",
+          "independentWordWindow": [
+            1324.1,
+            1324.7
+          ]
+        },
+        "9": {
+          "evidence": "captions/source/episode-13-followup-3-checks.sk.json",
+          "reason": "Independent narrow no-VAD check recovers affirmative Áno after article title, absent from source.",
+          "independentWordWindow": [
+            1332.64,
+            1333.12
+          ]
+        }
+      }
+    },
+    "309-316": {
+      "alignmentDecisions": {
+        "7": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "12": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "333-337": {
+      "alignmentDecisions": {
+        "10": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "338-340": {
+      "alignmentDecisions": {
+        "7": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "341-346": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "6": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "347-348": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "350-353": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "6": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "8": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "365-367": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "382-385": {
+      "alignmentDecisions": {
+        "7": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "394-395": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "409-410": {
+      "alignmentDecisions": {
+        "2": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "422-423": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        },
+        "5": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "453-454": {
+      "alignmentDecisions": {
+        "4": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "455-456": {
+      "alignmentDecisions": {
+        "1": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      },
+      "sourceWordEnds": {
+        "1": 4424,
+        "2": 4424,
+        "3": 4426
+      },
+      "recoveredSpeech": {
+        "2": {
+          "evidence": "captions/source/episode-13-followup-2-checks.sk.json",
+          "reason": "Restore independently recognized omitted je veľmi veľa a potom ich ubúda after source word4424; no source words invented.",
+          "independentWordWindow": [
+            1966.84,
+            1968.22
+          ]
+        },
+        "3": {
+          "evidence": "captions/source/episode-13-followup-2-checks.sk.json",
+          "reason": "Restore actual negative není before source prakticky nič.",
+          "independentWordWindow": [
+            1968.24,
+            1968.42
+          ]
+        }
+      }
+    },
+    "463-466": {
+      "alignmentDecisions": {
+        "8": {
+          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "469-470": {
+      "alignmentDecisions": {
+        "3": {
+          "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
+          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
+          "acousticApproval": false
+        }
+      }
+    },
+    "491-494": {
+      "end": 2138,
+      "sourceWordEnds": {
+        "10": 4808
+      },
+      "recoveredSpeech": {
+        "11": {
+          "evidence": "captions/source/episode-13-followup-3-checks.sk.json",
+          "reason": "Both wide and narrow independent large-v3 recover post-farewell No,dobre; preserve actual tail instead of ending at primary transcript.",
+          "independentWordWindow": [
+            2136.96,
+            2137.68
+          ]
+        }
+      }
+    }
+  },
+  "specificTextDecisions": [
+    {
+      "sourceCues": "1",
+      "reason": "Primary omitted a short prelude phrase after posledný; independent pass1 says budeš zabávať whereas two CTC contexts differ (tvojzava). Mark it instead of asserting a guessed phrase. Pass3 0-40 hallucinated Ďakujem za pozornosť over the intro and is explicitly not adopted."
+    },
+    {
+      "sourceCues": "128-129",
+      "reason": "Three independent contexts leave z mojej/svoje severed-arm prefix unstable. Retain known odtrhnuté ruky vidím and flying-arm joke; mark only prefix. The closing explanatory clause still needs actual final CTC validation."
+    },
+    {
+      "sourceCues": "147-149",
+      "reason": "Primary333 versus independent303 and a stumbled prefix conflict; CTC variants force many zero-score characters. Keep clear tristo, tisíc and tretina miliónu, mark exact intervening number rather than pick a mean score. Later330tisíc and earlier333-thousand-fold remain."
+    },
+    {
+      "sourceCues": "223",
+      "reason": "Two independent large-v3 contexts confirm ono určite je také, replacing primary ponovčne; final character alignment still checks this lexical choice."
+    },
+    {
+      "sourceCues": "232-234",
+      "reason": "All recognizers retain ktorá; do not silently change it to ktorej. At nestane stram the uncertain pronoun remains marked; the clear negative nestane and full month-to-extinction clause are retained."
+    },
+    {
+      "sourceCues": "235-239",
+      "reason": "Both independent pass2 and3 plus unforced CTC give Dúfam; own Czech Doufám. No shift in the following energy/fusion explanation."
+    },
+    {
+      "sourceCues": "304-308",
+      "reason": "Both wide overlapping independent contexts recover akože; narrow pass3 recovers Áno at1332.64-1333.12. Extend only this group to cover actual response and preserve recovery lineage. No missing article-title joke is invented from the initial garbled narrow English ASR."
+    },
+    {
+      "sourceCues": "309-316",
+      "reason": "Retain the efficiency question, explicit Nie, akurát podobne correction, repeated pod… interrupted construction and known compost/Sun words. Mark unclear verb and final smelly-joke wording; do not manufacture smradľavejšie solely from context."
+    },
+    {
+      "sourceCues": "347-348",
+      "reason": "Unforced CTC explicitly gives disk protohmoty. Preserve planetu/planéty own repair from primary and CTC; mark unclear pronoun before rotuje, confirmed by independent passages."
+    },
+    {
+      "sourceCues": "389-390",
+      "reason": "Narrow independent large-v3 and unforced CTC both confirm nevyžaruje, not primary nevyžaduje. Negative preserved in CZ."
+    },
+    {
+      "sourceCues": "394-395",
+      "reason": "Primary Nehovorím,že,ešte are zero-duration inserted tokens. Both wider and narrower large-v3 omit Nehovorím, and CTC forces all hovorím characters to near-zero. Do not publish that fabricated negative claim. Preserve verified neexistuje and mark the short uncertain interrupted prefix; independent Ešte žiaden is also zero-duration and is only a timing proxy."
+    },
+    {
+      "sourceCues": "411",
+      "reason": "All recognizers leave Globys/Globis/claby unclear. Do not assert dlho by si from grammar/context; mark first fused word and retain entire following survival/energy clause."
+    },
+    {
+      "sourceCues": "415-417",
+      "reason": "Independent V3 and unforced CTC both preserve milimetre repetition and za restart; neither is normalized away. Hour-versus-second uncertainty retained."
+    },
+    {
+      "sourceCues": "422-423",
+      "reason": "Primary/narrow ASR Spokojné conflicts with wide pokojné,hej; unforced špokojnej does not settle full word/boundary. Mark only this short aside, keep full5500/million-core comparison."
+    },
+    {
+      "sourceCues": "439-440",
+      "reason": "Both ASRs and direct CTC phones sto tisíce establish historical spoken stotisíce; do not fact-correct to5500 or sú to tisíce."
+    },
+    {
+      "sourceCues": "455-456",
+      "reason": "Independent pass2 confirms omitted je veľmi veľa a potom ich ubúda,není at1966.84-1968.42. Exact recovery attribution after source word4424 is required; negative není retained."
+    },
+    {
+      "sourceCues": "469-470",
+      "reason": "Direction word na poru remains unstable in both ASRs and CTC. Mark it, do not guess nahor/nahoru/na povrch. Retain independently recognized miesi and all hydrodynamic explanation."
+    },
+    {
+      "sourceCues": "486",
+      "reason": "Keep all recognized question words in natural order within same utterance; use original order for CTC. Mark unresolved najhalom/najhlepšie reply rather than guess naňho len."
+    },
+    {
+      "sourceCues": "491-494",
+      "reason": "Both independent pass1 and3 confirm off-mic No,dobre, latter2136.96-2137.68; restore with explicit zero-width source lineage and extended final group. No human listening claimed."
+    }
+  ],
+  "note": "Entire source Slovak and all own bilingual parts read. Spoken numbers, historical statements, negatives, repeats and self-repairs retained; bounded unresolved words are explicitly marked after independent no-VAD ASR and neutral CTC comparisons. Explicit phonetic targets are timing aids, not assertions of unintelligible content. This completes the full linguistic reading, not final acoustic, mobile or publication approval. Every character boundary/low score/gap/anchor and layout must still be reviewed; acoustic findings may require further editorial correction.",
+  "completeFinalAcousticReview": false,
+  "completeMobileVisualReview": false,
+  "publicationApproved": false
+}

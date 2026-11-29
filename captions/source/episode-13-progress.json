@@ -4,11 +4,11 @@
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
   "baseMainSha": "9d17527ba1389c771184b2a61ebd5ebb45ed7b7a",
-  "status": "complete-frozen-source-initial-independent-ASR-read-own-bilingual-draft-in-progress",
+  "status": "complete-bilingual-linguistic-review-awaiting-final-acoustic-and-mobile-validation",
   "registered": false,
   "deployed": false,
-  "editorialReviewComplete": false,
-  "completeCzechEditorialReview": false,
+  "editorialReviewComplete": true,
+  "completeCzechEditorialReview": true,
   "acousticAlignmentPerformed": false,
   "mobileLayoutVerified": false,
   "humanListeningVerified": false,
@@ -27,7 +27,7 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "All494 source groups now represented in961 own SK/CZ candidate blocks, including explicitly bounded uncertainty. Check full canonical working TSV and explicit phonetic proxies/number expansions, resolve source-word attribution with recovered-speech overrides, perform complete canonical reread, then generate edited data and actual final CTC. No registration or acoustic/mobile approval yet.",
+    "Run prepare-episode13-edited and actual comodoro character alignment. Inspect every low score/boundary character, unforced gap, distributed anchor and endpoint against the78 preserved independent ASR windows. Resolve any mismatched words/phonetic targets and rerun changed groups before mobile layout and registration.",
     "CTC-align reviewed Slovak with comodoro/wav2vec2-xls-r-300m-sk-cv8, preserve characters, review all low scores, gaps, distributed anchors and endpoints.",
     "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
     "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
