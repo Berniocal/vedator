@@ -54,11 +54,11 @@
   "editorialIndependentWindowsRequested": 27,
   "initialIndependentLargeV3Windows": 27,
   "initialIndependentLargeV3WindowsRead": 27,
-  "ownBilingualDraftSourceGroups": 175,
-  "ownBilingualDraftCandidateParts": 338,
+  "ownBilingualDraftSourceGroups": 230,
+  "ownBilingualDraftCandidateParts": 432,
   "localExecutorCurrentlyUnavailable": true,
   "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed.",
-  "draftedThroughSourceGroup": 180,
+  "draftedThroughSourceGroup": 240,
   "deferredSourceCueRanges": [
     [
       128,
@@ -67,9 +67,21 @@
     [
       163,
       165
+    ],
+    [
+      223,
+      223
+    ],
+    [
+      232,
+      234
+    ],
+    [
+      240,
+      240
     ]
   ],
-  "nextSourceGroupForCzechDraft": 181,
+  "nextSourceGroupForCzechDraft": 241,
   "restoredSpeechIdentified": [
     {
       "window": [
@@ -83,6 +95,16 @@
       ],
       "evidence": "captions/source/episode-13-extra-checks.sk.json",
       "status": "Confirmed independent large-v3 words; still requires inclusion and acoustic alignment."
+    }
+  ],
+  "editorialIndependentPassesRequested": [
+    {
+      "pass": 1,
+      "windows": 27
+    },
+    {
+      "pass": 2,
+      "windows": 7
     }
   ]
 }

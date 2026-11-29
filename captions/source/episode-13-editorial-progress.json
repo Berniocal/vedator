@@ -61,6 +61,62 @@
       "bothLanguagesRead": true,
       "provisional": true,
       "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-04.tsv",
+      "sourceCueRange": [
+        181,
+        240
+      ],
+      "representedSourceGroups": 55,
+      "deferredSourceCueRanges": [
+        [
+          223,
+          223
+        ],
+        [
+          232,
+          234
+        ],
+        [
+          240,
+          240
+        ]
+      ],
+      "matchingShortParts": 94,
+      "pendingIndependentDecisions": [
+        187,
+        197,
+        198,
+        199,
+        209,
+        217,
+        220,
+        229,
+        230,
+        235
+      ],
+      "recoveredParts": [
+        {
+          "sourceRow": "181",
+          "part": 1,
+          "textSk": "Fact of the year.",
+          "textCs": "Fakt roku.",
+          "asrWordRange": [
+            1747,
+            1747
+          ],
+          "evidence": "captions/source/episode-13-extra-checks.sk.json",
+          "independentWordWindow": [
+            785.62,
+            786.84
+          ]
+        }
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
     }
   ],
   "completeSlovakEditorialReview": false,
@@ -70,7 +126,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Continue own bilingual draft from source group 181; insert independently restored Fact of the year around 785.62–786.84 s with source range [1747,1747] and actual evidence. Fill deliberately deferred source groups 128–129 and 163–165 only from verified speech; examine all requested independent windows and provisional decisions before approving the full text.",
+  "next": "Continue own bilingual draft from source group 241. Fill all explicitly deferred rows only after reading independent pass 1 and pass 2. Include recovered Fact of the year with exact zero-width primary-ASR attribution and genuine independent evidence. No complete-language or publication approval yet.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,
