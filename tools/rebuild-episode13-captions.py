@@ -77,7 +77,10 @@ def main():
         else:
             rows,decode=align_block(g['cues'],a,b)
             item={**g,'windowStart':a,'windowEnd':b,'signature':signature,'independentCtcDecode':decode,'cues':rows}
-        for row in item['cues']:audits[row['cue']-1]=row
+        for row in item['cues']:
+            idx=row['cue']-1
+            row['asrStart']=prepared[idx]['start'];row['asrEnd']=prepared[idx]['end']
+            audits[idx]=row
         groups.append(item)
         if signature not in cache:write(cache_file,{'episode':13,'model':MODEL,'audioSha256':SHA,'status':'actual-group-character-alignment-before-boundary-review','groups':groups})
         print('GROUP',g['group'],'/',len(edited['alignmentGroups']),round(a,2),round(b,2),'lowest',min(x['meanCharacterScore'] for x in item['cues']),flush=True)

@@ -39,10 +39,11 @@ def main():
         options=review.get('groupOverrides',{}).get(key,{})
         for pi,(x,y,target) in enumerate(zip(parts['sk'],parts['cs'],phones)):
             assert all(t.strip()==t and 0<len(t)<=48 for t in (x,y)),(key,pi,x,y)
-            assert target.strip() and not re.search(r'\d',target),(key,pi,'Numerals need explicit reviewed Slovak acoustic expansion')
+            assert target.strip()==target and target and not re.search(r'\d',target),(key,pi,'Numerals need explicit reviewed Slovak acoustic expansion')
             offset+=len(x.split());end=hi if pi==len(phones)-1 else lo+lineage[offset]
+            if str(pi+1) in options.get('sourceWordEnds',{}):end=int(options['sourceWordEnds'][str(pi+1)])
             recovered=options.get('recoveredSpeech',{}).get(str(pi+1))
-            assert end>=word_cursor and (end>word_cursor or recovered),(key,pi,'Empty source range needs independent recovered-speech evidence')
+            assert lo<=word_cursor<=end<=hi and (end>word_cursor or recovered),(key,pi,'Empty source range needs independent recovered-speech evidence')
             words=draft['words'][word_cursor:end];start=words[0]['start'] if words else draft['words'][max(0,word_cursor-1)]['end'];finish=words[-1]['end'] if words else start
             c={'start':start,'end':finish,'text':{'sk':x,'cs':y},'asrWordRange':[word_cursor,end],'sourceCueRange':[a,b],'alignmentText':target,'alignmentGroup':group}
             if recovered:c['recoveredSpeech']=recovered

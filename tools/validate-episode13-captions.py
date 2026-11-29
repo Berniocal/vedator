@@ -236,6 +236,7 @@ def main():
         check(index["size"] == draft["source"]["audioBytes"], "MP3 frame index byte count mismatch")
         check(bool(index["anchors"]), "MP3 index has no anchors")
     stored_index=load(CAP/"source"/"episode-13-seek-index.json")
+    check(stored_index.get("audioSha256")==sha and stored_index.get("audio")==draft["source"]["audio"], "Frame scan refers to another recording or RSS URL")
     check(index=={k:stored_index[k] for k in ("size","duration","anchors")}, "Registered MP3 frame anchors differ from authenticated complete original scan")
     if args.audio:
         check(args.audio.is_file(), "MP3 path not readable")

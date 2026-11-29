@@ -54,8 +54,35 @@
   "editorialIndependentWindowsRequested": 27,
   "initialIndependentLargeV3Windows": 27,
   "initialIndependentLargeV3WindowsRead": 27,
-  "ownBilingualDraftSourceGroups": 120,
-  "ownBilingualDraftCandidateParts": 225,
+  "ownBilingualDraftSourceGroups": 175,
+  "ownBilingualDraftCandidateParts": 338,
   "localExecutorCurrentlyUnavailable": true,
-  "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed."
+  "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed.",
+  "draftedThroughSourceGroup": 180,
+  "deferredSourceCueRanges": [
+    [
+      128,
+      129
+    ],
+    [
+      163,
+      165
+    ]
+  ],
+  "nextSourceGroupForCzechDraft": 181,
+  "restoredSpeechIdentified": [
+    {
+      "window": [
+        785.62,
+        786.84
+      ],
+      "text": "Fact of the year.",
+      "sourceAsrWordRange": [
+        1747,
+        1747
+      ],
+      "evidence": "captions/source/episode-13-extra-checks.sk.json",
+      "status": "Confirmed independent large-v3 words; still requires inclusion and acoustic alignment."
+    }
+  ]
 }
