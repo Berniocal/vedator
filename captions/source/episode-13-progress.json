@@ -27,7 +27,7 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "First provisional own bilingual pass reaches source494. Resolve remaining deferred groups128-129,223,307-316,347-348,394-395,411,469-470,486 and short response423 against pass3/narrow neutral CTC. Also revise recorded pending decisions/restarts. Carry verified cycle-recovery zero-width attribution and Fact-of-the-year proof into final groupOverrides. Full canonical reread, final CTC and actual mobile checks are still required.",
+    "All494 source groups now represented in961 own SK/CZ candidate blocks, including explicitly bounded uncertainty. Check full canonical working TSV and explicit phonetic proxies/number expansions, resolve source-word attribution with recovered-speech overrides, perform complete canonical reread, then generate edited data and actual final CTC. No registration or acoustic/mobile approval yet.",
     "CTC-align reviewed Slovak with comodoro/wav2vec2-xls-r-300m-sk-cv8, preserve characters, review all low scores, gaps, distributed anchors and endpoints.",
     "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
     "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
@@ -52,45 +52,12 @@
   "editorialIndependentWindowsRequested": 27,
   "initialIndependentLargeV3Windows": 27,
   "initialIndependentLargeV3WindowsRead": 27,
-  "ownBilingualDraftSourceGroups": 473,
-  "ownBilingualDraftCandidateParts": 915,
+  "ownBilingualDraftSourceGroups": 494,
+  "ownBilingualDraftCandidateParts": 961,
   "localExecutorCurrentlyUnavailable": true,
   "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed.",
   "draftedThroughSourceGroup": 494,
-  "deferredSourceCueRanges": [
-    [
-      128,
-      129
-    ],
-    [
-      223,
-      223
-    ],
-    [
-      307,
-      316
-    ],
-    [
-      347,
-      348
-    ],
-    [
-      394,
-      395
-    ],
-    [
-      411,
-      411
-    ],
-    [
-      469,
-      470
-    ],
-    [
-      486,
-      486
-    ]
-  ],
+  "deferredSourceCueRanges": [],
   "nextSourceGroupForCzechDraft": null,
   "restoredSpeechIdentified": [
     {
@@ -143,8 +110,13 @@
       "pass": 2,
       "windows": 8,
       "recoveredExactOriginalArtifact": true
+    },
+    {
+      "pass": 3,
+      "windows": 16
     }
   ],
-  "neutralCTCWindowsRead": 28,
-  "neutralCTCComparisonSetsRead": 4
+  "neutralCTCWindowsRead": 30,
+  "neutralCTCComparisonSetsRead": 5,
+  "independentLargeV3UniqueWindowsRead": 78
 }

@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "status": "partial-own-bilingual-editorial-draft-awaiting-independent-audio-decisions",
+  "status": "full-own-bilingual-draft-with-explicit-uncertainty-awaiting-canonical-editorial-and-acoustic-review",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "sourceGroupsTotal": 494,
   "sourceWordsTotal": 4808,
@@ -11,11 +11,13 @@
         1,
         60
       ],
-      "matchingShortParts": 111,
+      "matchingShortParts": 112,
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
       "provisional": true,
-      "independentReviewPending": true
+      "independentReviewPending": true,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": []
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-02.tsv",
@@ -27,7 +29,9 @@
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
       "provisional": true,
-      "independentReviewPending": true
+      "independentReviewPending": true,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": []
     },
     {
       "file": "captions/source/episode-13-editorial-bilingual.part-03.tsv",
@@ -35,14 +39,9 @@
         121,
         180
       ],
-      "representedSourceGroups": 58,
-      "deferredSourceCueRanges": [
-        [
-          128,
-          129
-        ]
-      ],
-      "matchingShortParts": 121,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 126,
       "pendingIndependentDecisions": [
         133,
         139,
@@ -67,14 +66,9 @@
         181,
         240
       ],
-      "representedSourceGroups": 59,
-      "deferredSourceCueRanges": [
-        [
-          223,
-          223
-        ]
-      ],
-      "matchingShortParts": 104,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 107,
       "pendingIndependentDecisions": [
         187,
         197,
@@ -144,18 +138,9 @@
         301,
         359
       ],
-      "representedSourceGroups": 47,
-      "deferredSourceCueRanges": [
-        [
-          307,
-          316
-        ],
-        [
-          347,
-          348
-        ]
-      ],
-      "matchingShortParts": 94,
+      "representedSourceGroups": 59,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 114,
       "pendingIndependentDecisions": [
         301,
         302,
@@ -180,18 +165,9 @@
         360,
         420
       ],
-      "representedSourceGroups": 58,
-      "deferredSourceCueRanges": [
-        [
-          394,
-          395
-        ],
-        [
-          411,
-          411
-        ]
-      ],
-      "matchingShortParts": 117,
+      "representedSourceGroups": 61,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 124,
       "pendingIndependentDecisions": [
         378,
         384,
@@ -211,18 +187,9 @@
         421,
         494
       ],
-      "representedSourceGroups": 71,
-      "deferredSourceCueRanges": [
-        [
-          469,
-          470
-        ],
-        [
-          486,
-          486
-        ]
-      ],
-      "matchingShortParts": 140,
+      "representedSourceGroups": 74,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 150,
       "pendingIndependentDecisions": [
         423,
         424,
@@ -254,7 +221,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "First provisional own bilingual pass reaches source494. Resolve remaining deferred groups128-129,223,307-316,347-348,389-390,394-395,411,469-470,486 and short response423 against pass3/narrow neutral CTC. Also revise recorded pending decisions/restarts. Carry verified cycle-recovery zero-width attribution and Fact-of-the-year proof into final groupOverrides. Full canonical reread, final CTC and actual mobile checks are still required.",
+  "next": "All494 source groups now represented in961 own SK/CZ candidate blocks, including explicitly bounded uncertainty. Check full canonical working TSV and explicit phonetic proxies/number expansions, resolve source-word attribution with recovered-speech overrides, perform complete canonical reread, then generate edited data and actual final CTC. No registration or acoustic/mobile approval yet.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,

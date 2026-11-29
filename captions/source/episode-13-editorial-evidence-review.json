@@ -1,0 +1,108 @@
+{
+  "episode": 13,
+  "status": "all-source-groups-provisionally-edited-with-explicit-uncertainty-not-release-approved",
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "independentEvidenceFiles": [
+    "captions/source/episode-13-extra-checks.sk.json",
+    "captions/source/episode-13-followup-1-checks.sk.json",
+    "captions/source/episode-13-followup-2-checks.sk.json",
+    "captions/source/episode-13-followup-3-checks.sk.json"
+  ],
+  "actualIndependentWindowsRead": 78,
+  "actualUnforcedCTCWindowsRead": 30,
+  "forcedComparisonSetsRead": 5,
+  "humanListeningVerified": false,
+  "unintelligibleSourceGroups": [
+    1,
+    128,
+    147,
+    233,
+    312,
+    316,
+    348,
+    395,
+    411,
+    423,
+    469,
+    486
+  ],
+  "decisions": [
+    {
+      "sourceCues": "1",
+      "reason": "Primary omitted a short prelude phrase after posledný; independent pass1 says budeš zabávať whereas two CTC contexts differ (tvojzava). Mark it instead of asserting a guessed phrase. Pass3 0-40 hallucinated Ďakujem za pozornosť over the intro and is explicitly not adopted."
+    },
+    {
+      "sourceCues": "128-129",
+      "reason": "Three independent contexts leave z mojej/svoje severed-arm prefix unstable. Retain known odtrhnuté ruky vidím and flying-arm joke; mark only prefix. The closing explanatory clause still needs actual final CTC validation."
+    },
+    {
+      "sourceCues": "147-149",
+      "reason": "Primary333 versus independent303 and a stumbled prefix conflict; CTC variants force many zero-score characters. Keep clear tristo, tisíc and tretina miliónu, mark exact intervening number rather than pick a mean score. Later330tisíc and earlier333-thousand-fold remain."
+    },
+    {
+      "sourceCues": "223",
+      "reason": "Two independent large-v3 contexts confirm ono určite je také, replacing primary ponovčne; final character alignment still checks this lexical choice."
+    },
+    {
+      "sourceCues": "232-234",
+      "reason": "All recognizers retain ktorá; do not silently change it to ktorej. At nestane stram the uncertain pronoun remains marked; the clear negative nestane and full month-to-extinction clause are retained."
+    },
+    {
+      "sourceCues": "235-239",
+      "reason": "Both independent pass2 and3 plus unforced CTC give Dúfam; own Czech Doufám. No shift in the following energy/fusion explanation."
+    },
+    {
+      "sourceCues": "304-308",
+      "reason": "Both wide overlapping independent contexts recover akože; narrow pass3 recovers Áno at1332.64-1333.12. Extend only this group to cover actual response and preserve recovery lineage. No missing article-title joke is invented from the initial garbled narrow English ASR."
+    },
+    {
+      "sourceCues": "309-316",
+      "reason": "Retain the efficiency question, explicit Nie, akurát podobne correction, repeated pod… interrupted construction and known compost/Sun words. Mark unclear verb and final smelly-joke wording; do not manufacture smradľavejšie solely from context."
+    },
+    {
+      "sourceCues": "347-348",
+      "reason": "Unforced CTC explicitly gives disk protohmoty. Preserve planetu/planéty own repair from primary and CTC; mark unclear pronoun before rotuje, confirmed by independent passages."
+    },
+    {
+      "sourceCues": "389-390",
+      "reason": "Narrow independent large-v3 and unforced CTC both confirm nevyžaruje, not primary nevyžaduje. Negative preserved in CZ."
+    },
+    {
+      "sourceCues": "394-395",
+      "reason": "Primary Nehovorím,že,ešte are zero-duration inserted tokens. Both wider and narrower large-v3 omit Nehovorím, and CTC forces all hovorím characters to near-zero. Do not publish that fabricated negative claim. Preserve verified neexistuje and mark the short uncertain interrupted prefix; independent Ešte žiaden is also zero-duration and is only a timing proxy."
+    },
+    {
+      "sourceCues": "411",
+      "reason": "All recognizers leave Globys/Globis/claby unclear. Do not assert dlho by si from grammar/context; mark first fused word and retain entire following survival/energy clause."
+    },
+    {
+      "sourceCues": "415-417",
+      "reason": "Independent V3 and unforced CTC both preserve milimetre repetition and za restart; neither is normalized away. Hour-versus-second uncertainty retained."
+    },
+    {
+      "sourceCues": "422-423",
+      "reason": "Primary/narrow ASR Spokojné conflicts with wide pokojné,hej; unforced špokojnej does not settle full word/boundary. Mark only this short aside, keep full5500/million-core comparison."
+    },
+    {
+      "sourceCues": "439-440",
+      "reason": "Both ASRs and direct CTC phones sto tisíce establish historical spoken stotisíce; do not fact-correct to5500 or sú to tisíce."
+    },
+    {
+      "sourceCues": "455-456",
+      "reason": "Independent pass2 confirms omitted je veľmi veľa a potom ich ubúda,není at1966.84-1968.42. Exact recovery attribution after source word4424 is required; negative není retained."
+    },
+    {
+      "sourceCues": "469-470",
+      "reason": "Direction word na poru remains unstable in both ASRs and CTC. Mark it, do not guess nahor/nahoru/na povrch. Retain independently recognized miesi and all hydrodynamic explanation."
+    },
+    {
+      "sourceCues": "486",
+      "reason": "Keep all recognized question words in natural order within same utterance; use original order for CTC. Mark unresolved najhalom/najhlepšie reply rather than guess naňho len."
+    },
+    {
+      "sourceCues": "491-494",
+      "reason": "Both independent pass1 and3 confirm off-mic No,dobre, latter2136.96-2137.68; restore with explicit zero-width source lineage and extended final group. No human listening claimed."
+    }
+  ],
+  "publicationApproved": false
+}
