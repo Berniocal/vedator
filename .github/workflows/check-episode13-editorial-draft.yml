@@ -69,9 +69,13 @@ jobs:
           Path('/tmp/episode13-editorial-draft-check.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
           print(json.dumps(result,ensure_ascii=False,indent=2))
           PY
+      - name: Expose every empty source-word attribution candidate before final editorial approval
+        run: python tools/check-episode13-working-lineage.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: episode13-editorial-shape-check
-          path: /tmp/episode13-editorial-draft-check.json
+          path: |
+            /tmp/episode13-editorial-draft-check.json
+            /tmp/episode13-working-lineage-review.json
           if-no-files-found: warn
