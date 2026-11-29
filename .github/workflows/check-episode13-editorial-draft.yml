@@ -1,0 +1,77 @@
+name: Check episode 13 editorial draft provenance and text shape
+on:
+  push:
+    branches: [captions/episode-13-precise-20261129]
+    paths:
+      - 'captions/source/episode-13-editorial*'
+      - 'tools/*episode13*'
+      - .github/workflows/check-episode13-editorial-draft.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - 'captions/source/episode-13*'
+      - 'captions/episode-13*'
+      - 'tools/*episode13*'
+      - .github/workflows/check-episode13-editorial-draft.yml
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile all targeted source editorial alignment and publication tools
+        run: |
+          python -m py_compile tools/*episode13*.py
+          node --check tools/register-episode13-captions.mjs
+          node --check tools/test-episode13-mobile-layout-browser.mjs
+      - name: Verify frozen source and every actual partial bilingual row without release approval
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          s=Path('captions/source')
+          raw=s/'episode-13-draft.sk.json'
+          source=json.loads(raw.read_text());frozen=json.loads((s/'episode-13-source-integrity.json').read_text())
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()==frozen['transcriptSha256']
+          assert source['source']['audioSha256']==frozen['audioSha256']=='84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df'
+          audit=json.loads((s/'episode-13-editorial-progress.json').read_text())
+          assert audit['sourceTranscriptSha256']==frozen['transcriptSha256']
+          represented=set();deferred=set();candidate_parts=0;last_end=0
+          for chunk in audit['chunks']:
+              first,last=chunk['sourceCueRange'];assert first==last_end+1 and last<=len(source['cues'])
+              local=set();parts=0
+              for line in Path(chunk['file']).read_text().splitlines():
+                  cols=line.split('\t');assert len(cols) in (3,4)
+                  bounds=list(map(int,cols[0].split('-')));a,b=bounds[0],bounds[-1]
+                  assert first<=a<=b<=last
+                  values=set(range(a,b+1));assert not(values & (represented|local))
+                  local|=values
+                  sk,cs=cols[1].split('|'),cols[2].split('|');assert len(sk)==len(cs)
+                  assert all(t==t.strip() and 0<len(t)<=48 for t in sk+cs)
+                  parts+=len(sk)
+              expected_deferred={n for a,b in chunk.get('deferredSourceCueRanges',[]) for n in range(a,b+1)}
+              assert set(range(first,last+1))-local==expected_deferred
+              assert parts==chunk['matchingShortParts']
+              represented|=local;deferred|=expected_deferred;candidate_parts+=parts;last_end=last
+          assert not represented&deferred
+          assert set(range(1,last_end+1))==represented|deferred
+          complete=len(represented)==len(source['cues']) and not deferred
+          if not complete:
+              assert not audit.get('completeSlovakEditorialReview') and not audit.get('completeCzechEditorialReview')
+          result={'episode':13,'draftShapeValidated':True,'fullSourceCoverage':complete,'sourceGroupsRepresented':len(represented),'sourceGroupsTotal':len(source['cues']),'deferredSourceGroups':sorted(deferred),'sourceWordsRepresented':sum(source['cues'][n-1]['asrWordRange'][1]-source['cues'][n-1]['asrWordRange'][0] for n in represented),'sourceWordsTotal':len(source['words']),'candidateParts':candidate_parts,'releaseReady':False,'caution':'Partial editorial shape/provenance check only; does not certify language completeness, acoustic alignment, mobile rendering or publication.'}
+          Path('/tmp/episode13-editorial-draft-check.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode13-editorial-shape-check
+          path: /tmp/episode13-editorial-draft-check.json
+          if-no-files-found: warn
