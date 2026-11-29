@@ -71,6 +71,11 @@ jobs:
           PY
       - name: Expose every empty source-word attribution candidate before final editorial approval
         run: python tools/check-episode13-working-lineage.py
+      - name: Verify complete canonical text and every explicit recovered source-word range when available
+        run: |
+          if test -s captions/source/episode-13-final-text-review.json && test -s captions/source/episode-13-editorial-bilingual.tsv; then
+            python tools/prepare-episode13-edited.py
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,4 +83,5 @@ jobs:
           path: |
             /tmp/episode13-editorial-draft-check.json
             /tmp/episode13-working-lineage-review.json
+            captions/episode-13.edited.json
           if-no-files-found: warn
