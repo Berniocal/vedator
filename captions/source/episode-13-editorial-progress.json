@@ -1,0 +1,40 @@
+{
+  "episode": 13,
+  "status": "partial-own-bilingual-editorial-draft-awaiting-independent-audio-decisions",
+  "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
+  "sourceGroupsTotal": 494,
+  "sourceWordsTotal": 4808,
+  "chunks": [
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-01.tsv",
+      "sourceCueRange": [
+        1,
+        60
+      ],
+      "matchingShortParts": 111,
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
+    }
+  ],
+  "completeSlovakEditorialReview": false,
+  "completeCzechEditorialReview": false,
+  "finalAcousticAlignmentPerformed": false,
+  "finalMobileLayoutVerified": false,
+  "registered": false,
+  "deployed": false,
+  "humanListeningVerified": false,
+  "next": "Finish and examine initial independent checks and editorial pass 1; resolve marked names/number/negation/phrasing uncertainties. Continue complete own bilingual draft at source group 61; never register partial TSV or promote its candidate part count as final captions.",
+  "unsettledFirstChunkSourceGroups": [
+    1,
+    6,
+    7,
+    15,
+    31,
+    37,
+    40,
+    53,
+    57
+  ]
+}
