@@ -4,7 +4,7 @@
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
   "baseMainSha": "9d17527ba1389c771184b2a61ebd5ebb45ed7b7a",
-  "status": "authenticated-original-audio-source-ASR-pending",
+  "status": "full-source-ASR-running-original-audio-and-official-video-identity-verified",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": false,
@@ -34,5 +34,16 @@
     "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
     "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
     "Register only fully checked captions; add exact RSS seek index; run source/JSON/SRT validation, caption-clock, V2/PWA CI on exact head; merge with expected SHA; verify Pages and production asset hashes."
-  ]
+  ],
+  "sourceWorkflowRun": "https://github.com/Berniocal/vedator/actions/runs/46218316078",
+  "exactMp3FrameAnchors": 2051,
+  "youtube": {
+    "videoId": "IQO-zk6Uo_c",
+    "fullOfficialVideoIdentityVerified": true,
+    "author": "Vedátor SK",
+    "channelId": "UCMryZl6xsxq4s54FvTgdtbA",
+    "durationSeconds": 2142,
+    "directAudioCompared": false,
+    "limitation": "Watch page and oEmbed succeeded; neither audio format exposes a directly downloadable URL. Same full title/channel and rounded duration establish identity, not acoustic matching edits or a time shift."
+  }
 }
