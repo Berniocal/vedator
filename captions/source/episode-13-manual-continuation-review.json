@@ -1,0 +1,72 @@
+{
+  "episode": 13,
+  "reviewedBranchHead": "b8bf6ef4730b3f3d2c273fcddb7e3d69fecc3eb1",
+  "scope": "Supplementary manual review of accessible existing caption and ASR/CTC files. Not an acoustic or mobile approval.",
+  "cueCount": 961,
+  "overlapCount": 0,
+  "nonpositiveDuration": 0,
+  "srtMatchesJson": {
+    "cs": true,
+    "sk": true
+  },
+  "textShape": {
+    "maxLines": 1,
+    "maxLineCharacters": 44,
+    "singleWordSecondLines": 0
+  },
+  "gapProbeCount": 79,
+  "lowScoreEditorialReview": [
+    {
+      "cue": 2,
+      "decision": "retain explicit unintelligible label pending acoustic confirmation; independent hypotheses conflict"
+    },
+    {
+      "cue": 587,
+      "decision": "independent pass 3 supports short response, other passes do not clearly recover it; timing unresolved"
+    },
+    {
+      "cue": 669,
+      "decision": "independent passes 1 and 3 support Áno; acoustic boundary still to confirm"
+    },
+    {
+      "cue": 689,
+      "decision": "no overlapping independent ASR evidence in reviewed files; targeted probe required"
+    },
+    {
+      "cue": 690,
+      "decision": "no overlapping independent ASR evidence in reviewed files; targeted probe required"
+    },
+    {
+      "cue": 729,
+      "decision": "one short independent window supports general wording; longer window omits it; exact wording/boundary unresolved"
+    },
+    {
+      "cue": 760,
+      "decision": "independent passes support the spoken biely trpaslík phrase; next cue may contain additional words, pass 3 suggests Ešte žiaden neexistuje; targeted probe needed"
+    },
+    {
+      "cue": 789,
+      "decision": "pass 1 supports English phrase, other passes omit it; targeted acoustic probe needed"
+    },
+    {
+      "cue": 862,
+      "decision": "available broad window ends before this cue; targeted probe needed"
+    },
+    {
+      "cue": 930,
+      "decision": "pass 1 supports phrase; acoustic boundary unresolved"
+    },
+    {
+      "cue": 961,
+      "decision": "passes 1 and 3 support closing response; verify exact timing given low CTC score"
+    }
+  ],
+  "remaining": [
+    "Resolve low-confidence acoustic decisions using actual audio evidence, including targeted windows around 1560–1566 and 1926–1933 seconds.",
+    "Review all boundaries, gaps and anchors, then actual browser layouts at the required widths/scales/modes.",
+    "Run strict validation, register, verify CI and deploy."
+  ],
+  "completeFinalAcousticReview": false,
+  "completeMobileVisualReview": false,
+  "publicationApproved": false
+}
