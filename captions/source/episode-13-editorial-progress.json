@@ -146,6 +146,45 @@
       "bothLanguagesRead": true,
       "provisional": true,
       "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-06.tsv",
+      "sourceCueRange": [
+        301,
+        359
+      ],
+      "representedSourceGroups": 46,
+      "deferredSourceCueRanges": [
+        [
+          307,
+          316
+        ],
+        [
+          347,
+          348
+        ],
+        [
+          356,
+          356
+        ]
+      ],
+      "matchingShortParts": 92,
+      "pendingIndependentDecisions": [
+        301,
+        302,
+        303,
+        304,
+        325,
+        350,
+        351,
+        352,
+        353,
+        355
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
     }
   ],
   "completeSlovakEditorialReview": false,
@@ -155,7 +194,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Continue own bilingual draft from source group 301; resolve every deferred source range and provisional decision against full independent editorial passes before constructing the canonical TSV or edited captions.",
+  "next": "Continue own bilingual draft from source group 360. Resolve explicitly deferred compost/title/death-joke dialogue against independent pass 1. After both editorial passes finish, revise all provisional source ranges, fill every hole and reread the full canonical bilingual text before creating edited captions.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,
