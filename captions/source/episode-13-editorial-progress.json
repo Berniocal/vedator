@@ -185,6 +185,84 @@
       "bothLanguagesRead": true,
       "provisional": true,
       "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-07.tsv",
+      "sourceCueRange": [
+        360,
+        420
+      ],
+      "representedSourceGroups": 56,
+      "deferredSourceCueRanges": [
+        [
+          389,
+          390
+        ],
+        [
+          394,
+          395
+        ],
+        [
+          411,
+          411
+        ]
+      ],
+      "matchingShortParts": 113,
+      "pendingIndependentDecisions": [
+        378,
+        384,
+        409,
+        415,
+        416,
+        417
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-08.tsv",
+      "sourceCueRange": [
+        421,
+        494
+      ],
+      "representedSourceGroups": 69,
+      "deferredSourceCueRanges": [
+        [
+          455,
+          456
+        ],
+        [
+          469,
+          470
+        ],
+        [
+          486,
+          486
+        ]
+      ],
+      "matchingShortParts": 136,
+      "pendingIndependentDecisions": [
+        423,
+        424,
+        439,
+        444,
+        460,
+        476,
+        478,
+        494
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true,
+      "additionalUnrepresentedSpeech": [
+        {
+          "sourceGroup": 423,
+          "reason": "Short independent response after je to nič is unresolved: primary Spokojné versus independent pokojné, hej. Preserve explicitly after acoustic review."
+        }
+      ]
     }
   ],
   "completeSlovakEditorialReview": false,
@@ -194,7 +272,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Continue own bilingual draft from source group 360. Resolve explicitly deferred compost/title/death-joke dialogue against independent pass 1. After both editorial passes finish, revise all provisional source ranges, fill every hole and reread the full canonical bilingual text before creating edited captions.",
+  "next": "Resolve all 34 explicitly deferred source groups plus recorded short response in 423 against preserved independent large-v3/neutral CTC evidence. First provisional bilingual pass now reaches group494; no complete editorial approval. Revise every pending decision, recover all verified omitted speech/restarts, reread canonical full bilingual TSV, then actual final character CTC alignment and every low/gap/anchor/endpoint, actual mobile DOM checks before registration.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,
