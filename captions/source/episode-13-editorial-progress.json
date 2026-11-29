@@ -117,6 +117,35 @@
       "bothLanguagesRead": true,
       "provisional": true,
       "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-05.tsv",
+      "sourceCueRange": [
+        241,
+        300
+      ],
+      "representedSourceGroups": 59,
+      "deferredSourceCueRanges": [
+        [
+          299,
+          299
+        ]
+      ],
+      "matchingShortParts": 111,
+      "pendingIndependentDecisions": [
+        241,
+        242,
+        254,
+        257,
+        258,
+        263,
+        265,
+        287
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
     }
   ],
   "completeSlovakEditorialReview": false,
@@ -126,7 +155,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Continue own bilingual draft from source group 241. Fill all explicitly deferred rows only after reading independent pass 1 and pass 2. Include recovered Fact of the year with exact zero-width primary-ASR attribution and genuine independent evidence. No complete-language or publication approval yet.",
+  "next": "Continue own bilingual draft from source group 301; resolve every deferred source range and provisional decision against full independent editorial passes before constructing the canonical TSV or edited captions.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,
