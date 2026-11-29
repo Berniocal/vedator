@@ -16,6 +16,18 @@
       "bothLanguagesRead": true,
       "provisional": true,
       "independentReviewPending": true
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-02.tsv",
+      "sourceCueRange": [
+        61,
+        120
+      ],
+      "matchingShortParts": 114,
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": true,
+      "independentReviewPending": true
     }
   ],
   "completeSlovakEditorialReview": false,
@@ -25,7 +37,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Finish and examine initial independent checks and editorial pass 1; resolve marked names/number/negation/phrasing uncertainties. Continue complete own bilingual draft at source group 61; never register partial TSV or promote its candidate part count as final captions.",
+  "next": "Complete own bilingual draft from source group 121, examine editorial independent ASR pass 1 and resolve provisional entries in chunks 1/2. Never register a partial draft or treat candidate part counts as final subtitles.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,
@@ -36,5 +48,12 @@
     40,
     53,
     57
+  ],
+  "unsettledSecondChunkSourceGroups": [
+    61,
+    67,
+    70,
+    97,
+    99
   ]
 }
