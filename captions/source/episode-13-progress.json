@@ -27,9 +27,7 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "Keep working on episode 13; do not start episode 14.",
-    "Complete and freeze full faster-whisper large-v3-turbo Slovak word-timed ASR; preserve original audio hash and all source words.",
-    "Read all Slovak source groups, create own complete Czech translation and semantic short cue segmentation; examine independent large-v3 checks and request further no-VAD windows for every suspect gap/name/number.",
+    "First provisional own bilingual pass reaches source494. Resolve remaining deferred groups128-129,223,307-316,347-348,389-390,394-395,411,469-470,486 and short response423 against pass3/narrow neutral CTC. Also revise recorded pending decisions/restarts. Carry verified cycle-recovery zero-width attribution and Fact-of-the-year proof into final groupOverrides. Full canonical reread, final CTC and actual mobile checks are still required.",
     "CTC-align reviewed Slovak with comodoro/wav2vec2-xls-r-300m-sk-cv8, preserve characters, review all low scores, gaps, distributed anchors and endpoints.",
     "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
     "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
@@ -54,35 +52,19 @@
   "editorialIndependentWindowsRequested": 27,
   "initialIndependentLargeV3Windows": 27,
   "initialIndependentLargeV3WindowsRead": 27,
-  "ownBilingualDraftSourceGroups": 335,
-  "ownBilingualDraftCandidateParts": 635,
+  "ownBilingualDraftSourceGroups": 471,
+  "ownBilingualDraftCandidateParts": 911,
   "localExecutorCurrentlyUnavailable": true,
   "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed.",
-  "draftedThroughSourceGroup": 359,
+  "draftedThroughSourceGroup": 494,
   "deferredSourceCueRanges": [
     [
       128,
       129
     ],
     [
-      163,
-      165
-    ],
-    [
       223,
       223
-    ],
-    [
-      232,
-      234
-    ],
-    [
-      240,
-      240
-    ],
-    [
-      299,
-      299
     ],
     [
       307,
@@ -93,11 +75,27 @@
       348
     ],
     [
-      356,
-      356
+      389,
+      390
+    ],
+    [
+      394,
+      395
+    ],
+    [
+      411,
+      411
+    ],
+    [
+      469,
+      470
+    ],
+    [
+      486,
+      486
     ]
   ],
-  "nextSourceGroupForCzechDraft": 360,
+  "nextSourceGroupForCzechDraft": null,
   "restoredSpeechIdentified": [
     {
       "window": [
@@ -111,6 +109,19 @@
       ],
       "evidence": "captions/source/episode-13-extra-checks.sk.json",
       "status": "Confirmed independent large-v3 words; still requires inclusion and acoustic alignment."
+    },
+    {
+      "window": [
+        1966.84,
+        1968.42
+      ],
+      "sourceAsrWordRange": [
+        4424,
+        4424
+      ],
+      "text": "je veľmi veľa a potom ich ubúda, není",
+      "evidence": "captions/source/episode-13-followup-2-checks.sk.json",
+      "status": "Explicit recovery attribution drafted, final CTC still required."
     }
   ],
   "editorialIndependentPassesRequested": [
@@ -121,6 +132,23 @@
     {
       "pass": 2,
       "windows": 8
+    },
+    {
+      "pass": 3,
+      "windows": 16
     }
-  ]
+  ],
+  "editorialIndependentPassesCompleted": [
+    {
+      "pass": 1,
+      "windows": 27
+    },
+    {
+      "pass": 2,
+      "windows": 8,
+      "recoveredExactOriginalArtifact": true
+    }
+  ],
+  "neutralCTCWindowsRead": 21,
+  "neutralCTCComparisonSetsRead": 4
 }

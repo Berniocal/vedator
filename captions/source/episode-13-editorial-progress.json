@@ -35,18 +35,14 @@
         121,
         180
       ],
-      "representedSourceGroups": 55,
+      "representedSourceGroups": 58,
       "deferredSourceCueRanges": [
         [
           128,
           129
-        ],
-        [
-          163,
-          165
         ]
       ],
-      "matchingShortParts": 113,
+      "matchingShortParts": 121,
       "pendingIndependentDecisions": [
         133,
         139,
@@ -55,7 +51,10 @@
         145,
         147,
         148,
-        175
+        175,
+        163,
+        164,
+        165
       ],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
@@ -68,22 +67,14 @@
         181,
         240
       ],
-      "representedSourceGroups": 55,
+      "representedSourceGroups": 59,
       "deferredSourceCueRanges": [
         [
           223,
           223
-        ],
-        [
-          232,
-          234
-        ],
-        [
-          240,
-          240
         ]
       ],
-      "matchingShortParts": 94,
+      "matchingShortParts": 104,
       "pendingIndependentDecisions": [
         187,
         197,
@@ -94,7 +85,11 @@
         220,
         229,
         230,
-        235
+        235,
+        232,
+        233,
+        234,
+        240
       ],
       "recoveredParts": [
         {
@@ -124,14 +119,9 @@
         241,
         300
       ],
-      "representedSourceGroups": 59,
-      "deferredSourceCueRanges": [
-        [
-          299,
-          299
-        ]
-      ],
-      "matchingShortParts": 111,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 114,
       "pendingIndependentDecisions": [
         241,
         242,
@@ -140,7 +130,8 @@
         258,
         263,
         265,
-        287
+        287,
+        299
       ],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
@@ -153,7 +144,7 @@
         301,
         359
       ],
-      "representedSourceGroups": 46,
+      "representedSourceGroups": 47,
       "deferredSourceCueRanges": [
         [
           307,
@@ -162,13 +153,9 @@
         [
           347,
           348
-        ],
-        [
-          356,
-          356
         ]
       ],
-      "matchingShortParts": 92,
+      "matchingShortParts": 94,
       "pendingIndependentDecisions": [
         301,
         302,
@@ -179,7 +166,8 @@
         351,
         352,
         353,
-        355
+        355,
+        356
       ],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
@@ -227,12 +215,8 @@
         421,
         494
       ],
-      "representedSourceGroups": 69,
+      "representedSourceGroups": 71,
       "deferredSourceCueRanges": [
-        [
-          455,
-          456
-        ],
         [
           469,
           470
@@ -242,7 +226,7 @@
           486
         ]
       ],
-      "matchingShortParts": 136,
+      "matchingShortParts": 140,
       "pendingIndependentDecisions": [
         423,
         424,
@@ -251,7 +235,9 @@
         460,
         476,
         478,
-        494
+        494,
+        455,
+        456
       ],
       "ownCzechTranslation": true,
       "bothLanguagesRead": true,
@@ -272,7 +258,7 @@
   "registered": false,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Resolve all 34 explicitly deferred source groups plus recorded short response in 423 against preserved independent large-v3/neutral CTC evidence. First provisional bilingual pass now reaches group494; no complete editorial approval. Revise every pending decision, recover all verified omitted speech/restarts, reread canonical full bilingual TSV, then actual final character CTC alignment and every low/gap/anchor/endpoint, actual mobile DOM checks before registration.",
+  "next": "First provisional own bilingual pass reaches source494. Resolve remaining deferred groups128-129,223,307-316,347-348,389-390,394-395,411,469-470,486 and short response423 against pass3/narrow neutral CTC. Also revise recorded pending decisions/restarts. Carry verified cycle-recovery zero-width attribution and Fact-of-the-year proof into final groupOverrides. Full canonical reread, final CTC and actual mobile checks are still required.",
   "unsettledFirstChunkSourceGroups": [
     1,
     6,

@@ -1,0 +1,103 @@
+{
+  "episode": 13,
+  "status": "working-editorial-additions-not-final-approval",
+  "humanListeningVerified": false,
+  "decisions": [
+    {
+      "sourceCueRange": [
+        455,
+        456
+      ],
+      "evidenceFile": "episode-13-followup-2-checks.sk.json",
+      "audioWindow": [
+        1960,
+        1974
+      ],
+      "recoveredSpeech": [
+        {
+          "part": 2,
+          "asrWordRange": [
+            4424,
+            4424
+          ],
+          "textSk": "je veľmi veľa a potom ich ubúda,",
+          "independentWordWindow": [
+            1966.84,
+            1968.22
+          ]
+        }
+      ],
+      "wordBoundaryOverrides": {
+        "1": 4424,
+        "2": 4424
+      },
+      "additionalRestoredNegation": {
+        "word": "není",
+        "start": 1968.24,
+        "end": 1968.42
+      },
+      "finalAcousticAlignmentStillRequired": true
+    },
+    {
+      "sourceCueRange": [
+        356,
+        356
+      ],
+      "evidenceFile": "episode-13-followup-1-checks.sk.json",
+      "audioWindow": [
+        1495,
+        1547
+      ],
+      "decision": "Tak aj ja chcem ísť, aby ma nikto nevidel zomrieť. Retains own death joke; corrected Tak a ja only after independent confirmation."
+    },
+    {
+      "sourceCueRange": [
+        299,
+        299
+      ],
+      "evidenceFile": "episode-13-followup-1-checks.sk.json",
+      "audioWindow": [
+        1254,
+        1298
+      ],
+      "decision": "Povedzme, not guessed rozumej/porozme; source coarticulation supported by wider passage."
+    },
+    {
+      "sourceCueRange": [
+        163,
+        165
+      ],
+      "evidenceFile": "episode-13-followup-1-checks.sk.json",
+      "audioWindow": [
+        685,
+        726
+      ],
+      "decision": "Tea joke klesne confirmed by both Whisper versions and unforced CTC; interrupted priemer retained provisionally, awaiting narrow independent result."
+    },
+    {
+      "sourceCueRange": [
+        232,
+        234
+      ],
+      "evidenceFile": "episode-13-followup-2-checks.sk.json",
+      "audioWindow": [
+        998,
+        1030
+      ],
+      "decision": "Working natural grammatical ktorej and possible sa nám require lexical final approval; do not approve based on inferred grammar."
+    },
+    {
+      "sourceCueRange": [
+        240,
+        240
+      ],
+      "evidenceFile": "episode-13-followup-1-checks.sk.json",
+      "audioWindow": [
+        1028,
+        1054
+      ],
+      "decision": "Retain audible atoms-to-nuclei self-repair and conjunction a; narrow review still pending."
+    }
+  ],
+  "pendingCanonicalIntegration": "Explicit word-end and recoveredSpeech metadata must be copied to final groupOverrides, all provisional choices resolved, full canonical bilingual text reread before complete flags."
+}
