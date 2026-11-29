@@ -1,0 +1,2526 @@
+{
+  "episode": 13,
+  "model": "large-v3",
+  "vadFilter": false,
+  "conditionOnPreviousText": false,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "complete": true,
+  "plannedWindowCount": 27,
+  "passages": [
+    {
+      "start": 14.46,
+      "end": 20.65,
+      "reason": "speech-in-ASR-gap;low-ASR-confidence",
+      "priority": 1.532,
+      "segments": [
+        {
+          "start": 14.46,
+          "end": 16.0,
+          "text": "Ešte, veď posledný, môj závod.",
+          "words": [
+            {
+              "start": 14.46,
+              "end": 14.68,
+              "text": "Ešte,",
+              "confidence": 0.7318
+            },
+            {
+              "start": 14.68,
+              "end": 14.88,
+              "text": "veď",
+              "confidence": 0.9655
+            },
+            {
+              "start": 14.88,
+              "end": 15.38,
+              "text": "posledný,",
+              "confidence": 0.9104
+            },
+            {
+              "start": 15.44,
+              "end": 15.66,
+              "text": "môj",
+              "confidence": 0.6463
+            },
+            {
+              "start": 15.66,
+              "end": 16.0,
+              "text": "závod.",
+              "confidence": 0.6063
+            }
+          ]
+        },
+        {
+          "start": 17.88,
+          "end": 20.48,
+          "text": "Od supernov cez supersymetriu.",
+          "words": [
+            {
+              "start": 17.88,
+              "end": 18.56,
+              "text": "Od",
+              "confidence": 0.4328
+            },
+            {
+              "start": 18.56,
+              "end": 19.14,
+              "text": "supernov",
+              "confidence": 0.9054
+            },
+            {
+              "start": 19.14,
+              "end": 19.54,
+              "text": "cez",
+              "confidence": 0.988
+            },
+            {
+              "start": 19.54,
+              "end": 20.48,
+              "text": "supersymetriu.",
+              "confidence": 0.9869
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 37.84499625,
+      "end": 49.84499625,
+      "reason": "timeline-sample",
+      "priority": 0.8,
+      "segments": [
+        {
+          "start": 37.845,
+          "end": 39.705,
+          "text": "budeme, dneska",
+          "words": [
+            {
+              "start": 37.845,
+              "end": 39.105,
+              "text": "budeme,",
+              "confidence": 0.5385
+            },
+            {
+              "start": 39.185,
+              "end": 39.705,
+              "text": "dneska",
+              "confidence": 0.9287
+            }
+          ]
+        },
+        {
+          "start": 39.705,
+          "end": 41.305,
+          "text": "dneskašia téma je taká",
+          "words": [
+            {
+              "start": 39.705,
+              "end": 40.445,
+              "text": "dneskašia",
+              "confidence": 0.5924
+            },
+            {
+              "start": 40.445,
+              "end": 40.725,
+              "text": "téma",
+              "confidence": 0.9994
+            },
+            {
+              "start": 40.725,
+              "end": 40.785,
+              "text": "je",
+              "confidence": 0.9997
+            },
+            {
+              "start": 40.785,
+              "end": 41.305,
+              "text": "taká",
+              "confidence": 0.9993
+            }
+          ]
+        },
+        {
+          "start": 41.305,
+          "end": 43.625,
+          "text": "nám všetkým blízka, slnko",
+          "words": [
+            {
+              "start": 41.305,
+              "end": 42.185,
+              "text": "nám",
+              "confidence": 0.9868
+            },
+            {
+              "start": 42.185,
+              "end": 42.525,
+              "text": "všetkým",
+              "confidence": 0.9993
+            },
+            {
+              "start": 42.525,
+              "end": 43.045,
+              "text": "blízka,",
+              "confidence": 0.9769
+            },
+            {
+              "start": 43.085,
+              "end": 43.625,
+              "text": "slnko",
+              "confidence": 0.9209
+            }
+          ]
+        },
+        {
+          "start": 43.625,
+          "end": 45.605,
+          "text": "myslím si, že každý pozná slnko",
+          "words": [
+            {
+              "start": 43.625,
+              "end": 44.225,
+              "text": "myslím",
+              "confidence": 0.9058
+            },
+            {
+              "start": 44.225,
+              "end": 44.365,
+              "text": "si,",
+              "confidence": 0.9997
+            },
+            {
+              "start": 44.405,
+              "end": 44.525,
+              "text": "že",
+              "confidence": 0.9999
+            },
+            {
+              "start": 44.525,
+              "end": 44.825,
+              "text": "každý",
+              "confidence": 0.9997
+            },
+            {
+              "start": 44.825,
+              "end": 45.185,
+              "text": "pozná",
+              "confidence": 0.9731
+            },
+            {
+              "start": 45.185,
+              "end": 45.605,
+              "text": "slnko",
+              "confidence": 0.9998
+            }
+          ]
+        },
+        {
+          "start": 45.605,
+          "end": 47.865,
+          "text": "a každý si myslí",
+          "words": [
+            {
+              "start": 45.605,
+              "end": 45.845,
+              "text": "a",
+              "confidence": 0.9975
+            },
+            {
+              "start": 45.845,
+              "end": 47.245,
+              "text": "každý",
+              "confidence": 0.9997
+            },
+            {
+              "start": 47.245,
+              "end": 47.345,
+              "text": "si",
+              "confidence": 0.994
+            },
+            {
+              "start": 47.345,
+              "end": 47.865,
+              "text": "myslí",
+              "confidence": 0.9174
+            }
+          ]
+        },
+        {
+          "start": 47.865,
+          "end": 49.305,
+          "text": "si, že aj",
+          "words": [
+            {
+              "start": 47.865,
+              "end": 48.525,
+              "text": "si,",
+              "confidence": 0.7113
+            },
+            {
+              "start": 48.645,
+              "end": 48.805,
+              "text": "že",
+              "confidence": 0.9999
+            },
+            {
+              "start": 48.805,
+              "end": 49.305,
+              "text": "aj",
+              "confidence": 0.997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 530.562453125,
+      "end": 542.562453125,
+      "reason": "timeline-sample",
+      "priority": 0.8,
+      "segments": [
+        {
+          "start": 530.562,
+          "end": 536.562,
+          "text": "Keď si predstavíš, že túto guľu točíš okolo seba, tak čím rýchlejšie točíš, tým viacej proste cítiš, ako ťa to ťahá v rukách.",
+          "words": [
+            {
+              "start": 530.562,
+              "end": 530.562,
+              "text": "Keď",
+              "confidence": 0.2691
+            },
+            {
+              "start": 530.562,
+              "end": 530.562,
+              "text": "si",
+              "confidence": 0.6488
+            },
+            {
+              "start": 530.562,
+              "end": 530.822,
+              "text": "predstavíš,",
+              "confidence": 0.896
+            },
+            {
+              "start": 530.862,
+              "end": 530.922,
+              "text": "že",
+              "confidence": 0.9896
+            },
+            {
+              "start": 530.922,
+              "end": 531.142,
+              "text": "túto",
+              "confidence": 0.954
+            },
+            {
+              "start": 531.142,
+              "end": 531.362,
+              "text": "guľu",
+              "confidence": 0.8246
+            },
+            {
+              "start": 531.362,
+              "end": 531.642,
+              "text": "točíš",
+              "confidence": 0.9917
+            },
+            {
+              "start": 531.642,
+              "end": 531.922,
+              "text": "okolo",
+              "confidence": 0.9967
+            },
+            {
+              "start": 531.922,
+              "end": 532.182,
+              "text": "seba,",
+              "confidence": 0.9642
+            },
+            {
+              "start": 532.202,
+              "end": 532.322,
+              "text": "tak",
+              "confidence": 0.9191
+            },
+            {
+              "start": 532.322,
+              "end": 532.742,
+              "text": "čím",
+              "confidence": 0.9861
+            },
+            {
+              "start": 532.742,
+              "end": 533.282,
+              "text": "rýchlejšie",
+              "confidence": 0.9963
+            },
+            {
+              "start": 533.282,
+              "end": 533.862,
+              "text": "točíš,",
+              "confidence": 0.9981
+            },
+            {
+              "start": 533.862,
+              "end": 534.342,
+              "text": "tým",
+              "confidence": 0.9917
+            },
+            {
+              "start": 534.342,
+              "end": 534.702,
+              "text": "viacej",
+              "confidence": 0.986
+            },
+            {
+              "start": 534.702,
+              "end": 535.042,
+              "text": "proste",
+              "confidence": 0.8891
+            },
+            {
+              "start": 535.042,
+              "end": 535.322,
+              "text": "cítiš,",
+              "confidence": 0.9504
+            },
+            {
+              "start": 535.382,
+              "end": 535.502,
+              "text": "ako",
+              "confidence": 0.9957
+            },
+            {
+              "start": 535.502,
+              "end": 535.702,
+              "text": "ťa",
+              "confidence": 0.9972
+            },
+            {
+              "start": 535.702,
+              "end": 535.722,
+              "text": "to",
+              "confidence": 0.9983
+            },
+            {
+              "start": 535.722,
+              "end": 536.082,
+              "text": "ťahá",
+              "confidence": 0.8388
+            },
+            {
+              "start": 536.082,
+              "end": 536.162,
+              "text": "v",
+              "confidence": 0.9886
+            },
+            {
+              "start": 536.162,
+              "end": 536.562,
+              "text": "rukách.",
+              "confidence": 0.9976
+            }
+          ]
+        },
+        {
+          "start": 537.322,
+          "end": 542.202,
+          "text": "Keby si sa roztočil v takých 100 otáčok za sekundu, tak ti to proste odtrhne ruky, lebo je to taká veľká.",
+          "words": [
+            {
+              "start": 537.322,
+              "end": 537.762,
+              "text": "Keby",
+              "confidence": 0.9788
+            },
+            {
+              "start": 537.762,
+              "end": 537.902,
+              "text": "si",
+              "confidence": 0.9948
+            },
+            {
+              "start": 537.902,
+              "end": 538.002,
+              "text": "sa",
+              "confidence": 0.9982
+            },
+            {
+              "start": 538.002,
+              "end": 538.482,
+              "text": "roztočil",
+              "confidence": 0.9863
+            },
+            {
+              "start": 538.482,
+              "end": 538.562,
+              "text": "v",
+              "confidence": 0.3593
+            },
+            {
+              "start": 538.562,
+              "end": 538.802,
+              "text": "takých",
+              "confidence": 0.8769
+            },
+            {
+              "start": 538.802,
+              "end": 538.962,
+              "text": "100",
+              "confidence": 0.8906
+            },
+            {
+              "start": 538.962,
+              "end": 539.362,
+              "text": "otáčok",
+              "confidence": 0.7978
+            },
+            {
+              "start": 539.362,
+              "end": 539.442,
+              "text": "za",
+              "confidence": 0.9935
+            },
+            {
+              "start": 539.442,
+              "end": 539.882,
+              "text": "sekundu,",
+              "confidence": 0.9869
+            },
+            {
+              "start": 539.902,
+              "end": 539.982,
+              "text": "tak",
+              "confidence": 0.9992
+            },
+            {
+              "start": 539.982,
+              "end": 540.102,
+              "text": "ti",
+              "confidence": 0.9949
+            },
+            {
+              "start": 540.102,
+              "end": 540.202,
+              "text": "to",
+              "confidence": 0.9995
+            },
+            {
+              "start": 540.202,
+              "end": 540.522,
+              "text": "proste",
+              "confidence": 0.9991
+            },
+            {
+              "start": 540.522,
+              "end": 540.962,
+              "text": "odtrhne",
+              "confidence": 0.9517
+            },
+            {
+              "start": 540.962,
+              "end": 541.202,
+              "text": "ruky,",
+              "confidence": 0.9965
+            },
+            {
+              "start": 541.202,
+              "end": 541.342,
+              "text": "lebo",
+              "confidence": 0.9997
+            },
+            {
+              "start": 541.342,
+              "end": 541.422,
+              "text": "je",
+              "confidence": 0.9983
+            },
+            {
+              "start": 541.422,
+              "end": 541.502,
+              "text": "to",
+              "confidence": 0.9999
+            },
+            {
+              "start": 541.502,
+              "end": 541.842,
+              "text": "taká",
+              "confidence": 0.9998
+            },
+            {
+              "start": 541.842,
+              "end": 542.202,
+              "text": "veľká.",
+              "confidence": 0.9997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 598.84,
+      "end": 603.14,
+      "reason": "speech-in-ASR-gap",
+      "priority": 2.1119999999999663,
+      "segments": [
+        {
+          "start": 598.84,
+          "end": 603.12,
+          "text": "vlastne v opisu našej, našho posta.",
+          "words": [
+            {
+              "start": 598.84,
+              "end": 599.04,
+              "text": "vlastne",
+              "confidence": 0.6763
+            },
+            {
+              "start": 599.04,
+              "end": 599.1,
+              "text": "v",
+              "confidence": 0.3838
+            },
+            {
+              "start": 599.1,
+              "end": 599.8,
+              "text": "opisu",
+              "confidence": 0.9727
+            },
+            {
+              "start": 599.8,
+              "end": 601.8,
+              "text": "našej,",
+              "confidence": 0.8917
+            },
+            {
+              "start": 601.8,
+              "end": 602.9,
+              "text": "našho",
+              "confidence": 0.8588
+            },
+            {
+              "start": 602.9,
+              "end": 603.12,
+              "text": "posta.",
+              "confidence": 0.1975
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 622.72,
+      "end": 626.42,
+      "reason": "speech-in-ASR-gap",
+      "priority": 1.4759999999998854,
+      "segments": [
+        {
+          "start": 622.72,
+          "end": 624.06,
+          "text": "333 násobo...",
+          "words": [
+            {
+              "start": 622.72,
+              "end": 623.26,
+              "text": "333",
+              "confidence": 0.957
+            },
+            {
+              "start": 623.26,
+              "end": 624.06,
+              "text": "násobo...",
+              "confidence": 0.9293
+            }
+          ]
+        },
+        {
+          "start": 624.06,
+          "end": 624.64,
+          "text": "333...",
+          "words": [
+            {
+              "start": 624.06,
+              "end": 624.64,
+              "text": "333...",
+              "confidence": 0.9645
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 631.08,
+      "end": 635.12,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9798,
+      "segments": [
+        {
+          "start": 631.08,
+          "end": 633.58,
+          "text": "tretina miliónu",
+          "words": [
+            {
+              "start": 631.08,
+              "end": 633.0,
+              "text": "tretina",
+              "confidence": 0.6422
+            },
+            {
+              "start": 633.0,
+              "end": 633.58,
+              "text": "miliónu",
+              "confidence": 0.9305
+            }
+          ]
+        },
+        {
+          "start": 633.58,
+          "end": 634.96,
+          "text": "zemek úlie.",
+          "words": [
+            {
+              "start": 633.58,
+              "end": 634.58,
+              "text": "zemek",
+              "confidence": 0.6757
+            },
+            {
+              "start": 634.58,
+              "end": 634.96,
+              "text": "úlie.",
+              "confidence": 0.6481
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 782.94,
+      "end": 791.0,
+      "reason": "speech-in-ASR-gap;low-ASR-confidence",
+      "priority": 3.8439999999998236,
+      "segments": [
+        {
+          "start": 782.94,
+          "end": 783.86,
+          "text": "nikoho neprekvapíme.",
+          "words": [
+            {
+              "start": 782.94,
+              "end": 783.2,
+              "text": "nikoho",
+              "confidence": 0.9609
+            },
+            {
+              "start": 783.2,
+              "end": 783.86,
+              "text": "neprekvapíme.",
+              "confidence": 0.9601
+            }
+          ]
+        },
+        {
+          "start": 785.62,
+          "end": 786.84,
+          "text": "Fact of the year.",
+          "words": [
+            {
+              "start": 785.62,
+              "end": 786.14,
+              "text": "Fact",
+              "confidence": 0.8997
+            },
+            {
+              "start": 786.14,
+              "end": 786.34,
+              "text": "of",
+              "confidence": 0.9991
+            },
+            {
+              "start": 786.34,
+              "end": 786.56,
+              "text": "the",
+              "confidence": 0.9999
+            },
+            {
+              "start": 786.56,
+              "end": 786.84,
+              "text": "year.",
+              "confidence": 0.9923
+            }
+          ]
+        },
+        {
+          "start": 788.52,
+          "end": 789.56,
+          "text": "Fakt podcastu",
+          "words": [
+            {
+              "start": 788.52,
+              "end": 789.04,
+              "text": "Fakt",
+              "confidence": 0.863
+            },
+            {
+              "start": 789.04,
+              "end": 789.56,
+              "text": "podcastu",
+              "confidence": 0.9521
+            }
+          ]
+        },
+        {
+          "start": 789.56,
+          "end": 790.36,
+          "text": "na zapamätanie.",
+          "words": [
+            {
+              "start": 789.56,
+              "end": 789.76,
+              "text": "na",
+              "confidence": 0.9834
+            },
+            {
+              "start": 789.76,
+              "end": 790.36,
+              "text": "zapamätanie.",
+              "confidence": 0.9785
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 944.5,
+      "end": 948.7,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9932,
+      "segments": [
+        {
+          "start": 944.5,
+          "end": 945.36,
+          "text": "až rovno pod nosom.",
+          "words": [
+            {
+              "start": 944.5,
+              "end": 944.6,
+              "text": "až",
+              "confidence": 0.857
+            },
+            {
+              "start": 944.6,
+              "end": 944.78,
+              "text": "rovno",
+              "confidence": 0.997
+            },
+            {
+              "start": 944.78,
+              "end": 944.98,
+              "text": "pod",
+              "confidence": 0.9995
+            },
+            {
+              "start": 944.98,
+              "end": 945.36,
+              "text": "nosom.",
+              "confidence": 0.9993
+            }
+          ]
+        },
+        {
+          "start": 946.16,
+          "end": 946.56,
+          "text": "Mhm.",
+          "words": [
+            {
+              "start": 946.16,
+              "end": 946.56,
+              "text": "Mhm.",
+              "confidence": 0.0674
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 956.3,
+      "end": 960.58,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9126,
+      "segments": [
+        {
+          "start": 956.3,
+          "end": 958.24,
+          "text": "ďaleko a vieme ako funguje",
+          "words": [
+            {
+              "start": 956.3,
+              "end": 956.72,
+              "text": "ďaleko",
+              "confidence": 0.976
+            },
+            {
+              "start": 956.72,
+              "end": 957.24,
+              "text": "a",
+              "confidence": 0.621
+            },
+            {
+              "start": 957.24,
+              "end": 957.7,
+              "text": "vieme",
+              "confidence": 0.999
+            },
+            {
+              "start": 957.7,
+              "end": 957.84,
+              "text": "ako",
+              "confidence": 0.5828
+            },
+            {
+              "start": 957.84,
+              "end": 958.24,
+              "text": "funguje",
+              "confidence": 0.9955
+            }
+          ]
+        },
+        {
+          "start": 958.24,
+          "end": 958.44,
+          "text": "samo?",
+          "words": [
+            {
+              "start": 958.24,
+              "end": 958.44,
+              "text": "samo?",
+              "confidence": 0.4758
+            }
+          ]
+        },
+        {
+          "start": 960.0,
+          "end": 960.38,
+          "text": "No čiže",
+          "words": [
+            {
+              "start": 959.66,
+              "end": 960.06,
+              "text": "No",
+              "confidence": 0.8864
+            },
+            {
+              "start": 960.06,
+              "end": 960.38,
+              "text": "čiže",
+              "confidence": 0.9164
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1066.12490625,
+      "end": 1078.12490625,
+      "reason": "timeline-sample",
+      "priority": 0.8,
+      "segments": [
+        {
+          "start": 1066.645,
+          "end": 1068.405,
+          "text": "Áno, ale bola tam spomenutá, že to je ten",
+          "words": [
+            {
+              "start": 1066.615,
+              "end": 1066.825,
+              "text": "Áno,",
+              "confidence": 0.9681
+            },
+            {
+              "start": 1066.825,
+              "end": 1066.965,
+              "text": "ale",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1066.965,
+              "end": 1067.165,
+              "text": "bola",
+              "confidence": 0.9971
+            },
+            {
+              "start": 1067.165,
+              "end": 1067.365,
+              "text": "tam",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1067.365,
+              "end": 1067.965,
+              "text": "spomenutá,",
+              "confidence": 0.9456
+            },
+            {
+              "start": 1067.965,
+              "end": 1068.065,
+              "text": "že",
+              "confidence": 0.9666
+            },
+            {
+              "start": 1068.065,
+              "end": 1068.165,
+              "text": "to",
+              "confidence": 0.9936
+            },
+            {
+              "start": 1068.165,
+              "end": 1068.305,
+              "text": "je",
+              "confidence": 0.9997
+            },
+            {
+              "start": 1068.305,
+              "end": 1068.405,
+              "text": "ten",
+              "confidence": 0.8483
+            }
+          ]
+        },
+        {
+          "start": 1068.405,
+          "end": 1070.265,
+          "text": "taký zlatý grah. Áno, máš pravdu.",
+          "words": [
+            {
+              "start": 1068.405,
+              "end": 1068.865,
+              "text": "taký",
+              "confidence": 0.7648
+            },
+            {
+              "start": 1068.865,
+              "end": 1069.225,
+              "text": "zlatý",
+              "confidence": 0.9925
+            },
+            {
+              "start": 1069.225,
+              "end": 1069.465,
+              "text": "grah.",
+              "confidence": 0.4737
+            },
+            {
+              "start": 1069.485,
+              "end": 1069.705,
+              "text": "Áno,",
+              "confidence": 0.9837
+            },
+            {
+              "start": 1069.745,
+              "end": 1069.925,
+              "text": "máš",
+              "confidence": 0.9993
+            },
+            {
+              "start": 1069.925,
+              "end": 1070.265,
+              "text": "pravdu.",
+              "confidence": 0.9993
+            }
+          ]
+        },
+        {
+          "start": 1071.645,
+          "end": 1072.685,
+          "text": "Čiže teoreticky, keď",
+          "words": [
+            {
+              "start": 1071.645,
+              "end": 1072.065,
+              "text": "Čiže",
+              "confidence": 0.9881
+            },
+            {
+              "start": 1072.065,
+              "end": 1072.485,
+              "text": "teoreticky,",
+              "confidence": 0.9347
+            },
+            {
+              "start": 1072.485,
+              "end": 1072.685,
+              "text": "keď",
+              "confidence": 0.9999
+            }
+          ]
+        },
+        {
+          "start": 1072.685,
+          "end": 1074.485,
+          "text": "pozrieme, aké fyzikálne reakcie",
+          "words": [
+            {
+              "start": 1072.685,
+              "end": 1073.305,
+              "text": "pozrieme,",
+              "confidence": 0.9979
+            },
+            {
+              "start": 1073.325,
+              "end": 1073.525,
+              "text": "aké",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1073.525,
+              "end": 1074.025,
+              "text": "fyzikálne",
+              "confidence": 0.9916
+            },
+            {
+              "start": 1074.025,
+              "end": 1074.485,
+              "text": "reakcie",
+              "confidence": 0.9952
+            }
+          ]
+        },
+        {
+          "start": 1074.485,
+          "end": 1076.685,
+          "text": "vyžadujúce helium a vodík, tých je veľmi",
+          "words": [
+            {
+              "start": 1074.485,
+              "end": 1075.085,
+              "text": "vyžadujúce",
+              "confidence": 0.965
+            },
+            {
+              "start": 1075.085,
+              "end": 1075.705,
+              "text": "helium",
+              "confidence": 0.8288
+            },
+            {
+              "start": 1075.705,
+              "end": 1075.945,
+              "text": "a",
+              "confidence": 0.9592
+            },
+            {
+              "start": 1075.945,
+              "end": 1076.205,
+              "text": "vodík,",
+              "confidence": 0.9704
+            },
+            {
+              "start": 1076.245,
+              "end": 1076.385,
+              "text": "tých",
+              "confidence": 0.9532
+            },
+            {
+              "start": 1076.385,
+              "end": 1076.425,
+              "text": "je",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1076.425,
+              "end": 1076.685,
+              "text": "veľmi",
+              "confidence": 0.9999
+            }
+          ]
+        },
+        {
+          "start": 1076.685,
+          "end": 1078.105,
+          "text": "málo, je to jadrová fú...",
+          "words": [
+            {
+              "start": 1076.685,
+              "end": 1077.045,
+              "text": "málo,",
+              "confidence": 0.997
+            },
+            {
+              "start": 1077.085,
+              "end": 1077.425,
+              "text": "je",
+              "confidence": 0.9975
+            },
+            {
+              "start": 1077.425,
+              "end": 1077.505,
+              "text": "to",
+              "confidence": 1.0
+            },
+            {
+              "start": 1077.505,
+              "end": 1077.925,
+              "text": "jadrová",
+              "confidence": 0.9777
+            },
+            {
+              "start": 1077.925,
+              "end": 1078.105,
+              "text": "fú...",
+              "confidence": 0.6621
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1143.34,
+      "end": 1147.52,
+      "reason": "low-ASR-confidence",
+      "priority": 0.988,
+      "segments": [
+        {
+          "start": 1143.92,
+          "end": 1145.02,
+          "text": "Áno, to je troška iné.",
+          "words": [
+            {
+              "start": 1143.92,
+              "end": 1144.26,
+              "text": "Áno,",
+              "confidence": 0.6613
+            },
+            {
+              "start": 1144.26,
+              "end": 1144.42,
+              "text": "to",
+              "confidence": 0.9548
+            },
+            {
+              "start": 1144.42,
+              "end": 1144.48,
+              "text": "je",
+              "confidence": 0.9777
+            },
+            {
+              "start": 1144.48,
+              "end": 1144.84,
+              "text": "troška",
+              "confidence": 0.7673
+            },
+            {
+              "start": 1144.84,
+              "end": 1145.02,
+              "text": "iné.",
+              "confidence": 0.8077
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1330.29,
+      "end": 1336.59,
+      "reason": "speech-in-ASR-gap",
+      "priority": 3.755999999999858,
+      "segments": [
+        {
+          "start": 1330.29,
+          "end": 1331.15,
+          "text": "on is your lazy son.",
+          "words": [
+            {
+              "start": 1330.29,
+              "end": 1330.41,
+              "text": "on",
+              "confidence": 0.131
+            },
+            {
+              "start": 1330.41,
+              "end": 1330.47,
+              "text": "is",
+              "confidence": 0.3336
+            },
+            {
+              "start": 1330.47,
+              "end": 1330.59,
+              "text": "your",
+              "confidence": 0.5292
+            },
+            {
+              "start": 1330.59,
+              "end": 1330.83,
+              "text": "lazy",
+              "confidence": 0.9991
+            },
+            {
+              "start": 1330.83,
+              "end": 1331.15,
+              "text": "son.",
+              "confidence": 0.9765
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1366.01,
+      "end": 1370.75,
+      "reason": "speech-in-ASR-gap",
+      "priority": 2.2920000000001437,
+      "segments": [
+        {
+          "start": 1366.01,
+          "end": 1366.99,
+          "text": "Dobre.",
+          "words": [
+            {
+              "start": 1366.01,
+              "end": 1366.99,
+              "text": "Dobre.",
+              "confidence": 0.9106
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1381.52,
+      "end": 1386.12,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9390000000000001,
+      "segments": [
+        {
+          "start": 1383.22,
+          "end": 1386.1,
+          "text": "No, tu máme dva zdroje informácie.",
+          "words": [
+            {
+              "start": 1383.22,
+              "end": 1383.94,
+              "text": "No,",
+              "confidence": 0.7831
+            },
+            {
+              "start": 1383.94,
+              "end": 1384.66,
+              "text": "tu",
+              "confidence": 0.9986
+            },
+            {
+              "start": 1384.66,
+              "end": 1385.02,
+              "text": "máme",
+              "confidence": 0.9978
+            },
+            {
+              "start": 1385.02,
+              "end": 1385.32,
+              "text": "dva",
+              "confidence": 0.9676
+            },
+            {
+              "start": 1385.32,
+              "end": 1385.66,
+              "text": "zdroje",
+              "confidence": 0.9251
+            },
+            {
+              "start": 1385.66,
+              "end": 1386.1,
+              "text": "informácie.",
+              "confidence": 0.8698
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1482.54,
+      "end": 1487.44,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9338,
+      "segments": [
+        {
+          "start": 1482.54,
+          "end": 1484.42,
+          "text": "si istý, že aj to slnko má tých 5 miliard rokov",
+          "words": [
+            {
+              "start": 1482.54,
+              "end": 1482.64,
+              "text": "si",
+              "confidence": 0.2365
+            },
+            {
+              "start": 1482.64,
+              "end": 1482.8,
+              "text": "istý,",
+              "confidence": 0.9168
+            },
+            {
+              "start": 1482.84,
+              "end": 1482.9,
+              "text": "že",
+              "confidence": 0.9996
+            },
+            {
+              "start": 1482.9,
+              "end": 1482.98,
+              "text": "aj",
+              "confidence": 0.9949
+            },
+            {
+              "start": 1482.98,
+              "end": 1483.04,
+              "text": "to",
+              "confidence": 0.9982
+            },
+            {
+              "start": 1483.04,
+              "end": 1483.36,
+              "text": "slnko",
+              "confidence": 0.8744
+            },
+            {
+              "start": 1483.36,
+              "end": 1483.46,
+              "text": "má",
+              "confidence": 0.9657
+            },
+            {
+              "start": 1483.46,
+              "end": 1483.64,
+              "text": "tých",
+              "confidence": 0.996
+            },
+            {
+              "start": 1483.64,
+              "end": 1483.78,
+              "text": "5",
+              "confidence": 0.9955
+            },
+            {
+              "start": 1483.78,
+              "end": 1484.08,
+              "text": "miliard",
+              "confidence": 0.9611
+            },
+            {
+              "start": 1484.08,
+              "end": 1484.42,
+              "text": "rokov",
+              "confidence": 0.9784
+            }
+          ]
+        },
+        {
+          "start": 1485.34,
+          "end": 1485.9,
+          "text": "a zároveň...",
+          "words": [
+            {
+              "start": 1485.34,
+              "end": 1485.62,
+              "text": "a",
+              "confidence": 0.7855
+            },
+            {
+              "start": 1485.62,
+              "end": 1485.9,
+              "text": "zároveň...",
+              "confidence": 0.9602
+            }
+          ]
+        },
+        {
+          "start": 1485.9,
+          "end": 1487.0,
+          "text": "...že slnko nie je o...",
+          "words": [
+            {
+              "start": 1485.9,
+              "end": 1486.04,
+              "text": "...že",
+              "confidence": 0.3617
+            },
+            {
+              "start": 1486.04,
+              "end": 1486.44,
+              "text": "slnko",
+              "confidence": 0.9945
+            },
+            {
+              "start": 1486.44,
+              "end": 1486.58,
+              "text": "nie",
+              "confidence": 0.9838
+            },
+            {
+              "start": 1486.58,
+              "end": 1486.68,
+              "text": "je",
+              "confidence": 0.6977
+            },
+            {
+              "start": 1486.68,
+              "end": 1487.0,
+              "text": "o...",
+              "confidence": 0.9303
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1529.02,
+      "end": 1533.58,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9053,
+      "segments": [
+        {
+          "start": 1529.02,
+          "end": 1533.42,
+          "text": "musíme sa bať a pravdepodobne ho nikdy neuvidíme.",
+          "words": [
+            {
+              "start": 1529.02,
+              "end": 1529.18,
+              "text": "musíme",
+              "confidence": 0.81
+            },
+            {
+              "start": 1529.18,
+              "end": 1529.28,
+              "text": "sa",
+              "confidence": 0.9911
+            },
+            {
+              "start": 1529.28,
+              "end": 1529.62,
+              "text": "bať",
+              "confidence": 0.9946
+            },
+            {
+              "start": 1529.62,
+              "end": 1531.12,
+              "text": "a",
+              "confidence": 0.7028
+            },
+            {
+              "start": 1531.12,
+              "end": 1532.12,
+              "text": "pravdepodobne",
+              "confidence": 0.9845
+            },
+            {
+              "start": 1532.12,
+              "end": 1532.48,
+              "text": "ho",
+              "confidence": 0.9945
+            },
+            {
+              "start": 1532.48,
+              "end": 1532.88,
+              "text": "nikdy",
+              "confidence": 0.9986
+            },
+            {
+              "start": 1532.88,
+              "end": 1533.42,
+              "text": "neuvidíme.",
+              "confidence": 0.9978
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1537.42,
+      "end": 1543.18,
+      "reason": "speech-in-ASR-gap",
+      "priority": 2.22400000000016,
+      "segments": [
+        {
+          "start": 1537.42,
+          "end": 1538.32,
+          "text": "tak nás všetkých zabijem.",
+          "words": [
+            {
+              "start": 1537.42,
+              "end": 1537.5,
+              "text": "tak",
+              "confidence": 0.6507
+            },
+            {
+              "start": 1537.5,
+              "end": 1537.62,
+              "text": "nás",
+              "confidence": 0.7009
+            },
+            {
+              "start": 1537.62,
+              "end": 1537.9,
+              "text": "všetkých",
+              "confidence": 0.9875
+            },
+            {
+              "start": 1537.9,
+              "end": 1538.32,
+              "text": "zabijem.",
+              "confidence": 0.9185
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1543.94,
+      "end": 1548.64,
+      "reason": "speech-in-ASR-gap",
+      "priority": 1.459999999999809,
+      "segments": [
+        {
+          "start": 1543.94,
+          "end": 1544.82,
+          "text": "nikto neviedel zovrieť.",
+          "words": [
+            {
+              "start": 1543.94,
+              "end": 1544.08,
+              "text": "nikto",
+              "confidence": 0.6224
+            },
+            {
+              "start": 1544.08,
+              "end": 1544.44,
+              "text": "neviedel",
+              "confidence": 0.6741
+            },
+            {
+              "start": 1544.44,
+              "end": 1544.82,
+              "text": "zovrieť.",
+              "confidence": 0.6779
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1601.6873593750001,
+      "end": 1613.6873593750001,
+      "reason": "timeline-sample",
+      "priority": 0.8,
+      "segments": [
+        {
+          "start": 1601.687,
+          "end": 1605.647,
+          "text": "svoje vonkajšie vrstvy, vznikne planetárna hmlovina",
+          "words": [
+            {
+              "start": 1601.687,
+              "end": 1601.807,
+              "text": "svoje",
+              "confidence": 0.9048
+            },
+            {
+              "start": 1601.807,
+              "end": 1602.267,
+              "text": "vonkajšie",
+              "confidence": 0.9479
+            },
+            {
+              "start": 1602.267,
+              "end": 1602.627,
+              "text": "vrstvy,",
+              "confidence": 0.9958
+            },
+            {
+              "start": 1602.707,
+              "end": 1603.467,
+              "text": "vznikne",
+              "confidence": 0.9991
+            },
+            {
+              "start": 1603.467,
+              "end": 1605.147,
+              "text": "planetárna",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1605.147,
+              "end": 1605.647,
+              "text": "hmlovina",
+              "confidence": 0.8827
+            }
+          ]
+        },
+        {
+          "start": 1605.647,
+          "end": 1609.587,
+          "text": "a odokrie sa také strašne horúce jadro,",
+          "words": [
+            {
+              "start": 1605.647,
+              "end": 1606.627,
+              "text": "a",
+              "confidence": 0.9856
+            },
+            {
+              "start": 1606.627,
+              "end": 1607.187,
+              "text": "odokrie",
+              "confidence": 0.9716
+            },
+            {
+              "start": 1607.187,
+              "end": 1607.327,
+              "text": "sa",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1607.327,
+              "end": 1607.747,
+              "text": "také",
+              "confidence": 0.9978
+            },
+            {
+              "start": 1607.747,
+              "end": 1608.747,
+              "text": "strašne",
+              "confidence": 0.9977
+            },
+            {
+              "start": 1608.747,
+              "end": 1609.187,
+              "text": "horúce",
+              "confidence": 0.9977
+            },
+            {
+              "start": 1609.187,
+              "end": 1609.587,
+              "text": "jadro,",
+              "confidence": 0.9958
+            }
+          ]
+        },
+        {
+          "start": 1609.607,
+          "end": 1613.627,
+          "text": "tzv. bielý trpazlík, ktorý tú hmlovinu bude 10 000...",
+          "words": [
+            {
+              "start": 1609.607,
+              "end": 1610.067,
+              "text": "tzv.",
+              "confidence": 0.8143
+            },
+            {
+              "start": 1610.247,
+              "end": 1610.507,
+              "text": "bielý",
+              "confidence": 0.968
+            },
+            {
+              "start": 1610.507,
+              "end": 1611.047,
+              "text": "trpazlík,",
+              "confidence": 0.9907
+            },
+            {
+              "start": 1611.147,
+              "end": 1612.007,
+              "text": "ktorý",
+              "confidence": 0.9919
+            },
+            {
+              "start": 1612.007,
+              "end": 1612.107,
+              "text": "tú",
+              "confidence": 0.4313
+            },
+            {
+              "start": 1612.107,
+              "end": 1612.567,
+              "text": "hmlovinu",
+              "confidence": 0.99
+            },
+            {
+              "start": 1612.567,
+              "end": 1612.827,
+              "text": "bude",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1612.827,
+              "end": 1613.247,
+              "text": "10",
+              "confidence": 0.848
+            },
+            {
+              "start": 1613.247,
+              "end": 1613.627,
+              "text": "000...",
+              "confidence": 0.6789
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1650.15,
+      "end": 1654.19,
+      "reason": "low-ASR-confidence",
+      "priority": 0.9031,
+      "segments": [
+        {
+          "start": 1650.15,
+          "end": 1651.89,
+          "text": "stovie kilometrov, myslím si, že príjme.",
+          "words": [
+            {
+              "start": 1650.15,
+              "end": 1650.41,
+              "text": "stovie",
+              "confidence": 0.5805
+            },
+            {
+              "start": 1650.41,
+              "end": 1650.97,
+              "text": "kilometrov,",
+              "confidence": 0.9272
+            },
+            {
+              "start": 1650.97,
+              "end": 1651.25,
+              "text": "myslím",
+              "confidence": 0.9979
+            },
+            {
+              "start": 1651.25,
+              "end": 1651.37,
+              "text": "si,",
+              "confidence": 0.9966
+            },
+            {
+              "start": 1651.43,
+              "end": 1651.53,
+              "text": "že",
+              "confidence": 0.9985
+            },
+            {
+              "start": 1651.53,
+              "end": 1651.89,
+              "text": "príjme.",
+              "confidence": 0.8696
+            }
+          ]
+        },
+        {
+          "start": 1651.97,
+          "end": 1653.71,
+          "text": "Áno, to je úplne to najústnejšie jadro.",
+          "words": [
+            {
+              "start": 1651.97,
+              "end": 1652.01,
+              "text": "Áno,",
+              "confidence": 0.5906
+            },
+            {
+              "start": 1652.01,
+              "end": 1652.17,
+              "text": "to",
+              "confidence": 0.9729
+            },
+            {
+              "start": 1652.17,
+              "end": 1652.29,
+              "text": "je",
+              "confidence": 0.9978
+            },
+            {
+              "start": 1652.29,
+              "end": 1652.41,
+              "text": "úplne",
+              "confidence": 0.999
+            },
+            {
+              "start": 1652.41,
+              "end": 1652.57,
+              "text": "to",
+              "confidence": 0.3016
+            },
+            {
+              "start": 1652.57,
+              "end": 1653.49,
+              "text": "najústnejšie",
+              "confidence": 0.7527
+            },
+            {
+              "start": 1653.49,
+              "end": 1653.71,
+              "text": "jadro.",
+              "confidence": 0.8399
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1714.58,
+      "end": 1718.74,
+      "reason": "low-ASR-confidence",
+      "priority": 0.956,
+      "segments": [
+        {
+          "start": 1714.58,
+          "end": 1716.58,
+          "text": "keď sme nejakého našli, či to je s tým,",
+          "words": [
+            {
+              "start": 1714.58,
+              "end": 1714.7,
+              "text": "keď",
+              "confidence": 0.8185
+            },
+            {
+              "start": 1714.7,
+              "end": 1714.78,
+              "text": "sme",
+              "confidence": 0.9989
+            },
+            {
+              "start": 1714.78,
+              "end": 1715.14,
+              "text": "nejakého",
+              "confidence": 0.9793
+            },
+            {
+              "start": 1715.14,
+              "end": 1715.5,
+              "text": "našli,",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1715.54,
+              "end": 1715.82,
+              "text": "či",
+              "confidence": 0.9996
+            },
+            {
+              "start": 1715.82,
+              "end": 1716.04,
+              "text": "to",
+              "confidence": 0.998
+            },
+            {
+              "start": 1716.04,
+              "end": 1716.14,
+              "text": "je",
+              "confidence": 0.9984
+            },
+            {
+              "start": 1716.14,
+              "end": 1716.32,
+              "text": "s",
+              "confidence": 0.9813
+            },
+            {
+              "start": 1716.32,
+              "end": 1716.58,
+              "text": "tým,",
+              "confidence": 0.9997
+            }
+          ]
+        },
+        {
+          "start": 1716.58,
+          "end": 1718.46,
+          "text": "ak si hovoril, že ještě žiadny bielý trpazlík?",
+          "words": [
+            {
+              "start": 1716.58,
+              "end": 1716.7,
+              "text": "ak",
+              "confidence": 0.356
+            },
+            {
+              "start": 1716.7,
+              "end": 1716.82,
+              "text": "si",
+              "confidence": 0.9973
+            },
+            {
+              "start": 1716.82,
+              "end": 1717.22,
+              "text": "hovoril,",
+              "confidence": 0.9961
+            },
+            {
+              "start": 1717.22,
+              "end": 1717.3,
+              "text": "že",
+              "confidence": 0.9663
+            },
+            {
+              "start": 1717.3,
+              "end": 1717.7,
+              "text": "ještě",
+              "confidence": 0.6268
+            },
+            {
+              "start": 1717.7,
+              "end": 1717.92,
+              "text": "žiadny",
+              "confidence": 0.5549
+            },
+            {
+              "start": 1717.92,
+              "end": 1718.32,
+              "text": "bielý",
+              "confidence": 0.9532
+            },
+            {
+              "start": 1718.32,
+              "end": 1718.46,
+              "text": "trpazlík?",
+              "confidence": 0.6679
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1773.87,
+      "end": 1777.87,
+      "reason": "low-ASR-confidence",
+      "priority": 0.974,
+      "segments": [
+        {
+          "start": 1774.75,
+          "end": 1776.37,
+          "text": "Potom na tým sú také...",
+          "words": [
+            {
+              "start": 1774.75,
+              "end": 1775.53,
+              "text": "Potom",
+              "confidence": 0.7907
+            },
+            {
+              "start": 1775.53,
+              "end": 1775.59,
+              "text": "na",
+              "confidence": 0.7125
+            },
+            {
+              "start": 1775.59,
+              "end": 1775.99,
+              "text": "tým",
+              "confidence": 0.9762
+            },
+            {
+              "start": 1775.99,
+              "end": 1775.99,
+              "text": "sú",
+              "confidence": 0.9135
+            },
+            {
+              "start": 1775.99,
+              "end": 1776.37,
+              "text": "také...",
+              "confidence": 0.9818
+            }
+          ]
+        },
+        {
+          "start": 1777.11,
+          "end": 1777.57,
+          "text": "Áno.",
+          "words": [
+            {
+              "start": 1777.11,
+              "end": 1777.57,
+              "text": "Áno.",
+              "confidence": 0.9428
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1802.6,
+      "end": 1807.69,
+      "reason": "speech-in-ASR-gap",
+      "priority": 1.9679999999998472,
+      "segments": [
+        {
+          "start": 1802.6,
+          "end": 1807.66,
+          "text": "taký milimetr za hodinu.",
+          "words": [
+            {
+              "start": 1802.6,
+              "end": 1802.88,
+              "text": "taký",
+              "confidence": 0.4645
+            },
+            {
+              "start": 1802.88,
+              "end": 1803.56,
+              "text": "milimetr",
+              "confidence": 0.8747
+            },
+            {
+              "start": 1803.56,
+              "end": 1805.48,
+              "text": "za",
+              "confidence": 0.829
+            },
+            {
+              "start": 1805.48,
+              "end": 1807.66,
+              "text": "hodinu.",
+              "confidence": 0.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1807.92,
+      "end": 1812.14,
+      "reason": "speech-in-ASR-gap",
+      "priority": 1.6360000000001946,
+      "segments": [
+        {
+          "start": 1807.92,
+          "end": 1808.74,
+          "text": "...albo za sekundu.",
+          "words": [
+            {
+              "start": 1807.92,
+              "end": 1808.14,
+              "text": "...albo",
+              "confidence": 0.5437
+            },
+            {
+              "start": 1808.14,
+              "end": 1808.22,
+              "text": "za",
+              "confidence": 0.9918
+            },
+            {
+              "start": 1808.22,
+              "end": 1808.74,
+              "text": "sekundu.",
+              "confidence": 0.9973
+            }
+          ]
+        },
+        {
+          "start": 1811.14,
+          "end": 1812.12,
+          "text": "Detaľné čísla nesú...",
+          "words": [
+            {
+              "start": 1811.14,
+              "end": 1811.62,
+              "text": "Detaľné",
+              "confidence": 0.8545
+            },
+            {
+              "start": 1811.62,
+              "end": 1811.88,
+              "text": "čísla",
+              "confidence": 0.8306
+            },
+            {
+              "start": 1811.88,
+              "end": 1812.12,
+              "text": "nesú...",
+              "confidence": 0.8097
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1965.86,
+      "end": 1969.54,
+      "reason": "speech-in-ASR-gap",
+      "priority": 1.6800000000000637,
+      "segments": [
+        {
+          "start": 1965.86,
+          "end": 1967.46,
+          "text": "Čiže raz v 11 roku je veľmi veľa",
+          "words": [
+            {
+              "start": 1965.86,
+              "end": 1966.02,
+              "text": "Čiže",
+              "confidence": 0.9643
+            },
+            {
+              "start": 1966.02,
+              "end": 1966.24,
+              "text": "raz",
+              "confidence": 0.9847
+            },
+            {
+              "start": 1966.24,
+              "end": 1966.34,
+              "text": "v",
+              "confidence": 0.6465
+            },
+            {
+              "start": 1966.34,
+              "end": 1966.5,
+              "text": "11",
+              "confidence": 0.9604
+            },
+            {
+              "start": 1966.5,
+              "end": 1966.76,
+              "text": "roku",
+              "confidence": 0.5881
+            },
+            {
+              "start": 1966.76,
+              "end": 1966.94,
+              "text": "je",
+              "confidence": 0.9971
+            },
+            {
+              "start": 1966.94,
+              "end": 1967.26,
+              "text": "veľmi",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1967.26,
+              "end": 1967.46,
+              "text": "veľa",
+              "confidence": 0.9992
+            }
+          ]
+        },
+        {
+          "start": 1967.46,
+          "end": 1969.2,
+          "text": "ptomých úbúd a není prakticky nič.",
+          "words": [
+            {
+              "start": 1967.46,
+              "end": 1967.8,
+              "text": "ptomých",
+              "confidence": 0.7752
+            },
+            {
+              "start": 1967.8,
+              "end": 1968.08,
+              "text": "úbúd",
+              "confidence": 0.5837
+            },
+            {
+              "start": 1968.08,
+              "end": 1968.2,
+              "text": "a",
+              "confidence": 0.8746
+            },
+            {
+              "start": 1968.2,
+              "end": 1968.46,
+              "text": "není",
+              "confidence": 0.8894
+            },
+            {
+              "start": 1968.46,
+              "end": 1968.96,
+              "text": "prakticky",
+              "confidence": 0.9971
+            },
+            {
+              "start": 1968.96,
+              "end": 1969.2,
+              "text": "nič.",
+              "confidence": 0.9682
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2090.04,
+      "end": 2094.06,
+      "reason": "speech-in-ASR-gap",
+      "priority": 2.019999999999982,
+      "segments": [
+        {
+          "start": 2090.04,
+          "end": 2092.98,
+          "text": "Ďakujem za pozornosť.",
+          "words": [
+            {
+              "start": 2090.04,
+              "end": 2092.18,
+              "text": "Ďakujem",
+              "confidence": 0.6376
+            },
+            {
+              "start": 2092.18,
+              "end": 2092.54,
+              "text": "za",
+              "confidence": 0.7125
+            },
+            {
+              "start": 2092.54,
+              "end": 2092.98,
+              "text": "pozornosť.",
+              "confidence": 0.989
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2094.4048162500003,
+      "end": 2106.4048162500003,
+      "reason": "timeline-sample",
+      "priority": 0.8,
+      "segments": [
+        {
+          "start": 2094.405,
+          "end": 2095.105,
+          "text": "slnečku, povieme.",
+          "words": [
+            {
+              "start": 2094.405,
+              "end": 2094.765,
+              "text": "slnečku,",
+              "confidence": 0.8879
+            },
+            {
+              "start": 2094.765,
+              "end": 2095.105,
+              "text": "povieme.",
+              "confidence": 0.9986
+            }
+          ]
+        },
+        {
+          "start": 2095.405,
+          "end": 2097.585,
+          "text": "Nie, už sa najhalo budeme tešiť.",
+          "words": [
+            {
+              "start": 2095.405,
+              "end": 2095.985,
+              "text": "Nie,",
+              "confidence": 0.1657
+            },
+            {
+              "start": 2095.985,
+              "end": 2096.525,
+              "text": "už",
+              "confidence": 0.9994
+            },
+            {
+              "start": 2096.525,
+              "end": 2096.625,
+              "text": "sa",
+              "confidence": 0.9934
+            },
+            {
+              "start": 2096.625,
+              "end": 2096.925,
+              "text": "najhalo",
+              "confidence": 0.6213
+            },
+            {
+              "start": 2096.925,
+              "end": 2097.205,
+              "text": "budeme",
+              "confidence": 0.9777
+            },
+            {
+              "start": 2097.205,
+              "end": 2097.585,
+              "text": "tešiť.",
+              "confidence": 0.9996
+            }
+          ]
+        },
+        {
+          "start": 2098.485,
+          "end": 2100.445,
+          "text": "Dobre, tak ja ti veľmi pekne ďakujem",
+          "words": [
+            {
+              "start": 2098.485,
+              "end": 2099.065,
+              "text": "Dobre,",
+              "confidence": 0.991
+            },
+            {
+              "start": 2099.065,
+              "end": 2099.265,
+              "text": "tak",
+              "confidence": 0.9995
+            },
+            {
+              "start": 2099.265,
+              "end": 2099.385,
+              "text": "ja",
+              "confidence": 0.9996
+            },
+            {
+              "start": 2099.385,
+              "end": 2099.465,
+              "text": "ti",
+              "confidence": 0.9955
+            },
+            {
+              "start": 2099.465,
+              "end": 2099.805,
+              "text": "veľmi",
+              "confidence": 0.9998
+            },
+            {
+              "start": 2099.805,
+              "end": 2100.025,
+              "text": "pekne",
+              "confidence": 0.9954
+            },
+            {
+              "start": 2100.025,
+              "end": 2100.445,
+              "text": "ďakujem",
+              "confidence": 0.9992
+            }
+          ]
+        },
+        {
+          "start": 2100.445,
+          "end": 2102.485,
+          "text": "Samuel, že si nás",
+          "words": [
+            {
+              "start": 2100.445,
+              "end": 2100.665,
+              "text": "Samuel,",
+              "confidence": 0.574
+            },
+            {
+              "start": 2100.925,
+              "end": 2101.385,
+              "text": "že",
+              "confidence": 0.988
+            },
+            {
+              "start": 2101.385,
+              "end": 2102.205,
+              "text": "si",
+              "confidence": 0.9997
+            },
+            {
+              "start": 2102.205,
+              "end": 2102.485,
+              "text": "nás",
+              "confidence": 0.9994
+            }
+          ]
+        },
+        {
+          "start": 2102.485,
+          "end": 2104.165,
+          "text": "dneska naštívil v našom podcaste",
+          "words": [
+            {
+              "start": 2102.485,
+              "end": 2102.765,
+              "text": "dneska",
+              "confidence": 0.9475
+            },
+            {
+              "start": 2102.765,
+              "end": 2103.185,
+              "text": "naštívil",
+              "confidence": 0.8994
+            },
+            {
+              "start": 2103.185,
+              "end": 2103.345,
+              "text": "v",
+              "confidence": 0.9988
+            },
+            {
+              "start": 2103.345,
+              "end": 2103.665,
+              "text": "našom",
+              "confidence": 0.9998
+            },
+            {
+              "start": 2103.665,
+              "end": 2104.165,
+              "text": "podcaste",
+              "confidence": 0.9765
+            }
+          ]
+        },
+        {
+          "start": 2104.165,
+          "end": 2106.265,
+          "text": "a že sme sa porozprávali na tému",
+          "words": [
+            {
+              "start": 2104.165,
+              "end": 2104.605,
+              "text": "a",
+              "confidence": 0.9926
+            },
+            {
+              "start": 2104.605,
+              "end": 2104.745,
+              "text": "že",
+              "confidence": 0.9998
+            },
+            {
+              "start": 2104.745,
+              "end": 2104.905,
+              "text": "sme",
+              "confidence": 0.9997
+            },
+            {
+              "start": 2104.905,
+              "end": 2105.025,
+              "text": "sa",
+              "confidence": 1.0
+            },
+            {
+              "start": 2105.025,
+              "end": 2105.785,
+              "text": "porozprávali",
+              "confidence": 0.9989
+            },
+            {
+              "start": 2105.785,
+              "end": 2105.905,
+              "text": "na",
+              "confidence": 0.9911
+            },
+            {
+              "start": 2105.905,
+              "end": 2106.265,
+              "text": "tému",
+              "confidence": 0.9892
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
