@@ -1,0 +1,62 @@
+{
+  "episode": 13,
+  "status": "specific-working-editorial-corrections-awaiting-final-alignment",
+  "humanListeningVerified": false,
+  "decisions": [
+    {
+      "sourceCueRange": [
+        139,
+        141
+      ],
+      "action": "Restore našej, nášho own repair; Czech naší, našeho.",
+      "evidence": "captions/source/episode-13-followup-2-checks.sk.json",
+      "window": [
+        594,
+        613
+      ],
+      "additionalEvidence": "captions/source/episode-13-neutral-ctc-checks.sk.json",
+      "reason": "Independent large-v3 explicitly recognizes both genders and neutral path around600s retains naššee mažlo, rather than silently removing repair."
+    },
+    {
+      "sourceCueRange": [
+        389,
+        390
+      ],
+      "action": "Use nevyžaruje, Czech nevyzařuje; preserve negative.",
+      "evidence": "captions/source/episode-13-neutral-ctc-checks.sk.json",
+      "window": [
+        1689,
+        1705
+      ],
+      "reason": "Unforced original-audio CTC explicitly gives ne vyžaruje mus svetla, contrasting primary nevyžaduje. Narrow independent large-v3 confirmation requested in pass3."
+    },
+    {
+      "sourceCueRange": [
+        415,
+        417
+      ],
+      "action": "Restore repeated milimetre and za; Czech milimetry and za.",
+      "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+      "window": [
+        1790,
+        1838
+      ],
+      "additionalEvidence": "captions/source/episode-13-neutral-ctc-checks.sk.json",
+      "neutralWindow": [
+        1799,
+        1813
+      ],
+      "reason": "Independent ASR gives milimetre milimetre za za, corroborated by two separate milimetr/glimetre and za zal phones on unforced path. Preserve restart and hour-versus-second uncertainty."
+    },
+    {
+      "sourceCueRange": [
+        142,
+        146
+      ],
+      "language": "cs",
+      "action": "Correct spelling 333tisícinásobek to 333tisícnásobek.",
+      "reason": "Natural Czech suffix; no numerical or spoken-content change."
+    }
+  ],
+  "publicationApproved": false
+}
