@@ -36,24 +36,26 @@ jobs:
           key: vedator-asr-turbo-and-large-v3-episode13-v1
       - name: Recognize disputed source-audio windows with large-v3
         run: python tools/verify-episode13-passages.py --editorial-review
-      - name: Preserve this exact editorial pass including interrupted partial work
+      - name: Confirm the versioned output without touching shared historical aliases
         if: always()
         run: |
-          if test -s captions/source/episode-13-followup-checks.sk.json; then
-            python - <<'PY'
-          import json, shutil
+          python - <<'PY'
+          import json
           from pathlib import Path
           root=Path('captions/source');n=json.loads((root/'episode-13-review-windows.json').read_text())['passId']
-          assert isinstance(n,int) and n>0
-          shutil.copy2(root/'episode-13-followup-checks.sk.json',root/f'episode-13-followup-{n}-checks.sk.json')
+          p=root/f'episode-13-followup-{n}-checks.sk.json'
+          if p.exists():
+              d=json.loads(p.read_text());assert d['model']=='large-v3' and d['audioSha256']=='84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df'
+              print({'pass':n,'complete':d.get('complete'),'actualWindows':len(d['passages']),'sharedAliasModified':False})
           PY
-          fi
       - name: Commit independent-acoustic evidence
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in captions/source/episode-13-followup*-checks.sk.json; do if test -s "$path"; then git add "$path"; fi; done
+          pass_id="$(python -c "import json;print(json.load(open('captions/source/episode-13-review-windows.json'))['passId'])")"
+          path="captions/source/episode-13-followup-${pass_id}-checks.sk.json"
+          if test -s "$path"; then git add "$path"; fi
           git diff --cached --quiet && exit 0
           git commit -m "Independently recheck disputed episode 13 passage windows"
           saved=0

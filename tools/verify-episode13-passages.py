@@ -41,10 +41,21 @@ for w in windows:
         merged[-1]["end"]=max(w["end"],merged[-1]["end"]);merged[-1]["reason"]+=";"+w["reason"]
     else:merged.append(dict(w))
 print("Cross-check windows:",json.dumps(merged),flush=True)
-outfile=root/("captions/source/episode-13-followup-checks.sk.json" if "--editorial-review" in sys.argv else "captions/source/episode-13-extra-checks.sk.json")
+request=json.loads(review_file.read_text()) if "--editorial-review" in sys.argv else None
+if request:
+    assert isinstance(request.get("passId"),int) and request["passId"]>0
+    outfile=root/f'captions/source/episode-13-followup-{request["passId"]}-checks.sk.json'
+else:outfile=root/"captions/source/episode-13-extra-checks.sk.json"
 prior=json.loads(outfile.read_text()) if outfile.exists() else {}
 assert not prior or (prior.get("audioSha256")==draft["source"]["audioSha256"] and prior.get("model")=="large-v3" and prior.get("vadFilter") is False)
-cache={(p["start"],p["end"]):p for p in prior.get("passages",[])}
+if request and prior.get("complete"):
+    assert {(p["start"],p["end"]) for p in prior["passages"]}=={(w["start"],min(len(wave)/16000,w["end"])) for w in merged}, "Completed pass has different requested windows; use a new passId."
+cache={}
+for evidence_file in sorted((root/"captions/source").glob("episode-13-*checks.sk.json")):
+    evidence=json.loads(evidence_file.read_text())
+    if evidence.get("model")=="large-v3" and evidence.get("vadFilter") is False and evidence.get("audioSha256")==draft["source"]["audioSha256"]:
+        cache.update({(p["start"],p["end"]):p for p in evidence.get("passages",[])})
+cache.update({(p["start"],p["end"]):p for p in prior.get("passages",[])})
 model=None;out=[]
 for window in merged:
     a,b=window["start"],min(len(wave)/16000,window["end"])
