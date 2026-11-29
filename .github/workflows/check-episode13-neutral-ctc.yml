@@ -36,6 +36,8 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
           python -m pip install --disable-pip-version-check transformers==4.45.2 'numpy<2'
+      - name: Refresh preserved acoustic cache
+        run: git pull --ff-only origin "${GITHUB_REF_NAME}"
       - name: Compute actual neutral characters and inspect explicit disputed hypotheses
         run: python tools/check-episode13-neutral-ctc.py
       - name: Preserve actual evidence without approving or registering any captions

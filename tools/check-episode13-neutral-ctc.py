@@ -24,6 +24,11 @@ alternatives=[
  (1717.9,1723.8,['biely trpaslik no hovorim ze este ziaden neexistuje bielych pozname vela tych vidime dost','biely trpaslik nehovorim ze este ziaden neexistuje bielych pozname vela tych vidime dost'],'Retain actual negation; compare shared contextual anchors and every disputed character.'),
  (1903.8,1912.1,['cize v jadre to boli miliony na povrchu stotisice a znova v tej korone su to miestami miliony stupnov celzia','cize v jadre to boli miliony na povrchu su to tisice a znova v tej korone su to miestami miliony stupnov celzia'],'Do not replace historical spoken number by factual expectation; inspect original phonetic path.')
 ]
+prior_path=S/'episode-13-neutral-ctc-checks.sk.json'
+prior=json.loads(prior_path.read_text()) if prior_path.exists() else {}
+assert not prior or (prior['audioSha256']==SHA and prior['model']==name)
+cache={(round(x['start'],3),round(x['end'],3)):x for x in prior.get('passages',[])}
+windows += [(0,35,'full prelude and introduction context'),(34,40,'vydani versus videni'),(72,88,'ancestor wording'),(939,970,'warmth response and introduction'),(998,1030,'energy missing grammatical words'),(1689,1705,'black dwarf emits versus requires light'),(1799,1813,'actual repeated millimetre and za restarts')]
 out={'episode':13,'model':name,'audioSha256':SHA,'forcedTranscript':False,'humanListeningVerified':False,'status':'actual-acoustic-evidence-not-editorial-approval','complete':False,'passages':[],'comparisons':[]}
 dest=S/'episode-13-neutral-ctc-checks.sk.json'
 def save():dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
@@ -33,6 +38,9 @@ def infer(a,b):
  with torch.inference_mode():y=m(**inputs).logits.log_softmax(-1)
  return a,b,y
 for a,b,reason in windows:
+ key=(round(max(0,a),3),round(min(duration,b),3))
+ if key in cache:
+  out['passages'].append(cache[key]);save();print('Reused exact acoustic window',key,flush=True);continue
  a,b,y=infer(a,b);ids=y.argmax(-1)[0].tolist();probs=y[0].exp();ratio=(b-a)/len(ids);chars=[];previous=blank
  for t,token in enumerate(ids):
   if token!=blank:
@@ -45,6 +53,9 @@ for a,b,reason in windows:
  item={'start':round(a,3),'end':round(b,3),'reason':reason,'text':p.batch_decode(y.argmax(-1))[0],'characters':chars}
  out['passages'].append(item);save();print(json.dumps({k:z for k,z in item.items() if k!='characters'},ensure_ascii=False),flush=True)
 for a,b,targets,reason in alternatives:
+ cached=next((x for x in prior.get('comparisons',[]) if x['start']==a and x['end']==b),None)
+ if cached:
+  out['comparisons'].append(cached);save();print('Reused exact previous comparison',a,b,flush=True);continue
  a,b,y=infer(a,b);ratio=(b-a)/y.shape[1];rows=[]
  for target in targets:
   # Preserve diacritics in actual comparisons; supplied plain strings are
