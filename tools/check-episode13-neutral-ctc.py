@@ -28,7 +28,13 @@ prior_path=S/'episode-13-neutral-ctc-checks.sk.json'
 prior=json.loads(prior_path.read_text()) if prior_path.exists() else {}
 assert not prior or (prior['audioSha256']==SHA and prior['model']==name)
 cache={(round(x['start'],3),round(x['end'],3)):x for x in prior.get('passages',[])}
-windows += [(0,35,'full prelude and introduction context'),(34,40,'vydani versus videni'),(72,88,'ancestor wording'),(939,970,'warmth response and introduction'),(998,1030,'energy missing grammatical words'),(1689,1705,'black dwarf emits versus requires light'),(1799,1813,'actual repeated millimetre and za restarts')]
+windows += [(685,707,'explicit decimal pronunciations for diameter and density'),(1717.6,1721.4,'actual interrupted dwarf reply without invented prefix'),(0,35,'full prelude and introduction context'),(34,40,'vydani versus videni'),(72,88,'ancestor wording'),(939,970,'warmth response and introduction'),(998,1030,'energy missing grammatical words'),(1689,1705,'black dwarf emits versus requires light'),(1799,1813,'actual repeated millimetre and za restarts')]
+alternatives += [(1717.6,1721.4,[
+ 'biely trpaslík ešte žiaden neexistuje bielych poznáme veľa',
+ 'biely trpaslík neexistuje bielych poznáme veľa',
+ 'biely trpaslík no hovorím že ešte žiaden neexistuje bielych poznáme veľa',
+ 'biely trpaslík nehovorím že ešte žiaden neexistuje bielych poznáme veľa'
+],'Check actual phonemes against primary zero-duration hallucinated prefix; preserve the negative neexistuje. Scores alone do not select content.')]
 out={'episode':13,'model':name,'audioSha256':SHA,'forcedTranscript':False,'humanListeningVerified':False,'status':'actual-acoustic-evidence-not-editorial-approval','complete':False,'passages':[],'comparisons':[]}
 dest=S/'episode-13-neutral-ctc-checks.sk.json'
 def save():dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
