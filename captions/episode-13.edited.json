@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "5796a583e34bc1a7084f5aa32500418cd789bf82a1e347ff99dd47220af6995d",
+    "editorialTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -28,12 +28,13 @@
     "sourceGroupsRead": 494,
     "sourceWordsAttributed": 4808,
     "cueCount": 961,
-    "independentLargeV3Windows": 78,
+    "independentLargeV3Windows": 85,
     "independentEvidenceFiles": [
       "captions/source/episode-13-extra-checks.sk.json",
       "captions/source/episode-13-followup-1-checks.sk.json",
       "captions/source/episode-13-followup-2-checks.sk.json",
-      "captions/source/episode-13-followup-3-checks.sk.json"
+      "captions/source/episode-13-followup-3-checks.sk.json",
+      "captions/source/episode-13-followup-4-checks.sk.json"
     ],
     "unintelligibleSourceGroups": [
       1,
@@ -43,7 +44,6 @@
       312,
       316,
       348,
-      395,
       411,
       423,
       469,
@@ -728,7 +728,22 @@
     "completeFinalAcousticReview": false,
     "completeMobileVisualReview": false,
     "publicationApproved": false,
-    "segmentationTsvSha256": "5796a583e34bc1a7084f5aa32500418cd789bf82a1e347ff99dd47220af6995d",
+    "postAlignmentEditorialCorrections": [
+      {
+        "sourceCues": "394-395",
+        "part": 4,
+        "displayedSlovak": "Neexistuje.",
+        "displayedCzech": "Neexistuje.",
+        "reason": "Remove the unestablished prefix from this reply: primary Nehovorím/že/ešte and independent pass3 Ešte/žiaden have zero-duration word ranges. The real unforced Slovak CTC path gives neekzistuje around1719.0–1719.53. Do not force these phantom prefix syllables into the preceding speaker’s biely trpaslík. All original word IDs remain attributed in the same source range. Re-read both complete question/reply clauses; regenerate actual contextual acoustic boundaries before approval.",
+        "evidence": [
+          "captions/source/episode-13-draft.sk.json",
+          "captions/source/episode-13-followup-3-checks.sk.json",
+          "captions/source/episode-13-neutral-ctc-checks.sk.json"
+        ],
+        "acousticApproval": false
+      }
+    ],
+    "segmentationTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -1205,15 +1220,6 @@
         "displayedSlovak": "že za tých 13 miliárd rokov,",
         "spokenSlovak": "že za tých trinásť miliárd rokov,",
         "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-        "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-        "acousticApproval": false
-      },
-      {
-        "sourceCues": "394-395",
-        "part": 4,
-        "displayedSlovak": "[nezrozumiteľné] neexistuje.",
-        "spokenSlovak": "ešte žiaden neexistuje.",
-        "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
         "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
         "acousticApproval": false
       },
@@ -18339,14 +18345,14 @@
     },
     {
       "start": 1717.3,
-      "end": 1718.82,
+      "end": 1718.88,
       "text": {
         "sk": "že ešte žiaden biely trpaslík…",
         "cs": "že ještě žádný bílý trpaslík…"
       },
       "asrWordRange": [
         3828,
-        3834
+        3837
       ],
       "sourceCueRange": [
         394,
@@ -18356,21 +18362,21 @@
       "alignmentGroup": 118
     },
     {
-      "start": 1718.82,
+      "start": 1718.88,
       "end": 1719.5,
       "text": {
-        "sk": "[nezrozumiteľné] neexistuje.",
-        "cs": "[nesrozumitelné] neexistuje."
+        "sk": "Neexistuje.",
+        "cs": "Neexistuje."
       },
       "asrWordRange": [
-        3834,
+        3837,
         3838
       ],
       "sourceCueRange": [
         394,
         395
       ],
-      "alignmentText": "ešte žiaden neexistuje.",
+      "alignmentText": "Neexistuje.",
       "alignmentGroup": 118
     },
     {

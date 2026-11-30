@@ -2,27 +2,27 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "7b459bd86cdc20e7d939b9e5b50e8f25a00e19824db4b4475383ab792a792e31",
+  "captionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
   "acousticCache": {
-    "reusedExactWindows": 79,
-    "newlyComputedWindows": 0,
-    "previousGapFileSha256": "8b499bcaf254426042be0985a6dd40893e2a51e6949b7cd9125109ef2c27deca",
+    "reusedExactWindows": 70,
+    "newlyComputedWindows": 8,
+    "previousGapFileSha256": "f239b352aca67b5922b9d1bcabb5da9c7f2af0176f6c2c027e1c19563b198cc0",
     "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
   },
   "passages": [
     {
       "start": 0,
-      "end": 13.925,
+      "end": 13.906,
       "label": "pre-roll",
       "text": "gnutlubinomý mttlubiomizgnutazz"
     },
     {
-      "start": 16.317,
-      "end": 18.592,
+      "start": 16.088,
+      "end": 18.591,
       "label": "between-2-3",
-      "text": "hanont"
+      "text": "ahand"
     },
     {
       "start": 69.939,
@@ -265,16 +265,10 @@
       "text": ""
     },
     {
-      "start": 1331.319,
-      "end": 1333.02,
+      "start": 1331.322,
+      "end": 1333.024,
       "label": "between-586-587",
-      "text": "ičnui"
-    },
-    {
-      "start": 1333.24,
-      "end": 1336.071,
-      "label": "between-587-588",
-      "text": "tk chypináa"
+      "text": "nonuk"
     },
     {
       "start": 1347.678,
@@ -313,12 +307,6 @@
       "text": "i"
     },
     {
-      "start": 1509.493,
-      "end": 1511.041,
-      "label": "between-669-670",
-      "text": "us"
-    },
-    {
       "start": 1529.66,
       "end": 1531.222,
       "label": "between-678-679",
@@ -337,10 +325,10 @@
       "text": "súhyaa"
     },
     {
-      "start": 1558.019,
-      "end": 1559.93,
+      "start": 1558.018,
+      "end": 1559.941,
       "label": "between-687-688",
-      "text": "inó"
+      "text": "inho"
     },
     {
       "start": 1641.64,
@@ -349,8 +337,8 @@
       "text": "ip"
     },
     {
-      "start": 1644.482,
-      "end": 1646.384,
+      "start": 1644.483,
+      "end": 1646.385,
       "label": "between-724-725",
       "text": "e noró"
     },
@@ -359,6 +347,12 @@
       "end": 1657.077,
       "label": "between-730-731",
       "text": ""
+    },
+    {
+      "start": 1658.8,
+      "end": 1660.301,
+      "label": "between-731-732",
+      "text": "to"
     },
     {
       "start": 1689.959,
@@ -413,6 +407,12 @@
       "end": 1884.81,
       "label": "between-839-840",
       "text": "k"
+    },
+    {
+      "start": 1924.249,
+      "end": 1925.851,
+      "label": "between-859-860",
+      "text": ""
     },
     {
       "start": 1939.449,
@@ -475,16 +475,10 @@
       "text": "exnachý"
     },
     {
-      "start": 2134.218,
-      "end": 2137.219,
-      "label": "between-960-961",
-      "text": "nnindanndlhe"
-    },
-    {
-      "start": 2137.68,
+      "start": 2137.677,
       "end": 2142.25,
       "label": "final-tail",
-      "text": "agllapovina"
+      "text": "aglolápliva"
     }
   ]
 }
