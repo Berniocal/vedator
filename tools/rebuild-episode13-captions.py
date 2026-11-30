@@ -87,6 +87,23 @@ def main():
     assert all(audits)
     write(cache_file,{'episode':13,'model':MODEL,'audioSha256':SHA,'status':'actual-group-character-alignment-before-boundary-review','groups':groups})
     rechecks=[]
+    # Review isolated acknowledgements and weak inter-speaker boundaries in
+    # context. This is a real new path through authenticated audio, never a
+    # clamped time or a threshold exception. Source ranges stay stable.
+    context_sources=[[1,1],[128,129],[223,223],[304,308],[349,349],
+        [360,364],[377,380],[394,395],[409,410],[444,444],[478,480],[491,494]]
+    low_indices=[i for i,row in enumerate(audits) if row['meanCharacterScore']<.45 and prepared[i]['sourceCueRange'] in context_sources]
+    clusters=[]
+    for i in low_indices:
+        lo=max(0,i-2);hi=min(len(audits),i+3)
+        if clusters and lo<=clusters[-1][1]:clusters[-1][1]=max(hi,clusters[-1][1])
+        else:clusters.append([lo,hi])
+    for lo,hi in clusters:
+        old=audits[lo:hi]
+        a=min(row['start'] for row in old)-.5;b=max(row['end'] for row in old)+.5
+        rows,decode=align_block(list(range(lo,hi)),a,b)
+        audits[lo:hi]=rows
+        rechecks.append({'cues':list(range(lo+1,hi+1)),'window':[max(0,a),min(duration,b)],'previousBoundaries':[[row['start'],row['end']] for row in old],'newBoundaries':[[row['start'],row['end']] for row in rows],'independentCtcDecode':decode,'reason':'Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression.'})
     # Align connected overlap clusters with neighboring full utterances.
     # Pair-only windows can steal each other's edge phonemes and oscillate.
     touched=[]

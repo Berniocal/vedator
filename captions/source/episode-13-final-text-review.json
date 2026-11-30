@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "5796a583e34bc1a7084f5aa32500418cd789bf82a1e347ff99dd47220af6995d",
+  "editorialTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -10,12 +10,13 @@
   "sourceGroupsRead": 494,
   "sourceWordsAttributed": 4808,
   "cueCount": 961,
-  "independentLargeV3Windows": 78,
+  "independentLargeV3Windows": 85,
   "independentEvidenceFiles": [
     "captions/source/episode-13-extra-checks.sk.json",
     "captions/source/episode-13-followup-1-checks.sk.json",
     "captions/source/episode-13-followup-2-checks.sk.json",
-    "captions/source/episode-13-followup-3-checks.sk.json"
+    "captions/source/episode-13-followup-3-checks.sk.json",
+    "captions/source/episode-13-followup-4-checks.sk.json"
   ],
   "unintelligibleSourceGroups": [
     1,
@@ -25,7 +26,6 @@
     312,
     316,
     348,
-    395,
     411,
     423,
     469,
@@ -709,5 +709,20 @@
   "note": "Entire source Slovak and all own bilingual parts read. Spoken numbers, historical statements, negatives, repeats and self-repairs retained; bounded unresolved words are explicitly marked after independent no-VAD ASR and neutral CTC comparisons. Explicit phonetic targets are timing aids, not assertions of unintelligible content. This completes the full linguistic reading, not final acoustic, mobile or publication approval. Every character boundary/low score/gap/anchor and layout must still be reviewed; acoustic findings may require further editorial correction.",
   "completeFinalAcousticReview": false,
   "completeMobileVisualReview": false,
-  "publicationApproved": false
+  "publicationApproved": false,
+  "postAlignmentEditorialCorrections": [
+    {
+      "sourceCues": "394-395",
+      "part": 4,
+      "displayedSlovak": "Neexistuje.",
+      "displayedCzech": "Neexistuje.",
+      "reason": "Remove the unestablished prefix from this reply: primary Nehovorím/že/ešte and independent pass3 Ešte/žiaden have zero-duration word ranges. The real unforced Slovak CTC path gives neekzistuje around1719.0–1719.53. Do not force these phantom prefix syllables into the preceding speaker’s biely trpaslík. All original word IDs remain attributed in the same source range. Re-read both complete question/reply clauses; regenerate actual contextual acoustic boundaries before approval.",
+      "evidence": [
+        "captions/source/episode-13-draft.sk.json",
+        "captions/source/episode-13-followup-3-checks.sk.json",
+        "captions/source/episode-13-neutral-ctc-checks.sk.json"
+      ],
+      "acousticApproval": false
+    }
+  ]
 }
