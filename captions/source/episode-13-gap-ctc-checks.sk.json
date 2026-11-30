@@ -2,13 +2,13 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "083580a97e05056574faa2de250d2f691095e3bd5dcba07498b5f776f4a59e2e",
+  "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
   "acousticCache": {
-    "reusedExactWindows": 72,
-    "newlyComputedWindows": 7,
-    "previousGapFileSha256": "683e96f764a0536c308da0cf3bf55d4184714a932679cd35437f82ae3d30fd4c",
+    "reusedExactWindows": 77,
+    "newlyComputedWindows": 2,
+    "previousGapFileSha256": "8377e82c60913173e6e0aac5ffebcb3c3fef07ac50b00d52e6ca91781c086f8d",
     "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
   },
   "passages": [
@@ -128,12 +128,12 @@
     },
     {
       "start": 669.73,
-      "end": 671.75,
+      "end": 671.441,
       "label": "between-296-297",
-      "text": "innemibocho"
+      "text": "in"
     },
     {
-      "start": 685.6,
+      "start": 685.599,
       "end": 687.121,
       "label": "between-305-306",
       "text": "ino"

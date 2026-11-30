@@ -3887,8 +3887,29 @@
       ]
     },
     {
-      "start": 671.75,
-      "end": 673.452,
+      "start": 671.441,
+      "end": 671.821,
+      "kind": "speech",
+      "text": {
+        "sk": "Mimochodom…",
+        "cs": "Mimochodem…"
+      },
+      "asrWordRange": [
+        1481,
+        1481
+      ],
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "independentWordWindow": [
+          671.52,
+          671.84
+        ],
+        "reason": "Independent no-VAD large-v3 recovers Mimochodom in the real gap before Takže; neutral gap CTC innemibocho independently contains the mimocho phones. Preserve this genuine aside and its own Czech Mimochodem. Frozen source starts the next utterance at source word1481; recovered aside therefore has zero source-word range and must receive actual new CTC timing."
+      }
+    },
+    {
+      "start": 671.881,
+      "end": 673.463,
       "kind": "speech",
       "text": {
         "sk": "Takže vlastne to sú také skladačky,",
@@ -3900,8 +3921,8 @@
       ]
     },
     {
-      "start": 673.512,
-      "end": 675.693,
+      "start": 673.503,
+      "end": 675.726,
       "kind": "speech",
       "text": {
         "sk": "že keď sme získali tú vzdialenosť,",
@@ -3913,34 +3934,21 @@
       ]
     },
     {
-      "start": 675.833,
-      "end": 676.834,
+      "start": 675.826,
+      "end": 678.19,
       "kind": "speech",
       "text": {
-        "sk": "vedeli sme tú hmotnosť",
-        "cs": "dokázali jsme tu hmotnost"
+        "sk": "vedeli sme tú hmotnosť už ľahšie dopočítať.",
+        "cs": "dokázali jsme tu hmotnost už snáz dopočítat."
       },
       "asrWordRange": [
         1493,
-        1497
-      ]
-    },
-    {
-      "start": 676.854,
-      "end": 678.195,
-      "kind": "speech",
-      "text": {
-        "sk": "už ľahšie dopočítať.",
-        "cs": "už snáz dopočítat."
-      },
-      "asrWordRange": [
-        1497,
         1500
       ]
     },
     {
-      "start": 679.095,
-      "end": 680.436,
+      "start": 679.111,
+      "end": 680.432,
       "kind": "speech",
       "text": {
         "sk": "Jo, a ešte keď vieme,",
@@ -3952,8 +3960,8 @@
       ]
     },
     {
-      "start": 680.476,
-      "end": 681.497,
+      "start": 680.473,
+      "end": 681.514,
       "kind": "speech",
       "text": {
         "sk": "aká je vzdialenosť Slnka,",
@@ -3965,8 +3973,8 @@
       ]
     },
     {
-      "start": 681.577,
-      "end": 683.558,
+      "start": 681.574,
+      "end": 683.557,
       "kind": "speech",
       "text": {
         "sk": "a vieme, aké ho vidíme veľké na oblohe,",
@@ -3978,8 +3986,8 @@
       ]
     },
     {
-      "start": 683.618,
-      "end": 684.299,
+      "start": 683.637,
+      "end": 684.298,
       "kind": "speech",
       "text": {
         "sk": "tak vieme spočítať,",
@@ -3991,8 +3999,8 @@
       ]
     },
     {
-      "start": 684.359,
-      "end": 685.6,
+      "start": 684.358,
+      "end": 685.599,
       "kind": "speech",
       "text": {
         "sk": "aké je veľké v skutočnosti.",
@@ -10295,27 +10303,27 @@
     },
     {
       "start": 1775.091,
-      "end": 1776.098,
+      "end": 1775.856,
       "kind": "speech",
       "text": {
-        "sk": "A potom nad tým sú také…",
-        "cs": "A potom nad tím jsou takové…"
+        "sk": "A potom nad tým",
+        "cs": "A potom nad tím"
       },
       "asrWordRange": [
         3964,
-        3970
+        3968
       ]
     },
     {
-      "start": 1776.118,
-      "end": 1777.245,
+      "start": 1775.916,
+      "end": 1776.279,
       "kind": "speech",
       "text": {
-        "sk": "The place to be.",
-        "cs": "To pravé místo."
+        "sk": "sú také…",
+        "cs": "jsou takové…"
       },
       "asrWordRange": [
-        3970,
+        3968,
         3974
       ]
     },

@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
+    "editorialTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -28,13 +28,14 @@
     "sourceGroupsRead": 494,
     "sourceWordsAttributed": 4808,
     "cueCount": 961,
-    "independentLargeV3Windows": 85,
+    "independentLargeV3Windows": 123,
     "independentEvidenceFiles": [
       "captions/source/episode-13-extra-checks.sk.json",
       "captions/source/episode-13-followup-1-checks.sk.json",
       "captions/source/episode-13-followup-2-checks.sk.json",
       "captions/source/episode-13-followup-3-checks.sk.json",
-      "captions/source/episode-13-followup-4-checks.sk.json"
+      "captions/source/episode-13-followup-4-checks.sk.json",
+      "captions/source/episode-13-followup-5-checks.sk.json"
     ],
     "unintelligibleSourceGroups": [
       1,
@@ -537,13 +538,11 @@
         }
       },
       "409-410": {
-        "alignmentDecisions": {
-          "2": {
-            "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-            "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-            "acousticApproval": false
-          }
-        }
+        "sourceWordEnds": {
+          "1": 3968,
+          "2": 3974
+        },
+        "editorialDecision": "Remove an unestablished English hallucination occupying the same phonemes as the preceding actual Slovak sú také. Explicit source-word attribution retains all frozen IDs, including the four hallucinated ASR tokens, within the actual Slovak clause; this attribution is provenance, not a claim those English words were spoken."
       },
       "422-423": {
         "alignmentDecisions": {
@@ -631,6 +630,22 @@
               2136.96,
               2137.68
             ]
+          }
+        }
+      },
+      "155-157": {
+        "start": 671.52,
+        "sourceWordEnds": {
+          "1": 1481
+        },
+        "recoveredSpeech": {
+          "1": {
+            "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+            "independentWordWindow": [
+              671.52,
+              671.84
+            ],
+            "reason": "Independent no-VAD large-v3 recovers Mimochodom in the real gap before Takže; neutral gap CTC innemibocho independently contains the mimocho phones. Preserve this genuine aside and its own Czech Mimochodem. Frozen source starts the next utterance at source word1481; recovered aside therefore has zero source-word range and must receive actual new CTC timing."
           }
         }
       }
@@ -744,9 +759,34 @@
         ],
         "reason": "Repartition only adjacent words within the same complete utterance after actual 360px/130% screenshots: keep the repeated 333/333000 self-repair together, followed by hmotnosti Zeme; move našich to its following obrovských neutrínových detektoroch noun phrase. The complete flattened SK/CS and acoustic words are byte-identical after replacing part separators with spaces. Both languages and source ranges were reread. Existing CTC bounds must be recomputed before approval.",
         "acousticApproval": false
+      },
+      {
+        "sourceCues": "155-157",
+        "reason": "Restore independently recognized Mimochodom… / Mimochodem… as its own real one-word aside. Merge the adjacent former vedeli sme tú hmotnosť / už ľahšie dopočítať parts into one complete natural clause in both languages, preserving all earlier words, nine parts and total961 cues. Both complete clauses reread; source word1481 is not consumed by restored speech. Actual acoustic recomputation and new mobile measurements remain mandatory.",
+        "acousticApproval": false
+      },
+      {
+        "sourceCues": "409-410",
+        "removedSlovak": "The place to be.",
+        "removedCzech": "To pravé místo.",
+        "retainedCompleteUtterance": {
+          "sk": "A potom nad tým sú také… Áno.",
+          "cs": "A potom nad tím jsou takové… Ano."
+        },
+        "reason": "Primary turbo and only one broad V3 window hallucinate the same English phrase in the time occupied by sú také (the token The is zero-duration). Initial, pass3 and tightly bounded pass5 independently recognize only A potom na tým sú také; original neutral Slovak CTC tracks those same syllables. Actual native-English CTC recognizes none of THE PLACE TO BE, including in a tight window: mean0.0804, P=0, B=.0199, finalE=.0017. This is no separate established speech to mark or translate. Remove the fabricated quote and its Czech meaning, preserve the full actual Slovak interrupted clause and all frozen source IDs. Split only at the constituent boundary nad tým / sú také, keeping three paired parts and961 total. New original-audio Slovak CTC is required.",
+        "evidence": [
+          "captions/source/episode-13-draft.sk.json",
+          "captions/source/episode-13-extra-checks.sk.json",
+          "captions/source/episode-13-followup-1-checks.sk.json",
+          "captions/source/episode-13-followup-3-checks.sk.json",
+          "captions/source/episode-13-followup-5-checks.sk.json",
+          "captions/source/episode-13-neutral-ctc-checks.sk.json",
+          "captions/source/episode-13-english-ctc-focused.en.json"
+        ],
+        "acousticApproval": false
       }
     ],
-    "segmentationTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
+    "segmentationTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -1213,15 +1253,6 @@
         "part": 7,
         "displayedSlovak": "že za tých 13 miliárd rokov,",
         "spokenSlovak": "že za tých trinásť miliárd rokov,",
-        "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-        "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-        "acousticApproval": false
-      },
-      {
-        "sourceCues": "409-410",
-        "part": 2,
-        "displayedSlovak": "The place to be.",
-        "spokenSlovak": "de plejs tu bí.",
         "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
         "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
         "acousticApproval": false
@@ -2336,7 +2367,7 @@
         1481,
         1525
       ],
-      "start": 671.63,
+      "start": 671.52,
       "end": 685.6,
       "cues": [
         296,
@@ -9980,6 +10011,32 @@
       "alignmentGroup": 48
     },
     {
+      "start": 669.71,
+      "end": 669.71,
+      "text": {
+        "sk": "Mimochodom…",
+        "cs": "Mimochodem…"
+      },
+      "asrWordRange": [
+        1481,
+        1481
+      ],
+      "sourceCueRange": [
+        155,
+        157
+      ],
+      "alignmentText": "Mimochodom…",
+      "alignmentGroup": 49,
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "independentWordWindow": [
+          671.52,
+          671.84
+        ],
+        "reason": "Independent no-VAD large-v3 recovers Mimochodom in the real gap before Takže; neutral gap CTC innemibocho independently contains the mimocho phones. Preserve this genuine aside and its own Czech Mimochodem. Frozen source starts the next utterance at source word1481; recovered aside therefore has zero source-word range and must receive actual new CTC timing."
+      }
+    },
+    {
       "start": 671.63,
       "end": 673.45,
       "text": {
@@ -10017,38 +10074,20 @@
     },
     {
       "start": 675.83,
-      "end": 676.83,
+      "end": 678.19,
       "text": {
-        "sk": "vedeli sme tú hmotnosť",
-        "cs": "dokázali jsme tu hmotnost"
+        "sk": "vedeli sme tú hmotnosť už ľahšie dopočítať.",
+        "cs": "dokázali jsme tu hmotnost už snáz dopočítat."
       },
       "asrWordRange": [
         1493,
-        1497
-      ],
-      "sourceCueRange": [
-        155,
-        157
-      ],
-      "alignmentText": "vedeli sme tú hmotnosť",
-      "alignmentGroup": 49
-    },
-    {
-      "start": 676.83,
-      "end": 678.19,
-      "text": {
-        "sk": "už ľahšie dopočítať.",
-        "cs": "už snáz dopočítat."
-      },
-      "asrWordRange": [
-        1497,
         1500
       ],
       "sourceCueRange": [
         155,
         157
       ],
-      "alignmentText": "už ľahšie dopočítať.",
+      "alignmentText": "vedeli sme tú hmotnosť už ľahšie dopočítať.",
       "alignmentGroup": 49
     },
     {
@@ -18843,38 +18882,38 @@
     },
     {
       "start": 1775.35,
-      "end": 1775.87,
+      "end": 1775.85,
       "text": {
-        "sk": "A potom nad tým sú také…",
-        "cs": "A potom nad tím jsou takové…"
+        "sk": "A potom nad tým",
+        "cs": "A potom nad tím"
       },
       "asrWordRange": [
         3964,
-        3970
+        3968
       ],
       "sourceCueRange": [
         409,
         410
       ],
-      "alignmentText": "A potom nad tým sú také…",
+      "alignmentText": "A potom nad tým",
       "alignmentGroup": 123
     },
     {
-      "start": 1775.87,
+      "start": 1775.85,
       "end": 1776.33,
       "text": {
-        "sk": "The place to be.",
-        "cs": "To pravé místo."
+        "sk": "sú také…",
+        "cs": "jsou takové…"
       },
       "asrWordRange": [
-        3970,
+        3968,
         3974
       ],
       "sourceCueRange": [
         409,
         410
       ],
-      "alignmentText": "de plejs tu bí.",
+      "alignmentText": "sú také…",
       "alignmentGroup": 123
     },
     {
