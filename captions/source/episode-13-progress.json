@@ -4,7 +4,7 @@
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
   "baseMainSha": "2cacb82591135b89f91a2f63284d9213f827a44f",
-  "status": "restored-missing-aside-and-removed-unsupported-quote-awaiting-final-acoustic-and-mobile-review",
+  "status": "not-release-ready-six-acoustic-blockers-and-final-layout-review-remain",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": true,
@@ -27,11 +27,12 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "All123 unique independent large-v3 windows are now complete and read. Pass5 verifies missing Mimochodom (restored in canonical SK/CS with documented zero-source-word range), Áno budú expandovať and No dobre; no English quote in1774.7–1777. A low-confidence Mhm candidate at2082.8–2083.28 still needs focused verification before claiming complete gap coverage.",
-    "Wait for/inspect final alignment run46348333497 (or refreshed predecessor46348232108) on canonical changes from91c65ffa, then request a fresh exact-caption layout scan. GitHub-token bot commits do not automatically trigger downstream push workflows; consciously trigger the scan after confirming the final caption hash.",
-    "Resolve remaining low/weak-character phrases individually and examine internal zero-score concerns in source128-129 and223. Unsupported English quote was removed on91c65ffa using three independent focused/broad V3 omissions plus native-English CTC rejection; all frozen source IDs remain attributed. Do not reintroduce it or the phantom zero-duration Nehovorím reply prefix.",
-    "Read exact-caption mobile candidates and actually inspect screenshots from propose-episode13-mobile-layout. Apply reviewed balanced layouts/word-group protection; handle the two resegmented orphan phrases, then re-align changed groups and rerun all cue/language/mode/width/font combinations. No current mobile approval exists.",
-    "After full acoustic/gap/anchor/endpoint and mobile review, write exact-hash approvals, pass strict episode13 validation and registration, build versioned offline cache, run caption-clock and V2/PWA CI on exact current head, merge with expected SHA, verify Pages and all live asset hashes. Do not start14."
+    "Continue episode13 in PR354 only. Complete original source is frozen, all123 unique independent windows have been read, latest JSON/SRT contain961 paired cues and attribute all4808 source words. Do not rerun full ASR or start14.",
+    "Resolve actual remaining low CTC paths587,669,689,690,729,930 individually. For587 check the quiet reply after Lazy Sun without stretching into the next turn. For669 require an independently bounded acknowledgement path instead of a window-edge forced vowel. For689/690 verify simultaneous speakers: focused V3 confirms Áno budú expandovať earlier than the sequential CTC cue, while broad V3 confirms Slnko brutálne narastie; handle genuine overlap in a natural paired caption block rather than accepting incorrect serial timing.",
+    "For729 inspect the unstable core aside against both voices; mark only genuinely unestablished speech. For930 resolve the interrupted prefix rather than guessing a continuation. Also resolve internal almost-zero function-word concerns in source128-129/223 despite their higher whole-cue means, and verify the possible Mhm2082.8–2083.28 (only0.1686 independent confidence). Four other low-score uncertainties are individually documented in episode-13-reviewed-low-score.json; the strict validator is still failing on the remaining six.",
+    "Review current exact-caption1105 mobile proposals in episode-13-layout-candidates.json and the24 screenshots in successful run46348692711 artifact15344669048. Every proposal has measured failure count0 across360/390px,100/130%,CZ/SK,MP3/video surfaces; no layouts have yet been selected/applied or finally visually approved. Apply only reviewed word-preserving choices, inspect CZ/SK MP3/video/reader at large font, and review90 fast cues/137 language variants over25cps. Natural reader reflow must be distinguished from avoidable fixed-break orphans.",
+    "After text/segmentation changes, rerun only changed actual Slovak CTC groups, inspect all current low characters,79 actual gap probes, distributed anchors and endpoints. Preserve the Mimochodom restoration and corrected Neexistuje reply; do not reintroduce the unsupported English quote. Recompute exact caption/layout request hashes after each real change.",
+    "Only after full exact-hash acoustic and mobile approval pass strict source/JSON/SRT/audio/seek checks, register13, build versioned offline cache, run caption-clock and relevant V2/PWA CI on exact final head, merge with expected SHA and verify Pages plus live JSON/both SRT hashes. Native executor disconnected during screenshot review; current data and checks are durable in branch/PR. No registration, merge or deployment has occurred."
   ],
   "sourceWorkflowRun": "https://github.com/Berniocal/vedator/actions/runs/46218316078",
   "exactMp3FrameAnchors": 2051,
@@ -141,8 +142,14 @@
   "independentLargeV3UniqueWindowsRead": 123,
   "completeFinalAcousticReview": false,
   "requiredNextEpisode": 13,
-  "lastValidatedCaptionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
+  "lastValidatedCaptionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
   "lastValidationReleaseReady": false,
   "lastValidationSourceWordsCovered": 4808,
-  "lastValidationUnresolvedLowScores": 10
+  "lastValidationUnresolvedLowScores": 6,
+  "lastValidationLowScoreCount": 10,
+  "lastValidationDocumentedLowScoreDecisions": 4,
+  "lastStrictValidationRun": "https://github.com/Berniocal/vedator/actions/runs/46349109057",
+  "lastActualAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/46348333497",
+  "exactCurrentCaptionMobileMeasurementsComplete": true,
+  "finalLayoutApplied": false
 }
