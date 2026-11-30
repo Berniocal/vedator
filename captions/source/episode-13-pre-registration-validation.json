@@ -13,23 +13,19 @@
   "duration": 2142.2498125,
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
   "lowCtcScoreCount": 10,
-  "documentedLowScoreExceptions": 0,
+  "documentedLowScoreExceptions": 4,
   "fastCueLanguageVariants": 137,
   "fastCueCount": 90,
   "warnings": [
     "137 cue/language variants across 90 cues exceed 25 characters per second"
   ],
   "issues": [
-    "Cue 2: unresolved low CTC score",
     "Cue 587: unresolved low CTC score",
     "Cue 669: unresolved low CTC score",
     "Cue 689: unresolved low CTC score",
     "Cue 690: unresolved low CTC score",
     "Cue 729: unresolved low CTC score",
-    "Cue 789: unresolved low CTC score",
-    "Cue 862: unresolved low CTC score",
-    "Cue 930: unresolved low CTC score",
-    "Cue 961: unresolved low CTC score"
+    "Cue 930: unresolved low CTC score"
   ],
   "caution": "Automated structure checks do not prove accuracy of spoken text or YouTube/MP3 acoustic sync."
 }
