@@ -95,6 +95,7 @@ try{
     // Close that surface and wait for the real language control to be visible
     // and stable before the physical click; retain all CZ/SK math/seek checks.
     await page.evaluate(()=>{const close=document.querySelector('#player-close-v2');if(close&&close.getClientRects().length)close.click()});
+    await page.$eval(`[data-lang="${lang}"]`,button=>button.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
     await page.locator(`[data-lang="${lang}"]`).setWaitForStableBoundingBox(true).click();
     for(const episode of cases){
       await page.evaluate(episode=>{location.hash='#episode='+episode},episode);

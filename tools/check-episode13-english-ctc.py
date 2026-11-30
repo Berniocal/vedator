@@ -1,12 +1,13 @@
 """Independent native-English CTC evidence for the actual quoted English phrases."""
-import hashlib,importlib.util,json,os,subprocess
+import hashlib,importlib.util,json,os,subprocess,sys
 from pathlib import Path
 import numpy as np,torch,torchaudio
 from transformers import Wav2Vec2Processor,Wav2Vec2ForCTC
 R=Path(__file__).resolve().parent.parent;S=R/'captions/source'
 d=json.loads((S/'episode-13-draft.sk.json').read_text());sha=d['source']['audioSha256']
 assert sha=='84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df'
-dest=S/'episode-13-english-ctc-checks.en.json'
+focused='--focused' in sys.argv
+dest=S/('episode-13-english-ctc-focused.en.json' if focused else 'episode-13-english-ctc-checks.en.json')
 if dest.exists():
  old=json.loads(dest.read_text())
  if old.get('complete') and old.get('audioSha256')==sha:
@@ -20,6 +21,10 @@ p=Wav2Vec2Processor.from_pretrained(name);m=Wav2Vec2ForCTC.from_pretrained(name)
 v=p.tokenizer.get_vocab();inv={i:c for c,i in v.items()};blank=p.tokenizer.pad_token_id;sep=p.tokenizer.word_delimiter_token
 out={'episode':13,'model':name,'audioSha256':sha,'humanListeningVerified':False,'primarySlovakAlignmentReplaced':False,'status':'actual-secondary-English-evidence-not-release-approval','complete':False,'passages':[]}
 windows=[(782,791,'FACT OF THE YEAR'),(1137,1146,'WEAK FORCE'),(1327,1337,'LAZY SUN'),(1773,1781,'THE PLACE TO BE')]
+if focused:
+ out['purpose']='Tight quote windows selected from archived unforced character paths, preventing a short forced target from borrowing phonemes from unrelated neighboring Slovak speech. A forced result alone never establishes the words.'
+ out['broadEvidenceSha256']=hashlib.sha256((S/'episode-13-english-ctc-checks.en.json').read_bytes()).hexdigest()
+ windows=[(785.85,787.05,'FACT OF THE YEAR'),(1142.55,1143.35,'WEAK FORCE'),(1330.65,1331.4,'LAZY SUN'),(1775.8,1776.55,'THE PLACE TO BE')]
 for a,b,target in windows:
  raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(a),'-to',str(b),'-i',str(audio),'-f','f32le','-ac','1','-ar','16000','-'])
  wave=np.frombuffer(raw,dtype=np.float32).copy();inp=p(wave,sampling_rate=16000,return_tensors='pt',padding=True)
