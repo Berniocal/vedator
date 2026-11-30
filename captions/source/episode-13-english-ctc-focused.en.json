@@ -1,0 +1,637 @@
+{
+  "episode": 13,
+  "model": "facebook/wav2vec2-base-960h",
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "humanListeningVerified": false,
+  "primarySlovakAlignmentReplaced": false,
+  "status": "actual-secondary-English-evidence-not-release-approval",
+  "complete": true,
+  "passages": [
+    {
+      "start": 785.85,
+      "end": 787.05,
+      "unforcedText": "FACT OF THE YEAR",
+      "unforcedCharacters": [
+        {
+          "char": "F",
+          "start": 786.013,
+          "end": 786.033,
+          "score": 0.8942
+        },
+        {
+          "char": "A",
+          "start": 786.114,
+          "end": 786.135,
+          "score": 0.6298
+        },
+        {
+          "char": "C",
+          "start": 786.155,
+          "end": 786.175,
+          "score": 0.8149
+        },
+        {
+          "char": "T",
+          "start": 786.216,
+          "end": 786.236,
+          "score": 0.9626
+        },
+        {
+          "char": "|",
+          "start": 786.318,
+          "end": 786.358,
+          "score": 0.9223
+        },
+        {
+          "char": "O",
+          "start": 786.44,
+          "end": 786.46,
+          "score": 0.9996
+        },
+        {
+          "char": "F",
+          "start": 786.46,
+          "end": 786.481,
+          "score": 0.9974
+        },
+        {
+          "char": "|",
+          "start": 786.501,
+          "end": 786.562,
+          "score": 0.8699
+        },
+        {
+          "char": "T",
+          "start": 786.603,
+          "end": 786.623,
+          "score": 0.9988
+        },
+        {
+          "char": "H",
+          "start": 786.623,
+          "end": 786.643,
+          "score": 0.9977
+        },
+        {
+          "char": "E",
+          "start": 786.664,
+          "end": 786.684,
+          "score": 0.9899
+        },
+        {
+          "char": "|",
+          "start": 786.704,
+          "end": 786.725,
+          "score": 0.998
+        },
+        {
+          "char": "Y",
+          "start": 786.745,
+          "end": 786.765,
+          "score": 0.988
+        },
+        {
+          "char": "E",
+          "start": 786.826,
+          "end": 786.847,
+          "score": 0.9985
+        },
+        {
+          "char": "A",
+          "start": 786.847,
+          "end": 786.867,
+          "score": 0.9943
+        },
+        {
+          "char": "R",
+          "start": 786.887,
+          "end": 786.928,
+          "score": 0.8776
+        },
+        {
+          "char": "|",
+          "start": 786.948,
+          "end": 786.989,
+          "score": 0.9881
+        }
+      ],
+      "forcedHypothesis": "FACT OF THE YEAR",
+      "automaticallySelected": false,
+      "meanCharacterScore": 0.9341,
+      "forcedCharacters": [
+        {
+          "char": "F",
+          "start": 786.013,
+          "end": 786.033,
+          "score": 0.8942
+        },
+        {
+          "char": "A",
+          "start": 786.114,
+          "end": 786.135,
+          "score": 0.6298
+        },
+        {
+          "char": "C",
+          "start": 786.155,
+          "end": 786.175,
+          "score": 0.8149
+        },
+        {
+          "char": "T",
+          "start": 786.216,
+          "end": 786.236,
+          "score": 0.9626
+        },
+        {
+          "char": "|",
+          "start": 786.318,
+          "end": 786.358,
+          "score": 0.9223
+        },
+        {
+          "char": "O",
+          "start": 786.44,
+          "end": 786.46,
+          "score": 0.9996
+        },
+        {
+          "char": "F",
+          "start": 786.46,
+          "end": 786.481,
+          "score": 0.9974
+        },
+        {
+          "char": "|",
+          "start": 786.501,
+          "end": 786.562,
+          "score": 0.8699
+        },
+        {
+          "char": "T",
+          "start": 786.603,
+          "end": 786.623,
+          "score": 0.9988
+        },
+        {
+          "char": "H",
+          "start": 786.623,
+          "end": 786.643,
+          "score": 0.9977
+        },
+        {
+          "char": "E",
+          "start": 786.664,
+          "end": 786.684,
+          "score": 0.9899
+        },
+        {
+          "char": "|",
+          "start": 786.704,
+          "end": 786.725,
+          "score": 0.998
+        },
+        {
+          "char": "Y",
+          "start": 786.745,
+          "end": 786.765,
+          "score": 0.988
+        },
+        {
+          "char": "E",
+          "start": 786.826,
+          "end": 786.847,
+          "score": 0.9985
+        },
+        {
+          "char": "A",
+          "start": 786.847,
+          "end": 786.867,
+          "score": 0.9943
+        },
+        {
+          "char": "R",
+          "start": 786.887,
+          "end": 786.928,
+          "score": 0.8776
+        }
+      ]
+    },
+    {
+      "start": 1142.55,
+      "end": 1143.35,
+      "unforcedText": "WEEK FORCE",
+      "unforcedCharacters": [
+        {
+          "char": "W",
+          "start": 1142.612,
+          "end": 1142.632,
+          "score": 0.9998
+        },
+        {
+          "char": "E",
+          "start": 1142.653,
+          "end": 1142.673,
+          "score": 0.9996
+        },
+        {
+          "char": "E",
+          "start": 1142.735,
+          "end": 1142.755,
+          "score": 0.818
+        },
+        {
+          "char": "K",
+          "start": 1142.755,
+          "end": 1142.776,
+          "score": 0.9977
+        },
+        {
+          "char": "|",
+          "start": 1142.837,
+          "end": 1142.878,
+          "score": 0.937
+        },
+        {
+          "char": "F",
+          "start": 1142.919,
+          "end": 1142.94,
+          "score": 0.9999
+        },
+        {
+          "char": "O",
+          "start": 1143.022,
+          "end": 1143.042,
+          "score": 0.9991
+        },
+        {
+          "char": "R",
+          "start": 1143.063,
+          "end": 1143.083,
+          "score": 0.9993
+        },
+        {
+          "char": "C",
+          "start": 1143.145,
+          "end": 1143.165,
+          "score": 0.9766
+        },
+        {
+          "char": "E",
+          "start": 1143.165,
+          "end": 1143.186,
+          "score": 0.957
+        },
+        {
+          "char": "|",
+          "start": 1143.206,
+          "end": 1143.247,
+          "score": 0.9242
+        }
+      ],
+      "forcedHypothesis": "WEAK FORCE",
+      "automaticallySelected": false,
+      "meanCharacterScore": 0.9007,
+      "forcedCharacters": [
+        {
+          "char": "W",
+          "start": 1142.612,
+          "end": 1142.632,
+          "score": 0.9998
+        },
+        {
+          "char": "E",
+          "start": 1142.653,
+          "end": 1142.673,
+          "score": 0.9996
+        },
+        {
+          "char": "A",
+          "start": 1142.735,
+          "end": 1142.755,
+          "score": 0.1772
+        },
+        {
+          "char": "K",
+          "start": 1142.755,
+          "end": 1142.776,
+          "score": 0.9977
+        },
+        {
+          "char": "|",
+          "start": 1142.837,
+          "end": 1142.878,
+          "score": 0.937
+        },
+        {
+          "char": "F",
+          "start": 1142.919,
+          "end": 1142.94,
+          "score": 0.9999
+        },
+        {
+          "char": "O",
+          "start": 1143.022,
+          "end": 1143.042,
+          "score": 0.9991
+        },
+        {
+          "char": "R",
+          "start": 1143.063,
+          "end": 1143.083,
+          "score": 0.9993
+        },
+        {
+          "char": "C",
+          "start": 1143.145,
+          "end": 1143.165,
+          "score": 0.9766
+        },
+        {
+          "char": "E",
+          "start": 1143.165,
+          "end": 1143.186,
+          "score": 0.957
+        }
+      ]
+    },
+    {
+      "start": 1330.65,
+      "end": 1331.4,
+      "unforcedText": "LAZY SAN",
+      "unforcedCharacters": [
+        {
+          "char": "L",
+          "start": 1330.691,
+          "end": 1330.711,
+          "score": 0.9999
+        },
+        {
+          "char": "A",
+          "start": 1330.772,
+          "end": 1330.812,
+          "score": 0.9782
+        },
+        {
+          "char": "Z",
+          "start": 1330.873,
+          "end": 1330.893,
+          "score": 0.9995
+        },
+        {
+          "char": "Y",
+          "start": 1330.974,
+          "end": 1330.995,
+          "score": 0.9971
+        },
+        {
+          "char": "|",
+          "start": 1331.015,
+          "end": 1331.035,
+          "score": 0.9345
+        },
+        {
+          "char": "S",
+          "start": 1331.076,
+          "end": 1331.096,
+          "score": 0.9989
+        },
+        {
+          "char": "A",
+          "start": 1331.197,
+          "end": 1331.218,
+          "score": 0.8081
+        },
+        {
+          "char": "N",
+          "start": 1331.258,
+          "end": 1331.278,
+          "score": 0.9473
+        },
+        {
+          "char": "|",
+          "start": 1331.319,
+          "end": 1331.38,
+          "score": 0.9832
+        }
+      ],
+      "forcedHypothesis": "LAZY SUN",
+      "automaticallySelected": false,
+      "meanCharacterScore": 0.8477,
+      "forcedCharacters": [
+        {
+          "char": "L",
+          "start": 1330.691,
+          "end": 1330.711,
+          "score": 0.9999
+        },
+        {
+          "char": "A",
+          "start": 1330.772,
+          "end": 1330.812,
+          "score": 0.9782
+        },
+        {
+          "char": "Z",
+          "start": 1330.873,
+          "end": 1330.893,
+          "score": 0.9995
+        },
+        {
+          "char": "Y",
+          "start": 1330.974,
+          "end": 1330.995,
+          "score": 0.9971
+        },
+        {
+          "char": "|",
+          "start": 1331.015,
+          "end": 1331.035,
+          "score": 0.9345
+        },
+        {
+          "char": "S",
+          "start": 1331.076,
+          "end": 1331.096,
+          "score": 0.9989
+        },
+        {
+          "char": "U",
+          "start": 1331.197,
+          "end": 1331.218,
+          "score": 0.013
+        },
+        {
+          "char": "N",
+          "start": 1331.258,
+          "end": 1331.278,
+          "score": 0.9473
+        }
+      ]
+    },
+    {
+      "start": 1775.8,
+      "end": 1776.55,
+      "unforcedText": "N LASADAY",
+      "unforcedCharacters": [
+        {
+          "char": "N",
+          "start": 1775.8,
+          "end": 1775.841,
+          "score": 0.694
+        },
+        {
+          "char": "|",
+          "start": 1775.861,
+          "end": 1775.881,
+          "score": 0.9157
+        },
+        {
+          "char": "L",
+          "start": 1775.881,
+          "end": 1775.901,
+          "score": 0.9832
+        },
+        {
+          "char": "A",
+          "start": 1775.942,
+          "end": 1775.962,
+          "score": 0.5576
+        },
+        {
+          "char": "S",
+          "start": 1776.043,
+          "end": 1776.064,
+          "score": 0.5067
+        },
+        {
+          "char": "A",
+          "start": 1776.104,
+          "end": 1776.124,
+          "score": 0.4639
+        },
+        {
+          "char": "D",
+          "start": 1776.205,
+          "end": 1776.226,
+          "score": 0.8019
+        },
+        {
+          "char": "A",
+          "start": 1776.266,
+          "end": 1776.286,
+          "score": 0.7921
+        },
+        {
+          "char": "Y",
+          "start": 1776.307,
+          "end": 1776.327,
+          "score": 0.6702
+        },
+        {
+          "char": "|",
+          "start": 1776.347,
+          "end": 1776.408,
+          "score": 0.9038
+        }
+      ],
+      "forcedHypothesis": "THE PLACE TO BE",
+      "automaticallySelected": false,
+      "meanCharacterScore": 0.0804,
+      "forcedCharacters": [
+        {
+          "char": "T",
+          "start": 1775.8,
+          "end": 1775.82,
+          "score": 0.0026
+        },
+        {
+          "char": "H",
+          "start": 1775.82,
+          "end": 1775.841,
+          "score": 0.0002
+        },
+        {
+          "char": "E",
+          "start": 1775.841,
+          "end": 1775.861,
+          "score": 0.0233
+        },
+        {
+          "char": "|",
+          "start": 1775.861,
+          "end": 1775.881,
+          "score": 0.9157
+        },
+        {
+          "char": "P",
+          "start": 1775.881,
+          "end": 1775.901,
+          "score": 0.0
+        },
+        {
+          "char": "L",
+          "start": 1775.901,
+          "end": 1775.922,
+          "score": 0.1257
+        },
+        {
+          "char": "A",
+          "start": 1775.942,
+          "end": 1775.962,
+          "score": 0.5576
+        },
+        {
+          "char": "C",
+          "start": 1775.982,
+          "end": 1776.003,
+          "score": 0.0082
+        },
+        {
+          "char": "E",
+          "start": 1776.023,
+          "end": 1776.043,
+          "score": 0.0802
+        },
+        {
+          "char": "|",
+          "start": 1776.043,
+          "end": 1776.064,
+          "score": 0.2448
+        },
+        {
+          "char": "T",
+          "start": 1776.064,
+          "end": 1776.084,
+          "score": 0.0862
+        },
+        {
+          "char": "O",
+          "start": 1776.104,
+          "end": 1776.124,
+          "score": 0.0593
+        },
+        {
+          "char": "|",
+          "start": 1776.185,
+          "end": 1776.205,
+          "score": 0.2728
+        },
+        {
+          "char": "B",
+          "start": 1776.205,
+          "end": 1776.226,
+          "score": 0.0199
+        },
+        {
+          "char": "E",
+          "start": 1776.368,
+          "end": 1776.408,
+          "score": 0.0017
+        }
+      ]
+    }
+  ],
+  "purpose": "Tight quote windows selected from archived unforced character paths, preventing a short forced target from borrowing phonemes from unrelated neighboring Slovak speech. A forced result alone never establishes the words.",
+  "broadEvidenceSha256": "032a93c2191c332130ed5116f00f226cda4f3ed17a9895d17553cafc81aa5514"
+}
