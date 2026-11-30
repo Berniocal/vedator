@@ -1,71 +1,35 @@
 {
   "episode": 13,
-  "passId": 3,
-  "reason": "Narrower independent no-VAD context for lexically unresolved dialogue; previously completed exact windows are cached, no full source transcription rerun.",
+  "passId": 4,
+  "reason": "Resolve actual final-CTC low-score utterances and suspicious source gaps before approval; full frozen source is reused.",
   "windows": [
     [
-      0,
-      40
+      606,
+      615
     ],
     [
-      540,
-      558
+      1328,
+      1338
     ],
     [
-      704,
-      724
+      1536,
+      1547
     ],
     [
-      952,
-      972
+      1556,
+      1576
     ],
     [
-      1000,
-      1018
+      1647,
+      1658
     ],
     [
-      1033,
-      1046
+      1924,
+      1938
     ],
     [
-      1326,
-      1349
-    ],
-    [
-      1354,
-      1369
-    ],
-    [
-      1499,
-      1512
-    ],
-    [
-      1689,
-      1705
-    ],
-    [
-      1712,
-      1727
-    ],
-    [
-      1773,
-      1784
-    ],
-    [
-      1829,
-      1838
-    ],
-    [
-      2025,
-      2035.5
-    ],
-    [
-      2091,
-      2099
-    ],
-    [
-      2131,
-      2142.25
+      2063,
+      2073
     ]
   ]
 }
