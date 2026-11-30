@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
+  "editorialTsvSha256": "b00e9dcd631174d3f3211f0df644f045575f74b670d4bb25c7f5e4edadaaa6b5",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -10,13 +10,14 @@
   "sourceGroupsRead": 494,
   "sourceWordsAttributed": 4808,
   "cueCount": 961,
-  "independentLargeV3Windows": 85,
+  "independentLargeV3Windows": 123,
   "independentEvidenceFiles": [
     "captions/source/episode-13-extra-checks.sk.json",
     "captions/source/episode-13-followup-1-checks.sk.json",
     "captions/source/episode-13-followup-2-checks.sk.json",
     "captions/source/episode-13-followup-3-checks.sk.json",
-    "captions/source/episode-13-followup-4-checks.sk.json"
+    "captions/source/episode-13-followup-4-checks.sk.json",
+    "captions/source/episode-13-followup-5-checks.sk.json"
   ],
   "unintelligibleSourceGroups": [
     1,
@@ -615,6 +616,22 @@
           ]
         }
       }
+    },
+    "155-157": {
+      "start": 671.52,
+      "sourceWordEnds": {
+        "1": 1481
+      },
+      "recoveredSpeech": {
+        "1": {
+          "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+          "independentWordWindow": [
+            671.52,
+            671.84
+          ],
+          "reason": "Independent no-VAD large-v3 recovers Mimochodom in the real gap before Takže; neutral gap CTC innemibocho independently contains the mimocho phones. Preserve this genuine aside and its own Czech Mimochodem. Frozen source starts the next utterance at source word1481; recovered aside therefore has zero source-word range and must receive actual new CTC timing."
+        }
+      }
     }
   },
   "specificTextDecisions": [
@@ -725,6 +742,11 @@
         "273-276"
       ],
       "reason": "Repartition only adjacent words within the same complete utterance after actual 360px/130% screenshots: keep the repeated 333/333000 self-repair together, followed by hmotnosti Zeme; move našich to its following obrovských neutrínových detektoroch noun phrase. The complete flattened SK/CS and acoustic words are byte-identical after replacing part separators with spaces. Both languages and source ranges were reread. Existing CTC bounds must be recomputed before approval.",
+      "acousticApproval": false
+    },
+    {
+      "sourceCues": "155-157",
+      "reason": "Restore independently recognized Mimochodom… / Mimochodem… as its own real one-word aside. Merge the adjacent former vedeli sme tú hmotnosť / už ľahšie dopočítať parts into one complete natural clause in both languages, preserving all earlier words, nine parts and total961 cues. Both complete clauses reread; source word1481 is not consumed by restored speech. Actual acoustic recomputation and new mobile measurements remain mandatory.",
       "acousticApproval": false
     }
   ]
