@@ -6,6 +6,7 @@ on:
       - .github/workflows/propose-episode13-mobile-layout.yml
       - tools/test-episode13-mobile-layout-browser.mjs
       - captions/episode-13.json
+      - captions/source/episode-13-layout-request.json
   workflow_dispatch:
 permissions:
   contents: write
@@ -41,6 +42,13 @@ jobs:
         run: |
           mkdir -p /tmp/episode13-layout-screenshots
           node --check tools/test-episode13-mobile-layout-browser.mjs
+          node <<'JS'
+          const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const request=JSON.parse(fs.readFileSync('captions/source/episode-13-layout-request.json'));
+          const digest=crypto.createHash('sha256').update(fs.readFileSync('captions/episode-13.json')).digest('hex');
+          assert.equal(digest,request.captionSha256,'Stale mobile scan request: require exact newly aligned caption bytes');
+          console.log('Actual requested caption SHA-256:',digest);
+          JS
           VEDATOR_LAYOUT_UNREGISTERED_FINAL=1 VEDATOR_LAYOUT_PROPOSE=1 VEDATOR_LAYOUT_SCREENSHOTS=/tmp/episode13-layout-screenshots VEDATOR_LAYOUT_SCREENSHOT_CUES=277,525,586,761 node tools/test-episode13-mobile-layout-browser.mjs > captions/source/episode-13-layout-candidates.json
       - name: Preserve unapproved proposals
         if: always()
