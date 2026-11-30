@@ -1,0 +1,284 @@
+{
+  "episode": 13,
+  "date": "2026-11-30",
+  "status": "not-release-approved",
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "completeSourceWords": 4808,
+  "cuesPerLanguage": 961,
+  "sourceAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "independentLargeV3WindowsActuallyRead": 85,
+  "completedCharacterAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/46346351261",
+  "lastValidatedCaptionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
+  "lastValidatedGapSha256": "683e96f764a0536c308da0cf3bf55d4184714a932679cd35437f82ae3d30fd4c",
+  "lastValidation": {
+    "ok": false,
+    "registered": false,
+    "releaseReady": false,
+    "sourceWordsCovered": 4808,
+    "gapProbeCount": 78,
+    "lowScores": [
+      {
+        "cue": 2,
+        "start": 15.548,
+        "end": 16.088,
+        "meanCharacterScore": 0.3317,
+        "asrStart": 15.46,
+        "asrEnd": 15.46,
+        "alignmentText": "budeš zabávať"
+      },
+      {
+        "cue": 587,
+        "start": 1333.024,
+        "end": 1335.267,
+        "meanCharacterScore": 0.0664,
+        "asrStart": 1331.29,
+        "asrEnd": 1331.29,
+        "alignmentText": "Áno."
+      },
+      {
+        "cue": 689,
+        "start": 1562.024,
+        "end": 1563.145,
+        "meanCharacterScore": 0.3456,
+        "asrStart": 1561.97,
+        "asrEnd": 1563.67,
+        "alignmentText": "Slnko brutálne narastie."
+      },
+      {
+        "cue": 690,
+        "start": 1563.165,
+        "end": 1564.387,
+        "meanCharacterScore": 0.1867,
+        "asrStart": 1563.99,
+        "asrEnd": 1564.89,
+        "alignmentText": "Áno, budú expandovať."
+      },
+      {
+        "cue": 729,
+        "start": 1652.192,
+        "end": 1653.493,
+        "meanCharacterScore": 0.2152,
+        "asrStart": 1652.15,
+        "asrEnd": 1653.73,
+        "alignmentText": "To je úplne to najužšie jadro."
+      },
+      {
+        "cue": 732,
+        "start": 1660.301,
+        "end": 1660.522,
+        "meanCharacterScore": 0.335,
+        "asrStart": 1660.26,
+        "asrEnd": 1660.56,
+        "alignmentText": "Áno."
+      },
+      {
+        "cue": 789,
+        "start": 1776.189,
+        "end": 1777.29,
+        "meanCharacterScore": 0.0811,
+        "asrStart": 1775.87,
+        "asrEnd": 1776.33,
+        "alignmentText": "de plejs tu bí."
+      },
+      {
+        "cue": 862,
+        "start": 1929.353,
+        "end": 1929.933,
+        "meanCharacterScore": 0.3003,
+        "asrStart": 1929.39,
+        "asrEnd": 1929.89,
+        "alignmentText": "Pracujú, áno."
+      },
+      {
+        "cue": 930,
+        "start": 2066.409,
+        "end": 2067.47,
+        "meanCharacterScore": 0.052,
+        "asrStart": 2066.88,
+        "asrEnd": 2067.5,
+        "alignmentText": "V podstate z tých istých…"
+      },
+      {
+        "cue": 961,
+        "start": 2134.354,
+        "end": 2137.677,
+        "meanCharacterScore": 0.0172,
+        "asrStart": 2134.23,
+        "asrEnd": 2134.23,
+        "alignmentText": "No, dobre."
+      }
+    ],
+    "fastCueCount": 88,
+    "fastCueLanguageVariants": 132,
+    "otherStructuralIssues": []
+  },
+  "newCanonicalTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
+  "segmentation": {
+    "speechUnchanged": true,
+    "changes": [
+      "Keep333/333000 self-repair in one part followed by hmotnosti Zeme.",
+      "Move našich to the following obrovských neutrínových detektoroch noun phrase."
+    ],
+    "newAcousticBoundariesPending": true
+  },
+  "nativeMathQa": {
+    "ok": true,
+    "toolGitBlob": "6859e10eb604e277c13273c0dbe368f2e266a774",
+    "mathjaxVersion": "3.2.2",
+    "uniqueFormulas": 105,
+    "renderedCases": 28,
+    "languages": [
+      "cs",
+      "sk"
+    ],
+    "auditedSummarySeekClicks": 164,
+    "mobileWidth": 390,
+    "noMathErrors": true,
+    "sourceRevision": "22e58e04034ce1a927cefd00dfb90ddf0a662e62 plus the exact language-control scroll fix committed in ddcddb9baae6d23abb8f42f3258d1012396b01e6",
+    "doesNotClaimExactFinalHeadCI": true
+  },
+  "mobile": {
+    "all961CueDOMCombinationsMeasured": true,
+    "languages": [
+      "cs",
+      "sk"
+    ],
+    "widths": [
+      360,
+      390
+    ],
+    "fontScales": [
+      1,
+      1.3
+    ],
+    "modes": [
+      "mp3",
+      "video-caption-surface",
+      "reader"
+    ],
+    "youtubeNetworkPlayerStubbed": true,
+    "preliminaryCandidateCount": 779,
+    "preliminaryCandidatesWithoutAnyMeasuredLayout": 3,
+    "zeroJavaScriptErrors": true,
+    "completeVisualReview": false,
+    "appliedFinalLayout": false,
+    "screenshotsActuallyInspected": [
+      "360px130percent MP3 CS cue525: detector noun phrase wraps2+1 words.",
+      "360px130percent MP3 SK cue277:333-tisícnásobok hmotnosti Zeme wraps2+1 words."
+    ],
+    "runnerPreservationWorkflow": ".github/workflows/propose-episode13-mobile-layout.yml"
+  },
+  "secondaryEnglishCtc": {
+    "model": "facebook/wav2vec2-base-960h",
+    "broadResultFile": "captions/source/episode-13-english-ctc-checks.en.json",
+    "focusedResultFile": "captions/source/episode-13-english-ctc-focused.en.json",
+    "focusedMeans": {
+      "FACT OF THE YEAR": 0.9341,
+      "WEAK FORCE": 0.9007,
+      "LAZY SUN": 0.8477,
+      "THE PLACE TO BE": 0.0804
+    },
+    "review": "Focused actual unforced English recognizes FACT OF THE YEAR, WEEK FORCE and LAZY SAN, supporting the first three quotes/pronunciations. Broad forced single-target paths borrowed scattered neighboring Slovak characters and are rejected as timing evidence. THE PLACE TO BE is not established by either broad or focused native-English CTC; independent narrow Slovak large-v3 pass5 must be inspected before any deletion/marker decision."
+  },
+  "remainingAcousticDecisions": [
+    {
+      "cue": 2,
+      "action": "Marked opening fragment: review actual neutral vojzava phones against the historical timing proxy; no asserted word invention."
+    },
+    {
+      "cue": 587,
+      "action": "Both independent V3 passes3/4 report Áno, but Slovak neutral path only establishes a vowel near1333.024. Wider context stretches to next turn; explicitly rejected in pending rebuild. Do not approve this reply solely from ASR or a threshold exception."
+    },
+    {
+      "cue": 669,
+      "action": "V3 confirms short Áno near1508.8–1509.4; wider context candidate shifts earlier and remains diagnostic. Compare actual original-group n/o phones and evidence-bounded narrow CTC, allowing a specific documented phonetic uncertainty only if warranted."
+    },
+    {
+      "cues": [
+        689,
+        690
+      ],
+      "action": "Overlapping Slnko brutálne narastie / Áno budú expandovať: V3 pass4 confirms first and omits second. Inspect narrow pass5; merge same-time dialogue block or mark unestablished reaction if evidence warrants, preserving every source word ID."
+    },
+    {
+      "cue": 729,
+      "action": "V3 narrow/broad disagree or omit To je úplne to najužšie jadro. Inspect new narrow pass5; keep disputed content unapproved or explicitly mark the genuinely unestablished part."
+    },
+    {
+      "cue": 732,
+      "action": "Original group path has clear n/o and mean0.6666; unaccepted wider context unnecessarily lowers to0.335. Pending rebuild retains original path without a score waiver."
+    },
+    {
+      "cue": 789,
+      "action": "THE PLACE TO BE has near-zero English/Slovak CTC support and occupies the same interval as the preceding Slovak clause. Inspect pass5 at1774.7–1777 before removing a potential ASR hallucination or marking real overlapping speech."
+    },
+    {
+      "cue": 862,
+      "action": "Pracujú áno is independently confirmed by pass4 with high ASR word confidence; CTC gives clear final n/o but weak reduced first word. Inspect real path and exact endpoints before a specific documented low-score decision."
+    },
+    {
+      "cue": 930,
+      "action": "Interrupted V podstate z tých istých is recognized by broad V3 but dropped by narrow pass4 and has very weak CTC. Inspect narrower pass5; do not guess its continuation."
+    },
+    {
+      "cue": 961,
+      "action": "Two V3 windows recognize faint No dobre after farewell. Wider context wrongly stretches into preceding silence and is rejected in pending rebuild. Recheck a tightly evidence-bounded tail window; archive any genuine residual uncertainty."
+    }
+  ],
+  "stereoAnalysis": {
+    "sourceAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+    "method": "Actual ffmpeg original-audio stereo float32 at16000Hz; compare channel waveform correlation and RMS.",
+    "interiorWindowsCorrelations": [
+      {
+        "start": 1328,
+        "end": 1338,
+        "correlation": 0.999982
+      },
+      {
+        "start": 1559,
+        "end": 1565,
+        "correlation": 0.999983
+      },
+      {
+        "start": 1649,
+        "end": 1655,
+        "correlation": 0.99982
+      },
+      {
+        "start": 1716,
+        "end": 1721,
+        "correlation": 0.999576
+      },
+      {
+        "start": 1775,
+        "end": 1778,
+        "correlation": 0.999964
+      },
+      {
+        "start": 2066,
+        "end": 2068,
+        "correlation": 0.999988
+      }
+    ],
+    "tail": {
+      "start": 2136,
+      "end": 2138,
+      "correlation": 0.554198
+    },
+    "interpretation": "Interior left/right nearly identical: separating channels cannot disentangle interior speakers. Tail differs, possibly stereo outro; no speech/content conclusion inferred."
+  },
+  "publication": {
+    "registered": false,
+    "merged": false,
+    "deployed": false,
+    "requiredNextEpisode": 13
+  },
+  "nextSteps": [
+    "Finish/read versioned pass5 gap and narrow disputed-phrase ASR; append actual completed/read counts only after inspecting every returned passage.",
+    "Finish changed-group CTC run46347676270 for speech-preserving number/detector resegmentation and explicit rejection of unapproved wider-context candidates. Review current characters, not stale cue scores.",
+    "Resolve every remaining weak phrase individually; especially unsupported English The place to be, response after Lazy Sun, overlapping expansion/core asides, interrupted prefix and faint post-farewell No dobre. See20261130 review checkpoint for concrete hypotheses and supporting/contradicting evidence. Mark only genuinely unestablished speech; do not waive the validator globally.",
+    "Read exact-caption mobile candidates and actually inspect screenshots from propose-episode13-mobile-layout. Apply reviewed balanced layouts/word-group protection; handle the two resegmented orphan phrases, then re-align changed groups and rerun all cue/language/mode/width/font combinations. No current mobile approval exists.",
+    "After full acoustic/gap/anchor/endpoint and mobile review, write exact-hash approvals, pass strict episode13 validation and registration, build versioned offline cache, run caption-clock and V2/PWA CI on exact current head, merge with expected SHA, verify Pages and all live asset hashes. Do not start14."
+  ]
+}

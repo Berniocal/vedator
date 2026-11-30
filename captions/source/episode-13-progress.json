@@ -3,13 +3,13 @@
   "title": "Vedátorský podcast 13 - Slnko, seno a pár faktov",
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
-  "baseMainSha": "9d17527ba1389c771184b2a61ebd5ebb45ed7b7a",
-  "status": "complete-bilingual-linguistic-review-awaiting-final-acoustic-and-mobile-validation",
+  "baseMainSha": "2cacb82591135b89f91a2f63284d9213f827a44f",
+  "status": "actual-full-CTC-computed-final-acoustic-and-mobile-corrections-in-progress",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": true,
   "completeCzechEditorialReview": true,
-  "acousticAlignmentPerformed": false,
+  "acousticAlignmentPerformed": true,
   "mobileLayoutVerified": false,
   "humanListeningVerified": false,
   "youtubeAudioCompared": false,
@@ -27,11 +27,11 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "Run prepare-episode13-edited and actual comodoro character alignment. Inspect every low score/boundary character, unforced gap, distributed anchor and endpoint against the78 preserved independent ASR windows. Resolve any mismatched words/phonetic targets and rerun changed groups before mobile layout and registration.",
-    "CTC-align reviewed Slovak with comodoro/wav2vec2-xls-r-300m-sk-cv8, preserve characters, review all low scores, gaps, distributed anchors and endpoints.",
-    "Verify official full YouTube identity, preserve separate time mapping, explicitly document unavailable direct acoustic comparison.",
-    "Apply balanced two-line 48-character layout; actually check every CZ/SK cue in MP3/video/reader at 360/390 px and 100/130% font, visually inspect flagged cases and screenshots.",
-    "Register only fully checked captions; add exact RSS seek index; run source/JSON/SRT validation, caption-clock, V2/PWA CI on exact head; merge with expected SHA; verify Pages and production asset hashes."
+    "Finish/read versioned pass5 gap and narrow disputed-phrase ASR; append actual completed/read counts only after inspecting every returned passage.",
+    "Finish changed-group CTC run46347676270 for speech-preserving number/detector resegmentation and explicit rejection of unapproved wider-context candidates. Review current characters, not stale cue scores.",
+    "Resolve every remaining weak phrase individually; especially unsupported English The place to be, response after Lazy Sun, overlapping expansion/core asides, interrupted prefix and faint post-farewell No dobre. See20261130 review checkpoint for concrete hypotheses and supporting/contradicting evidence. Mark only genuinely unestablished speech; do not waive the validator globally.",
+    "Read exact-caption mobile candidates and actually inspect screenshots from propose-episode13-mobile-layout. Apply reviewed balanced layouts/word-group protection; handle the two resegmented orphan phrases, then re-align changed groups and rerun all cue/language/mode/width/font combinations. No current mobile approval exists.",
+    "After full acoustic/gap/anchor/endpoint and mobile review, write exact-hash approvals, pass strict episode13 validation and registration, build versioned offline cache, run caption-clock and V2/PWA CI on exact current head, merge with expected SHA, verify Pages and all live asset hashes. Do not start14."
   ],
   "sourceWorkflowRun": "https://github.com/Berniocal/vedator/actions/runs/46218316078",
   "exactMp3FrameAnchors": 2051,
@@ -55,7 +55,7 @@
   "ownBilingualDraftSourceGroups": 494,
   "ownBilingualDraftCandidateParts": 961,
   "localExecutorCurrentlyUnavailable": true,
-  "executionContinuation": "Source and independent ASR continue on repository runners; editorial checkpoints saved directly to this branch. Final CTC/mobile/CI/Pages checks remain mandatory and have not been claimed.",
+  "executionContinuation": "Native executor disconnected on2026-11-30 after complete structural validation and MathJax QA; authenticated original MP3/source and actual CTC results are preserved in the branch. Independent gap ASR, changed-group alignment and complete mobile measurements continue on repository runners; no permission or release approval inferred.",
   "draftedThroughSourceGroup": 494,
   "deferredSourceCueRanges": [],
   "nextSourceGroupForCzechDraft": null,
@@ -99,6 +99,16 @@
     {
       "pass": 3,
       "windows": 16
+    },
+    {
+      "pass": 4,
+      "windows": 7
+    },
+    {
+      "pass": 5,
+      "requestedWindowsBeforeMerging": 40,
+      "status": "in-progress",
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
     }
   ],
   "editorialIndependentPassesCompleted": [
@@ -114,9 +124,19 @@
     {
       "pass": 3,
       "windows": 16
+    },
+    {
+      "pass": 4,
+      "windows": 7
     }
   ],
   "neutralCTCWindowsRead": 30,
   "neutralCTCComparisonSetsRead": 5,
-  "independentLargeV3UniqueWindowsRead": 78
+  "independentLargeV3UniqueWindowsRead": 85,
+  "completeFinalAcousticReview": false,
+  "requiredNextEpisode": 13,
+  "lastValidatedCaptionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
+  "lastValidationReleaseReady": false,
+  "lastValidationSourceWordsCovered": 4808,
+  "lastValidationUnresolvedLowScores": 10
 }
