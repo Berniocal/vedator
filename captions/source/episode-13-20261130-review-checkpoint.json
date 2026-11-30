@@ -7,7 +7,7 @@
   "completeSourceWords": 4808,
   "cuesPerLanguage": 961,
   "sourceAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "independentLargeV3WindowsActuallyRead": 85,
+  "independentLargeV3WindowsActuallyRead": 123,
   "completedCharacterAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/46346351261",
   "lastValidatedCaptionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
   "lastValidatedGapSha256": "683e96f764a0536c308da0cf3bf55d4184714a932679cd35437f82ae3d30fd4c",
@@ -113,7 +113,7 @@
     "fastCueLanguageVariants": 132,
     "otherStructuralIssues": []
   },
-  "newCanonicalTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
+  "newCanonicalTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
   "segmentation": {
     "speechUnchanged": true,
     "changes": [
@@ -167,7 +167,35 @@
       "360px130percent MP3 CS cue525: detector noun phrase wraps2+1 words.",
       "360px130percent MP3 SK cue277:333-tisícnásobok hmotnosti Zeme wraps2+1 words."
     ],
-    "runnerPreservationWorkflow": ".github/workflows/propose-episode13-mobile-layout.yml"
+    "runnerPreservationWorkflow": ".github/workflows/propose-episode13-mobile-layout.yml",
+    "runnerPreResegmentationScan": {
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46347443459",
+      "captionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
+      "candidateCount": 1107,
+      "unresolvedCases": [
+        {
+          "cue": 277,
+          "language": "cs"
+        },
+        {
+          "cue": 277,
+          "language": "sk"
+        },
+        {
+          "cue": 525,
+          "language": "cs"
+        },
+        {
+          "cue": 525,
+          "language": "sk"
+        }
+      ],
+      "completeVisualReview": false,
+      "finalLayoutsApplied": false,
+      "artifactId": 15345136067,
+      "artifactDigest": "sha256:b8d13d8b8230d231e4620047f891b47326f550e22acaf758542b107b13d451d5",
+      "note": "Successful proposal measurement is not release approval. It predates the new segmentation; rerun on exact newly aligned caption bytes."
+    }
   },
   "secondaryEnglishCtc": {
     "model": "facebook/wav2vec2-base-960h",
@@ -210,10 +238,6 @@
       "action": "Original group path has clear n/o and mean0.6666; unaccepted wider context unnecessarily lowers to0.335. Pending rebuild retains original path without a score waiver."
     },
     {
-      "cue": 789,
-      "action": "THE PLACE TO BE has near-zero English/Slovak CTC support and occupies the same interval as the preceding Slovak clause. Inspect pass5 at1774.7–1777 before removing a potential ASR hallucination or marking real overlapping speech."
-    },
-    {
       "cue": 862,
       "action": "Pracujú áno is independently confirmed by pass4 with high ASR word confidence; CTC gives clear final n/o but weak reduced first word. Inspect real path and exact endpoints before a specific documented low-score decision."
     },
@@ -224,6 +248,16 @@
     {
       "cue": 961,
       "action": "Two V3 windows recognize faint No dobre after farewell. Wider context wrongly stretches into preceding silence and is rejected in pending rebuild. Recheck a tightly evidence-bounded tail window; archive any genuine residual uncertainty."
+    },
+    {
+      "sourceCues": "128-129",
+      "cue": 244,
+      "action": "Current No a to ponaučenie z toho je také contains internal almost-zero z toho phones; all three V3/neutral paths give reduced na to ponaučenie stojí také. Resolve wording/phonetic reduction explicitly; a high full-cue mean alone does not establish the inserted function words."
+    },
+    {
+      "sourceCues": "223",
+      "cue": 420,
+      "action": "Current No čiže ono určite je také contains nearly zero určite/je phones. Broad V3 gives určite, focused pass5 only onočenie také. Resolve reduced phrase or mark only genuinely unestablished speech; no high-mean blanket approval."
     }
   ],
   "stereoAnalysis": {
@@ -275,10 +309,52 @@
     "requiredNextEpisode": 13
   },
   "nextSteps": [
-    "Finish/read versioned pass5 gap and narrow disputed-phrase ASR; append actual completed/read counts only after inspecting every returned passage.",
-    "Finish changed-group CTC run46347676270 for speech-preserving number/detector resegmentation and explicit rejection of unapproved wider-context candidates. Review current characters, not stale cue scores.",
-    "Resolve every remaining weak phrase individually; especially unsupported English The place to be, response after Lazy Sun, overlapping expansion/core asides, interrupted prefix and faint post-farewell No dobre. See20261130 review checkpoint for concrete hypotheses and supporting/contradicting evidence. Mark only genuinely unestablished speech; do not waive the validator globally.",
+    "All123 unique independent large-v3 windows are now complete and read. Pass5 verifies missing Mimochodom (restored in canonical SK/CS with documented zero-source-word range), Áno budú expandovať and No dobre; no English quote in1774.7–1777. A low-confidence Mhm candidate at2082.8–2083.28 still needs focused verification before claiming complete gap coverage.",
+    "Wait for/inspect final alignment run46348333497 (or refreshed predecessor46348232108) on canonical changes from91c65ffa, then request a fresh exact-caption layout scan. GitHub-token bot commits do not automatically trigger downstream push workflows; consciously trigger the scan after confirming the final caption hash.",
+    "Resolve remaining low/weak-character phrases individually and examine internal zero-score concerns in source128-129 and223. Unsupported English quote was removed on91c65ffa using three independent focused/broad V3 omissions plus native-English CTC rejection; all frozen source IDs remain attributed. Do not reintroduce it or the phantom zero-duration Nehovorím reply prefix.",
     "Read exact-caption mobile candidates and actually inspect screenshots from propose-episode13-mobile-layout. Apply reviewed balanced layouts/word-group protection; handle the two resegmented orphan phrases, then re-align changed groups and rerun all cue/language/mode/width/font combinations. No current mobile approval exists.",
     "After full acoustic/gap/anchor/endpoint and mobile review, write exact-hash approvals, pass strict episode13 validation and registration, build versioned offline cache, run caption-clock and V2/PWA CI on exact current head, merge with expected SHA, verify Pages and all live asset hashes. Do not start14."
-  ]
+  ],
+  "completedAdditionalEvidence": {
+    "pass5": {
+      "file": "captions/source/episode-13-followup-5-checks.sk.json",
+      "requestedWindows": 40,
+      "actualMergedWindows": 38,
+      "allRead": true,
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
+    },
+    "restoredMimochodom": {
+      "spoken": [
+        671.52,
+        671.84
+      ],
+      "confidence": 0.7664,
+      "slovak": "Mimochodom…",
+      "czech": "Mimochodem…",
+      "sourceWordRange": [
+        1481,
+        1481
+      ],
+      "canonicalCommit": "6f543bf686d19a402e86bf4e2a64654f7f626660",
+      "status": "restored-with-all-other-words-preserved-awaiting-new-acoustic-boundaries"
+    },
+    "removedUnsupportedEnglishQuote": {
+      "commit": "91c65ffab85e6685ab53752330441f1ae599edbd",
+      "sourceCues": "409-410",
+      "retainedSlovak": "A potom nad tým sú také… Áno.",
+      "retainedCzech": "A potom nad tím jsou takové… Ano.",
+      "frozenWordIDsStillContiguouslyAttributed": true,
+      "reason": "The quote duplicates the syllables of actual sú také. Initial/pass3/pass5 omit it, neutral Slovak and native-English CTC do not establish it; final text review records complete evidence. Do not publish an invented English aside or its Czech interpretation."
+    },
+    "gapCandidateStillUnapproved": {
+      "text": "Mhm.",
+      "window": [
+        2082.8,
+        2083.28
+      ],
+      "confidence": 0.1686,
+      "source": "captions/source/episode-13-followup-5-checks.sk.json",
+      "status": "requires-focused-acoustic-verification-not-yet-asserted-as-caption-or-silence"
+    }
+  }
 }

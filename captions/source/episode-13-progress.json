@@ -4,7 +4,7 @@
   "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
   "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
   "baseMainSha": "2cacb82591135b89f91a2f63284d9213f827a44f",
-  "status": "actual-full-CTC-computed-final-acoustic-and-mobile-corrections-in-progress",
+  "status": "restored-missing-aside-and-removed-unsupported-quote-awaiting-final-acoustic-and-mobile-review",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": true,
@@ -27,9 +27,9 @@
     "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
   },
   "nextSteps": [
-    "Finish/read versioned pass5 gap and narrow disputed-phrase ASR; append actual completed/read counts only after inspecting every returned passage.",
-    "Finish changed-group CTC run46347676270 for speech-preserving number/detector resegmentation and explicit rejection of unapproved wider-context candidates. Review current characters, not stale cue scores.",
-    "Resolve every remaining weak phrase individually; especially unsupported English The place to be, response after Lazy Sun, overlapping expansion/core asides, interrupted prefix and faint post-farewell No dobre. See20261130 review checkpoint for concrete hypotheses and supporting/contradicting evidence. Mark only genuinely unestablished speech; do not waive the validator globally.",
+    "All123 unique independent large-v3 windows are now complete and read. Pass5 verifies missing Mimochodom (restored in canonical SK/CS with documented zero-source-word range), Áno budú expandovať and No dobre; no English quote in1774.7–1777. A low-confidence Mhm candidate at2082.8–2083.28 still needs focused verification before claiming complete gap coverage.",
+    "Wait for/inspect final alignment run46348333497 (or refreshed predecessor46348232108) on canonical changes from91c65ffa, then request a fresh exact-caption layout scan. GitHub-token bot commits do not automatically trigger downstream push workflows; consciously trigger the scan after confirming the final caption hash.",
+    "Resolve remaining low/weak-character phrases individually and examine internal zero-score concerns in source128-129 and223. Unsupported English quote was removed on91c65ffa using three independent focused/broad V3 omissions plus native-English CTC rejection; all frozen source IDs remain attributed. Do not reintroduce it or the phantom zero-duration Nehovorím reply prefix.",
     "Read exact-caption mobile candidates and actually inspect screenshots from propose-episode13-mobile-layout. Apply reviewed balanced layouts/word-group protection; handle the two resegmented orphan phrases, then re-align changed groups and rerun all cue/language/mode/width/font combinations. No current mobile approval exists.",
     "After full acoustic/gap/anchor/endpoint and mobile review, write exact-hash approvals, pass strict episode13 validation and registration, build versioned offline cache, run caption-clock and V2/PWA CI on exact current head, merge with expected SHA, verify Pages and all live asset hashes. Do not start14."
   ],
@@ -107,8 +107,9 @@
     {
       "pass": 5,
       "requestedWindowsBeforeMerging": 40,
-      "status": "in-progress",
-      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
+      "status": "completed",
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901",
+      "actualMergedWindows": 38
     }
   ],
   "editorialIndependentPassesCompleted": [
@@ -128,11 +129,16 @@
     {
       "pass": 4,
       "windows": 7
+    },
+    {
+      "pass": 5,
+      "windows": 38,
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
     }
   ],
   "neutralCTCWindowsRead": 30,
   "neutralCTCComparisonSetsRead": 5,
-  "independentLargeV3UniqueWindowsRead": 85,
+  "independentLargeV3UniqueWindowsRead": 123,
   "completeFinalAcousticReview": false,
   "requiredNextEpisode": 13,
   "lastValidatedCaptionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
