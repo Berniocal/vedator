@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "b00e9dcd631174d3f3211f0df644f045575f74b670d4bb25c7f5e4edadaaa6b5",
+  "editorialTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -520,13 +520,11 @@
       }
     },
     "409-410": {
-      "alignmentDecisions": {
-        "2": {
-          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-          "acousticApproval": false
-        }
-      }
+      "sourceWordEnds": {
+        "1": 3968,
+        "2": 3974
+      },
+      "editorialDecision": "Remove an unestablished English hallucination occupying the same phonemes as the preceding actual Slovak sú také. Explicit source-word attribution retains all frozen IDs, including the four hallucinated ASR tokens, within the actual Slovak clause; this attribution is provenance, not a claim those English words were spoken."
     },
     "422-423": {
       "alignmentDecisions": {
@@ -747,6 +745,26 @@
     {
       "sourceCues": "155-157",
       "reason": "Restore independently recognized Mimochodom… / Mimochodem… as its own real one-word aside. Merge the adjacent former vedeli sme tú hmotnosť / už ľahšie dopočítať parts into one complete natural clause in both languages, preserving all earlier words, nine parts and total961 cues. Both complete clauses reread; source word1481 is not consumed by restored speech. Actual acoustic recomputation and new mobile measurements remain mandatory.",
+      "acousticApproval": false
+    },
+    {
+      "sourceCues": "409-410",
+      "removedSlovak": "The place to be.",
+      "removedCzech": "To pravé místo.",
+      "retainedCompleteUtterance": {
+        "sk": "A potom nad tým sú také… Áno.",
+        "cs": "A potom nad tím jsou takové… Ano."
+      },
+      "reason": "Primary turbo and only one broad V3 window hallucinate the same English phrase in the time occupied by sú také (the token The is zero-duration). Initial, pass3 and tightly bounded pass5 independently recognize only A potom na tým sú také; original neutral Slovak CTC tracks those same syllables. Actual native-English CTC recognizes none of THE PLACE TO BE, including in a tight window: mean0.0804, P=0, B=.0199, finalE=.0017. This is no separate established speech to mark or translate. Remove the fabricated quote and its Czech meaning, preserve the full actual Slovak interrupted clause and all frozen source IDs. Split only at the constituent boundary nad tým / sú také, keeping three paired parts and961 total. New original-audio Slovak CTC is required.",
+      "evidence": [
+        "captions/source/episode-13-draft.sk.json",
+        "captions/source/episode-13-extra-checks.sk.json",
+        "captions/source/episode-13-followup-1-checks.sk.json",
+        "captions/source/episode-13-followup-3-checks.sk.json",
+        "captions/source/episode-13-followup-5-checks.sk.json",
+        "captions/source/episode-13-neutral-ctc-checks.sk.json",
+        "captions/source/episode-13-english-ctc-focused.en.json"
+      ],
       "acousticApproval": false
     }
   ]
