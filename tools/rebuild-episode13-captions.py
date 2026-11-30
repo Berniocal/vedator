@@ -102,8 +102,12 @@ def main():
         old=audits[lo:hi]
         a=min(row['start'] for row in old)-.5;b=max(row['end'] for row in old)+.5
         rows,decode=align_block(list(range(lo,hi)),a,b)
-        audits[lo:hi]=rows
-        rechecks.append({'cues':list(range(lo+1,hi+1)),'window':[max(0,a),min(duration,b)],'previousBoundaries':[[row['start'],row['end']] for row in old],'newBoundaries':[[row['start'],row['end']] for row in rows],'independentCtcDecode':decode,'reason':'Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression.'})
+        # Keep a wider-context candidate as evidence unless specifically accepted.
+        # In particular a new context must not erase a valid adjacent acknowledgement
+        # or stretch a faint reply into the next speaker merely to improve a score.
+        accepted=any(prepared[i]['sourceCueRange']==[394,395] for i in range(lo,hi)) or lo==0
+        if accepted:audits[lo:hi]=rows
+        rechecks.append({'cues':list(range(lo+1,hi+1)),'window':[max(0,a),min(duration,b)],'previousBoundaries':[[row['start'],row['end']] for row in old],'newBoundaries':[[row['start'],row['end']] for row in rows],'independentCtcDecode':decode,'appliedToFinal':accepted,'selectionReason':'Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.','reason':'Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression.'})
     # Align connected overlap clusters with neighboring full utterances.
     # Pair-only windows can steal each other's edge phonemes and oscillate.
     touched=[]

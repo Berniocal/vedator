@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
+  "editorialTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -232,11 +232,6 @@
           "acousticApproval": false
         },
         "8": {
-          "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-          "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-          "acousticApproval": false
-        },
-        "9": {
           "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
           "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
           "acousticApproval": false
@@ -722,6 +717,14 @@
         "captions/source/episode-13-followup-3-checks.sk.json",
         "captions/source/episode-13-neutral-ctc-checks.sk.json"
       ],
+      "acousticApproval": false
+    },
+    {
+      "sourceCues": [
+        "142-146",
+        "273-276"
+      ],
+      "reason": "Repartition only adjacent words within the same complete utterance after actual 360px/130% screenshots: keep the repeated 333/333000 self-repair together, followed by hmotnosti Zeme; move našich to its following obrovských neutrínových detektoroch noun phrase. The complete flattened SK/CS and acoustic words are byte-identical after replacing part separators with spaces. Both languages and source ranges were reread. Existing CTC bounds must be recomputed before approval.",
       "acousticApproval": false
     }
   ]

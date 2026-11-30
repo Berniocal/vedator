@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/propose-episode13-mobile-layout.yml
       - tools/test-episode13-mobile-layout-browser.mjs
+      - captions/episode-13.json
   workflow_dispatch:
 permissions:
   contents: write
