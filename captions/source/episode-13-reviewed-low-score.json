@@ -1,0 +1,63 @@
+{
+  "episode": 13,
+  "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+  "status": "partial-individual-acoustic-decisions-not-final-approval",
+  "completeFinalAcousticReview": false,
+  "humanListeningVerified": false,
+  "exceptions": [
+    {
+      "cue": 2,
+      "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+      "timingUncertaintySeconds": 0.12,
+      "reason": "Displayed content is explicitly [nezrozumiteľné], not the working budeš zabávať phonetic hypothesis. Independent no-VAD V3 conflicts (môj závod / budeš zabávať), so no lexical meaning is asserted. Actual unforced Slovak path contains vojzava; the retained original-audio character path has strong z15.768,a15.848,v15.928,a15.988 anchors inside the independently located15.46–16.1 fragment. The first/last proxy consonants remain weak; record approximately0.12s residual edge uncertainty rather than inventing words or increasing the score.",
+      "text": "[nezrozumiteľné]",
+      "start": 15.548,
+      "end": 16.088,
+      "score": 0.3317
+    },
+    {
+      "cue": 789,
+      "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+      "timingUncertaintySeconds": 0.15,
+      "reason": "After removal of the duplicated English hallucination, initial, pass3 and focused pass5 independently recognize the same actual Slovak sú také in the preceding clause; focused words sú1776.0–1776.02 and také1776.02–1776.42. Neutral original-audio Slovak CTC gives reduced stkei syllables with anchors1776.05–1776.37. The new forced canonical sú také path has strong ú but weak reduced t/a/k/é; its1775.916–1776.279 edges differ from independent word timing by about0.08/0.14s. Retain the supported interrupted Slovak phrase with explicit0.15s boundary uncertainty, not the invented English quote, and do not select a phonetic spelling just to raise the mean.",
+      "text": "sú také…",
+      "start": 1775.916,
+      "end": 1776.279,
+      "score": 0.1703
+    },
+    {
+      "cue": 862,
+      "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+      "timingUncertaintySeconds": 0.1,
+      "reason": "Focused independent no-VAD V3 explicitly confirms Pracujú áno1929.38–1930.02 with word probabilities0.9344/0.998; primary turbo also supplies the same short response. Original-audio unforced/group CTC contains reduced pracujú/áno syllables, and preserved forced characters strongly anchor u1929.527,n1929.888,o1929.928 while several rapidly reduced initial consonants score0. Current1929.366–1929.948 boundaries are within0.1s of independent endpoints. Preserve the confirmed echoed response and actual low-scoring path with that specific residual uncertainty; no threshold change or guessed shift.",
+      "text": "Pracujú, áno.",
+      "start": 1929.366,
+      "end": 1929.948,
+      "score": 0.3
+    },
+    {
+      "cue": 961,
+      "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+      "timingUncertaintySeconds": 0.3,
+      "reason": "Three independent original-audio no-VAD V3 windows (passes1,3,5) recognize the faint post-farewell No dobre/dobré; focused pass5 locates dobré2137.22–2137.72, and pass3 locates the phrase2136.96–2137.68. Neutral tail CTC contains a nasal/rhotic fragment; preserved original-group path strongly anchors n2137.219 and partially r2137.62, but other off-mic syllables are weak. The wider-context candidate incorrectly began2134.354 in preceding silence and was explicitly rejected; the retained original-group2137.219–2137.68 path matches the final independent word end. Record0.3s onset uncertainty and faint masked speech, not a claim of clear human listening or exact independent lip/audio agreement.",
+      "text": "No, dobre.",
+      "start": 2137.219,
+      "end": 2137.68,
+      "score": 0.1723
+    }
+  ],
+  "characterExceptions": [],
+  "stillUnresolved": [
+    587,
+    669,
+    689,
+    690,
+    729,
+    930
+  ],
+  "additionalOpenConcerns": [
+    "Internal weak words in source128-129/223",
+    "Possible low-confidence Mhm in the2082.8–2083.28 gap",
+    "Complete current mobile visual review and exact-hash layout application"
+  ]
+}

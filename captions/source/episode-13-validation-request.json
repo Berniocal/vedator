@@ -1,6 +1,7 @@
 {
   "episode": 13,
   "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
-  "purpose": "Run the unchanged strict validator on exact latest unregistered caption bytes. Unresolved low scores must produce a failing job and ok:false; preserving this report is not approval.",
-  "releaseApproval": false
+  "purpose": "Rerun unchanged strict validation after four individually documented original-audio low-score decisions. Six other low-score paths remain unresolved; preserve failure rather than waive them.",
+  "releaseApproval": false,
+  "individualLowScoreDecisions": 4
 }
