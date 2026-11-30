@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
+    "editorialTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -250,11 +250,6 @@
             "acousticApproval": false
           },
           "8": {
-            "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-            "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-            "acousticApproval": false
-          },
-          "9": {
             "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
             "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
             "acousticApproval": false
@@ -741,9 +736,17 @@
           "captions/source/episode-13-neutral-ctc-checks.sk.json"
         ],
         "acousticApproval": false
+      },
+      {
+        "sourceCues": [
+          "142-146",
+          "273-276"
+        ],
+        "reason": "Repartition only adjacent words within the same complete utterance after actual 360px/130% screenshots: keep the repeated 333/333000 self-repair together, followed by hmotnosti Zeme; move našich to its following obrovských neutrínových detektoroch noun phrase. The complete flattened SK/CS and acoustic words are byte-identical after replacing part separators with spaces. Both languages and source ranges were reread. Existing CTC bounds must be recomputed before approval.",
+        "acousticApproval": false
       }
     ],
-    "segmentationTsvSha256": "b8699a5588727511b7d8b6a0b400856417deedb3d97f68f3e266fc5f38661074",
+    "segmentationTsvSha256": "880a52401ec35e04a0427a013f6df4c3c8cef324cb2b8b796ddc9c7955404283",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -902,17 +905,8 @@
       {
         "sourceCues": "142-146",
         "part": 8,
-        "displayedSlovak": "Je to 333-násobok…",
-        "spokenSlovak": "Je to tristo tridsaťtri násobok…",
-        "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-        "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-        "acousticApproval": false
-      },
-      {
-        "sourceCues": "142-146",
-        "part": 9,
-        "displayedSlovak": "333-tisícnásobok hmotnosti Zeme.",
-        "spokenSlovak": "tristo tridsaťtri tisícnásobok hmotnosti Zeme.",
+        "displayedSlovak": "Je to 333-násobok… 333-tisícnásobok",
+        "spokenSlovak": "Je to tristo tridsaťtri násobok… tristo tridsaťtri tisícnásobok",
         "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
         "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
         "acousticApproval": false
@@ -9609,38 +9603,38 @@
     },
     {
       "start": 622.44,
-      "end": 623.72,
+      "end": 627.46,
       "text": {
-        "sk": "Je to 333-násobok…",
-        "cs": "Je to 333násobek…"
+        "sk": "Je to 333-násobok… 333-tisícnásobok",
+        "cs": "Je to 333násobek… 333tisícinásobek"
       },
       "asrWordRange": [
         1381,
-        1385
+        1388
       ],
       "sourceCueRange": [
         142,
         146
       ],
-      "alignmentText": "Je to tristo tridsaťtri násobok…",
+      "alignmentText": "Je to tristo tridsaťtri násobok… tristo tridsaťtri tisícnásobok",
       "alignmentGroup": 46
     },
     {
-      "start": 625.42,
+      "start": 628.29,
       "end": 629.21,
       "text": {
-        "sk": "333-tisícnásobok hmotnosti Zeme.",
-        "cs": "333tisícinásobek hmotnosti Země."
+        "sk": "hmotnosti Zeme.",
+        "cs": "hmotnosti Země."
       },
       "asrWordRange": [
-        1385,
+        1388,
         1390
       ],
       "sourceCueRange": [
         142,
         146
       ],
-      "alignmentText": "tristo tridsaťtri tisícnásobok hmotnosti Zeme.",
+      "alignmentText": "hmotnosti Zeme.",
       "alignmentGroup": 46
     },
     {
@@ -14081,38 +14075,38 @@
     },
     {
       "start": 1179.11,
-      "end": 1181.35,
+      "end": 1180.91,
       "text": {
-        "sk": "a zachytíme ich v týchto našich",
-        "cs": "a zachytíme je v těchto našich"
+        "sk": "a zachytíme ich v týchto",
+        "cs": "a zachytíme je v těchto"
       },
       "asrWordRange": [
         2644,
-        2650
+        2649
       ],
       "sourceCueRange": [
         273,
         276
       ],
-      "alignmentText": "a zachytíme ich v týchto našich",
+      "alignmentText": "a zachytíme ich v týchto",
       "alignmentGroup": 83
     },
     {
-      "start": 1182.23,
+      "start": 1180.91,
       "end": 1184.15,
       "text": {
-        "sk": "obrovských neutrínových detektoroch.",
-        "cs": "obrovských neutrinových detektorech."
+        "sk": "našich obrovských neutrínových detektoroch.",
+        "cs": "našich obrovských neutrinových detektorech."
       },
       "asrWordRange": [
-        2650,
+        2649,
         2653
       ],
       "sourceCueRange": [
         273,
         276
       ],
-      "alignmentText": "obrovských neutrínových detektoroch.",
+      "alignmentText": "našich obrovských neutrínových detektoroch.",
       "alignmentGroup": 83
     },
     {

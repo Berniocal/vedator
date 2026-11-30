@@ -56288,11 +56288,11 @@
         {
           "cue": 276,
           "start": 622.506,
-          "end": 624.047,
-          "meanCharacterScore": 0.9302,
+          "end": 627.489,
+          "meanCharacterScore": 0.9521,
           "asrStart": 622.44,
-          "asrEnd": 623.72,
-          "alignmentText": "Je to tristo tridsaťtri násobok…",
+          "asrEnd": 627.46,
+          "alignmentText": "Je to tristo tridsaťtri násobok… tristo tridsaťtri tisícnásobok",
           "characters": [
             {
               "token": 10,
@@ -56510,18 +56510,14 @@
               "start": 624.027,
               "end": 624.047,
               "score": 0.0
-            }
-          ]
-        },
-        {
-          "cue": 277,
-          "start": 624.207,
-          "end": 629.23,
-          "meanCharacterScore": 0.9725,
-          "asrStart": 625.42,
-          "asrEnd": 629.21,
-          "alignmentText": "tristo tridsaťtri tisícnásobok hmotnosti Zeme.",
-          "characters": [
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 624.047,
+              "end": 624.107,
+              "score": 1.0
+            },
             {
               "token": 20,
               "char": "t",
@@ -56731,14 +56727,18 @@
               "start": 627.469,
               "end": 627.489,
               "score": 1.0
-            },
-            {
-              "token": 0,
-              "char": "|",
-              "start": 627.549,
-              "end": 627.569,
-              "score": 0.3434
-            },
+            }
+          ]
+        },
+        {
+          "cue": 277,
+          "start": 628.389,
+          "end": 629.23,
+          "meanCharacterScore": 0.9709,
+          "asrStart": 628.29,
+          "asrEnd": 629.21,
+          "alignmentText": "hmotnosti Zeme.",
+          "characters": [
             {
               "token": 8,
               "char": "h",
@@ -56842,7 +56842,7 @@
       ],
       "windowStart": 610.0,
       "windowEnd": 629.71,
-      "signature": "499cea14ea232b0d220ca6e44726a742254f42b3bbb3c5b23ef10c3c03faaaec",
+      "signature": "6eca56ba7c6561a115f749b633c2cf65ef375e4eaa778afa1f0aa581537cf8ab",
       "independentCtcDecode": "ten vysleuok ko alaži somko sa zleviadruje vti ogramochto je pro se tridsať ciferne čslo tnonevemako sa volaúda ke nil jarda miliadmiliard dili onihiame to akc je to al icalici ferne číslo je to tristo tridsať tri násobo tristo trist tristot tridsať tritisíc násobokhmotnosti zeme"
     },
     {
@@ -108971,11 +108971,11 @@
         {
           "cue": 524,
           "start": 1179.676,
-          "end": 1181.358,
-          "meanCharacterScore": 0.7848,
+          "end": 1180.918,
+          "meanCharacterScore": 0.7922,
           "asrStart": 1179.11,
-          "asrEnd": 1181.35,
-          "alignmentText": "a zachytíme ich v týchto našich",
+          "asrEnd": 1180.91,
+          "alignmentText": "a zachytíme ich v týchto",
           "characters": [
             {
               "token": 1,
@@ -109144,14 +109144,18 @@
               "start": 1180.898,
               "end": 1180.918,
               "score": 1.0
-            },
-            {
-              "token": 0,
-              "char": "|",
-              "start": 1180.918,
-              "end": 1180.958,
-              "score": 0.9807
-            },
+            }
+          ]
+        },
+        {
+          "cue": 525,
+          "start": 1180.958,
+          "end": 1184.122,
+          "meanCharacterScore": 0.815,
+          "asrStart": 1180.91,
+          "asrEnd": 1184.15,
+          "alignmentText": "našich obrovských neutrínových detektoroch.",
+          "characters": [
             {
               "token": 14,
               "char": "n",
@@ -109193,18 +109197,14 @@
               "start": 1181.298,
               "end": 1181.358,
               "score": 0.9407
-            }
-          ]
-        },
-        {
-          "cue": 525,
-          "start": 1182.159,
-          "end": 1184.122,
-          "meanCharacterScore": 0.8249,
-          "asrStart": 1182.23,
-          "asrEnd": 1184.15,
-          "alignmentText": "obrovských neutrínových detektoroch.",
-          "characters": [
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 1181.398,
+              "end": 1181.438,
+              "score": 1.0
+            },
             {
               "token": 15,
               "char": "o",
@@ -110104,7 +110104,7 @@
       ],
       "windowStart": 1174.43,
       "windowEnd": 1190.95,
-      "signature": "25b3359d1c83026cefb7c9e4ef5e714240ba21d6ddfc43f7aaf22acfcb8a33ad",
+      "signature": "fb612a39024c511ea7f69d0a47348b79bfa99e00cec9f69661febb913fdc4b51",
       "independentCtcDecode": "a tož sa teda podrelo pozrvadieže neutrina ktoré prilietajú zosomka a zachitimej ch týchto na ších obrovzských neutrinových bepektor o ninám teda potvrdili že navzaic vo somku prebjaho jadrova fúzia lahkých prooku na ťašie"
     },
     {
