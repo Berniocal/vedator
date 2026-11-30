@@ -1,0 +1,64 @@
+name: Validate episode 13 unregistered captions without bypassing acoustic blockers
+on:
+  push:
+    branches: [captions/episode-13-precise-20261129]
+    paths:
+      - .github/workflows/validate-episode13-pre-registration.yml
+      - captions/source/episode-13-validation-request.json
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: episode13-strict-pre-registration
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/vedator-ep13-audio
+          key: vedator-original-episode-13-audio-v1
+      - name: Authenticate original RSS MP3 and exact requested caption bytes
+        run: |
+          python tools/download-caption-reference.py --episode 13 --output /tmp/vedator-ep13-audio/episode-13.mp3
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          request=json.loads(Path('captions/source/episode-13-validation-request.json').read_text())
+          assert hashlib.sha256(Path('captions/episode-13.json').read_bytes()).hexdigest()==request['captionSha256'], 'Stale validation request'
+          PY
+      - name: Run strict source JSON SRT acoustic and seek checks
+        run: python tools/validate-episode13-captions.py --allow-unregistered --audio /tmp/vedator-ep13-audio/episode-13.mp3 > captions/source/episode-13-pre-registration-validation.json
+      - name: Preserve the real validation result including blockers
+        if: always()
+        run: |
+          if ! test -s captions/source/episode-13-pre-registration-validation.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captions/source/episode-13-pre-registration-validation.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve actual episode 13 strict pre-registration validation result"
+            saved=0
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then saved=1; break; fi
+            done
+            test "$saved" = 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode13-strict-pre-registration-result
+          path: captions/source/episode-13-pre-registration-validation.json
+          if-no-files-found: warn
