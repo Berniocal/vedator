@@ -1,31 +1,24 @@
 {
-  "ok": false,
+  "ok": true,
   "episode": 13,
-  "cueCount": 961,
+  "cueCount": 958,
   "registered": false,
   "releaseReady": false,
-  "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
-  "gapProbeSha256": "5c71e4ac721fa7ea0c2b3f4ffa5a5550c1d328542700b5b4ef78b01e10957edc",
-  "gapProbeCount": 79,
-  "editedSha256": "6a3970b6631080c32e7e638f593568a18cedbb7512cba07b76d01ba4abb159c4",
+  "captionSha256": "6ea5cb20d27fcb818ab2b23e592450cb13ca9b49db712fd058e0b089f90a10e1",
+  "gapProbeSha256": "61133653f3f4e0e22094474e96a91e70d29dfa6d37657cf26d3e0ffdf0431c83",
+  "gapProbeCount": 78,
+  "editedSha256": "895fcf477e77eb8b80cedc02dcca36b736a66eb47ce241416b1803d99ca66e0a",
   "asrWordsCovered": 4808,
   "asrWordCount": 4808,
   "duration": 2142.2498125,
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "lowCtcScoreCount": 10,
-  "documentedLowScoreExceptions": 4,
+  "lowCtcScoreCount": 6,
+  "documentedLowScoreExceptions": 6,
   "fastCueLanguageVariants": 137,
   "fastCueCount": 90,
   "warnings": [
     "137 cue/language variants across 90 cues exceed 25 characters per second"
   ],
-  "issues": [
-    "Cue 587: unresolved low CTC score",
-    "Cue 669: unresolved low CTC score",
-    "Cue 689: unresolved low CTC score",
-    "Cue 690: unresolved low CTC score",
-    "Cue 729: unresolved low CTC score",
-    "Cue 930: unresolved low CTC score"
-  ],
+  "issues": [],
   "caution": "Automated structure checks do not prove accuracy of spoken text or YouTube/MP3 acoustic sync."
 }
