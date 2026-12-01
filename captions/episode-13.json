@@ -3202,8 +3202,8 @@
       "end": 553.009,
       "kind": "speech",
       "text": {
-        "sk": "No a to ponaučenie z toho je také,",
-        "cs": "No a to ponaučení z toho je takové,"
+        "sk": "No, to ponaučenie [nezrozumiteľné] také,",
+        "cs": "No, to ponaučení [nesrozumitelné] takové,"
       },
       "asrWordRange": [
         1218,
@@ -5506,8 +5506,8 @@
       "end": 962.078,
       "kind": "speech",
       "text": {
-        "sk": "No, čiže ono určite je také,",
-        "cs": "No, takže ono určitě je takové,"
+        "sk": "No, čiže ono [nezrozumiteľné] také,",
+        "cs": "No, takže ono [nesrozumitelné] takové,"
       },
       "asrWordRange": [
         2113,
@@ -7669,36 +7669,36 @@
     },
     {
       "start": 1327.998,
-      "end": 1331.319,
+      "end": 1330.639,
       "kind": "speech",
       "text": {
-        "sk": "bol veľmi vtipne nazvaný, že Lazy Sun.",
-        "cs": "se moc vtipně jmenoval Lazy Sun."
+        "sk": "bol veľmi vtipne nazvaný, že",
+        "cs": "se moc vtipně jmenoval"
       },
       "asrWordRange": [
         2945,
-        2951
+        2949
       ]
     },
     {
-      "start": 1333.02,
-      "end": 1333.24,
+      "start": 1330.679,
+      "end": 1333.04,
       "kind": "speech",
       "text": {
-        "sk": "Áno.",
-        "cs": "Ano."
+        "sk": "Lazy Sun. [nezrozumiteľné]",
+        "cs": "Lazy Sun. [nesrozumitelné]"
       },
       "asrWordRange": [
-        2951,
+        2949,
         2951
       ],
       "recoveredSpeech": {
-        "evidence": "captions/source/episode-13-followup-3-checks.sk.json",
-        "reason": "Independent narrow no-VAD check recovers affirmative Áno after article title, absent from source.",
+        "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
         "independentWordWindow": [
-          1332.64,
-          1333.12
-        ]
+          1332.48,
+          1333.16
+        ],
+        "reason": "Independent ASR identifies quiet speech after Lazy Sun; focused pass6 omits it and free CTC establishes only a vowel. Preserve a brief unintelligible label; title words remain attributed2949–2951."
       }
     },
     {
@@ -8755,8 +8755,8 @@
       ]
     },
     {
-      "start": 1508.6,
-      "end": 1509.493,
+      "start": 1509.242,
+      "end": 1509.487,
       "kind": "speech",
       "text": {
         "sk": "Áno.",
@@ -9015,28 +9015,15 @@
       ]
     },
     {
-      "start": 1562.011,
-      "end": 1563.132,
+      "start": 1562.025,
+      "end": 1563.678,
       "kind": "speech",
       "text": {
-        "sk": "Slnko brutálne narastie.",
-        "cs": "Slunce obrovsky naroste."
+        "sk": "Slnko brutálne narastie.\nÁno, budú expandovať.",
+        "cs": "Slunce obrovsky naroste.\nAno, budou se rozpínat."
       },
       "asrWordRange": [
         3467,
-        3470
-      ]
-    },
-    {
-      "start": 1563.152,
-      "end": 1564.392,
-      "kind": "speech",
-      "text": {
-        "sk": "Áno, budú expandovať.",
-        "cs": "Ano, budou se rozpínat."
-      },
-      "asrWordRange": [
-        3470,
         3473
       ]
     },
@@ -9496,7 +9483,7 @@
       ]
     },
     {
-      "start": 1647.766,
+      "start": 1647.746,
       "end": 1648.987,
       "kind": "speech",
       "text": {
@@ -9510,7 +9497,7 @@
     },
     {
       "start": 1649.067,
-      "end": 1650.99,
+      "end": 1650.988,
       "kind": "speech",
       "text": {
         "sk": "má len niekoľko stoviek kilometrov,",
@@ -9522,8 +9509,8 @@
       ]
     },
     {
-      "start": 1651.03,
-      "end": 1652.031,
+      "start": 1651.028,
+      "end": 1651.968,
       "kind": "speech",
       "text": {
         "sk": "myslím si, že priemer.",
@@ -9535,34 +9522,21 @@
       ]
     },
     {
-      "start": 1652.191,
-      "end": 1653.493,
+      "start": 1652.188,
+      "end": 1654.829,
       "kind": "speech",
       "text": {
-        "sk": "To je úplne to najužšie jadro.",
-        "cs": "To je úplně to nejužší jádro."
+        "sk": "To je úplne [nezrozumiteľné] jadro.\nJedná sa o veľmi malý objekt",
+        "cs": "To je úplně [nesrozumitelné] jádro.\nJde o velmi malý objekt"
       },
       "asrWordRange": [
         3675,
-        3681
-      ]
-    },
-    {
-      "start": 1653.553,
-      "end": 1654.835,
-      "kind": "speech",
-      "text": {
-        "sk": "Jedná sa o veľmi malý objekt",
-        "cs": "Jde o velmi malý objekt"
-      },
-      "asrWordRange": [
-        3681,
         3687
       ]
     },
     {
-      "start": 1657.077,
-      "end": 1658.799,
+      "start": 1657.05,
+      "end": 1658.791,
       "kind": "speech",
       "text": {
         "sk": "oproti tomu pôvodnému Slnku.",
@@ -9574,8 +9548,8 @@
       ]
     },
     {
-      "start": 1660.288,
-      "end": 1660.532,
+      "start": 1660.312,
+      "end": 1660.512,
       "kind": "speech",
       "text": {
         "sk": "Áno.",
@@ -12164,28 +12138,15 @@
       ]
     },
     {
-      "start": 2066.54,
-      "end": 2067.462,
+      "start": 2066.641,
+      "end": 2070.29,
       "kind": "speech",
       "text": {
-        "sk": "V podstate z tých istých…",
-        "cs": "V podstatě z těch samých…"
+        "sk": "[nezrozumiteľné]\nKebyže sa podarí pochopiť tie slnečné,",
+        "cs": "[nesrozumitelné]\nKdyby se podařilo pochopit ta sluneční,"
       },
       "asrWordRange": [
         4660,
-        4665
-      ]
-    },
-    {
-      "start": 2067.523,
-      "end": 2070.289,
-      "kind": "speech",
-      "text": {
-        "sk": "Kebyže sa podarí pochopiť tie slnečné,",
-        "cs": "Kdyby se podařilo pochopit ta sluneční,"
-      },
-      "asrWordRange": [
-        4665,
         4672
       ]
     },
@@ -12203,8 +12164,8 @@
       ]
     },
     {
-      "start": 2075.882,
-      "end": 2076.423,
+      "start": 2075.881,
+      "end": 2076.421,
       "kind": "speech",
       "text": {
         "sk": "Áno, presne.",
@@ -12216,8 +12177,8 @@
       ]
     },
     {
-      "start": 2076.564,
-      "end": 2078.168,
+      "start": 2076.561,
+      "end": 2078.163,
       "kind": "speech",
       "text": {
         "sk": "Je to dáka časť fyziky, ktorá čaká",
@@ -12229,8 +12190,8 @@
       ]
     },
     {
-      "start": 2078.228,
-      "end": 2079.732,
+      "start": 2078.223,
+      "end": 2079.725,
       "kind": "speech",
       "text": {
         "sk": "na úplne novú metódu",
@@ -12242,8 +12203,8 @@
       ]
     },
     {
-      "start": 2079.792,
-      "end": 2081.016,
+      "start": 2079.785,
+      "end": 2081.007,
       "kind": "speech",
       "text": {
         "sk": "alebo dáky šikovný nápad,",
@@ -12255,17 +12216,25 @@
       ]
     },
     {
-      "start": 2081.036,
-      "end": 2082.079,
+      "start": 2081.027,
+      "end": 2083.409,
       "kind": "speech",
       "text": {
-        "sk": "ako sa s tým popasovať.",
-        "cs": "jak se s tím poprat."
+        "sk": "ako sa s tým popasovať. [nezrozumiteľné]",
+        "cs": "jak se s tím poprat. [nesrozumitelné]"
       },
       "asrWordRange": [
         4698,
         4703
-      ]
+      ],
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "independentWordWindow": [
+          2082.8,
+          2083.28
+        ],
+        "reason": "Quiet voiced fragment omitted from frozen source; possible Mhm is low-confidence. Preserve a brief unintelligible label in the preceding readable caption block, not guessed words."
+      }
     },
     {
       "start": 2084.002,

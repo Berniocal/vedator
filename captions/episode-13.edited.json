@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
+    "editorialTsvSha256": "22f70c6ca3d0814e519a7885cd8661ea47cf9ec7630fad9764273b3da6063c01",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -27,27 +27,33 @@
     "youtubeAudioCompared": false,
     "sourceGroupsRead": 494,
     "sourceWordsAttributed": 4808,
-    "cueCount": 961,
-    "independentLargeV3Windows": 123,
+    "cueCount": 958,
+    "independentLargeV3Windows": 131,
     "independentEvidenceFiles": [
       "captions/source/episode-13-extra-checks.sk.json",
       "captions/source/episode-13-followup-1-checks.sk.json",
       "captions/source/episode-13-followup-2-checks.sk.json",
       "captions/source/episode-13-followup-3-checks.sk.json",
       "captions/source/episode-13-followup-4-checks.sk.json",
-      "captions/source/episode-13-followup-5-checks.sk.json"
+      "captions/source/episode-13-followup-5-checks.sk.json",
+      "captions/source/episode-13-followup-6-checks.sk.json"
     ],
     "unintelligibleSourceGroups": [
       1,
       128,
       147,
+      223,
       233,
+      304,
       312,
       316,
       348,
+      377,
       411,
       423,
       469,
+      478,
+      481,
       486
     ],
     "groupOverrides": {
@@ -235,6 +241,11 @@
             "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
             "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
             "acousticApproval": false
+          },
+          "4": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
           }
         }
       },
@@ -402,15 +413,15 @@
             "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
             "acousticApproval": false
           },
-          "8": {
-            "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-            "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-            "acousticApproval": false
+          "9": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Verified title pronunciation plus the actual isolated a-vowel of a quiet response. N/o are not acoustically established; the response is explicitly marked instead of asserting Áno. The title anchors a readable combined cue."
           }
         },
         "end": 1333.3,
         "sourceWordEnds": {
-          "8": 2951
+          "8": 2949
         },
         "recoveredSpeech": {
           "6": {
@@ -422,12 +433,12 @@
             ]
           },
           "9": {
-            "evidence": "captions/source/episode-13-followup-3-checks.sk.json",
-            "reason": "Independent narrow no-VAD check recovers affirmative Áno after article title, absent from source.",
+            "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
             "independentWordWindow": [
-              1332.64,
-              1333.12
-            ]
+              1332.48,
+              1333.16
+            ],
+            "reason": "Independent ASR identifies quiet speech after Lazy Sun; focused pass6 omits it and free CTC establishes only a vowel. Preserve a brief unintelligible label; title words remain attributed2949–2951."
           }
         }
       },
@@ -648,6 +659,120 @@
             "reason": "Independent no-VAD large-v3 recovers Mimochodom in the real gap before Takže; neutral gap CTC innemibocho independently contains the mimocho phones. Preserve this genuine aside and its own Czech Mimochodem. Frozen source starts the next utterance at source word1481; recovered aside therefore has zero source-word range and must receive actual new CTC timing."
           }
         }
+      },
+      "223": {
+        "alignmentDecisions": {
+          "1": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
+          }
+        }
+      },
+      "349": {
+        "boundedAlignment": {
+          "1": {
+            "window": [
+              1508.65,
+              1509.65
+            ],
+            "reason": "V3 confirms Áno. Focused free CTC gives ó/n/u with identical bounds for every spelling hypothesis. Use actual non-edge onset; no guessed offset.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        }
+      },
+      "360-364": {
+        "overlappingSpeech": {
+          "2": {
+            "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        },
+        "boundedAlignment": {
+          "2": {
+            "window": [
+              1561.4,
+              1564
+            ],
+            "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        }
+      },
+      "377-380": {
+        "overlappingSpeech": {
+          "6": {
+            "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        },
+        "boundedAlignment": {
+          "6": {
+            "window": [
+              1651.95,
+              1655.05
+            ],
+            "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        },
+        "alignmentDecisions": {
+          "5": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Source canonical noun priemer is consistently reduced as príjme/príjame in V3. Use actual reduced pronunciation instead of forcing an absent final r into the following speaker."
+          },
+          "6": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Only disputed to najužšie is marked; initial independent V3 confirms To je úplne and jadro. Full source pronunciation only times the masked aside alongside established Jedná sa o veľmi malý objekt."
+          }
+        }
+      },
+      "478-480": {
+        "overlappingSpeech": {
+          "1": {
+            "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        },
+        "boundedAlignment": {
+          "1": {
+            "window": [
+              2066.2,
+              2070.35
+            ],
+            "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
+        },
+        "alignmentDecisions": {
+          "1": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Focused V3/free CTC do not establish the quiet prefix, despite a broad ASR hypothesis. Mark it without guessing words, and preserve the established Kebyže turn in the same overlap block."
+          }
+        }
+      },
+      "481-482": {
+        "end": 2083.55,
+        "alignmentDecisions": {
+          "5": {
+            "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+            "acousticApproval": false,
+            "reason": "Two V3 windows propose low-confidence Mhm, while free CTC establishes i/n voicing. Mark the quiet fragment without asserting affirmation; i/n phones only time its label after the established preceding clause."
+          }
+        },
+        "recoveredSpeech": {
+          "5": {
+            "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+            "independentWordWindow": [
+              2082.8,
+              2083.28
+            ],
+            "reason": "Quiet voiced fragment omitted from frozen source; possible Mhm is low-confidence. Preserve a brief unintelligible label in the preceding readable caption block, not guessed words."
+          }
+        }
       }
     },
     "specificTextDecisions": [
@@ -784,9 +909,14 @@
           "captions/source/episode-13-english-ctc-focused.en.json"
         ],
         "acousticApproval": false
+      },
+      {
+        "date": "2026-12-01",
+        "reason": "Three simultaneous/interrupted turn pairs merged; title and quiet reply repartitioned; internally weak function words, disputed core adjective and uncertain nasal fragment explicitly marked. Every changed SK/CS clause reread; all4808 source-word IDs remain mandatory and no historical/numeric claim changed.",
+        "acousticApproval": false
       }
     ],
-    "segmentationTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
+    "segmentationTsvSha256": "22f70c6ca3d0814e519a7885cd8661ea47cf9ec7630fad9764273b3da6063c01",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -923,6 +1053,15 @@
         "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
         "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
         "acousticApproval": false
+      },
+      {
+        "sourceCues": "128-129",
+        "part": 4,
+        "displayedSlovak": "No, to ponaučenie [nezrozumiteľné] také,",
+        "spokenSlovak": "na to ponaučenie stojí také",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
       },
       {
         "sourceCues": "142-146",
@@ -1078,6 +1217,15 @@
         "acousticApproval": false
       },
       {
+        "sourceCues": "223",
+        "part": 1,
+        "displayedSlovak": "No, čiže ono [nezrozumiteľné] také,",
+        "spokenSlovak": "no čiže onočenie také",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
+      },
+      {
         "sourceCues": "228-231",
         "part": 3,
         "displayedSlovak": "ako na úrovni 90 miliárd megatón dynamitu,",
@@ -1133,12 +1281,12 @@
       },
       {
         "sourceCues": "304-308",
-        "part": 8,
-        "displayedSlovak": "bol veľmi vtipne nazvaný, že Lazy Sun.",
-        "spokenSlovak": "bol veľmi vtipne nazvaný, že lejzi san.",
-        "reason": "Explicit Slovak expansion of printed number/unit, conventional pronunciation of a verified foreign proper name/English quote, or spoken OK; no change to caption meaning. Actual character path still requires review.",
-        "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
-        "acousticApproval": false
+        "part": 9,
+        "displayedSlovak": "Lazy Sun. [nezrozumiteľné]",
+        "spokenSlovak": "lejzi san a",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Verified title pronunciation plus the actual isolated a-vowel of a quiet response. N/o are not acoustically established; the response is explicitly marked instead of asserting Áno. The title anchors a readable combined cue."
       },
       {
         "sourceCues": "309-316",
@@ -1249,6 +1397,24 @@
         "acousticApproval": false
       },
       {
+        "sourceCues": "377-380",
+        "part": 5,
+        "displayedSlovak": "myslím si, že priemer.",
+        "spokenSlovak": "myslím si, že príjme.",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Source canonical noun priemer is consistently reduced as príjme/príjame in V3. Use actual reduced pronunciation instead of forcing an absent final r into the following speaker."
+      },
+      {
+        "sourceCues": "377-380",
+        "part": 6,
+        "displayedSlovak": "To je úplne [nezrozumiteľné] jadro.\nJedná sa o veľmi malý objekt",
+        "spokenSlovak": "To je úplne to najužšie jadro. Jedná sa o veľmi malý objekt",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Only disputed to najužšie is marked; initial independent V3 confirms To je úplne and jadro. Full source pronunciation only times the masked aside alongside established Jedná sa o veľmi malý objekt."
+      },
+      {
         "sourceCues": "382-385",
         "part": 7,
         "displayedSlovak": "že za tých 13 miliárd rokov,",
@@ -1319,6 +1485,24 @@
         "reason": "Explicit working original-ASR/independent-CTC phonetic timing proxy for a marked uncertain fragment or the preserved original word order. Proxy is not asserted caption content and must be reviewed against actual final character boundaries.",
         "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
         "acousticApproval": false
+      },
+      {
+        "sourceCues": "478-480",
+        "part": 1,
+        "displayedSlovak": "[nezrozumiteľné]\nKebyže sa podarí pochopiť tie slnečné,",
+        "spokenSlovak": "V podstate z tých istých… Kebyže sa podarí pochopiť tie slnečné,",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Focused V3/free CTC do not establish the quiet prefix, despite a broad ASR hypothesis. Mark it without guessing words, and preserve the established Kebyže turn in the same overlap block."
+      },
+      {
+        "sourceCues": "481-482",
+        "part": 5,
+        "displayedSlovak": "ako sa s tým popasovať. [nezrozumiteľné]",
+        "spokenSlovak": "ako sa s tým popasovať. in",
+        "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+        "acousticApproval": false,
+        "reason": "Two V3 windows propose low-confidence Mhm, while free CTC establishes i/n voicing. Mark the quiet fragment without asserting affirmation; i/n phones only time its label after the established preceding clause."
       },
       {
         "sourceCues": "486",
@@ -3655,8 +3839,7 @@
         693,
         694,
         695,
-        696,
-        697
+        696
       ]
     },
     {
@@ -3672,12 +3855,12 @@
       "start": 1584.84,
       "end": 1598.9,
       "cues": [
+        697,
         698,
         699,
         700,
         701,
-        702,
-        703
+        702
       ]
     },
     {
@@ -3693,13 +3876,13 @@
       "start": 1599.58,
       "end": 1615.12,
       "cues": [
+        703,
         704,
         705,
         706,
         707,
         708,
-        709,
-        710
+        709
       ]
     },
     {
@@ -3715,6 +3898,7 @@
       "start": 1615.78,
       "end": 1641.68,
       "cues": [
+        710,
         711,
         712,
         713,
@@ -3725,8 +3909,7 @@
         718,
         719,
         720,
-        721,
-        722
+        721
       ]
     },
     {
@@ -3742,14 +3925,13 @@
       "start": 1643.48,
       "end": 1658.8,
       "cues": [
+        722,
         723,
         724,
         725,
         726,
         727,
-        728,
-        729,
-        730
+        728
       ]
     },
     {
@@ -3765,7 +3947,7 @@
       "start": 1660.26,
       "end": 1660.56,
       "cues": [
-        731
+        729
       ]
     },
     {
@@ -3781,6 +3963,8 @@
       "start": 1661.24,
       "end": 1680.4,
       "cues": [
+        730,
+        731,
         732,
         733,
         734,
@@ -3788,9 +3972,7 @@
         736,
         737,
         738,
-        739,
-        740,
-        741
+        739
       ]
     },
     {
@@ -3806,11 +3988,11 @@
       "start": 1681.56,
       "end": 1689.9,
       "cues": [
+        740,
+        741,
         742,
         743,
-        744,
-        745,
-        746
+        744
       ]
     },
     {
@@ -3826,10 +4008,10 @@
       "start": 1692.41,
       "end": 1702.69,
       "cues": [
+        745,
+        746,
         747,
-        748,
-        749,
-        750
+        748
       ]
     },
     {
@@ -3845,12 +4027,12 @@
       "start": 1702.69,
       "end": 1712.71,
       "cues": [
+        749,
+        750,
         751,
         752,
         753,
-        754,
-        755,
-        756
+        754
       ]
     },
     {
@@ -3866,11 +4048,11 @@
       "start": 1713.56,
       "end": 1722.2,
       "cues": [
+        755,
+        756,
         757,
         758,
-        759,
-        760,
-        761
+        759
       ]
     },
     {
@@ -3886,10 +4068,10 @@
       "start": 1722.2,
       "end": 1726.49,
       "cues": [
+        760,
+        761,
         762,
-        763,
-        764,
-        765
+        763
       ]
     },
     {
@@ -3905,10 +4087,10 @@
       "start": 1727.51,
       "end": 1736.13,
       "cues": [
+        764,
+        765,
         766,
-        767,
-        768,
-        769
+        767
       ]
     },
     {
@@ -3924,14 +4106,14 @@
       "start": 1737.23,
       "end": 1752.78,
       "cues": [
+        768,
+        769,
         770,
         771,
         772,
         773,
         774,
-        775,
-        776,
-        777
+        775
       ]
     },
     {
@@ -3947,15 +4129,15 @@
       "start": 1753.86,
       "end": 1773.82,
       "cues": [
+        776,
+        777,
         778,
         779,
         780,
         781,
         782,
         783,
-        784,
-        785,
-        786
+        784
       ]
     },
     {
@@ -3971,9 +4153,9 @@
       "start": 1775.35,
       "end": 1777.65,
       "cues": [
-        787,
-        788,
-        789
+        785,
+        786,
+        787
       ]
     },
     {
@@ -3989,8 +4171,8 @@
       "start": 1778.41,
       "end": 1781.37,
       "cues": [
-        790,
-        791
+        788,
+        789
       ]
     },
     {
@@ -4006,12 +4188,12 @@
       "start": 1782.13,
       "end": 1793.53,
       "cues": [
+        790,
+        791,
         792,
         793,
         794,
-        795,
-        796,
-        797
+        795
       ]
     },
     {
@@ -4027,12 +4209,12 @@
       "start": 1795.34,
       "end": 1808.92,
       "cues": [
+        796,
+        797,
         798,
         799,
         800,
-        801,
-        802,
-        803
+        801
       ]
     },
     {
@@ -4048,13 +4230,13 @@
       "start": 1811.14,
       "end": 1822.04,
       "cues": [
+        802,
+        803,
         804,
         805,
         806,
         807,
-        808,
-        809,
-        810
+        808
       ]
     },
     {
@@ -4070,8 +4252,8 @@
       "start": 1822.74,
       "end": 1825.28,
       "cues": [
-        811,
-        812
+        809,
+        810
       ]
     },
     {
@@ -4087,11 +4269,11 @@
       "start": 1825.99,
       "end": 1834.33,
       "cues": [
+        811,
+        812,
         813,
         814,
-        815,
-        816,
-        817
+        815
       ]
     },
     {
@@ -4107,11 +4289,11 @@
       "start": 1836.0,
       "end": 1847.63,
       "cues": [
+        816,
+        817,
         818,
         819,
-        820,
-        821,
-        822
+        820
       ]
     },
     {
@@ -4127,11 +4309,11 @@
       "start": 1849.6,
       "end": 1858.54,
       "cues": [
+        821,
+        822,
         823,
         824,
-        825,
-        826,
-        827
+        825
       ]
     },
     {
@@ -4147,14 +4329,14 @@
       "start": 1859.76,
       "end": 1876.35,
       "cues": [
+        826,
+        827,
         828,
         829,
         830,
         831,
         832,
-        833,
-        834,
-        835
+        833
       ]
     },
     {
@@ -4170,9 +4352,9 @@
       "start": 1877.14,
       "end": 1882.7,
       "cues": [
-        836,
-        837,
-        838
+        834,
+        835,
+        836
       ]
     },
     {
@@ -4188,15 +4370,15 @@
       "start": 1884.53,
       "end": 1903.2,
       "cues": [
+        837,
+        838,
         839,
         840,
         841,
         842,
         843,
         844,
-        845,
-        846,
-        847
+        845
       ]
     },
     {
@@ -4212,10 +4394,10 @@
       "start": 1903.93,
       "end": 1911.75,
       "cues": [
+        846,
+        847,
         848,
-        849,
-        850,
-        851
+        849
       ]
     },
     {
@@ -4231,13 +4413,13 @@
       "start": 1912.51,
       "end": 1924.25,
       "cues": [
+        850,
+        851,
         852,
         853,
         854,
         855,
-        856,
-        857,
-        858
+        856
       ]
     },
     {
@@ -4253,9 +4435,9 @@
       "start": 1925.69,
       "end": 1929.89,
       "cues": [
-        859,
-        860,
-        861
+        857,
+        858,
+        859
       ]
     },
     {
@@ -4271,11 +4453,11 @@
       "start": 1930.67,
       "end": 1939.43,
       "cues": [
+        860,
+        861,
         862,
         863,
-        864,
-        865,
-        866
+        864
       ]
     },
     {
@@ -4291,10 +4473,10 @@
       "start": 1941.24,
       "end": 1945.66,
       "cues": [
+        865,
+        866,
         867,
-        868,
-        869,
-        870
+        868
       ]
     },
     {
@@ -4310,7 +4492,7 @@
       "start": 1946.83,
       "end": 1947.35,
       "cues": [
-        871
+        869
       ]
     },
     {
@@ -4326,11 +4508,11 @@
       "start": 1948.67,
       "end": 1956.13,
       "cues": [
+        870,
+        871,
         872,
         873,
-        874,
-        875,
-        876
+        874
       ]
     },
     {
@@ -4346,10 +4528,10 @@
       "start": 1957.54,
       "end": 1964.9,
       "cues": [
+        875,
+        876,
         877,
-        878,
-        879,
-        880
+        878
       ]
     },
     {
@@ -4365,10 +4547,10 @@
       "start": 1965.7,
       "end": 1970.26,
       "cues": [
+        879,
+        880,
         881,
-        882,
-        883,
-        884
+        882
       ]
     },
     {
@@ -4384,10 +4566,10 @@
       "start": 1972.2,
       "end": 1978.54,
       "cues": [
+        883,
+        884,
         885,
-        886,
-        887,
-        888
+        886
       ]
     },
     {
@@ -4403,14 +4585,14 @@
       "start": 1981.11,
       "end": 1998.65,
       "cues": [
+        887,
+        888,
         889,
         890,
         891,
         892,
         893,
-        894,
-        895,
-        896
+        894
       ]
     },
     {
@@ -4426,14 +4608,14 @@
       "start": 1999.32,
       "end": 2013.0,
       "cues": [
+        895,
+        896,
         897,
         898,
         899,
         900,
         901,
-        902,
-        903,
-        904
+        902
       ]
     },
     {
@@ -4449,9 +4631,9 @@
       "start": 2014.04,
       "end": 2023.54,
       "cues": [
-        905,
-        906,
-        907
+        903,
+        904,
+        905
       ]
     },
     {
@@ -4467,12 +4649,12 @@
       "start": 2024.2,
       "end": 2034.82,
       "cues": [
+        906,
+        907,
         908,
         909,
         910,
-        911,
-        912,
-        913
+        911
       ]
     },
     {
@@ -4488,11 +4670,11 @@
       "start": 2035.47,
       "end": 2044.31,
       "cues": [
+        912,
+        913,
         914,
         915,
-        916,
-        917,
-        918
+        916
       ]
     },
     {
@@ -4508,11 +4690,11 @@
       "start": 2045.16,
       "end": 2055.79,
       "cues": [
+        917,
+        918,
         919,
         920,
-        921,
-        922,
-        923
+        921
       ]
     },
     {
@@ -4528,11 +4710,11 @@
       "start": 2056.79,
       "end": 2065.03,
       "cues": [
+        922,
+        923,
         924,
         925,
-        926,
-        927,
-        928
+        926
       ]
     },
     {
@@ -4548,9 +4730,8 @@
       "start": 2066.88,
       "end": 2074.96,
       "cues": [
-        929,
-        930,
-        931
+        927,
+        928
       ]
     },
     {
@@ -4564,13 +4745,13 @@
         4703
       ],
       "start": 2075.78,
-      "end": 2082.1,
+      "end": 2083.55,
       "cues": [
+        929,
+        930,
+        931,
         932,
-        933,
-        934,
-        935,
-        936
+        933
       ]
     },
     {
@@ -4586,10 +4767,10 @@
       "start": 2083.68,
       "end": 2091.04,
       "cues": [
-        937,
-        938,
-        939,
-        940
+        934,
+        935,
+        936,
+        937
       ]
     },
     {
@@ -4605,8 +4786,8 @@
       "start": 2093.06,
       "end": 2097.68,
       "cues": [
-        941,
-        942
+        938,
+        939
       ]
     },
     {
@@ -4622,10 +4803,10 @@
       "start": 2098.81,
       "end": 2106.67,
       "cues": [
-        943,
-        944,
-        945,
-        946
+        940,
+        941,
+        942,
+        943
       ]
     },
     {
@@ -4641,9 +4822,9 @@
       "start": 2107.53,
       "end": 2114.77,
       "cues": [
-        947,
-        948,
-        949
+        944,
+        945,
+        946
       ]
     },
     {
@@ -4659,6 +4840,9 @@
       "start": 2115.43,
       "end": 2138,
       "cues": [
+        947,
+        948,
+        949,
         950,
         951,
         952,
@@ -4666,10 +4850,7 @@
         954,
         955,
         956,
-        957,
-        958,
-        959,
-        960
+        957
       ]
     }
   ],
@@ -9060,8 +9241,8 @@
       "start": 551.72,
       "end": 553.02,
       "text": {
-        "sk": "No a to ponaučenie z toho je také,",
-        "cs": "No a to ponaučení z toho je takové,"
+        "sk": "No, to ponaučenie [nezrozumiteľné] také,",
+        "cs": "No, to ponaučení [nesrozumitelné] takové,"
       },
       "asrWordRange": [
         1218,
@@ -9071,7 +9252,7 @@
         128,
         129
       ],
-      "alignmentText": "No a to ponaučenie z toho je také,",
+      "alignmentText": "na to ponaučenie stojí také",
       "alignmentGroup": 41
     },
     {
@@ -12244,8 +12425,8 @@
       "start": 960.01,
       "end": 962.11,
       "text": {
-        "sk": "No, čiže ono určite je také,",
-        "cs": "No, takže ono určitě je takové,"
+        "sk": "No, čiže ono [nezrozumiteľné] také,",
+        "cs": "No, takže ono [nesrozumitelné] takové,"
       },
       "asrWordRange": [
         2113,
@@ -12255,7 +12436,7 @@
         223,
         223
       ],
-      "alignmentText": "No, čiže ono určite je také,",
+      "alignmentText": "no čiže onočenie také",
       "alignmentGroup": 67
     },
     {
@@ -15238,46 +15419,46 @@
     },
     {
       "start": 1328.03,
-      "end": 1331.29,
+      "end": 1330.49,
       "text": {
-        "sk": "bol veľmi vtipne nazvaný, že Lazy Sun.",
-        "cs": "se moc vtipně jmenoval Lazy Sun."
+        "sk": "bol veľmi vtipne nazvaný, že",
+        "cs": "se moc vtipně jmenoval"
       },
       "asrWordRange": [
         2945,
-        2951
+        2949
       ],
       "sourceCueRange": [
         304,
         308
       ],
-      "alignmentText": "bol veľmi vtipne nazvaný, že lejzi san.",
+      "alignmentText": "bol veľmi vtipne nazvaný, že",
       "alignmentGroup": 93
     },
     {
-      "start": 1331.29,
+      "start": 1330.49,
       "end": 1331.29,
       "text": {
-        "sk": "Áno.",
-        "cs": "Ano."
+        "sk": "Lazy Sun. [nezrozumiteľné]",
+        "cs": "Lazy Sun. [nesrozumitelné]"
       },
       "asrWordRange": [
-        2951,
+        2949,
         2951
       ],
       "sourceCueRange": [
         304,
         308
       ],
-      "alignmentText": "Áno.",
+      "alignmentText": "lejzi san a",
       "alignmentGroup": 93,
       "recoveredSpeech": {
-        "evidence": "captions/source/episode-13-followup-3-checks.sk.json",
-        "reason": "Independent narrow no-VAD check recovers affirmative Áno after article title, absent from source.",
+        "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
         "independentWordWindow": [
-          1332.64,
-          1333.12
-        ]
+          1332.48,
+          1333.16
+        ],
+        "reason": "Independent ASR identifies quiet speech after Lazy Sun; focused pass6 omits it and free CTC establishes only a vowel. Preserve a brief unintelligible label; title words remain attributed2949–2951."
       }
     },
     {
@@ -16754,7 +16935,15 @@
         349
       ],
       "alignmentText": "Áno.",
-      "alignmentGroup": 103
+      "alignmentGroup": 103,
+      "boundedAlignment": {
+        "window": [
+          1508.65,
+          1509.65
+        ],
+        "reason": "V3 confirms Áno. Focused free CTC gives ó/n/u with identical bounds for every spelling hypothesis. Use actual non-edge onset; no guessed offset.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      }
     },
     {
       "start": 1510.98,
@@ -17100,39 +17289,33 @@
     },
     {
       "start": 1561.97,
-      "end": 1563.67,
+      "end": 1564.89,
       "text": {
-        "sk": "Slnko brutálne narastie.",
-        "cs": "Slunce obrovsky naroste."
+        "sk": "Slnko brutálne narastie.\nÁno, budú expandovať.",
+        "cs": "Slunce obrovsky naroste.\nAno, budou se rozpínat."
       },
       "asrWordRange": [
         3467,
-        3470
-      ],
-      "sourceCueRange": [
-        360,
-        364
-      ],
-      "alignmentText": "Slnko brutálne narastie.",
-      "alignmentGroup": 108
-    },
-    {
-      "start": 1563.99,
-      "end": 1564.89,
-      "text": {
-        "sk": "Áno, budú expandovať.",
-        "cs": "Ano, budou se rozpínat."
-      },
-      "asrWordRange": [
-        3470,
         3473
       ],
       "sourceCueRange": [
         360,
         364
       ],
-      "alignmentText": "Áno, budú expandovať.",
-      "alignmentGroup": 108
+      "alignmentText": "Slnko brutálne narastie. Áno, budú expandovať.",
+      "alignmentGroup": 108,
+      "overlappingSpeech": {
+        "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      },
+      "boundedAlignment": {
+        "window": [
+          1561.4,
+          1564
+        ],
+        "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      }
     },
     {
       "start": 1564.89,
@@ -17815,44 +17998,38 @@
         377,
         380
       ],
-      "alignmentText": "myslím si, že priemer.",
+      "alignmentText": "myslím si, že príjme.",
       "alignmentGroup": 112
     },
     {
       "start": 1652.15,
-      "end": 1653.73,
+      "end": 1654.79,
       "text": {
-        "sk": "To je úplne to najužšie jadro.",
-        "cs": "To je úplně to nejužší jádro."
+        "sk": "To je úplne [nezrozumiteľné] jadro.\nJedná sa o veľmi malý objekt",
+        "cs": "To je úplně [nesrozumitelné] jádro.\nJde o velmi malý objekt"
       },
       "asrWordRange": [
         3675,
-        3681
-      ],
-      "sourceCueRange": [
-        377,
-        380
-      ],
-      "alignmentText": "To je úplne to najužšie jadro.",
-      "alignmentGroup": 112
-    },
-    {
-      "start": 1653.73,
-      "end": 1654.79,
-      "text": {
-        "sk": "Jedná sa o veľmi malý objekt",
-        "cs": "Jde o velmi malý objekt"
-      },
-      "asrWordRange": [
-        3681,
         3687
       ],
       "sourceCueRange": [
         377,
         380
       ],
-      "alignmentText": "Jedná sa o veľmi malý objekt",
-      "alignmentGroup": 112
+      "alignmentText": "To je úplne to najužšie jadro. Jedná sa o veľmi malý objekt",
+      "alignmentGroup": 112,
+      "overlappingSpeech": {
+        "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      },
+      "boundedAlignment": {
+        "window": [
+          1651.95,
+          1655.05
+        ],
+        "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      }
     },
     {
       "start": 1656.82,
@@ -21454,39 +21631,33 @@
     },
     {
       "start": 2066.88,
-      "end": 2067.5,
+      "end": 2070.26,
       "text": {
-        "sk": "V podstate z tých istých…",
-        "cs": "V podstatě z těch samých…"
+        "sk": "[nezrozumiteľné]\nKebyže sa podarí pochopiť tie slnečné,",
+        "cs": "[nesrozumitelné]\nKdyby se podařilo pochopit ta sluneční,"
       },
       "asrWordRange": [
         4660,
-        4665
-      ],
-      "sourceCueRange": [
-        478,
-        480
-      ],
-      "alignmentText": "V podstate z tých istých…",
-      "alignmentGroup": 152
-    },
-    {
-      "start": 2067.5,
-      "end": 2070.26,
-      "text": {
-        "sk": "Kebyže sa podarí pochopiť tie slnečné,",
-        "cs": "Kdyby se podařilo pochopit ta sluneční,"
-      },
-      "asrWordRange": [
-        4665,
         4672
       ],
       "sourceCueRange": [
         478,
         480
       ],
-      "alignmentText": "Kebyže sa podarí pochopiť tie slnečné,",
-      "alignmentGroup": 152
+      "alignmentText": "V podstate z tých istých… Kebyže sa podarí pochopiť tie slnečné,",
+      "alignmentGroup": 152,
+      "overlappingSpeech": {
+        "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      },
+      "boundedAlignment": {
+        "window": [
+          2066.2,
+          2070.35
+        ],
+        "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      }
     },
     {
       "start": 2070.28,
@@ -21582,8 +21753,8 @@
       "start": 2081.06,
       "end": 2082.1,
       "text": {
-        "sk": "ako sa s tým popasovať.",
-        "cs": "jak se s tím poprat."
+        "sk": "ako sa s tým popasovať. [nezrozumiteľné]",
+        "cs": "jak se s tím poprat. [nesrozumitelné]"
       },
       "asrWordRange": [
         4698,
@@ -21593,8 +21764,16 @@
         481,
         482
       ],
-      "alignmentText": "ako sa s tým popasovať.",
-      "alignmentGroup": 153
+      "alignmentText": "ako sa s tým popasovať. in",
+      "alignmentGroup": 153,
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "independentWordWindow": [
+          2082.8,
+          2083.28
+        ],
+        "reason": "Quiet voiced fragment omitted from frozen source; possible Mhm is low-confidence. Preserve a brief unintelligible label in the preceding readable caption block, not guessed words."
+      }
     },
     {
       "start": 2083.68,

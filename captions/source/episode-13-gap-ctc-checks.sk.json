@@ -2,13 +2,13 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+  "captionSha256": "e791e26fd794d711cc97d5f0346e305816fa6f0f90ad7e36d7c5f9138b91b70e",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
   "acousticCache": {
-    "reusedExactWindows": 77,
-    "newlyComputedWindows": 2,
-    "previousGapFileSha256": "8377e82c60913173e6e0aac5ffebcb3c3fef07ac50b00d52e6ca91781c086f8d",
+    "reusedExactWindows": 74,
+    "newlyComputedWindows": 5,
+    "previousGapFileSha256": "5c71e4ac721fa7ea0c2b3f4ffa5a5550c1d328542700b5b4ef78b01e10957edc",
     "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
   },
   "passages": [
@@ -265,16 +265,10 @@
       "text": ""
     },
     {
-      "start": 1331.319,
-      "end": 1333.02,
-      "label": "between-586-587",
-      "text": "ičnui"
-    },
-    {
-      "start": 1333.24,
+      "start": 1333.04,
       "end": 1336.071,
       "label": "between-587-588",
-      "text": "tk chypináa"
+      "text": "tk chypfnáa"
     },
     {
       "start": 1347.678,
@@ -313,10 +307,10 @@
       "text": "i"
     },
     {
-      "start": 1509.493,
+      "start": 1509.487,
       "end": 1511.041,
       "label": "between-669-670",
-      "text": "us"
+      "text": "bu"
     },
     {
       "start": 1529.66,
@@ -345,139 +339,145 @@
     {
       "start": 1641.64,
       "end": 1643.541,
-      "label": "between-723-724",
+      "label": "between-722-723",
       "text": "ip"
     },
     {
       "start": 1644.482,
       "end": 1646.384,
-      "label": "between-724-725",
+      "label": "between-723-724",
       "text": "e noró"
     },
     {
-      "start": 1654.835,
-      "end": 1657.077,
-      "label": "between-730-731",
+      "start": 1654.829,
+      "end": 1657.05,
+      "label": "between-728-729",
       "text": ""
+    },
+    {
+      "start": 1658.791,
+      "end": 1660.312,
+      "label": "between-729-730",
+      "text": "oa"
     },
     {
       "start": 1689.959,
       "end": 1692.631,
-      "label": "between-747-748",
+      "label": "between-745-746",
       "text": "nenetk"
     },
     {
       "start": 1736.129,
       "end": 1737.711,
-      "label": "between-770-771",
+      "label": "between-768-769",
       "text": "og n"
     },
     {
       "start": 1745.675,
       "end": 1747.396,
-      "label": "between-774-775",
+      "label": "between-772-773",
       "text": "tal"
     },
     {
       "start": 1765.391,
       "end": 1766.973,
-      "label": "between-783-784",
+      "label": "between-781-782",
       "text": "ooló"
     },
     {
       "start": 1793.549,
       "end": 1795.721,
-      "label": "between-798-799",
+      "label": "between-796-797",
       "text": "ló"
     },
     {
       "start": 1808.739,
       "end": 1811.341,
-      "label": "between-804-805",
+      "label": "between-802-803",
       "text": "u nihnyku gkongol dete"
     },
     {
       "start": 1834.489,
       "end": 1836.521,
-      "label": "between-818-819",
+      "label": "between-816-817",
       "text": "itnik"
     },
     {
       "start": 1858.559,
       "end": 1860.06,
-      "label": "between-828-829",
+      "label": "between-826-827",
       "text": ""
     },
     {
       "start": 1882.698,
       "end": 1884.81,
-      "label": "between-839-840",
+      "label": "between-837-838",
       "text": "k"
     },
     {
       "start": 1939.449,
       "end": 1941.182,
-      "label": "between-867-868",
+      "label": "between-865-866",
       "text": "i"
     },
     {
       "start": 1945.698,
       "end": 1947.201,
-      "label": "between-871-872",
+      "label": "between-869-870",
       "text": "aina"
     },
     {
       "start": 1947.343,
       "end": 1949.032,
-      "label": "between-872-873",
+      "label": "between-870-871",
       "text": "anonit"
     },
     {
       "start": 1956.089,
       "end": 1957.822,
-      "label": "between-877-878",
+      "label": "between-875-876",
       "text": "opthal"
     },
     {
       "start": 1970.298,
       "end": 1972.201,
-      "label": "between-885-886",
+      "label": "between-883-884",
       "text": "ipt"
     },
     {
       "start": 1978.519,
       "end": 1981.131,
-      "label": "between-889-890",
+      "label": "between-887-888",
       "text": "t"
     },
     {
       "start": 1997.708,
       "end": 1999.221,
-      "label": "between-897-898",
+      "label": "between-895-896",
       "text": ""
     },
     {
       "start": 2016.686,
       "end": 2018.449,
-      "label": "between-906-907",
+      "label": "between-904-905",
       "text": "ohy"
     },
     {
-      "start": 2082.079,
-      "end": 2084.002,
-      "label": "between-937-938",
-      "text": "in"
+      "start": 2065.049,
+      "end": 2066.641,
+      "label": "between-927-928",
+      "text": "nez"
     },
     {
       "start": 2110.017,
       "end": 2111.521,
-      "label": "between-948-949",
+      "label": "between-945-946",
       "text": "exnachý"
     },
     {
       "start": 2134.218,
       "end": 2137.219,
-      "label": "between-960-961",
+      "label": "between-957-958",
       "text": "nnindanndlhe"
     },
     {
