@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "22f70c6ca3d0814e519a7885cd8661ea47cf9ec7630fad9764273b3da6063c01",
+  "editorialTsvSha256": "23dc14b9cf09cb564e6875d4893cab919f464a22e32b8d86aad625d233a18343",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -82,6 +82,27 @@
             785.62,
             786.84
           ]
+        }
+      }
+    },
+    "223": {
+      "alignmentDecisions": {
+        "1": {
+          "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
+          "acousticApproval": false,
+          "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
+        }
+      }
+    },
+    "349": {
+      "boundedAlignment": {
+        "1": {
+          "window": [
+            1508.65,
+            1509.65
+          ],
+          "reason": "V3 confirms Áno. Focused free CTC gives ó/n/u with identical bounds for every spelling hypothesis. Use actual non-edge onset; no guessed offset.",
+          "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
         }
       }
     },
@@ -642,27 +663,6 @@
         }
       }
     },
-    "223": {
-      "alignmentDecisions": {
-        "1": {
-          "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
-          "acousticApproval": false,
-          "reason": "Focused V3 and free CTC agree on reduced syllables but do not establish formerly inserted function words. Uncertain speech is marked. Acoustic spelling is a documented timing proxy, not asserted content."
-        }
-      }
-    },
-    "349": {
-      "boundedAlignment": {
-        "1": {
-          "window": [
-            1508.65,
-            1509.65
-          ],
-          "reason": "V3 confirms Áno. Focused free CTC gives ó/n/u with identical bounds for every spelling hypothesis. Use actual non-edge onset; no guessed offset.",
-          "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
-        }
-      }
-    },
     "360-364": {
       "overlappingSpeech": {
         "2": {
@@ -759,6 +759,34 @@
             2083.28
           ],
           "reason": "Quiet voiced fragment omitted from frozen source; possible Mhm is low-confidence. Preserve a brief unintelligible label in the preceding readable caption block, not guessed words."
+        }
+      }
+    },
+    "139-141": {
+      "recoveredSpeech": {
+        "4": {
+          "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+          "independentWordWindow": [
+            607.74,
+            608.6
+          ],
+          "reason": "Both broad independent pass1 and focused pass4 confirm Áno áno(.9407/.9997) overlapping the primary speaker’s zistiť hmotnosť Slnka. Restore both affirmative utterances within the same readable caption; primary source IDs1346–1349 remain attributed."
+        }
+      },
+      "boundedAlignment": {
+        "4": {
+          "window": [
+            606.9,
+            609
+          ],
+          "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+          "reason": "Recompute actual local joint path for primary mass phrase plus independently recovered overlapping Áno áno. No guessed serial times or offset."
+        }
+      },
+      "overlappingSpeech": {
+        "4": {
+          "reason": "Recovered second speaker overlaps the primary phrase; present both full meanings in one block.",
+          "evidence": "captions/source/episode-13-followup-4-checks.sk.json"
         }
       }
     }
@@ -901,6 +929,12 @@
     {
       "date": "2026-12-01",
       "reason": "Three simultaneous/interrupted turn pairs merged; title and quiet reply repartitioned; internally weak function words, disputed core adjective and uncertain nasal fragment explicitly marked. Every changed SK/CS clause reread; all4808 source-word IDs remain mandatory and no historical/numeric claim changed.",
+      "acousticApproval": false
+    },
+    {
+      "date": "2026-12-01",
+      "sourceCues": "139-141",
+      "reason": "Final cross-check identifies a confirmed omitted overlapping Áno áno in pass1/pass4. Append both affirmatives to the same primary speech cue in SK/CS, without changing958 parts or dropping any source-word IDs; recompute actual local CTC.",
       "acousticApproval": false
     }
   ]

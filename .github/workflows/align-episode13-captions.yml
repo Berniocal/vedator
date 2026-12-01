@@ -59,6 +59,7 @@ jobs:
           python tools/prepare-episode13-edited.py
           test -s captions/episode-13.edited.json
           python tools/rebuild-episode13-captions.py
+          python tools/review-episode13-interjections.py
       - name: Save actual acoustic results without registering unfinished captions
         if: always()
         run: |
