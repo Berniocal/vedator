@@ -2,13 +2,13 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "15b935f2362988a5482aa7ffd54c5e31f44c4f5b40ff93a33727c52a166b90a0",
+  "captionSha256": "7073f8ba9a49dd01cd75b7529eea2bf08a6af19021a2b5ee9f0952e49a11c954",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
   "acousticCache": {
     "reusedExactWindows": 77,
-    "newlyComputedWindows": 1,
-    "previousGapFileSha256": "61133653f3f4e0e22094474e96a91e70d29dfa6d37657cf26d3e0ffdf0431c83",
+    "newlyComputedWindows": 0,
+    "previousGapFileSha256": "6e6e7824947eb86f10939c8b726bbaf14259452382a950440a7980e187257b41",
     "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
   },
   "passages": [
@@ -347,12 +347,6 @@
       "end": 1646.384,
       "label": "between-723-724",
       "text": "e noró"
-    },
-    {
-      "start": 1654.829,
-      "end": 1657.077,
-      "label": "between-728-729",
-      "text": ""
     },
     {
       "start": 1689.959,

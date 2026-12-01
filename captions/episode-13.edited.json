@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "23dc14b9cf09cb564e6875d4893cab919f464a22e32b8d86aad625d233a18343",
+    "editorialTsvSha256": "8a5e524450413e5d2606100dd2515d5aef08e03f9a90892912498fbe28ff0e8f",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -730,9 +730,12 @@
         },
         "contextSelection": {
           "6": {
-            "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
+            "reason": "Select the actual shared-context strong onset for the overlapped marked aside, ending after the independently established main-speaker veľmi. Preserve neighboring original phoneme paths; the following malý objekt remains in the same main-speaker comparison clause. No hand-set subtitle boundaries.",
             "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
           }
+        },
+        "sourceWordEnds": {
+          "6": 3685
         }
       },
       "478-480": {
@@ -954,9 +957,15 @@
         "sourceCues": "139-141",
         "reason": "Final cross-check identifies a confirmed omitted overlapping Áno áno in pass1/pass4. Append both affirmatives to the same primary speech cue in SK/CS, without changing958 parts or dropping any source-word IDs; recompute actual local CTC.",
         "acousticApproval": false
+      },
+      {
+        "date": "2026-12-01",
+        "sourceCues": "377-380",
+        "reason": "Actual360px/130% reader screenshot shows a lexical orphan objekt. Use brief explicit unintelligibility label [nezroz.]/[nesroz.] and move the intact phrase malý objekt into its immediately following comparison with the original Sun. No words are dropped or moved to an unrelated utterance. Recompute the very/malý word boundary from actual original-audio CTC before approval.",
+        "acousticApproval": false
       }
     ],
-    "segmentationTsvSha256": "23dc14b9cf09cb564e6875d4893cab919f464a22e32b8d86aad625d233a18343",
+    "segmentationTsvSha256": "8a5e524450413e5d2606100dd2515d5aef08e03f9a90892912498fbe28ff0e8f",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -1448,8 +1457,8 @@
       {
         "sourceCues": "377-380",
         "part": 6,
-        "displayedSlovak": "To je úplne [nezrozumiteľné] jadro.\nJedná sa o veľmi malý objekt",
-        "spokenSlovak": "To je úplne to najužšie jadro. Jedná sa o veľmi malý objekt",
+        "displayedSlovak": "To je úplne [nezroz.] jadro. Jedná sa o veľmi",
+        "spokenSlovak": "To je úplne to najužšie jadro. Jedná sa o veľmi",
         "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
         "acousticApproval": false,
         "reason": "Only disputed to najužšie is marked; initial independent V3 confirms To je úplne and jadro. Full source pronunciation only times the masked aside alongside established Jedná sa o veľmi malý objekt."
@@ -18063,20 +18072,20 @@
     },
     {
       "start": 1652.15,
-      "end": 1654.79,
+      "end": 1654.09,
       "text": {
-        "sk": "To je úplne [nezrozumiteľné] jadro.\nJedná sa o veľmi malý objekt",
-        "cs": "To je úplně [nesrozumitelné] jádro.\nJde o velmi malý objekt"
+        "sk": "To je úplne [nezroz.] jadro. Jedná sa o veľmi",
+        "cs": "To je úplně [nesroz.] jádro. Jde o velmi"
       },
       "asrWordRange": [
         3675,
-        3687
+        3685
       ],
       "sourceCueRange": [
         377,
         380
       ],
-      "alignmentText": "To je úplne to najužšie jadro. Jedná sa o veľmi malý objekt",
+      "alignmentText": "To je úplne to najužšie jadro. Jedná sa o veľmi",
       "alignmentGroup": 112,
       "overlappingSpeech": {
         "reason": "Independently evidenced simultaneous/interrupted speakers combined in one caption rather than incorrect serial times. Only unestablished content is marked.",
@@ -18091,26 +18100,26 @@
         "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
       },
       "contextSelection": {
-        "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
+        "reason": "Select the actual shared-context strong onset for the overlapped marked aside, ending after the independently established main-speaker veľmi. Preserve neighboring original phoneme paths; the following malý objekt remains in the same main-speaker comparison clause. No hand-set subtitle boundaries.",
         "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
       }
     },
     {
-      "start": 1656.82,
+      "start": 1654.09,
       "end": 1658.8,
       "text": {
-        "sk": "oproti tomu pôvodnému Slnku.",
-        "cs": "oproti původnímu Slunci."
+        "sk": "malý objekt oproti tomu pôvodnému Slnku.",
+        "cs": "malý objekt oproti původnímu Slunci."
       },
       "asrWordRange": [
-        3687,
+        3685,
         3691
       ],
       "sourceCueRange": [
         377,
         380
       ],
-      "alignmentText": "oproti tomu pôvodnému Slnku.",
+      "alignmentText": "malý objekt oproti tomu pôvodnému Slnku.",
       "alignmentGroup": 112
     },
     {

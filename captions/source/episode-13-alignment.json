@@ -32,7 +32,7 @@
           "char": "v",
           "start": 14.046,
           "end": 14.066,
-          "score": 0.9696
+          "score": 0.9697
         },
         {
           "token": 1,
@@ -130,7 +130,7 @@
           "char": "p",
           "start": 14.927,
           "end": 14.947,
-          "score": 0.2228
+          "score": 0.2229
         },
         {
           "token": 15,
@@ -117262,7 +117262,7 @@
           "char": "n",
           "start": 1289.21,
           "end": 1289.25,
-          "score": 0.8623
+          "score": 0.8624
         },
         {
           "token": 5,
@@ -117462,7 +117462,7 @@
           "char": "é",
           "start": 1290.47,
           "end": 1290.49,
-          "score": 0.5747
+          "score": 0.5746
         },
         {
           "token": 0,
@@ -117953,7 +117953,7 @@
           "char": "ľ",
           "start": 1294.774,
           "end": 1294.794,
-          "score": 0.7922
+          "score": 0.7921
         },
         {
           "token": 11,
@@ -143109,7 +143109,7 @@
           "char": "n",
           "start": 1578.558,
           "end": 1578.578,
-          "score": 0.1226
+          "score": 0.1225
         },
         {
           "token": 11,
@@ -149845,11 +149845,11 @@
     {
       "cue": 728,
       "start": 1652.188,
-      "end": 1654.829,
-      "meanCharacterScore": 0.4004,
+      "end": 1654.069,
+      "meanCharacterScore": 0.2384,
       "asrStart": 1652.15,
-      "asrEnd": 1654.79,
-      "alignmentText": "To je úplne to najužšie jadro. Jedná sa o veľmi malý objekt",
+      "asrEnd": 1654.09,
+      "alignmentText": "To je úplne to najužšie jadro. Jedná sa o veľmi",
       "characters": [
         {
           "token": 20,
@@ -150172,102 +150172,102 @@
           "start": 1654.049,
           "end": 1654.069,
           "score": 1.0
-        },
-        {
-          "token": 0,
-          "char": "|",
-          "start": 1654.069,
-          "end": 1654.109,
-          "score": 0.9999
-        },
-        {
-          "token": 13,
-          "char": "m",
-          "start": 1654.129,
-          "end": 1654.149,
-          "score": 0.9999
-        },
-        {
-          "token": 1,
-          "char": "a",
-          "start": 1654.169,
-          "end": 1654.209,
-          "score": 1.0
-        },
-        {
-          "token": 12,
-          "char": "l",
-          "start": 1654.269,
-          "end": 1654.309,
-          "score": 0.9986
-        },
-        {
-          "token": 34,
-          "char": "ý",
-          "start": 1654.309,
-          "end": 1654.329,
-          "score": 0.9989
-        },
-        {
-          "token": 0,
-          "char": "|",
-          "start": 1654.349,
-          "end": 1654.409,
-          "score": 0.9999
-        },
-        {
-          "token": 15,
-          "char": "o",
-          "start": 1654.469,
-          "end": 1654.509,
-          "score": 0.9976
-        },
-        {
-          "token": 2,
-          "char": "b",
-          "start": 1654.589,
-          "end": 1654.609,
-          "score": 0.9999
-        },
-        {
-          "token": 10,
-          "char": "j",
-          "start": 1654.609,
-          "end": 1654.649,
-          "score": 0.9999
-        },
-        {
-          "token": 5,
-          "char": "e",
-          "start": 1654.669,
-          "end": 1654.689,
-          "score": 1.0
-        },
-        {
-          "token": 11,
-          "char": "k",
-          "start": 1654.749,
-          "end": 1654.769,
-          "score": 1.0
-        },
-        {
-          "token": 20,
-          "char": "t",
-          "start": 1654.809,
-          "end": 1654.829,
-          "score": 1.0
         }
       ]
     },
     {
       "cue": 729,
-      "start": 1657.077,
+      "start": 1654.134,
       "end": 1658.799,
-      "meanCharacterScore": 0.7811,
-      "asrStart": 1656.82,
+      "meanCharacterScore": 0.8345,
+      "asrStart": 1654.09,
       "asrEnd": 1658.8,
-      "alignmentText": "oproti tomu pôvodnému Slnku.",
+      "alignmentText": "malý objekt oproti tomu pôvodnému Slnku.",
       "characters": [
+        {
+          "token": 13,
+          "char": "m",
+          "start": 1654.134,
+          "end": 1654.174,
+          "score": 0.9765
+        },
+        {
+          "token": 1,
+          "char": "a",
+          "start": 1654.194,
+          "end": 1654.234,
+          "score": 0.8189
+        },
+        {
+          "token": 12,
+          "char": "l",
+          "start": 1654.294,
+          "end": 1654.314,
+          "score": 1.0
+        },
+        {
+          "token": 34,
+          "char": "ý",
+          "start": 1654.334,
+          "end": 1654.354,
+          "score": 0.8604
+        },
+        {
+          "token": 0,
+          "char": "|",
+          "start": 1654.354,
+          "end": 1654.414,
+          "score": 0.894
+        },
+        {
+          "token": 15,
+          "char": "o",
+          "start": 1654.494,
+          "end": 1654.514,
+          "score": 1.0
+        },
+        {
+          "token": 2,
+          "char": "b",
+          "start": 1654.594,
+          "end": 1654.614,
+          "score": 1.0
+        },
+        {
+          "token": 10,
+          "char": "j",
+          "start": 1654.634,
+          "end": 1654.654,
+          "score": 1.0
+        },
+        {
+          "token": 5,
+          "char": "e",
+          "start": 1654.674,
+          "end": 1654.694,
+          "score": 1.0
+        },
+        {
+          "token": 11,
+          "char": "k",
+          "start": 1654.754,
+          "end": 1654.794,
+          "score": 0.9715
+        },
+        {
+          "token": 20,
+          "char": "t",
+          "start": 1654.815,
+          "end": 1654.835,
+          "score": 0.9999
+        },
+        {
+          "token": 0,
+          "char": "|",
+          "start": 1654.875,
+          "end": 1654.915,
+          "score": 0.7528
+        },
         {
           "token": 15,
           "char": "o",
@@ -156083,7 +156083,7 @@
           "char": "k",
           "start": 1716.728,
           "end": 1716.768,
-          "score": 0.8548
+          "score": 0.8549
         },
         {
           "token": 0,
@@ -156332,7 +156332,7 @@
           "char": "r",
           "start": 1718.411,
           "end": 1718.431,
-          "score": 0.774
+          "score": 0.7739
         },
         {
           "token": 16,
@@ -156374,7 +156374,7 @@
           "char": "k",
           "start": 1718.872,
           "end": 1718.892,
-          "score": 0.2122
+          "score": 0.2123
         }
       ]
     },
@@ -189926,7 +189926,7 @@
           "char": "e",
           "start": 2067.563,
           "end": 2067.583,
-          "score": 0.6168
+          "score": 0.6169
         },
         {
           "token": 2,
