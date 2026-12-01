@@ -2,13 +2,13 @@
   "episode": 13,
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
-  "captionSha256": "7073f8ba9a49dd01cd75b7529eea2bf08a6af19021a2b5ee9f0952e49a11c954",
+  "captionSha256": "026a152c0bba0662c5a74d087f18e6b2bbb0ea07954f272a4db3cd7f00c47a7c",
   "forcedTranscript": false,
   "status": "unforced-gap-probes-awaiting-editorial-audit",
   "acousticCache": {
-    "reusedExactWindows": 77,
-    "newlyComputedWindows": 0,
-    "previousGapFileSha256": "6e6e7824947eb86f10939c8b726bbaf14259452382a950440a7980e187257b41",
+    "reusedExactWindows": 76,
+    "newlyComputedWindows": 1,
+    "previousGapFileSha256": "22eae81bd5f9a5d5f24eea4a2445706e7251e57b7d1a49242ec185bbb98b75c1",
     "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
   },
   "passages": [
@@ -385,10 +385,10 @@
       "text": "u nihnyku gkongol dete"
     },
     {
-      "start": 1834.489,
+      "start": 1834.569,
       "end": 1836.521,
       "label": "between-816-817",
-      "text": "itnik"
+      "text": "nipck"
     },
     {
       "start": 1858.559,

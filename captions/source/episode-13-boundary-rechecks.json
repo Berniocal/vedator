@@ -1256,7 +1256,7 @@
               "char": "e",
               "start": 2067.563,
               "end": 2067.583,
-              "score": 0.6169
+              "score": 0.6168
             },
             {
               "token": 2,
@@ -1511,6 +1511,268 @@
     },
     {
       "cues": [
+        938
+      ],
+      "window": [
+        2089.5,
+        2092.6
+      ],
+      "previousBoundaries": [
+        [
+          2089.934,
+          2092.639
+        ]
+      ],
+      "newBoundaries": [
+        [
+          2089.923,
+          2092.439
+        ]
+      ],
+      "independentCtcDecode": "ťaškoro pťašlonecha ažov ťaško povodeť manu",
+      "boundedOriginalAudioEvidence": {
+        "window": [
+          2089.5,
+          2092.6
+        ],
+        "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+        "reason": "Preserve both the primary first phrase and independently recovered echo/áno on an actual local path ending before Samko; no repeated words inferred from context alone."
+      },
+      "candidateCharacterPaths": [
+        {
+          "cue": 938,
+          "start": 2089.923,
+          "end": 2092.439,
+          "meanCharacterScore": 0.6388,
+          "asrStart": 2089.88,
+          "asrEnd": 2091.04,
+          "alignmentText": "Ťažko povedať. Ťažko povedať, áno.",
+          "characters": [
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 2089.923,
+              "end": 2089.943,
+              "score": 0.8879
+            },
+            {
+              "token": 1,
+              "char": "a",
+              "start": 2089.963,
+              "end": 2089.983,
+              "score": 0.9988
+            },
+            {
+              "token": 43,
+              "char": "ž",
+              "start": 2090.023,
+              "end": 2090.044,
+              "score": 0.0141
+            },
+            {
+              "token": 11,
+              "char": "k",
+              "start": 2090.104,
+              "end": 2090.124,
+              "score": 0.9994
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 2090.144,
+              "end": 2090.164,
+              "score": 0.4983
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 2090.265,
+              "end": 2090.285,
+              "score": 0.7294
+            },
+            {
+              "token": 16,
+              "char": "p",
+              "start": 2090.386,
+              "end": 2090.406,
+              "score": 0.6831
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 2090.647,
+              "end": 2090.668,
+              "score": 0.9997
+            },
+            {
+              "token": 22,
+              "char": "v",
+              "start": 2090.728,
+              "end": 2090.748,
+              "score": 0.0
+            },
+            {
+              "token": 5,
+              "char": "e",
+              "start": 2090.748,
+              "end": 2090.788,
+              "score": 0.7384
+            },
+            {
+              "token": 4,
+              "char": "d",
+              "start": 2090.829,
+              "end": 2090.849,
+              "score": 0.0
+            },
+            {
+              "token": 1,
+              "char": "a",
+              "start": 2090.869,
+              "end": 2090.909,
+              "score": 0.9459
+            },
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 2090.929,
+              "end": 2090.949,
+              "score": 0.0
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 2091.372,
+              "end": 2091.453,
+              "score": 0.5848
+            },
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 2091.513,
+              "end": 2091.533,
+              "score": 0.9957
+            },
+            {
+              "token": 1,
+              "char": "a",
+              "start": 2091.573,
+              "end": 2091.594,
+              "score": 1.0
+            },
+            {
+              "token": 43,
+              "char": "ž",
+              "start": 2091.634,
+              "end": 2091.654,
+              "score": 0.0178
+            },
+            {
+              "token": 11,
+              "char": "k",
+              "start": 2091.714,
+              "end": 2091.734,
+              "score": 1.0
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 2091.755,
+              "end": 2091.775,
+              "score": 0.9998
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 2091.795,
+              "end": 2091.815,
+              "score": 0.8397
+            },
+            {
+              "token": 16,
+              "char": "p",
+              "start": 2091.835,
+              "end": 2091.855,
+              "score": 1.0
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 2091.855,
+              "end": 2091.895,
+              "score": 0.9969
+            },
+            {
+              "token": 22,
+              "char": "v",
+              "start": 2091.916,
+              "end": 2091.956,
+              "score": 0.8938
+            },
+            {
+              "token": 5,
+              "char": "e",
+              "start": 2091.956,
+              "end": 2091.996,
+              "score": 0.1249
+            },
+            {
+              "token": 4,
+              "char": "d",
+              "start": 2092.016,
+              "end": 2092.036,
+              "score": 1.0
+            },
+            {
+              "token": 1,
+              "char": "a",
+              "start": 2092.056,
+              "end": 2092.077,
+              "score": 0.4562
+            },
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 2092.117,
+              "end": 2092.137,
+              "score": 0.999
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 2092.157,
+              "end": 2092.177,
+              "score": 0.7123
+            },
+            {
+              "token": 27,
+              "char": "á",
+              "start": 2092.318,
+              "end": 2092.338,
+              "score": 0.0
+            },
+            {
+              "token": 14,
+              "char": "n",
+              "start": 2092.399,
+              "end": 2092.419,
+              "score": 0.9973
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 2092.419,
+              "end": 2092.439,
+              "score": 0.0
+            }
+          ]
+        }
+      ],
+      "appliedToFinal": true,
+      "reason": "Preserve both the primary first phrase and independently recovered echo/áno on an actual local path ending before Samko; no repeated words inferred from context alone."
+    },
+    {
+      "cues": [
         1,
         2,
         3,
@@ -1586,7 +1848,7 @@
               "char": "v",
               "start": 14.046,
               "end": 14.066,
-              "score": 0.9697
+              "score": 0.9696
             },
             {
               "token": 1,
@@ -1684,7 +1946,7 @@
               "char": "p",
               "start": 14.927,
               "end": 14.947,
-              "score": 0.2229
+              "score": 0.2228
             },
             {
               "token": 15,
@@ -3508,7 +3770,7 @@
               "char": "l",
               "start": 1562.104,
               "end": 1562.124,
-              "score": 0.3231
+              "score": 0.3232
             },
             {
               "token": 14,
@@ -3599,7 +3861,7 @@
               "char": "|",
               "start": 1562.885,
               "end": 1562.905,
-              "score": 0.4027
+              "score": 0.4028
             },
             {
               "token": 14,
@@ -4286,7 +4548,7 @@
               "char": "s",
               "start": 1569.573,
               "end": 1569.613,
-              "score": 0.8687
+              "score": 0.8688
             }
           ]
         }
@@ -5339,7 +5601,7 @@
               "char": "p",
               "start": 1657.15,
               "end": 1657.19,
-              "score": 0.947
+              "score": 0.9469
             },
             {
               "token": 18,
@@ -6025,7 +6287,7 @@
               "char": "k",
               "start": 1716.728,
               "end": 1716.768,
-              "score": 0.8549
+              "score": 0.8548
             },
             {
               "token": 0,
@@ -6274,7 +6536,7 @@
               "char": "r",
               "start": 1718.411,
               "end": 1718.431,
-              "score": 0.7739
+              "score": 0.774
             },
             {
               "token": 16,
@@ -6316,7 +6578,7 @@
               "char": "k",
               "start": 1718.872,
               "end": 1718.892,
-              "score": 0.2123
+              "score": 0.2122
             }
           ]
         },
@@ -7615,7 +7877,7 @@
               "char": "a",
               "start": 1928.773,
               "end": 1928.793,
-              "score": 0.882
+              "score": 0.8821
             },
             {
               "token": 2,
@@ -7966,7 +8228,7 @@
               "char": "a",
               "start": 1931.755,
               "end": 1931.795,
-              "score": 0.9968
+              "score": 0.9967
             },
             {
               "token": 14,
@@ -8340,7 +8602,7 @@
               "char": "n",
               "start": 2063.185,
               "end": 2063.205,
-              "score": 0.7899
+              "score": 0.7898
             },
             {
               "token": 11,
@@ -9566,7 +9828,7 @@
               "char": "t",
               "start": 2133.764,
               "end": 2133.784,
-              "score": 0.1596
+              "score": 0.1595
             },
             {
               "token": 5,
@@ -9601,7 +9863,7 @@
               "char": "|",
               "start": 2133.925,
               "end": 2133.945,
-              "score": 0.3942
+              "score": 0.3941
             },
             {
               "token": 16,

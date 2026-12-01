@@ -10675,16 +10675,24 @@
     },
     {
       "start": 1833.868,
-      "end": 1834.489,
+      "end": 1834.569,
       "kind": "speech",
       "text": {
-        "sk": "[nezrozumiteľné]",
-        "cs": "[nesrozumitelné]"
+        "sk": "[nezrozumiteľné] hej.",
+        "cs": "[nesrozumitelné], jo."
       },
       "asrWordRange": [
         4114,
         4115
-      ]
+      ],
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+        "independentWordWindow": [
+          1834.36,
+          1834.48
+        ],
+        "reason": "Independent broad V3 explicitly confirms hej(.9993) at the end of the marked aside. Preserve the still-unestablished prefix label but restore the clear affirmative rather than masking it."
+      }
     },
     {
       "start": 1836.521,
@@ -12246,7 +12254,7 @@
     },
     {
       "start": 2084.002,
-      "end": 2085.245,
+      "end": 2085.244,
       "kind": "speech",
       "text": {
         "sk": "Alebo možno novú technológiu,",
@@ -12258,8 +12266,8 @@
       ]
     },
     {
-      "start": 2085.305,
-      "end": 2087.19,
+      "start": 2085.304,
+      "end": 2087.188,
       "kind": "speech",
       "text": {
         "sk": "možno kvantové počítače by pomohli.",
@@ -12271,8 +12279,8 @@
       ]
     },
     {
-      "start": 2087.771,
-      "end": 2089.315,
+      "start": 2087.629,
+      "end": 2089.312,
       "kind": "speech",
       "text": {
         "sk": "Možno áno.",
@@ -12284,17 +12292,25 @@
       ]
     },
     {
-      "start": 2089.916,
-      "end": 2091.54,
+      "start": 2089.923,
+      "end": 2092.439,
       "kind": "speech",
       "text": {
-        "sk": "Ťažko povedať.",
-        "cs": "Těžko říct."
+        "sk": "Ťažko povedať. Ťažko povedať, áno.",
+        "cs": "Těžko říct. Těžko říct, ano."
       },
       "asrWordRange": [
         4714,
         4716
-      ]
+      ],
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+        "independentWordWindow": [
+          2091.1,
+          2092.34
+        ],
+        "reason": "Primary ASR contains the first Ťažko povedať; independent pass1/pass3 confirm another Ťažko povedať at2091–2092.1 followed by áno(.9991). Neutral original-audio CTC contains both preceding fragment and the later clear ťažko povedať plus a/n/u anchors2092.305–2092.425. Restore the echo/affirmation in the same readable caption, not an invented continuation."
+      }
     },
     {
       "start": 2092.66,
