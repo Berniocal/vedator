@@ -181,7 +181,7 @@ try{
   }
  }
  const totals=new Map();for(const c of candidateChecks){const key=c.cue+':'+c.lang+':'+c.text,old=totals.get(key)||{...c,fail:0,balancePenalty:0};old.fail+=c.fail;old.balancePenalty+=c.balancePenalty;totals.set(key,old)}
- const keys=[...new Set((process.env.VEDATOR_LAYOUT_PROPOSE==='1'?naturalWrapReview.filter(f=>f.mode!=='reader'):findings).filter(f=>f.cue).map(f=>f.cue+':'+f.lang))];
+ const keys=[...new Set((process.env.VEDATOR_LAYOUT_PROPOSE==='1'?[...naturalWrapReview.filter(f=>f.mode!=='reader'),...unbalancedRows.filter(f=>f.mode!=='reader')]:findings).filter(f=>f.cue).map(f=>f.cue+':'+f.lang))];
  const layoutCost=c=>{const rows=c.text.split('\n');return (rows.length>1?100+Math.abs(rows[0].length-rows[1].length):0)+4*(c.text.match(/\u00a0/g)||[]).length};
  const proposals=keys.map(key=>[...totals.values()].filter(c=>c.cue+':'+c.lang===key).sort((a,b)=>a.fail-b.fail||a.balancePenalty-b.balancePenalty||layoutCost(a)-layoutCost(b))[0]);
  const font=await page.evaluate(()=>getComputedStyle(document.getElementById('player-caption-text-v2')).fontFamily);

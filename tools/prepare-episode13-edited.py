@@ -51,6 +51,8 @@ def main():
             if overlap:c['overlappingSpeech']=overlap
             bounded=options.get('boundedAlignment',{}).get(str(pi+1))
             if bounded:c['boundedAlignment']=bounded
+            selection=options.get('contextSelection',{}).get(str(pi+1))
+            if selection:c['contextSelection']=selection
             if norm(x)!=norm(target):
                 decision=options.get('alignmentDecisions',{}).get(str(pi+1));assert decision and decision.get('reason'),(key,pi,'Undocumented acoustic spelling/number expansion')
                 decisions.append({'sourceCues':key,'part':pi+1,'displayedSlovak':x,'spokenSlovak':target,**decision})
