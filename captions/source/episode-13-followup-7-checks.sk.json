@@ -1,0 +1,83 @@
+{
+  "episode": 13,
+  "model": "large-v3",
+  "vadFilter": false,
+  "conditionOnPreviousText": false,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "complete": true,
+  "plannedWindowCount": 2,
+  "passages": [
+    {
+      "start": 2088.1,
+      "end": 2089.6,
+      "reason": "editorial-review",
+      "priority": 1,
+      "segments": [
+        {
+          "start": 2088.1,
+          "end": 2088.86,
+          "text": "Môžeme.",
+          "words": [
+            {
+              "start": 2088.1,
+              "end": 2088.86,
+              "text": "Môžeme.",
+              "confidence": 0.6722
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2089.6,
+      "end": 2092.6,
+      "reason": "editorial-review",
+      "priority": 1,
+      "segments": [
+        {
+          "start": 2089.6,
+          "end": 2092.12,
+          "text": "Ťažko, ťažko, to nechám. Ťažko povedať.",
+          "words": [
+            {
+              "start": 2089.6,
+              "end": 2090.14,
+              "text": "Ťažko,",
+              "confidence": 0.8546
+            },
+            {
+              "start": 2090.14,
+              "end": 2090.54,
+              "text": "ťažko,",
+              "confidence": 0.8562
+            },
+            {
+              "start": 2090.54,
+              "end": 2090.6,
+              "text": "to",
+              "confidence": 0.1075
+            },
+            {
+              "start": 2090.6,
+              "end": 2090.94,
+              "text": "nechám.",
+              "confidence": 0.8841
+            },
+            {
+              "start": 2091.1,
+              "end": 2091.7,
+              "text": "Ťažko",
+              "confidence": 0.924
+            },
+            {
+              "start": 2091.7,
+              "end": 2092.12,
+              "text": "povedať.",
+              "confidence": 0.7718
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
