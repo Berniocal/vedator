@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "23dc14b9cf09cb564e6875d4893cab919f464a22e32b8d86aad625d233a18343",
+  "editorialTsvSha256": "8a5e524450413e5d2606100dd2515d5aef08e03f9a90892912498fbe28ff0e8f",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -712,9 +712,12 @@
       },
       "contextSelection": {
         "6": {
-          "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
+          "reason": "Select the actual shared-context strong onset for the overlapped marked aside, ending after the independently established main-speaker veľmi. Preserve neighboring original phoneme paths; the following malý objekt remains in the same main-speaker comparison clause. No hand-set subtitle boundaries.",
           "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
         }
+      },
+      "sourceWordEnds": {
+        "6": 3685
       }
     },
     "478-480": {
@@ -935,6 +938,12 @@
       "date": "2026-12-01",
       "sourceCues": "139-141",
       "reason": "Final cross-check identifies a confirmed omitted overlapping Áno áno in pass1/pass4. Append both affirmatives to the same primary speech cue in SK/CS, without changing958 parts or dropping any source-word IDs; recompute actual local CTC.",
+      "acousticApproval": false
+    },
+    {
+      "date": "2026-12-01",
+      "sourceCues": "377-380",
+      "reason": "Actual360px/130% reader screenshot shows a lexical orphan objekt. Use brief explicit unintelligibility label [nezroz.]/[nesroz.] and move the intact phrase malý objekt into its immediately following comparison with the original Sun. No words are dropped or moved to an unrelated utterance. Recompute the very/malý word boundary from actual original-audio CTC before approval.",
       "acousticApproval": false
     }
   ]
