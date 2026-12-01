@@ -1092,7 +1092,7 @@
               "char": "e",
               "start": 2067.563,
               "end": 2067.583,
-              "score": 0.6169
+              "score": 0.6168
             },
             {
               "token": 2,
@@ -1422,7 +1422,7 @@
               "char": "v",
               "start": 14.046,
               "end": 14.066,
-              "score": 0.9697
+              "score": 0.9696
             },
             {
               "token": 1,
@@ -1520,7 +1520,7 @@
               "char": "p",
               "start": 14.927,
               "end": 14.947,
-              "score": 0.2229
+              "score": 0.2228
             },
             {
               "token": 15,
@@ -2035,6 +2035,13 @@
         }
       ],
       "appliedToFinal": true,
+      "appliedCues": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -2825,6 +2832,8 @@
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -3335,7 +3344,7 @@
               "char": "l",
               "start": 1562.104,
               "end": 1562.124,
-              "score": 0.3231
+              "score": 0.3232
             },
             {
               "token": 14,
@@ -3426,7 +3435,7 @@
               "char": "|",
               "start": 1562.885,
               "end": 1562.905,
-              "score": 0.4027
+              "score": 0.4028
             },
             {
               "token": 14,
@@ -4113,12 +4122,14 @@
               "char": "s",
               "start": 1569.573,
               "end": 1569.613,
-              "score": 0.8687
+              "score": 0.8688
             }
           ]
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -5164,7 +5175,7 @@
               "char": "p",
               "start": 1657.15,
               "end": 1657.19,
-              "score": 0.947
+              "score": 0.9469
             },
             {
               "token": 18,
@@ -5376,7 +5387,16 @@
           ]
         }
       ],
-      "appliedToFinal": false,
+      "appliedToFinal": true,
+      "appliedCues": [
+        728
+      ],
+      "specificSelections": [
+        {
+          "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
+          "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+        }
+      ],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -5841,7 +5861,7 @@
               "char": "k",
               "start": 1716.728,
               "end": 1716.768,
-              "score": 0.8549
+              "score": 0.8548
             },
             {
               "token": 0,
@@ -6090,7 +6110,7 @@
               "char": "r",
               "start": 1718.411,
               "end": 1718.431,
-              "score": 0.7739
+              "score": 0.774
             },
             {
               "token": 16,
@@ -6132,7 +6152,7 @@
               "char": "k",
               "start": 1718.872,
               "end": 1718.892,
-              "score": 0.2123
+              "score": 0.2122
             }
           ]
         },
@@ -6405,6 +6425,14 @@
         }
       ],
       "appliedToFinal": true,
+      "appliedCues": [
+        756,
+        757,
+        758,
+        759,
+        760
+      ],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -7013,6 +7041,8 @@
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -7421,7 +7451,7 @@
               "char": "a",
               "start": 1928.773,
               "end": 1928.793,
-              "score": 0.882
+              "score": 0.8821
             },
             {
               "token": 2,
@@ -7772,7 +7802,7 @@
               "char": "a",
               "start": 1931.755,
               "end": 1931.795,
-              "score": 0.9968
+              "score": 0.9967
             },
             {
               "token": 14,
@@ -8013,6 +8043,8 @@
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -8144,7 +8176,7 @@
               "char": "n",
               "start": 2063.185,
               "end": 2063.205,
-              "score": 0.7899
+              "score": 0.7898
             },
             {
               "token": 11,
@@ -9216,6 +9248,8 @@
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -9368,7 +9402,7 @@
               "char": "t",
               "start": 2133.764,
               "end": 2133.784,
-              "score": 0.1596
+              "score": 0.1595
             },
             {
               "token": 5,
@@ -9403,7 +9437,7 @@
               "char": "|",
               "start": 2133.925,
               "end": 2133.945,
-              "score": 0.3942
+              "score": 0.3941
             },
             {
               "token": 16,
@@ -9511,6 +9545,8 @@
         }
       ],
       "appliedToFinal": false,
+      "appliedCues": [],
+      "specificSelections": [],
       "selectionReason": "Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.",
       "reason": "Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression."
     },
@@ -9811,74 +9847,6 @@
         ]
       ],
       "independentCtcDecode": "me naša obežná dráha bude vovnú tri somka tženal buď lže nebudeme chálnu no dobre tže to s o trožu so stnna asi popiatich em miliaru a zruba uzrilo mutých patých miliardach a na môže našše sonko výbuchnúť ako supernuaomy sim",
-      "reason": "Resolve a connected cross-group boundary cluster with neighboring full utterances on one shared original-audio CTC path; no time clamping or global shift."
-    },
-    {
-      "cues": [
-        725,
-        726,
-        727,
-        728,
-        729,
-        730
-      ],
-      "window": [
-        1647.4160000000002,
-        1660.8819999999998
-      ],
-      "previousBoundaries": [
-        [
-          1647.766,
-          1648.987
-        ],
-        [
-          1649.067,
-          1650.99
-        ],
-        [
-          1651.03,
-          1651.951
-        ],
-        [
-          1651.95,
-          1654.849
-        ],
-        [
-          1657.077,
-          1658.799
-        ],
-        [
-          1660.288,
-          1660.532
-        ]
-      ],
-      "newBoundaries": [
-        [
-          1647.756,
-          1648.997
-        ],
-        [
-          1649.057,
-          1650.998
-        ],
-        [
-          1651.018,
-          1651.958
-        ],
-        [
-          1652.178,
-          1654.819
-        ],
-        [
-          1657.06,
-          1658.781
-        ],
-        [
-          1660.302,
-          1660.522
-        ]
-      ],
-      "independentCtcDecode": "azlíg len až pre poslúchačoj malen nekoľko stovie kilometromisom si že mentu pajuna sažž iau raľmi malý objekt o proti tomu povodnom snkuanu",
       "reason": "Resolve a connected cross-group boundary cluster with neighboring full utterances on one shared original-audio CTC path; no time clamping or global shift."
     },
     {
@@ -10300,74 +10268,6 @@
         ]
       ],
       "independentCtcDecode": "me našao bež ná dráha bude vovnútri somka tžena buď aže nebudeme chlánu no dobre tže to s o troru sa snana oši popiatich eom miliaru a zruba uzri lomu tých piatich miliardach a na môže naše sonko výbuchnúť ako supernu al my sim si že nie že na tomu zlahke že ne ma taku hmotnosť oby čo sa alestane",
-      "reason": "Resolve a connected cross-group boundary cluster with neighboring full utterances on one shared original-audio CTC path; no time clamping or global shift."
-    },
-    {
-      "cues": [
-        725,
-        726,
-        727,
-        728,
-        729,
-        730
-      ],
-      "window": [
-        1647.4060000000002,
-        1660.8719999999998
-      ],
-      "previousBoundaries": [
-        [
-          1647.756,
-          1648.997
-        ],
-        [
-          1649.057,
-          1650.998
-        ],
-        [
-          1651.018,
-          1651.958
-        ],
-        [
-          1652.178,
-          1654.819
-        ],
-        [
-          1657.06,
-          1658.781
-        ],
-        [
-          1660.302,
-          1660.522
-        ]
-      ],
-      "newBoundaries": [
-        [
-          1647.746,
-          1648.987
-        ],
-        [
-          1649.067,
-          1650.988
-        ],
-        [
-          1651.028,
-          1651.968
-        ],
-        [
-          1652.188,
-          1654.829
-        ],
-        [
-          1657.05,
-          1658.791
-        ],
-        [
-          1660.312,
-          1660.512
-        ]
-      ],
-      "independentCtcDecode": "azlíg lem že pre poslúchaču malen nekoko stovie kilometromisom si že metu pajuna sažiadu reľmi malý objekt o proti tomu úvodnom snkuanu",
       "reason": "Resolve a connected cross-group boundary cluster with neighboring full utterances on one shared original-audio CTC path; no time clamping or global shift."
     },
     {

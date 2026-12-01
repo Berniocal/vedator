@@ -727,6 +727,12 @@
             "acousticApproval": false,
             "reason": "Only disputed to najužšie is marked; initial independent V3 confirms To je úplne and jadro. Full source pronunciation only times the masked aside alongside established Jedná sa o veľmi malý objekt."
           }
+        },
+        "contextSelection": {
+          "6": {
+            "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
+            "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+          }
         }
       },
       "478-480": {
@@ -18028,6 +18034,10 @@
           1655.05
         ],
         "reason": "Actual local CTC of merged speech. Inspect first/last phonemes and archived separate-hypothesis paths; no clamping or global shift.",
+        "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
+      },
+      "contextSelection": {
+        "reason": "The isolated bounded path starts on its window edge and overlaps preceding reduced príjme by1ms of rounding. An already computed full-context path locates a strong t(.9747) at1652.188 and ends at1654.829. Select only this actual merged-turn path; retain independently valid neighboring acknowledgement paths rather than letting an unrelated wider recheck erase their vowels. No time clamping or score-based spelling selection.",
         "evidence": "captions/source/episode-13-final-ctc-checks.sk.json"
       }
     },
