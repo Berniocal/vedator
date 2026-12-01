@@ -5,6 +5,254 @@
   "rechecks": [
     {
       "cues": [
+        268
+      ],
+      "window": [
+        606.9,
+        609
+      ],
+      "previousBoundaries": [
+        [
+          607.036,
+          608.799
+        ]
+      ],
+      "newBoundaries": [
+        [
+          607.021,
+          608.798
+        ]
+      ],
+      "independentCtcDecode": "listiť milozonu",
+      "boundedOriginalAudioEvidence": {
+        "window": [
+          606.9,
+          609
+        ],
+        "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+        "reason": "Recompute actual local joint path for primary mass phrase plus independently recovered overlapping Áno áno. No guessed serial times or offset."
+      },
+      "candidateCharacterPaths": [
+        {
+          "cue": 268,
+          "start": 607.021,
+          "end": 608.798,
+          "meanCharacterScore": 0.2734,
+          "asrStart": 606.62,
+          "asrEnd": 608.64,
+          "alignmentText": "zistiť hmotnosť Slnka. Áno, áno.",
+          "characters": [
+            {
+              "token": 26,
+              "char": "z",
+              "start": 607.021,
+              "end": 607.041,
+              "score": 0.0
+            },
+            {
+              "token": 9,
+              "char": "i",
+              "start": 607.062,
+              "end": 607.102,
+              "score": 0.9191
+            },
+            {
+              "token": 19,
+              "char": "s",
+              "start": 607.142,
+              "end": 607.163,
+              "score": 1.0
+            },
+            {
+              "token": 20,
+              "char": "t",
+              "start": 607.263,
+              "end": 607.304,
+              "score": 0.9021
+            },
+            {
+              "token": 9,
+              "char": "i",
+              "start": 607.324,
+              "end": 607.344,
+              "score": 1.0
+            },
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 607.425,
+              "end": 607.445,
+              "score": 0.9998
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 607.465,
+              "end": 607.526,
+              "score": 0.8826
+            },
+            {
+              "token": 8,
+              "char": "h",
+              "start": 608.051,
+              "end": 608.071,
+              "score": 0.0001
+            },
+            {
+              "token": 13,
+              "char": "m",
+              "start": 608.071,
+              "end": 608.091,
+              "score": 0.0131
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 608.112,
+              "end": 608.132,
+              "score": 0.0001
+            },
+            {
+              "token": 20,
+              "char": "t",
+              "start": 608.172,
+              "end": 608.192,
+              "score": 0.0
+            },
+            {
+              "token": 14,
+              "char": "n",
+              "start": 608.192,
+              "end": 608.212,
+              "score": 0.0001
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 608.212,
+              "end": 608.233,
+              "score": 0.0011
+            },
+            {
+              "token": 19,
+              "char": "s",
+              "start": 608.233,
+              "end": 608.253,
+              "score": 0.0
+            },
+            {
+              "token": 42,
+              "char": "ť",
+              "start": 608.253,
+              "end": 608.273,
+              "score": 0.0
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 608.273,
+              "end": 608.293,
+              "score": 0.0
+            },
+            {
+              "token": 19,
+              "char": "s",
+              "start": 608.293,
+              "end": 608.313,
+              "score": 0.0
+            },
+            {
+              "token": 12,
+              "char": "l",
+              "start": 608.313,
+              "end": 608.334,
+              "score": 0.0
+            },
+            {
+              "token": 14,
+              "char": "n",
+              "start": 608.354,
+              "end": 608.374,
+              "score": 0.0
+            },
+            {
+              "token": 11,
+              "char": "k",
+              "start": 608.435,
+              "end": 608.455,
+              "score": 0.0
+            },
+            {
+              "token": 1,
+              "char": "a",
+              "start": 608.495,
+              "end": 608.515,
+              "score": 0.0
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 608.515,
+              "end": 608.536,
+              "score": 0.0037
+            },
+            {
+              "token": 27,
+              "char": "á",
+              "start": 608.536,
+              "end": 608.556,
+              "score": 0.0
+            },
+            {
+              "token": 14,
+              "char": "n",
+              "start": 608.556,
+              "end": 608.576,
+              "score": 0.0001
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 608.596,
+              "end": 608.616,
+              "score": 0.9999
+            },
+            {
+              "token": 0,
+              "char": "|",
+              "start": 608.616,
+              "end": 608.637,
+              "score": 0.0
+            },
+            {
+              "token": 27,
+              "char": "á",
+              "start": 608.717,
+              "end": 608.737,
+              "score": 0.0
+            },
+            {
+              "token": 14,
+              "char": "n",
+              "start": 608.737,
+              "end": 608.758,
+              "score": 0.9989
+            },
+            {
+              "token": 15,
+              "char": "o",
+              "start": 608.778,
+              "end": 608.798,
+              "score": 0.0
+            }
+          ]
+        }
+      ],
+      "appliedToFinal": true,
+      "reason": "Recompute actual local joint path for primary mass phrase plus independently recovered overlapping Áno áno. No guessed serial times or offset."
+    },
+    {
+      "cues": [
         669
       ],
       "window": [

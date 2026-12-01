@@ -3510,17 +3510,25 @@
       ]
     },
     {
-      "start": 607.036,
-      "end": 608.799,
+      "start": 607.021,
+      "end": 608.798,
       "kind": "speech",
       "text": {
-        "sk": "zistiť hmotnosť Slnka.",
-        "cs": "zjistit hmotnost Slunce."
+        "sk": "zistiť hmotnosť Slnka. Áno, áno.",
+        "cs": "zjistit hmotnost Slunce. Ano, ano."
       },
       "asrWordRange": [
         1346,
         1349
-      ]
+      ],
+      "recoveredSpeech": {
+        "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+        "independentWordWindow": [
+          607.74,
+          608.6
+        ],
+        "reason": "Both broad independent pass1 and focused pass4 confirm Áno áno(.9407/.9997) overlapping the primary speaker’s zistiť hmotnosť Slnka. Restore both affirmative utterances within the same readable caption; primary source IDs1346–1349 remain attributed."
+      }
     },
     {
       "start": 611.101,
