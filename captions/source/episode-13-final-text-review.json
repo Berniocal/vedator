@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "editorialTsvSha256": "8a5e524450413e5d2606100dd2515d5aef08e03f9a90892912498fbe28ff0e8f",
+  "editorialTsvSha256": "441349e0b0227606d83540ad2c1ce6b7bb00e2a4bd3df183cde0efa642836edb",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
@@ -570,6 +570,16 @@
           "evidenceReview": "captions/source/episode-13-editorial-evidence-review.json",
           "acousticApproval": false
         }
+      },
+      "recoveredSpeech": {
+        "5": {
+          "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+          "independentWordWindow": [
+            1834.36,
+            1834.48
+          ],
+          "reason": "Independent broad V3 explicitly confirms hej(.9993) at the end of the marked aside. Preserve the still-unestablished prefix label but restore the clear affirmative rather than masking it."
+        }
       }
     },
     "453-454": {
@@ -792,6 +802,29 @@
           "evidence": "captions/source/episode-13-followup-4-checks.sk.json"
         }
       }
+    },
+    "483-485": {
+      "recoveredSpeech": {
+        "4": {
+          "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+          "independentWordWindow": [
+            2091.1,
+            2092.34
+          ],
+          "reason": "Primary ASR contains the first Ťažko povedať; independent pass1/pass3 confirm another Ťažko povedať at2091–2092.1 followed by áno(.9991). Neutral original-audio CTC contains both preceding fragment and the later clear ťažko povedať plus a/n/u anchors2092.305–2092.425. Restore the echo/affirmation in the same readable caption, not an invented continuation."
+        }
+      },
+      "end": 2092.5,
+      "boundedAlignment": {
+        "4": {
+          "window": [
+            2089.5,
+            2092.6
+          ],
+          "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+          "reason": "Preserve both the primary first phrase and independently recovered echo/áno on an actual local path ending before Samko; no repeated words inferred from context alone."
+        }
+      }
     }
   },
   "specificTextDecisions": [
@@ -944,6 +977,15 @@
       "date": "2026-12-01",
       "sourceCues": "377-380",
       "reason": "Actual360px/130% reader screenshot shows a lexical orphan objekt. Use brief explicit unintelligibility label [nezroz.]/[nesroz.] and move the intact phrase malý objekt into its immediately following comparison with the original Sun. No words are dropped or moved to an unrelated utterance. Recompute the very/malý word boundary from actual original-audio CTC before approval.",
+      "acousticApproval": false
+    },
+    {
+      "date": "2026-12-01",
+      "sourceCues": [
+        "422-423",
+        "483-485"
+      ],
+      "reason": "Resolve both strong-interjection audit candidates explicitly: restore clear hej after the masked photosphere aside and restore the independently recognized closing echo/áno. Complete SK/CS clauses reread; source-word IDs and958 parts unchanged. Actual new CTC remains mandatory.",
       "acousticApproval": false
     }
   ]
