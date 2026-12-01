@@ -42,6 +42,7 @@ jobs:
           assert hashlib.sha256(raw.read_bytes()).hexdigest()==frozen['transcriptSha256']
           assert source['source']['audioSha256']==frozen['audioSha256']=='84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df'
           audit=json.loads((s/'episode-13-editorial-progress.json').read_text())
+          final_review=json.loads((s/'episode-13-final-text-review.json').read_text())
           assert audit['sourceTranscriptSha256']==frozen['transcriptSha256']
           represented=set();deferred=set();candidate_parts=0;last_end=0
           for chunk in audit['chunks']:
@@ -54,7 +55,12 @@ jobs:
                   values=set(range(a,b+1));assert not(values & (represented|local))
                   local|=values
                   sk,cs=cols[1].split('|'),cols[2].split('|');assert len(sk)==len(cs)
-                  assert all(t==t.strip() and 0<len(t)<=48 for t in sk+cs)
+                  options=final_review.get('groupOverrides',{}).get(cols[0],{})
+                  for language in (sk,cs):
+                      for pi,text in enumerate(language,1):
+                          t=text.replace(r'\n','\n');overlap=str(pi) in options.get('overlappingSpeech',{})
+                          assert t==t.strip() and 0<len(t.replace('\n',' '))<=(96 if overlap else 48)
+                          assert len(t.split('\n'))<=2 and max(map(len,t.split('\n')))<=48
                   parts+=len(sk)
               expected_deferred={n for a,b in chunk.get('deferredSourceCueRanges',[]) for n in range(a,b+1)}
               assert set(range(first,last+1))-local==expected_deferred

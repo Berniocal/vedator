@@ -7,7 +7,7 @@ d=json.loads((S/'episode-13-draft.sk.json').read_text());p=json.loads((S/'episod
 rows=[];empty=[]
 for chunk in p['chunks']:
  for line in (R/chunk['file']).read_text().splitlines():
-  key,sk,cs,*rest=line.split('\t');bounds=list(map(int,key.split('-')));a,b=bounds[0],bounds[-1]
+  key,sk,cs,*rest=line.split('\t');sk=sk.replace(r'\n',' ');cs=cs.replace(r'\n',' ');bounds=list(map(int,key.split('-')));a,b=bounds[0],bounds[-1]
   source=d['cues'][a-1:b];lo,hi=source[0]['asrWordRange'][0],source[-1]['asrWordRange'][1]
   reviewed=' '.join(sk.split('|')).split();original=[w['text'] for w in d['words'][lo:hi]]
   correspondence=prep.boundary_map(list(map(prep.norm,reviewed)),list(map(prep.norm,original)))

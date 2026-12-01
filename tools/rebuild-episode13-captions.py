@@ -35,7 +35,7 @@ def main():
     prepared=edited['cues'];cursor=0
     for c in prepared:
         lo,hi=c['asrWordRange'];assert lo==cursor and hi>=lo and (hi>lo or c.get('recoveredSpeech'));cursor=hi
-        assert all(t.strip() and len(t)<=48 and '\n' not in t for t in c['text'].values())
+        assert all(t.strip() and len(t.split('\n'))<=2 and max(map(len,t.split('\n')))<=48 and len(t.replace('\n',' '))<=(96 if c.get('overlappingSpeech') else 48) for t in c['text'].values())
         assert not re.search(r'\d',c['alignmentText'])
     assert cursor==len(draft['words'])
     def align_block(indices,a,b):
@@ -67,13 +67,28 @@ def main():
         return results,p.batch_decode(y.argmax(-1))[0]
     cache_file=S/'episode-13-group-alignment.json'
     previous=read(cache_file) if cache_file.exists() else {}
-    cache={g['signature']:g for g in previous.get('groups',[])} if previous.get('audioSha256')==SHA and previous.get('model')==MODEL else {}
+    def semantic_signature(a,b,targets):
+        return hashlib.sha256(json.dumps({'version':'semantic-group-v2-index-independent','model':MODEL,'audio':SHA,'start':a,'end':b,'targets':targets},ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    previous_cache_sha=hashlib.sha256(cache_file.read_bytes()).hexdigest() if cache_file.exists() else None
+    cache={}
+    if previous.get('audioSha256')==SHA and previous.get('model')==MODEL:
+        for old in previous.get('groups',[]):
+            key=semantic_signature(old['windowStart'],old['windowEnd'],[r['alignmentText'] for r in old['cues']])
+            cache[key]=old
     groups=[];audits=[None]*len(prepared)
     for g in edited['alignmentGroups']:
         a=max(0,g['start']-.5);b=min(duration,g['end']+.5)
-        signature=hashlib.sha256(json.dumps({'version':'semantic-group-v1','model':MODEL,'audio':SHA,'start':a,'end':b,'indices':g['cues'],'targets':[prepared[i]['alignmentText'] for i in g['cues']]},ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        signature=semantic_signature(a,b,[prepared[i]['alignmentText'] for i in g['cues']])
         if signature in cache:
-            item={**cache[signature],**g,'windowStart':a,'windowEnd':b,'signature':signature,'cues':cache[signature]['cues']}
+            old=cache[signature]
+            rows=json.loads(json.dumps(old['cues']))
+            assert len(rows)==len(g['cues'])
+            for row,idx in zip(rows,g['cues']):
+                assert row['alignmentText']==prepared[idx]['alignmentText']
+                row['cue']=idx+1
+            item={**old,**g,'windowStart':a,'windowEnd':b,'signature':signature,'cues':rows,
+                'cacheProvenance':{'previousFileSha256':previous_cache_sha,'previousSignature':old['signature'],
+                'rule':'Reuse only identical original-audio SHA, model, exact window and ordered acoustic targets; cue indices are labels and are relabeled after segmentation. Character times and scores are unchanged.'}}
         else:
             rows,decode=align_block(g['cues'],a,b)
             item={**g,'windowStart':a,'windowEnd':b,'signature':signature,'independentCtcDecode':decode,'cues':rows}
@@ -87,6 +102,12 @@ def main():
     assert all(audits)
     write(cache_file,{'episode':13,'model':MODEL,'audioSha256':SHA,'status':'actual-group-character-alignment-before-boundary-review','groups':groups})
     rechecks=[]
+    for idx,c in enumerate(prepared):
+        choice=c.get('boundedAlignment')
+        if not choice:continue
+        a,b=choice['window'];old=audits[idx]
+        rows,decode=align_block([idx],a,b);audits[idx]=rows[0]
+        rechecks.append({'cues':[idx+1],'window':[a,b],'previousBoundaries':[[old['start'],old['end']]],'newBoundaries':[[rows[0]['start'],rows[0]['end']]],'independentCtcDecode':decode,'boundedOriginalAudioEvidence':choice,'candidateCharacterPaths':rows,'appliedToFinal':True,'reason':choice['reason']})
     # Review isolated acknowledgements and weak inter-speaker boundaries in
     # context. This is a real new path through authenticated audio, never a
     # clamped time or a threshold exception. Source ranges stay stable.
@@ -107,7 +128,7 @@ def main():
         # or stretch a faint reply into the next speaker merely to improve a score.
         accepted=any(prepared[i]['sourceCueRange']==[394,395] for i in range(lo,hi)) or lo==0
         if accepted:audits[lo:hi]=rows
-        rechecks.append({'cues':list(range(lo+1,hi+1)),'window':[max(0,a),min(duration,b)],'previousBoundaries':[[row['start'],row['end']] for row in old],'newBoundaries':[[row['start'],row['end']] for row in rows],'independentCtcDecode':decode,'appliedToFinal':accepted,'selectionReason':'Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.','reason':'Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression.'})
+        rechecks.append({'cues':list(range(lo+1,hi+1)),'window':[max(0,a),min(duration,b)],'previousBoundaries':[[row['start'],row['end']] for row in old],'newBoundaries':[[row['start'],row['end']] for row in rows],'independentCtcDecode':decode,'candidateCharacterPaths':rows,'appliedToFinal':accepted,'selectionReason':'Only the marked opening fragment and corrected Neexistuje question/reply context are accepted. Other wider paths remain diagnostic; their weak edges require specific final decisions, and original group paths are retained.','reason':'Explicit final low/near-low review: realign the weak utterance with neighboring complete utterances on one original-audio Slovak CTC path. Short isolated acknowledgement windows and zero-duration ASR prefixes must not steal adjacent phonemes. No hand-set boundaries or score suppression.'})
     # Align connected overlap clusters with neighboring full utterances.
     # Pair-only windows can steal each other's edge phonemes and oscillate.
     touched=[]

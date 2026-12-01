@@ -101,7 +101,7 @@ try{
  await page.evaluate(()=>window.__captionTest.open(13));
  await page.waitForFunction(()=>document.getElementById('audio-v2').readyState>=2);
  await page.evaluate(()=>document.getElementById('audio-v2').pause());
- const findings=[],candidateChecks=[],naturalWrapReview=[];
+ const findings=[],candidateChecks=[],naturalWrapReview=[],unbalancedRows=[];
  for(const width of [360,390]){
   await page.setViewport({width,height:844,isMobile:true,hasTouch:true});
   await page.evaluate(()=>window.__captionTest.open(13));
@@ -115,7 +115,7 @@ try{
     function lines(){const words=[];const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let child;while(child=walker.nextNode()){const re=/\S+/g;let m;while(m=re.exec(child.textContent)){const r=document.createRange();r.setStart(child,m.index);r.setEnd(child,m.index+m[0].length);const b=r.getBoundingClientRect();words.push({text:m[0],y:Math.round(b.top)})}}const groups=[];for(const w of words){let g=groups.find(g=>Math.abs(g.y-w.y)<3);if(!g)groups.push(g={y:w.y,words:[]});g.words.push(w.text)}return groups.map(g=>g.words)}
     if(mode==='reader')window.__captionTest.renderReader('Kontrola mobilního vykreslení titulků.',1);else node.textContent='Kontrola mobilního vykreslení titulků.';
     if(node.clientWidth<20||!node.getBoundingClientRect().height)return [{kind:'caption-surface-not-visible'}];
-    const result=[],candidates=[],naturalOrphans=[];
+    const result=[],candidates=[],naturalOrphans=[],unbalanced=[];
     function options(value){
      const flat=value.replace(/\s+/g,' '),choices=[value],words=flat.split(' ');
      if(flat.length<=48)choices.push(flat);
@@ -130,7 +130,7 @@ try{
       for(const k of [2,3])choices.push(bind(a,k)+'\n'+bind(b,k));
      }
      const protect=value=>{let line=value;for(let n=0;n<3;n++)line=line.replace(/(^|[ \u00a0])([aikosuvz]) /gi,'$1$2\u00a0');return line.replace(/(\d) (?=\d{3}(?:\D|$))/g,'$1\u00a0')};
-     return [...new Set(choices.filter(value=>!/(?:\d)\n(?=\d{3}(?:\D|$))/.test(value)).map(protect))];
+     return [...new Set(choices.filter(value=>value.split('\n').length<=2&&Math.max(...value.split('\n').map(line=>line.length))<=48&&!/(?:\d)\n(?=\d{3}(?:\D|$))/.test(value)).map(protect))];
     }
     const base=parseFloat(getComputedStyle(node).fontSize);
     for(const lang of ['cs','sk'])for(const scale of [1,1.3])for(let i=0;i<cues.length;i++){
@@ -138,6 +138,8 @@ try{
      const value=cues[i].text[lang];
      if(mode==='reader')window.__captionTest.renderReader(value,scale);else{node.style.fontSize=(base*scale)+'px';node.textContent=value}
      const wrapped=lines();
+     const lengths=wrapped.map(row=>row.join(' ').length);
+     if(lengths.length>1&&Math.min(...lengths)<.45*Math.max(...lengths)&&Math.max(...lengths)>20)unbalanced.push({cue:i+1,lang,scale,wrapped,text:value,ratio:Math.min(...lengths)/Math.max(...lengths)});
      if(wrapped.length>1&&wrapped.some(l=>l.length===1)){
       naturalOrphans.push({cue:i+1,lang,scale,wrapped,text:value,textWrap:getComputedStyle(node).textWrap});
       const flat=value.replace(/\s+/g,' ').trim();
@@ -154,12 +156,14 @@ try{
      const naturalOrphan=lines().some(l=>l.length===1);
      for(const candidate of options(value)){
       node.textContent=candidate;const rendered=lines();
-      candidates.push({cue:i+1,lang,text:candidate,fail:(node.scrollWidth>node.clientWidth+1||(rendered.length>1&&rendered.some(l=>l.length===1)))?1:0});
+      const sizes=rendered.map(row=>row.join(' ').length);
+      const balancePenalty=sizes.length<2?0:Math.round(100*(Math.max(...sizes)-Math.min(...sizes))/Math.max(...sizes));
+      candidates.push({cue:i+1,lang,text:candidate,balancePenalty,fail:(node.scrollWidth>node.clientWidth+1||(rendered.length>1&&rendered.some(l=>l.length===1)))?1:0});
      }
     }
-    node.style.fontSize='';return {result,candidates,naturalOrphans};
+    node.style.fontSize='';return {result,candidates,naturalOrphans,unbalanced};
    },{cues:layoutCues,mode,propose:process.env.VEDATOR_LAYOUT_PROPOSE==='1',inherentWraps});
-   if(Array.isArray(rows))findings.push(...rows.map(row=>({width,mode,...row})));else{findings.push(...rows.result.map(row=>({width,mode,...row})));candidateChecks.push(...rows.candidates);naturalWrapReview.push(...rows.naturalOrphans.map(row=>({width,mode,...row})))}
+   if(Array.isArray(rows))findings.push(...rows.map(row=>({width,mode,...row})));else{findings.push(...rows.result.map(row=>({width,mode,...row})));candidateChecks.push(...rows.candidates);unbalancedRows.push(...rows.unbalanced.map(row=>({width,mode,...row})));naturalWrapReview.push(...rows.naturalOrphans.map(row=>({width,mode,...row})))}
    if(process.env.VEDATOR_LAYOUT_SCREENSHOTS&&width===360){
     for(const cueNumber of (process.env.VEDATOR_LAYOUT_SCREENSHOT_CUES||'3').split(',').map(Number))for(const lang of ['cs','sk']){
      assert(cueNumber>=1&&cueNumber<=captions[13].cues.length);
@@ -176,13 +180,13 @@ try{
    if(mode==='reader')await page.evaluate(()=>window.__captionTest.exitReader());
   }
  }
- const totals=new Map();for(const c of candidateChecks){const key=c.cue+':'+c.lang+':'+c.text,old=totals.get(key)||{...c,fail:0};old.fail+=c.fail;totals.set(key,old)}
+ const totals=new Map();for(const c of candidateChecks){const key=c.cue+':'+c.lang+':'+c.text,old=totals.get(key)||{...c,fail:0,balancePenalty:0};old.fail+=c.fail;old.balancePenalty+=c.balancePenalty;totals.set(key,old)}
  const keys=[...new Set((process.env.VEDATOR_LAYOUT_PROPOSE==='1'?naturalWrapReview.filter(f=>f.mode!=='reader'):findings).filter(f=>f.cue).map(f=>f.cue+':'+f.lang))];
  const layoutCost=c=>{const rows=c.text.split('\n');return (rows.length>1?100+Math.abs(rows[0].length-rows[1].length):0)+4*(c.text.match(/\u00a0/g)||[]).length};
- const proposals=keys.map(key=>[...totals.values()].filter(c=>c.cue+':'+c.lang===key).sort((a,b)=>a.fail-b.fail||layoutCost(a)-layoutCost(b))[0]);
+ const proposals=keys.map(key=>[...totals.values()].filter(c=>c.cue+':'+c.lang===key).sort((a,b)=>a.fail-b.fail||a.balancePenalty-b.balancePenalty||layoutCost(a)-layoutCost(b))[0]);
  const font=await page.evaluate(()=>getComputedStyle(document.getElementById('player-caption-text-v2')).fontFamily);
  const browserVersion=await browser.version();
- await new Promise(resolve=>process.stdout.write(JSON.stringify({episode:13,status:process.env.VEDATOR_LAYOUT_PROPOSE==='1'?'unapproved-layout-candidates':reviewedSegments?'manually-resegmented-text-layout-not-final-aligned-captions':workingDraft?'working-source-groups-not-final-caption-layout':unregisteredFinal?'final-aligned-caption-layout-before-registration':'final-caption-layout',sourceGroupsReviewed:reviewedSegments?.sourceGroupsReviewed,browser:browserVersion,font,captionSha256:workingDraft?undefined:crypto.createHash('sha256').update(fs.readFileSync('captions/episode-13.json')).digest('hex'),pageErrors:errors,checkedCues:layoutCues.length,widths:[360,390],languages:['cs','sk'],scales:[1,1.3],modes:['mp3','video','reader'],naturalWrapReview,findings,proposals},null,2)+'\n',resolve));
+ await new Promise(resolve=>process.stdout.write(JSON.stringify({episode:13,status:process.env.VEDATOR_LAYOUT_PROPOSE==='1'?'unapproved-layout-candidates':reviewedSegments?'manually-resegmented-text-layout-not-final-aligned-captions':workingDraft?'working-source-groups-not-final-caption-layout':unregisteredFinal?'final-aligned-caption-layout-before-registration':'final-caption-layout',sourceGroupsReviewed:reviewedSegments?.sourceGroupsReviewed,browser:browserVersion,font,captionSha256:workingDraft?undefined:crypto.createHash('sha256').update(fs.readFileSync('captions/episode-13.json')).digest('hex'),pageErrors:errors,checkedCues:layoutCues.length,widths:[360,390],languages:['cs','sk'],scales:[1,1.3],modes:['mp3','video','reader'],naturalWrapReview,unbalancedRows,findings,proposals},null,2)+'\n',resolve));
 assert.equal(findings.length,0,'Mobile caption overflow or avoidable fixed-break orphan');
 assert.equal(errors.length,0,'Caption page JavaScript errors');
 }finally{await browser.close();server.close()}
