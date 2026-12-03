@@ -12279,12 +12279,12 @@
       ]
     },
     {
-      "start": 2087.629,
-      "end": 2089.312,
+      "start": 2088.647,
+      "end": 2089.053,
       "kind": "speech",
       "text": {
-        "sk": "Možno áno.",
-        "cs": "Možná ano."
+        "sk": "[nezrozumiteľné] Áno.",
+        "cs": "[nesrozumitelné] Ano."
       },
       "asrWordRange": [
         4712,
@@ -12296,8 +12296,8 @@
       "end": 2092.439,
       "kind": "speech",
       "text": {
-        "sk": "Ťažko povedať. Ťažko povedať, áno.",
-        "cs": "Těžko říct. Těžko říct, ano."
+        "sk": "Ťažko [nezroz.]… Ťažko povedať, áno.",
+        "cs": "Těžko [nesroz.]… Těžko říct, ano."
       },
       "asrWordRange": [
         4714,
@@ -12309,7 +12309,7 @@
           2091.1,
           2092.34
         ],
-        "reason": "Primary ASR contains the first Ťažko povedať; independent pass1/pass3 confirm another Ťažko povedať at2091–2092.1 followed by áno(.9991). Neutral original-audio CTC contains both preceding fragment and the later clear ťažko povedať plus a/n/u anchors2092.305–2092.425. Restore the echo/affirmation in the same readable caption, not an invented continuation."
+        "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction."
       }
     },
     {

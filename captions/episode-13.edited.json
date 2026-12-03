@@ -18,7 +18,7 @@
   },
   "review": {
     "episode": 13,
-    "editorialTsvSha256": "441349e0b0227606d83540ad2c1ce6b7bb00e2a4bd3df183cde0efa642836edb",
+    "editorialTsvSha256": "55c24240bd94d21f8301df872ba52a9a15fe40d7a1450b145e7f4ef8d1b75dd9",
     "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
     "completeSlovakEditorialReview": true,
     "completeCzechEditorialReview": true,
@@ -28,7 +28,7 @@
     "sourceGroupsRead": 494,
     "sourceWordsAttributed": 4808,
     "cueCount": 958,
-    "independentLargeV3Windows": 131,
+    "independentLargeV3Windows": 133,
     "independentEvidenceFiles": [
       "captions/source/episode-13-extra-checks.sk.json",
       "captions/source/episode-13-followup-1-checks.sk.json",
@@ -36,7 +36,8 @@
       "captions/source/episode-13-followup-3-checks.sk.json",
       "captions/source/episode-13-followup-4-checks.sk.json",
       "captions/source/episode-13-followup-5-checks.sk.json",
-      "captions/source/episode-13-followup-6-checks.sk.json"
+      "captions/source/episode-13-followup-6-checks.sk.json",
+      "captions/source/episode-13-followup-7-checks.sk.json"
     ],
     "unintelligibleSourceGroups": [
       1,
@@ -829,7 +830,7 @@
               2091.1,
               2092.34
             ],
-            "reason": "Primary ASR contains the first Ťažko povedať; independent pass1/pass3 confirm another Ťažko povedať at2091–2092.1 followed by áno(.9991). Neutral original-audio CTC contains both preceding fragment and the later clear ťažko povedať plus a/n/u anchors2092.305–2092.425. Restore the echo/affirmation in the same readable caption, not an invented continuation."
+            "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction."
           }
         },
         "end": 2092.5,
@@ -840,7 +841,32 @@
               2092.6
             ],
             "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
-            "reason": "Preserve both the primary first phrase and independently recovered echo/áno on an actual local path ending before Samko; no repeated words inferred from context alone."
+            "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction."
+          },
+          "3": {
+            "window": [
+              2088.1,
+              2089.6
+            ],
+            "evidence": "captions/source/episode-13-followup-7-checks.sk.json",
+            "reason": "Interior o/ž at2088.647–2088.708 and a/l/e2088.728–2088.850 followed by n/o2088.992–2089.053. Do not retain the old invented2087.629 onset from previous speech. Conflicting prefix meaning explicitly marked; actual original-audio phonetic proxy retained only for timing."
+          }
+        },
+        "sourceWordEnds": {
+          "1": 4707,
+          "2": 4712,
+          "3": 4714
+        },
+        "alignmentDecisions": {
+          "3": {
+            "reason": "Prefix candidates Možno/Ale/Môžeme disagree across primary and independent V3; exact neutral original-audio phones ož/a/l/e/l/o/n/o support speech but not a single stable prefix meaning. Explicitly mark the whole disputed prefix, preserve the confirmed affirmative. Proxy is only timing evidence, not displayed content.",
+            "evidenceReview": "captions/source/episode-13-final-ctc-checks.sk.json",
+            "acousticApproval": false
+          },
+          "4": {
+            "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction.",
+            "evidenceReview": "captions/source/episode-13-final-ctc-checks.sk.json",
+            "acousticApproval": false
           }
         }
       }
@@ -1007,7 +1033,7 @@
         "acousticApproval": false
       }
     ],
-    "segmentationTsvSha256": "441349e0b0227606d83540ad2c1ce6b7bb00e2a4bd3df183cde0efa642836edb",
+    "segmentationTsvSha256": "55c24240bd94d21f8301df872ba52a9a15fe40d7a1450b145e7f4ef8d1b75dd9",
     "status": "complete-bilingual-text-review-awaiting-final-acoustic-and-mobile-verification",
     "alignmentDecisions": [
       {
@@ -1594,6 +1620,24 @@
         "evidenceReview": "captions/source/episode-13-20261201-editorial-decisions.json",
         "acousticApproval": false,
         "reason": "Two V3 windows propose low-confidence Mhm, while free CTC establishes i/n voicing. Mark the quiet fragment without asserting affirmation; i/n phones only time its label after the established preceding clause."
+      },
+      {
+        "sourceCues": "483-485",
+        "part": 3,
+        "displayedSlovak": "[nezrozumiteľné] Áno.",
+        "spokenSlovak": "ož ale ono",
+        "reason": "Prefix candidates Možno/Ale/Môžeme disagree across primary and independent V3; exact neutral original-audio phones ož/a/l/e/l/o/n/o support speech but not a single stable prefix meaning. Explicitly mark the whole disputed prefix, preserve the confirmed affirmative. Proxy is only timing evidence, not displayed content.",
+        "evidenceReview": "captions/source/episode-13-final-ctc-checks.sk.json",
+        "acousticApproval": false
+      },
+      {
+        "sourceCues": "483-485",
+        "part": 4,
+        "displayedSlovak": "Ťažko [nezroz.]… Ťažko povedať, áno.",
+        "spokenSlovak": "Ťažko ro pťašlo necha ažov. Ťažko povedať, áno.",
+        "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction.",
+        "evidenceReview": "captions/source/episode-13-final-ctc-checks.sk.json",
+        "acousticApproval": false
       },
       {
         "sourceCues": "486",
@@ -21938,8 +21982,8 @@
       "start": 2088.3,
       "end": 2089.06,
       "text": {
-        "sk": "Možno áno.",
-        "cs": "Možná ano."
+        "sk": "[nezrozumiteľné] Áno.",
+        "cs": "[nesrozumitelné] Ano."
       },
       "asrWordRange": [
         4712,
@@ -21949,15 +21993,23 @@
         483,
         485
       ],
-      "alignmentText": "Možno áno.",
-      "alignmentGroup": 154
+      "alignmentText": "ož ale ono",
+      "alignmentGroup": 154,
+      "boundedAlignment": {
+        "window": [
+          2088.1,
+          2089.6
+        ],
+        "evidence": "captions/source/episode-13-followup-7-checks.sk.json",
+        "reason": "Interior o/ž at2088.647–2088.708 and a/l/e2088.728–2088.850 followed by n/o2088.992–2089.053. Do not retain the old invented2087.629 onset from previous speech. Conflicting prefix meaning explicitly marked; actual original-audio phonetic proxy retained only for timing."
+      }
     },
     {
       "start": 2089.88,
       "end": 2091.04,
       "text": {
-        "sk": "Ťažko povedať. Ťažko povedať, áno.",
-        "cs": "Těžko říct. Těžko říct, ano."
+        "sk": "Ťažko [nezroz.]… Ťažko povedať, áno.",
+        "cs": "Těžko [nesroz.]… Těžko říct, ano."
       },
       "asrWordRange": [
         4714,
@@ -21967,7 +22019,7 @@
         483,
         485
       ],
-      "alignmentText": "Ťažko povedať. Ťažko povedať, áno.",
+      "alignmentText": "Ťažko ro pťašlo necha ažov. Ťažko povedať, áno.",
       "alignmentGroup": 154,
       "recoveredSpeech": {
         "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
@@ -21975,7 +22027,7 @@
           2091.1,
           2092.34
         ],
-        "reason": "Primary ASR contains the first Ťažko povedať; independent pass1/pass3 confirm another Ťažko povedať at2091–2092.1 followed by áno(.9991). Neutral original-audio CTC contains both preceding fragment and the later clear ťažko povedať plus a/n/u anchors2092.305–2092.425. Restore the echo/affirmation in the same readable caption, not an invented continuation."
+        "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction."
       },
       "boundedAlignment": {
         "window": [
@@ -21983,7 +22035,7 @@
           2092.6
         ],
         "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
-        "reason": "Preserve both the primary first phrase and independently recovered echo/áno on an actual local path ending before Samko; no repeated words inferred from context alone."
+        "reason": "Pass7 independently recognizes a first difficulty utterance/repair (Ťažko, ťažko, to nechám) whereas pass1 has ťažko to nechávať and primary has povedať. Neutral CTC confirms first ťažko then pťašlo necha ažov; its missing v/d/ť rules out blindly duplicating the first povedať. Preserve first Ťažko, mark its unresolved continuation, and retain independently confirmed later Ťažko povedať plus áno. Free m/a/n/u at2092.258–2092.439 anchors the reduced affirmative; no invented semantic reconstruction."
       }
     },
     {
