@@ -48,6 +48,11 @@ def main():
  review=read(C/'episode-13.review.json');review['validatedForRegistration']=False;review.pop('registrationChecks',None)
  review['status']='acoustically-reviewed-awaiting-final-mobile-layout-verification'
  review['layoutOverrides']=len(choices['overrides']);write(C/'episode-13.review.json',review)
- write(S/'episode-13-layout-application.json',{'episode':13,'captionSha256Before':before,'captionSha256After':after,'speechTextTimingWordRangesAndRecoveredSpeechUnchanged':True,'layoutOverrides':len(choices['overrides']),'sourceLayoutFile':'captions/source/episode-13-layout-overrides.json','srtSha256':{l:sha(C/f'episode-13.{l}.srt') for l in ('cs','sk')}})
+ application=S/'episode-13-layout-application.json'
+ prior=read(application) if application.exists() else {}
+ # An exact idempotent approval rerun must retain the original before/after
+ # provenance needed by the pre-registration lease guard.
+ if before!=after or prior.get('captionSha256After')!=after or prior.get('captionSha256Before')!=choices['sourceCaptionSha256']:
+  write(application,{'episode':13,'captionSha256Before':before,'captionSha256After':after,'speechTextTimingWordRangesAndRecoveredSpeechUnchanged':True,'layoutOverrides':len(choices['overrides']),'sourceLayoutFile':'captions/source/episode-13-layout-overrides.json','srtSha256':{l:sha(C/f'episode-13.{l}.srt') for l in ('cs','sk')}})
  print(json.dumps({'episode':13,'overrides':len(choices['overrides']),'before':before,'after':after,'speechAndTimingUnchanged':True}))
 if __name__=='__main__':main()
