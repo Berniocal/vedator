@@ -1,0 +1,98 @@
+name: Doplnění map pro posun v audiu
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/backfill-audio-seek.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vedator-audio-index-backfill
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/backfill-audio-seek-index.mjs
+        env:
+          OUTPUT: batch
+          WORKERS: '2'
+          SHARDS: '12'
+          SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-seek-${{ matrix.shard }}
+          path: batch/*.json
+          if-no-files-found: ignore
+          retention-days: 3
+  merge:
+    needs: index
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-seek-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/audio-seek-batch
+      - id: merge
+        env:
+          BACKFILL: ${{ runner.temp }}/audio-seek-batch
+        run: |
+          set -euo pipefail
+          mkdir -p "$BACKFILL"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node tools/merge-audio-seek-index.mjs "$BACKFILL" > coverage.json
+            cat coverage.json
+            if git diff --quiet -- audio-seek-index.json; then
+              echo 'changed=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add -- audio-seek-index.json
+            git commit -m 'Vedátor: doplnit mapy pro přeskočení na uloženou pozici'
+            if git push origin HEAD:main; then
+              echo 'changed=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-seek-coverage
+          path: coverage.json
+          retention-days: 7
+
+  deploy:
+    needs: merge
+    if: ${{ needs.merge.outputs.changed == 'true' }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages-direct.yml
