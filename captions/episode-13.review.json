@@ -98,8 +98,13 @@
     485,
     486
   ],
-  "status": "acoustically-reviewed-awaiting-final-mobile-layout-verification",
-  "publicationApproved": false,
-  "validatedForRegistration": false,
-  "layoutOverrides": 789
+  "status": "editorially-reviewed-acoustically-aligned-with-documented-uncertainty",
+  "validatedForRegistration": true,
+  "layoutOverrides": 1112,
+  "registrationChecks": {
+    "captionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+    "editedSha256": "0f2e8dae0d5600f2eb77748186df5b5e64b8aa521d97761f210b5c2a85356cce",
+    "structure": "captions/source/episode-13-prereg-validation.json",
+    "layout": "captions/source/episode-13-prereg-layout.json"
+  }
 }

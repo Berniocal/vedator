@@ -76,7 +76,7 @@
       ],
       "timingUncertaintySeconds": 0.2,
       "reason": "Two independent no-VAD V3 windows confirm both zistiť hmotnosť Slnka and overlapping Áno áno (pass4 affirmative probabilities .9407/.9997). Their simultaneous voices produce a weak joint CTC path; actual interior i607.062,s607.142,t607.263,i607.324,ť607.425 anchors identify the start, and o608.596/n608.737 anchors identify the overlapping affirmative tail. Preserve both meanings in one block; do not pretend serial non-overlapping speech or increase the joint score. Retained607.021–608.798 boundaries differ from independent607.74–608.6 affirmative endpoints because the first voice begins earlier; residual0.2s edge uncertainty is explicit.",
-      "text": "zistiť hmotnosť Slnka. Áno, áno.",
+      "text": "zistiť hmotnosť Slnka. Áno, áno.",
       "start": 607.021,
       "end": 608.798,
       "score": 0.2734
