@@ -1,6 +1,6 @@
 {
   "episode": 13,
-  "status": "complete-canonical-bilingual-linguistic-reading-awaiting-actual-final-acoustic-alignment-and-mobile-review",
+  "status": "complete-bilingual-text-acoustic-and-mobile-review-registered-awaiting-current-head-ci-and-deploy",
   "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
   "sourceGroupsTotal": 494,
   "sourceWordsTotal": 4808,
@@ -141,24 +141,26 @@
       "bothLanguagesRead": true,
       "provisional": false,
       "independentReviewPending": false,
-      "additionalUnrepresentedSpeech": [
+      "additionalRecoveredSpeech": [
         {
           "sourceGroup": 423,
-          "reason": "Short independent response after je to nič is unresolved: primary Spokojné versus independent pokojné, hej. Preserve explicitly after acoustic review."
+          "text": "[nezrozumiteľné] hej.",
+          "reason": "Confirmed high-confidence independent hej1834.36–1834.48 restored; uncertain preceding syllables remain marked."
         }
       ]
     }
   ],
   "completeSlovakEditorialReview": true,
   "completeCzechEditorialReview": true,
-  "finalAcousticAlignmentPerformed": false,
-  "finalMobileLayoutVerified": false,
-  "registered": false,
+  "finalAcousticAlignmentPerformed": true,
+  "finalMobileLayoutVerified": true,
+  "registered": true,
   "deployed": false,
   "humanListeningVerified": false,
-  "next": "Run prepare-episode13-edited and actual comodoro character alignment. Inspect every low score/boundary character, unforced gap, distributed anchor and endpoint against the78 preserved independent ASR windows. Resolve any mismatched words/phonetic targets and rerun changed groups before mobile layout and registration.",
+  "next": "Require successful relevant CI on exact final head, merge PR354 with expected SHA, verify Pages and live JSON/SRT/cache. No new episode in this run.",
   "unsettledFirstChunkSourceGroups": [],
   "unsettledSecondChunkSourceGroups": [],
-  "canonicalTsvSha256": "22f70c6ca3d0814e519a7885cd8661ea47cf9ec7630fad9764273b3da6063c01",
-  "sourcePairedPartsAfterOverlapReview": 958
+  "canonicalTsvSha256": "55c24240bd94d21f8301df872ba52a9a15fe40d7a1450b145e7f4ef8d1b75dd9",
+  "sourcePairedPartsAfterOverlapReview": 958,
+  "independentLargeV3UniqueWindowsRead": 133
 }

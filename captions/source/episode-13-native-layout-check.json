@@ -1,0 +1,31 @@
+{
+  "episode": 13,
+  "status": "final-aligned-caption-layout-before-registration",
+  "browser": "HeadlessChrome/153.0.8010.0",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "captionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+  "pageErrors": [],
+  "checkedCues": 958,
+  "widths": [
+    360,
+    390
+  ],
+  "languages": [
+    "cs",
+    "sk"
+  ],
+  "scales": [
+    1,
+    1.3
+  ],
+  "modes": [
+    "mp3",
+    "video",
+    "reader"
+  ],
+  "findings": [],
+  "naturalReaderAndOtherWrapMeasurementCount": 2330,
+  "balanceMeasurementCount": 75,
+  "fullRawReportSha256": "5b2dc39d90ac869cc34bc11247a78d5e0809c004eb22bc1a6346853bc239dcf8",
+  "testScript": "tools/test-episode13-mobile-layout-browser.mjs"
+}

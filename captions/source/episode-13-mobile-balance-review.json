@@ -1,0 +1,2136 @@
+{
+  "episode": 13,
+  "captionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+  "actualAllCueLayoutReport": "captions/source/episode-13-prereg-layout.json",
+  "all958CuesMeasured": true,
+  "hardBreakVariantsReadInitially": 52,
+  "additionalCiHardBreakVariantsRead": 6,
+  "ciResidualBalanceMeasurementRows": 88,
+  "nativeResidualBalanceMeasurementRows": 75,
+  "uniqueCasesRead": 37,
+  "humanPhysicalDeviceReview": false,
+  "all12FinalCiScreenshotsFor728and729Viewed": true,
+  "noFixedBreakOrOverflowExemptions": true,
+  "naturalReaderExample729": "At360px/130%, Czech can wrap malý objekt / oproti / původnímu / Slunci.; Slovak can have final Slnku. on its own row. There is no source hard break in either caption. This is disclosed natural large-font reflow, not a claim that every reader row is multiword.",
+  "decisions": [
+    {
+      "cue": 276,
+      "language": "cs",
+      "text": "Je to 333násobek… 333tisícinásobek",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 276,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Je",
+              "to"
+            ],
+            [
+              "333násobek…",
+              "333tisícinásobek"
+            ]
+          ],
+          "text": "Je to 333násobek… 333tisícinásobek",
+          "ratio": 0.17857142857142858
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 276,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Je",
+              "to"
+            ],
+            [
+              "333násobek…",
+              "333tisícinásobek"
+            ]
+          ],
+          "text": "Je to 333násobek… 333tisícinásobek",
+          "ratio": 0.17857142857142858
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 276,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Je",
+              "to"
+            ],
+            [
+              "333násobek…",
+              "333tisícinásobek"
+            ]
+          ],
+          "text": "Je to 333násobek… 333tisícinásobek",
+          "ratio": 0.17857142857142858
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 276,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Je",
+              "to"
+            ],
+            [
+              "333násobek…",
+              "333tisícinásobek"
+            ]
+          ],
+          "text": "Je to 333násobek… 333tisícinásobek",
+          "ratio": 0.17857142857142858
+        }
+      ],
+      "editorialDecision": "Preserve the spoken333→333000 self-correction and both intact long numeric compounds. Splitting the numeric correction would make a misleading number or an isolated compound; the selected soft binding keeps two actual words on each row, although their character lengths differ."
+    },
+    {
+      "cue": 594,
+      "language": "cs",
+      "text": "[nesrozumitelné] vyprodukovat, ale OK,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 594,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nesrozumitelné]",
+              "vyprodukovat,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nesrozumitelné] vyprodukovat, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 594,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nesrozumitelné]",
+              "vyprodukovat,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nesrozumitelné] vyprodukovat, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 594,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nesrozumitelné]",
+              "vyprodukovat,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nesrozumitelné] vyprodukovat, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 594,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nesrozumitelné]",
+              "vyprodukovat,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nesrozumitelné] vyprodukovat, ale OK,",
+          "ratio": 0.23333333333333334
+        }
+      ],
+      "editorialDecision": "A long explicit uncertainty label plus the actual adjacent words constrains balance. Preserve the marked uncertainty and all recognized words; each MP3/video row contains multiple words and no fixed-break orphan or overflow. Do not silently drop the label or guess its contents."
+    },
+    {
+      "cue": 15,
+      "language": "cs",
+      "text": "a každý si… myslím si, že i umí",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 15,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "každý",
+              "si…",
+              "myslím",
+              "si,"
+            ],
+            [
+              "že",
+              "i",
+              "umí"
+            ]
+          ],
+          "text": "a každý si… myslím si, že i umí",
+          "ratio": 0.36363636363636365
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 15,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "každý",
+              "si…",
+              "myslím",
+              "si,"
+            ],
+            [
+              "že",
+              "i",
+              "umí"
+            ]
+          ],
+          "text": "a každý si… myslím si, že i umí",
+          "ratio": 0.36363636363636365
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 673,
+      "language": "cs",
+      "text": "5 miliard let hořelo. A co teď?",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 673,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "5",
+              "miliard",
+              "let",
+              "hořelo."
+            ],
+            [
+              "A",
+              "co",
+              "teď?"
+            ]
+          ],
+          "text": "5 miliard let hořelo. A co teď?",
+          "ratio": 0.42857142857142855
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 673,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "5",
+              "miliard",
+              "let",
+              "hořelo."
+            ],
+            [
+              "A",
+              "co",
+              "teď?"
+            ]
+          ],
+          "text": "5 miliard let hořelo. A co teď?",
+          "ratio": 0.42857142857142855
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 673,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "5",
+              "miliard",
+              "let",
+              "hořelo."
+            ],
+            [
+              "A",
+              "co",
+              "teď?"
+            ]
+          ],
+          "text": "5 miliard let hořelo. A co teď?",
+          "ratio": 0.42857142857142855
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 84,
+      "language": "sk",
+      "text": "v termínoch trojuholníkov, kde sa dá.",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "v",
+              "termínoch",
+              "trojuholníkov,"
+            ],
+            [
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.38461538461538464
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "termínoch",
+              "trojuholníkov,"
+            ],
+            [
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.38461538461538464
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "v",
+              "termínoch"
+            ],
+            [
+              "trojuholníkov,",
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.44
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "termínoch",
+              "trojuholníkov,"
+            ],
+            [
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.38461538461538464
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "termínoch",
+              "trojuholníkov,"
+            ],
+            [
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.38461538461538464
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 84,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "v",
+              "termínoch"
+            ],
+            [
+              "trojuholníkov,",
+              "kde",
+              "sa",
+              "dá."
+            ]
+          ],
+          "text": "v termínoch trojuholníkov, kde sa dá.",
+          "ratio": 0.44
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 241,
+      "language": "sk",
+      "text": "[nezrozumiteľné] odtrhnuté ruky vidím,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 241,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "odtrhnuté"
+            ],
+            [
+              "ruky",
+              "vidím,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] odtrhnuté ruky vidím,",
+          "ratio": 0.4230769230769231
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 241,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "odtrhnuté"
+            ],
+            [
+              "ruky",
+              "vidím,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] odtrhnuté ruky vidím,",
+          "ratio": 0.4230769230769231
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 241,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "odtrhnuté"
+            ],
+            [
+              "ruky",
+              "vidím,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] odtrhnuté ruky vidím,",
+          "ratio": 0.4230769230769231
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 241,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "odtrhnuté"
+            ],
+            [
+              "ruky",
+              "vidím,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] odtrhnuté ruky vidím,",
+          "ratio": 0.4230769230769231
+        }
+      ],
+      "editorialDecision": "A long explicit uncertainty label plus the actual adjacent words constrains balance. Preserve the marked uncertainty and all recognized words; each MP3/video row contains multiple words and no fixed-break orphan or overflow. Do not silently drop the label or guess its contents."
+    },
+    {
+      "cue": 355,
+      "language": "sk",
+      "text": "No ale čo je zaujímavejšie, je, že ono",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 355,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "No",
+              "ale",
+              "čo",
+              "je",
+              "zaujímavejšie,"
+            ],
+            [
+              "je,",
+              "že",
+              "ono"
+            ]
+          ],
+          "text": "No ale čo je zaujímavejšie, je, že ono",
+          "ratio": 0.37037037037037035
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 355,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "No",
+              "ale",
+              "čo",
+              "je",
+              "zaujímavejšie,"
+            ],
+            [
+              "je,",
+              "že",
+              "ono"
+            ]
+          ],
+          "text": "No ale čo je zaujímavejšie, je, že ono",
+          "ratio": 0.37037037037037035
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 355,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "No",
+              "ale",
+              "čo",
+              "je",
+              "zaujímavejšie,"
+            ],
+            [
+              "je,",
+              "že",
+              "ono"
+            ]
+          ],
+          "text": "No ale čo je zaujímavejšie, je, že ono",
+          "ratio": 0.37037037037037035
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 355,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "No",
+              "ale",
+              "čo",
+              "je",
+              "zaujímavejšie,"
+            ],
+            [
+              "je,",
+              "že",
+              "ono"
+            ]
+          ],
+          "text": "No ale čo je zaujímavejšie, je, že ono",
+          "ratio": 0.37037037037037035
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 355,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "No",
+              "ale",
+              "čo",
+              "je"
+            ],
+            [
+              "zaujímavejšie,",
+              "je,",
+              "že"
+            ],
+            [
+              "ono"
+            ]
+          ],
+          "text": "No ale čo je zaujímavejšie, je, že ono",
+          "ratio": 0.14285714285714285
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 428,
+      "language": "sk",
+      "text": "a letí do medzihviezdneho priestoru",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do"
+            ],
+            [
+              "medzihviezdneho",
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do"
+            ],
+            [
+              "medzihviezdneho",
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do",
+              "medzihviezdneho"
+            ],
+            [
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do"
+            ],
+            [
+              "medzihviezdneho",
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do"
+            ],
+            [
+              "medzihviezdneho",
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 428,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do",
+              "medzihviezdneho"
+            ],
+            [
+              "priestoru"
+            ]
+          ],
+          "text": "a letí do medzihviezdneho priestoru",
+          "ratio": 0.36
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 594,
+      "language": "sk",
+      "text": "[nezrozumiteľné] vyprodukovať, ale OK,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 594,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "vyprodukovať,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] vyprodukovať, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 594,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "vyprodukovať,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] vyprodukovať, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 594,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "vyprodukovať,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] vyprodukovať, ale OK,",
+          "ratio": 0.23333333333333334
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 594,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "[nezrozumiteľné]",
+              "vyprodukovať,"
+            ],
+            [
+              "ale",
+              "OK,"
+            ]
+          ],
+          "text": "[nezrozumiteľné] vyprodukovať, ale OK,",
+          "ratio": 0.23333333333333334
+        }
+      ],
+      "editorialDecision": "A long explicit uncertainty label plus the actual adjacent words constrains balance. Preserve the marked uncertainty and all recognized words; each MP3/video row contains multiple words and no fixed-break orphan or overflow. Do not silently drop the label or guess its contents."
+    },
+    {
+      "cue": 693,
+      "language": "sk",
+      "text": "ale videl som dokonca, že až po Mars.",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 693,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "ale",
+              "videl",
+              "som",
+              "dokonca,",
+              "že"
+            ],
+            [
+              "až",
+              "po",
+              "Mars."
+            ]
+          ],
+          "text": "ale videl som dokonca, že až po Mars.",
+          "ratio": 0.44
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 693,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "ale",
+              "videl",
+              "som",
+              "dokonca,",
+              "že"
+            ],
+            [
+              "až",
+              "po",
+              "Mars."
+            ]
+          ],
+          "text": "ale videl som dokonca, že až po Mars.",
+          "ratio": 0.44
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 693,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "ale",
+              "videl",
+              "som",
+              "dokonca,",
+              "že"
+            ],
+            [
+              "až",
+              "po",
+              "Mars."
+            ]
+          ],
+          "text": "ale videl som dokonca, že až po Mars.",
+          "ratio": 0.44
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 693,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "ale",
+              "videl",
+              "som",
+              "dokonca,",
+              "že"
+            ],
+            [
+              "až",
+              "po",
+              "Mars."
+            ]
+          ],
+          "text": "ale videl som dokonca, že až po Mars.",
+          "ratio": 0.44
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 952,
+      "language": "sk",
+      "text": "na vašich podcastových aplikáciách",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 952,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "na",
+              "vašich"
+            ],
+            [
+              "podcastových",
+              "aplikáciách"
+            ]
+          ],
+          "text": "na vašich podcastových aplikáciách",
+          "ratio": 0.375
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 952,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "na",
+              "vašich"
+            ],
+            [
+              "podcastových",
+              "aplikáciách"
+            ]
+          ],
+          "text": "na vašich podcastových aplikáciách",
+          "ratio": 0.375
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 952,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "na",
+              "vašich"
+            ],
+            [
+              "podcastových",
+              "aplikáciách"
+            ]
+          ],
+          "text": "na vašich podcastových aplikáciách",
+          "ratio": 0.375
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 952,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "na",
+              "vašich"
+            ],
+            [
+              "podcastových",
+              "aplikáciách"
+            ]
+          ],
+          "text": "na vašich podcastových aplikáciách",
+          "ratio": 0.375
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 15,
+      "language": "sk",
+      "text": "a každý si… myslím si, že aj vie",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 15,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "každý",
+              "si…",
+              "myslím",
+              "si,"
+            ],
+            [
+              "že",
+              "aj",
+              "vie"
+            ]
+          ],
+          "text": "a každý si… myslím si, že aj vie",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 15,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "každý",
+              "si…",
+              "myslím",
+              "si,"
+            ],
+            [
+              "že",
+              "aj",
+              "vie"
+            ]
+          ],
+          "text": "a každý si… myslím si, že aj vie",
+          "ratio": 0.4090909090909091
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 113,
+      "language": "sk",
+      "text": "Neskutočné. A v podstate o tom",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 113,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Neskutočné.",
+              "A",
+              "v",
+              "podstate"
+            ],
+            [
+              "o",
+              "tom"
+            ]
+          ],
+          "text": "Neskutočné. A v podstate o tom",
+          "ratio": 0.20833333333333334
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 387,
+      "language": "sk",
+      "text": "Takže tie najjednoduchšie prvky.",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 387,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Takže",
+              "tie"
+            ],
+            [
+              "najjednoduchšie",
+              "prvky."
+            ]
+          ],
+          "text": "Takže tie najjednoduchšie prvky.",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 387,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Takže",
+              "tie"
+            ],
+            [
+              "najjednoduchšie",
+              "prvky."
+            ]
+          ],
+          "text": "Takže tie najjednoduchšie prvky.",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 387,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže",
+              "tie"
+            ],
+            [
+              "najjednoduchšie",
+              "prvky."
+            ]
+          ],
+          "text": "Takže tie najjednoduchšie prvky.",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 387,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Takže",
+              "tie"
+            ],
+            [
+              "najjednoduchšie",
+              "prvky."
+            ]
+          ],
+          "text": "Takže tie najjednoduchšie prvky.",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 387,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže",
+              "tie"
+            ],
+            [
+              "najjednoduchšie",
+              "prvky."
+            ]
+          ],
+          "text": "Takže tie najjednoduchšie prvky.",
+          "ratio": 0.4090909090909091
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 443,
+      "language": "sk",
+      "text": "Hej, že nestane [nezrozumiteľné],",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 443,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Hej,",
+              "že"
+            ],
+            [
+              "nestane",
+              "[nezrozumiteľné],"
+            ]
+          ],
+          "text": "Hej, že nestane [nezrozumiteľné],",
+          "ratio": 0.28
+        },
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "video",
+          "cue": 443,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Hej,",
+              "že"
+            ],
+            [
+              "nestane",
+              "[nezrozumiteľné],"
+            ]
+          ],
+          "text": "Hej, že nestane [nezrozumiteľné],",
+          "ratio": 0.28
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "mp3",
+          "cue": 443,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Hej,",
+              "že"
+            ],
+            [
+              "nestane",
+              "[nezrozumiteľné],"
+            ]
+          ],
+          "text": "Hej, že nestane [nezrozumiteľné],",
+          "ratio": 0.28
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "video",
+          "cue": 443,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Hej,",
+              "že"
+            ],
+            [
+              "nestane",
+              "[nezrozumiteľné],"
+            ]
+          ],
+          "text": "Hej, že nestane [nezrozumiteľné],",
+          "ratio": 0.28
+        }
+      ],
+      "editorialDecision": "A long explicit uncertainty label plus the actual adjacent words constrains balance. Preserve the marked uncertainty and all recognized words; each MP3/video row contains multiple words and no fixed-break orphan or overflow. Do not silently drop the label or guess its contents."
+    },
+    {
+      "cue": 6,
+      "language": "cs",
+      "text": "Vítejte u Vedátorského podcastu,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 6,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Vítejte",
+              "u",
+              "Vedátorského"
+            ],
+            [
+              "podcastu,"
+            ]
+          ],
+          "text": "Vítejte u Vedátorského podcastu,",
+          "ratio": 0.4090909090909091
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 6,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Vítejte",
+              "u",
+              "Vedátorského"
+            ],
+            [
+              "podcastu,"
+            ]
+          ],
+          "text": "Vítejte u Vedátorského podcastu,",
+          "ratio": 0.4090909090909091
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 428,
+      "language": "cs",
+      "text": "a letí do mezihvězdného prostoru",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 428,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do",
+              "mezihvězdného"
+            ],
+            [
+              "prostoru"
+            ]
+          ],
+          "text": "a letí do mezihvězdného prostoru",
+          "ratio": 0.34782608695652173
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 428,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "a",
+              "letí",
+              "do",
+              "mezihvězdného"
+            ],
+            [
+              "prostoru"
+            ]
+          ],
+          "text": "a letí do mezihvězdného prostoru",
+          "ratio": 0.34782608695652173
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 923,
+      "language": "cs",
+      "text": "Takže magnetohydrodynamika,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 923,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže"
+            ],
+            [
+              "magnetohydrodynamika,"
+            ]
+          ],
+          "text": "Takže magnetohydrodynamika,",
+          "ratio": 0.23809523809523808
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 923,
+          "lang": "cs",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže"
+            ],
+            [
+              "magnetohydrodynamika,"
+            ]
+          ],
+          "text": "Takže magnetohydrodynamika,",
+          "ratio": 0.23809523809523808
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 278,
+      "language": "sk",
+      "text": "Čiže tristo… [nezrozumiteľné číslo] tisíc,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 278,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Čiže",
+              "tristo…"
+            ],
+            [
+              "[nezrozumiteľné",
+              "číslo]",
+              "tisíc,"
+            ]
+          ],
+          "text": "Čiže tristo… [nezrozumiteľné číslo] tisíc,",
+          "ratio": 0.41379310344827586
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 278,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Čiže",
+              "tristo…"
+            ],
+            [
+              "[nezrozumiteľné",
+              "číslo]",
+              "tisíc,"
+            ]
+          ],
+          "text": "Čiže tristo… [nezrozumiteľné číslo] tisíc,",
+          "ratio": 0.41379310344827586
+        }
+      ],
+      "editorialDecision": "A long explicit uncertainty label plus the actual adjacent words constrains balance. Preserve the marked uncertainty and all recognized words; each MP3/video row contains multiple words and no fixed-break orphan or overflow. Do not silently drop the label or guess its contents."
+    },
+    {
+      "cue": 923,
+      "language": "sk",
+      "text": "Takže magnetohydrodynamika,",
+      "measuredExamples": [
+        {
+          "browser": "CI Chrome158",
+          "width": 360,
+          "mode": "reader",
+          "cue": 923,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže"
+            ],
+            [
+              "magnetohydrodynamika,"
+            ]
+          ],
+          "text": "Takže magnetohydrodynamika,",
+          "ratio": 0.23809523809523808
+        },
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 360,
+          "mode": "reader",
+          "cue": 923,
+          "lang": "sk",
+          "scale": 1,
+          "wrapped": [
+            [
+              "Takže"
+            ],
+            [
+              "magnetohydrodynamika,"
+            ]
+          ],
+          "text": "Takže magnetohydrodynamika,",
+          "ratio": 0.23809523809523808
+        }
+      ],
+      "editorialDecision": "Long technical or proper-name words limit equal line lengths. The selected binding preserves the semantic noun group. Reader may naturally show a single long word after normalization; it is not caused by an SRT hard break. Keep actual words and acoustic edges; no fixed-break or overflow exemption."
+    },
+    {
+      "cue": 51,
+      "language": "cs",
+      "text": "a z Košic vidíš, že tu hvězdu",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 51,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "z",
+              "Košic",
+              "vidíš,",
+              "že",
+              "tu"
+            ],
+            [
+              "hvězdu"
+            ]
+          ],
+          "text": "a z Košic vidíš, že tu hvězdu",
+          "ratio": 0.2727272727272727
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 61,
+      "language": "cs",
+      "text": "spočítali, jak daleko je Měsíc.",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 61,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "spočítali,",
+              "jak",
+              "daleko"
+            ],
+            [
+              "je",
+              "Měsíc."
+            ]
+          ],
+          "text": "spočítali, jak daleko je Měsíc.",
+          "ratio": 0.42857142857142855
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 230,
+      "language": "cs",
+      "text": "Tu kouli teď roztočíš a hodíš.",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 230,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Tu",
+              "kouli",
+              "teď",
+              "roztočíš"
+            ],
+            [
+              "a",
+              "hodíš."
+            ]
+          ],
+          "text": "Tu kouli teď roztočíš a hodíš.",
+          "ratio": 0.38095238095238093
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 491,
+      "language": "cs",
+      "text": "Takové klišé, ale tak dobře,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 491,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Takové",
+              "klišé,",
+              "ale",
+              "tak"
+            ],
+            [
+              "dobře,"
+            ]
+          ],
+          "text": "Takové klišé, ale tak dobře,",
+          "ratio": 0.2857142857142857
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 497,
+      "language": "cs",
+      "text": "a za celý život se ve mně",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 497,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "za",
+              "celý",
+              "život",
+              "se",
+              "ve"
+            ],
+            [
+              "mně"
+            ]
+          ],
+          "text": "a za celý život se ve mně",
+          "ratio": 0.14285714285714285
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 797,
+      "language": "cs",
+      "text": "To trvá, nevím, jestli statisíce",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 797,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "trvá,",
+              "nevím,",
+              "jestli"
+            ],
+            [
+              "statisíce"
+            ]
+          ],
+          "text": "To trvá, nevím, jestli statisíce",
+          "ratio": 0.4090909090909091
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 840,
+      "language": "cs",
+      "text": "týkající se Slunce je taková,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 840,
+          "lang": "cs",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "týkající",
+              "se",
+              "Slunce",
+              "je"
+            ],
+            [
+              "taková,"
+            ]
+          ],
+          "text": "týkající se Slunce je taková,",
+          "ratio": 0.3333333333333333
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 51,
+      "language": "sk",
+      "text": "a z Košíc vidíš, že tú hviezdu",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 51,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "z",
+              "Košíc",
+              "vidíš,",
+              "že",
+              "tú"
+            ],
+            [
+              "hviezdu"
+            ]
+          ],
+          "text": "a z Košíc vidíš, že tú hviezdu",
+          "ratio": 0.3181818181818182
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 226,
+      "language": "sk",
+      "text": "Čo sa roztočí atlét a hodí ho.",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 226,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Čo",
+              "sa",
+              "roztočí",
+              "atlét",
+              "a"
+            ],
+            [
+              "hodí",
+              "ho."
+            ]
+          ],
+          "text": "Čo sa roztočí atlét a hodí ho.",
+          "ratio": 0.38095238095238093
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 256,
+      "language": "sk",
+      "text": "A tá sila, akou Slnko pôsobí,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 256,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "A",
+              "tá",
+              "sila,",
+              "akou",
+              "Slnko"
+            ],
+            [
+              "pôsobí,"
+            ]
+          ],
+          "text": "A tá sila, akou Slnko pôsobí,",
+          "ratio": 0.3333333333333333
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 497,
+      "language": "sk",
+      "text": "a za celý život sa vo mne",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 497,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "a",
+              "za",
+              "celý",
+              "život",
+              "sa",
+              "vo"
+            ],
+            [
+              "mne"
+            ]
+          ],
+          "text": "a za celý život sa vo mne",
+          "ratio": 0.14285714285714285
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 513,
+      "language": "sk",
+      "text": "aby si videl záblesky svetla,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 513,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "aby",
+              "si",
+              "videl",
+              "záblesky"
+            ],
+            [
+              "svetla,"
+            ]
+          ],
+          "text": "aby si videl záblesky svetla,",
+          "ratio": 0.3333333333333333
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 618,
+      "language": "sk",
+      "text": "tak zrazu zistíš, že v tom je",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 618,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "tak",
+              "zrazu",
+              "zistíš,",
+              "že",
+              "v"
+            ],
+            [
+              "tom",
+              "je"
+            ]
+          ],
+          "text": "tak zrazu zistíš, že v tom je",
+          "ratio": 0.2727272727272727
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 728,
+      "language": "sk",
+      "text": "To je úplne [nezroz.]\njadro. Jedná sa o veľmi",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 728,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "je",
+              "úplne",
+              "[nezroz.]"
+            ],
+            [
+              "jadro.",
+              "Jedná",
+              "sa",
+              "o"
+            ],
+            [
+              "veľmi"
+            ]
+          ],
+          "text": "To je úplne [nezroz.]\njadro. Jedná sa o veľmi",
+          "ratio": 0.23809523809523808
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 757,
+      "language": "sk",
+      "text": "Či to je s tým, jak si hovoril,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 757,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Či",
+              "to",
+              "je",
+              "s",
+              "tým,",
+              "jak",
+              "si"
+            ],
+            [
+              "hovoril,"
+            ]
+          ],
+          "text": "Či to je s tým, jak si hovoril,",
+          "ratio": 0.36363636363636365
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 803,
+      "language": "sk",
+      "text": "Detailné čísla nie sú dôležité.",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 803,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Detailné",
+              "čísla",
+              "nie",
+              "sú"
+            ],
+            [
+              "dôležité."
+            ]
+          ],
+          "text": "Detailné čísla nie sú dôležité.",
+          "ratio": 0.42857142857142855
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    },
+    {
+      "cue": 920,
+      "language": "sk",
+      "text": "len tak približne tie veci chceme počítať,",
+      "measuredExamples": [
+        {
+          "browser": "native HeadlessChrome153",
+          "width": 390,
+          "mode": "reader",
+          "cue": 920,
+          "lang": "sk",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "len",
+              "tak",
+              "približne",
+              "tie"
+            ],
+            [
+              "veci",
+              "chceme"
+            ],
+            [
+              "počítať,"
+            ]
+          ],
+          "text": "len tak približne tie veci chceme počítať,",
+          "ratio": 0.38095238095238093
+        }
+      ],
+      "editorialDecision": "The remaining measured imbalance is a natural reader reflow, or an intact short clause/tail containing multiple words on the MP3/video rows. Actual independent widths/scales passed all orphan/overflow checks. Preserve the complete phrase and actual timing; reader normalizes source breaks and no fixed-break/overflow exemption is added."
+    }
+  ]
+}
