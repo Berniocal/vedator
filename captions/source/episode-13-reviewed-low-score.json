@@ -76,7 +76,7 @@
       ],
       "timingUncertaintySeconds": 0.2,
       "reason": "Two independent no-VAD V3 windows confirm both zistiť hmotnosť Slnka and overlapping Áno áno (pass4 affirmative probabilities .9407/.9997). Their simultaneous voices produce a weak joint CTC path; actual interior i607.062,s607.142,t607.263,i607.324,ť607.425 anchors identify the start, and o608.596/n608.737 anchors identify the overlapping affirmative tail. Preserve both meanings in one block; do not pretend serial non-overlapping speech or increase the joint score. Retained607.021–608.798 boundaries differ from independent607.74–608.6 affirmative endpoints because the first voice begins earlier; residual0.2s edge uncertainty is explicit.",
-      "text": "zistiť hmotnosť Slnka. Áno, áno.",
+      "text": "zistiť hmotnosť Slnka. Áno, áno.",
       "start": 607.021,
       "end": 608.798,
       "score": 0.2734
@@ -89,7 +89,7 @@
       ],
       "timingUncertaintySeconds": 0.2,
       "reason": "Quiet To je úplne … jadro overlaps louder Jedná sa o veľmi. Disputed middle words remain marked [nezroz.], not asserted from the proxy to najužšie. Independent V3 and focused neutral CTC confirm the aside and main small-object statement. The selected shared-context actual path anchors t1652.188(.9739),p1652.388(.9991), a/j/u1653.009–1653.149 and very strong final ľ/m/i1653.929–1654.069. Single-voice paths borrowing adjacent louder speech are retained only as diagnostics. Moving malý objekt into the immediately following comparison caption restores the actual word boundary after veľmi and fixes the visually observed reader orphan without dropping speech. Joint mean .2384 reflects masking; record0.2s overlap-edge uncertainty, no blind score exception.",
-      "text": "To je úplne [nezroz.] jadro. Jedná sa o veľmi",
+      "text": "To je úplne [nezroz.]\njadro. Jedná sa o veľmi",
       "start": 1652.188,
       "end": 1654.069,
       "score": 0.2384
