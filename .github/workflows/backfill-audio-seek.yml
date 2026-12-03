@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/backfill-audio-seek.yml'
+      - 'tools/backfill-audio-seek-index.mjs'
 
 permissions:
   contents: read
