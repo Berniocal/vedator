@@ -18,7 +18,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
 async function get(url){
  const u=new URL(url);
  if(u.protocol!=='https:'||u.hostname!=='mcdn.podbean.com'||!u.pathname.endsWith('.mp3'))throw Error('Nepodporovaný veřejný zdroj');
- const proc=spawn('curl',['--silent','--show-error','--fail','--location','--max-redirs','5','--proto','=https','--proto-redir','=https','--connect-timeout','9','--max-time','105','--speed-time','15','--speed-limit','10000',url],{stdio:['ignore','pipe','pipe']});
+ const proc=spawn('curl',['--silent','--show-error','--fail','--location','--max-redirs','5','--proto','=https','--proto-redir','=https','--connect-timeout','9','--max-time','240','--speed-time','15','--speed-limit','10000',url],{stdio:['ignore','pipe','pipe']});
  let stderr='';
  proc.stderr.on('data',b=>{stderr=(stderr+b.toString()).slice(-800)});
  const done=new Promise(resolve=>proc.once('close',code=>resolve(code)));
