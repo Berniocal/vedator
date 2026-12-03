@@ -1,0 +1,85 @@
+{
+  "episode": 13,
+  "captionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+  "gapProbeSha256": "0df3cde9263b1b78cd5fccb90607081b3aece93d3ec8dc83d55b9e6a9275a66e",
+  "reviewedGapProbeCount": 77,
+  "completeFinalAcousticReview": true,
+  "completeMobileVisualReview": true,
+  "reviewer": "assistant-model-assisted-full-text-acoustic-evidence-and-actual-screenshot-review",
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "originalAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "sourceWordsReadAndAttributed": 4808,
+  "sourceGroupsRead": 494,
+  "independentLargeV3WindowsRead": 133,
+  "specificLowScoreDecisions": 8,
+  "actualAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/47026173141",
+  "actualDataAndMobileRun": "https://github.com/Berniocal/vedator/actions/runs/47027707246",
+  "actualMobileBrowsers": [
+    "Chrome/158.0.8127.36",
+    "HeadlessChrome/153.0.8010.0"
+  ],
+  "allCuesMeasured": 958,
+  "widths": [
+    360,
+    390
+  ],
+  "fontScales": [
+    1,
+    1.3
+  ],
+  "languages": [
+    "cs",
+    "sk"
+  ],
+  "surfaces": [
+    "mp3",
+    "video",
+    "reader"
+  ],
+  "visualEvidence": "captions/source/episode-13-mobile-visual-evidence.json",
+  "actualFinalScreenshotsViewed": [
+    "episode-13-final-mp3-cs-cue728.png",
+    "episode-13-final-mp3-cs-cue729.png",
+    "episode-13-final-mp3-sk-cue728.png",
+    "episode-13-final-mp3-sk-cue729.png",
+    "episode-13-final-reader-cs-cue728.png",
+    "episode-13-final-reader-cs-cue729.png",
+    "episode-13-final-reader-sk-cue728.png",
+    "episode-13-final-reader-sk-cue729.png",
+    "episode-13-final-video-cs-cue728.png",
+    "episode-13-final-video-cs-cue729.png",
+    "episode-13-final-video-sk-cue728.png",
+    "episode-13-final-video-sk-cue729.png"
+  ],
+  "acousticDecisions": [
+    "All eight actual low character-score paths have individually read original-audio anchors, independent V3 and explicit0.1–0.3s uncertainty; no validator threshold change.",
+    "Current77 exact unforced gap windows retain identical audio and intervals after whitespace-only layout changes. Prelude, distributed anchors and tail read against archived independent evidence; no unrepresented strong interjections among58 checked.",
+    "Closing source484 prefix has conflicting Možno/Ale/Môžeme readings. It is explicitly marked, not semantically inferred from a high phonetic-proxy score. Actual interior o/ž/a/l/e/n/o anchors2088.647–2089.053 retain approximately0.35s onset uncertainty relative to primary word timestamps.",
+    "First difficulty-phrase continuation is marked rather than copying an unconfirmed povedať. Later independent ťažko povedať plus affirmative retained to actual2092.439; vowel labels in reduced affirmative remain uncertain by about0.1s.",
+    "Foreign-name/number phone expansions preserve displayed meaning; no global audio shift."
+  ],
+  "layoutDecisions": [
+    "Current full strict layout run has zero overflow, avoidable fixed-break orphan or unreviewed MP3/video natural-orphan findings. All chosen text changes preserve tokens and acoustic edges.",
+    "Both languages and all three surfaces visually inspected in all12 actual360px/130% screenshots for cues728/729. Earlier native snapshots also inspected cue928. Video iframe intentionally uses offline test stub/blocked external network; this proves caption rendering, not YouTube acoustic identity or playback.",
+    "Reader normalizes source white space and naturally reflows at large font. Cue729 can render Czech long words as separate rows and Slovak final Slnku on a separate row; these are natural wraps with no source hard break. No fixed-break/overflow exemption was introduced.",
+    "Long technical words/numeric repairs and natural reader wraps retain residual balance warnings with individual dispositions; do not claim every rendered row is equally balanced or a physical-phone test."
+  ],
+  "fastSpeechWarnings": {
+    "cueCount": 91,
+    "languageVariants": 139,
+    "thresholdCharactersPerSecond": 25,
+    "decision": "Full rapid utterances retained; no speech omitted or boundary extended across another turn."
+  },
+  "limitations": [
+    "No independent human listening",
+    "No direct YouTube/RSS acoustic comparison or proof of identical edits",
+    "No physical-device screen-wake test"
+  ],
+  "releaseStillRequires": [
+    "Register exact reviewed bytes",
+    "Relevant CI success on exact current head",
+    "Expected-head-SHA merge",
+    "Pages build/deploy success and actual live JSON/SRT hash verification"
+  ]
+}

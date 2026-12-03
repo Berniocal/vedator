@@ -1,0 +1,377 @@
+{
+  "episode": 13,
+  "date": "2026-11-30",
+  "status": "truthful-end-of-run-checkpoint-not-release-approved",
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "completeSourceWords": 4808,
+  "cuesPerLanguage": 961,
+  "sourceAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "independentLargeV3WindowsActuallyRead": 123,
+  "completedCharacterAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/46348333497",
+  "lastValidatedCaptionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+  "lastValidatedGapSha256": "5c71e4ac721fa7ea0c2b3f4ffa5a5550c1d328542700b5b4ef78b01e10957edc",
+  "lastValidation": {
+    "ok": false,
+    "episode": 13,
+    "cueCount": 961,
+    "registered": false,
+    "releaseReady": false,
+    "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+    "gapProbeSha256": "5c71e4ac721fa7ea0c2b3f4ffa5a5550c1d328542700b5b4ef78b01e10957edc",
+    "gapProbeCount": 79,
+    "editedSha256": "6a3970b6631080c32e7e638f593568a18cedbb7512cba07b76d01ba4abb159c4",
+    "asrWordsCovered": 4808,
+    "asrWordCount": 4808,
+    "duration": 2142.2498125,
+    "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+    "lowCtcScoreCount": 10,
+    "documentedLowScoreExceptions": 4,
+    "fastCueLanguageVariants": 137,
+    "fastCueCount": 90,
+    "warnings": [
+      "137 cue/language variants across 90 cues exceed 25 characters per second"
+    ],
+    "issues": [
+      "Cue 587: unresolved low CTC score",
+      "Cue 669: unresolved low CTC score",
+      "Cue 689: unresolved low CTC score",
+      "Cue 690: unresolved low CTC score",
+      "Cue 729: unresolved low CTC score",
+      "Cue 930: unresolved low CTC score"
+    ],
+    "caution": "Automated structure checks do not prove accuracy of spoken text or YouTube/MP3 acoustic sync."
+  },
+  "newCanonicalTsvSha256": "01e205a33b4f371430be2590f1433bea28e1a366642fa493d08e9d4d9bbe7d13",
+  "segmentation": {
+    "speechUnchanged": true,
+    "changes": [
+      "Keep333/333000 self-repair in one part followed by hmotnosti Zeme.",
+      "Move našich to the following obrovských neutrínových detektoroch noun phrase."
+    ],
+    "newAcousticBoundariesPending": true
+  },
+  "nativeMathQa": {
+    "ok": true,
+    "toolGitBlob": "6859e10eb604e277c13273c0dbe368f2e266a774",
+    "mathjaxVersion": "3.2.2",
+    "uniqueFormulas": 105,
+    "renderedCases": 28,
+    "languages": [
+      "cs",
+      "sk"
+    ],
+    "auditedSummarySeekClicks": 164,
+    "mobileWidth": 390,
+    "noMathErrors": true,
+    "sourceRevision": "22e58e04034ce1a927cefd00dfb90ddf0a662e62 plus the exact language-control scroll fix committed in ddcddb9baae6d23abb8f42f3258d1012396b01e6",
+    "doesNotClaimExactFinalHeadCI": true
+  },
+  "mobile": {
+    "all961CueDOMCombinationsMeasured": true,
+    "languages": [
+      "cs",
+      "sk"
+    ],
+    "widths": [
+      360,
+      390
+    ],
+    "fontScales": [
+      1,
+      1.3
+    ],
+    "modes": [
+      "mp3",
+      "video-caption-surface",
+      "reader"
+    ],
+    "youtubeNetworkPlayerStubbed": true,
+    "preliminaryCandidateCount": 779,
+    "preliminaryCandidatesWithoutAnyMeasuredLayout": 3,
+    "zeroJavaScriptErrors": true,
+    "completeVisualReview": false,
+    "appliedFinalLayout": false,
+    "screenshotsActuallyInspected": [
+      "360px130percent MP3 CS cue525: detector noun phrase wraps2+1 words.",
+      "360px130percent MP3 SK cue277:333-tisícnásobok hmotnosti Zeme wraps2+1 words."
+    ],
+    "runnerPreservationWorkflow": ".github/workflows/propose-episode13-mobile-layout.yml",
+    "runnerPreResegmentationScan": {
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46347443459",
+      "captionSha256": "41f832d4f4fa6bd21db977da817390c1da685d161e24fbb48f96c052d7a407ec",
+      "candidateCount": 1107,
+      "unresolvedCases": [
+        {
+          "cue": 277,
+          "language": "cs"
+        },
+        {
+          "cue": 277,
+          "language": "sk"
+        },
+        {
+          "cue": 525,
+          "language": "cs"
+        },
+        {
+          "cue": 525,
+          "language": "sk"
+        }
+      ],
+      "completeVisualReview": false,
+      "finalLayoutsApplied": false,
+      "artifactId": 15345136067,
+      "artifactDigest": "sha256:b8d13d8b8230d231e4620047f891b47326f550e22acaf758542b107b13d451d5",
+      "note": "Successful proposal measurement is not release approval. It predates the new segmentation; rerun on exact newly aligned caption bytes."
+    },
+    "latestExactCaptionScan": {
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46348692711",
+      "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+      "checkedCues": 961,
+      "proposals": 1105,
+      "proposalsWithNonzeroFailures": 0,
+      "findings": 0,
+      "pageErrors": 0,
+      "widths": [
+        360,
+        390
+      ],
+      "scales": [
+        1,
+        1.3
+      ],
+      "languages": [
+        "cs",
+        "sk"
+      ],
+      "modes": [
+        "mp3",
+        "video-caption-surface",
+        "reader"
+      ],
+      "artifactId": 15344669048,
+      "artifactDigest": "sha256:01c9ce24929ddeb6cde57b9f78697f2e8dd55bc872494308cb1995d46ee85248",
+      "completeVisualReview": false,
+      "finalLayoutsApplied": false,
+      "note": "This successful measurement proves viable candidates, not that current unformatted captions have passed final layout review."
+    }
+  },
+  "secondaryEnglishCtc": {
+    "model": "facebook/wav2vec2-base-960h",
+    "broadResultFile": "captions/source/episode-13-english-ctc-checks.en.json",
+    "focusedResultFile": "captions/source/episode-13-english-ctc-focused.en.json",
+    "focusedMeans": {
+      "FACT OF THE YEAR": 0.9341,
+      "WEAK FORCE": 0.9007,
+      "LAZY SUN": 0.8477,
+      "THE PLACE TO BE": 0.0804
+    },
+    "review": "Focused actual unforced English recognizes FACT OF THE YEAR, WEEK FORCE and LAZY SAN, supporting the first three quotes/pronunciations. Broad forced single-target paths borrowed scattered neighboring Slovak characters and are rejected as timing evidence. THE PLACE TO BE is not established by either broad or focused native-English CTC; independent narrow Slovak large-v3 pass5 must be inspected before any deletion/marker decision."
+  },
+  "remainingAcousticDecisions": [
+    {
+      "cue": 587,
+      "action": "Both independent V3 passes3/4 report Áno, but Slovak neutral path only establishes a vowel near1333.024. Wider context stretches to next turn; explicitly rejected in pending rebuild. Do not approve this reply solely from ASR or a threshold exception."
+    },
+    {
+      "cue": 669,
+      "action": "V3 confirms short Áno near1508.8–1509.4; wider context candidate shifts earlier and remains diagnostic. Compare actual original-group n/o phones and evidence-bounded narrow CTC, allowing a specific documented phonetic uncertainty only if warranted."
+    },
+    {
+      "cues": [
+        689,
+        690
+      ],
+      "action": "Overlapping Slnko brutálne narastie / Áno budú expandovať: V3 pass4 confirms first and omits second. Inspect narrow pass5; merge same-time dialogue block or mark unestablished reaction if evidence warrants, preserving every source word ID."
+    },
+    {
+      "cue": 729,
+      "action": "V3 narrow/broad disagree or omit To je úplne to najužšie jadro. Inspect new narrow pass5; keep disputed content unapproved or explicitly mark the genuinely unestablished part."
+    },
+    {
+      "cue": 930,
+      "action": "Interrupted V podstate z tých istých is recognized by broad V3 but dropped by narrow pass4 and has very weak CTC. Inspect narrower pass5; do not guess its continuation."
+    },
+    {
+      "sourceCues": "128-129",
+      "cue": 244,
+      "action": "Current No a to ponaučenie z toho je také contains internal almost-zero z toho phones; all three V3/neutral paths give reduced na to ponaučenie stojí také. Resolve wording/phonetic reduction explicitly; a high full-cue mean alone does not establish the inserted function words."
+    },
+    {
+      "sourceCues": "223",
+      "cue": 420,
+      "action": "Current No čiže ono určite je také contains nearly zero určite/je phones. Broad V3 gives určite, focused pass5 only onočenie také. Resolve reduced phrase or mark only genuinely unestablished speech; no high-mean blanket approval."
+    },
+    {
+      "cue": 789,
+      "status": "individually-reviewed-current-Slovak-path",
+      "action": "The unsupported English quote has been removed. Actual Slovak sú také is independently confirmed; current low path is specifically documented with0.15s edge uncertainty in episode-13-reviewed-low-score.json. No final overall acoustic approval is implied."
+    }
+  ],
+  "stereoAnalysis": {
+    "sourceAudioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+    "method": "Actual ffmpeg original-audio stereo float32 at16000Hz; compare channel waveform correlation and RMS.",
+    "interiorWindowsCorrelations": [
+      {
+        "start": 1328,
+        "end": 1338,
+        "correlation": 0.999982
+      },
+      {
+        "start": 1559,
+        "end": 1565,
+        "correlation": 0.999983
+      },
+      {
+        "start": 1649,
+        "end": 1655,
+        "correlation": 0.99982
+      },
+      {
+        "start": 1716,
+        "end": 1721,
+        "correlation": 0.999576
+      },
+      {
+        "start": 1775,
+        "end": 1778,
+        "correlation": 0.999964
+      },
+      {
+        "start": 2066,
+        "end": 2068,
+        "correlation": 0.999988
+      }
+    ],
+    "tail": {
+      "start": 2136,
+      "end": 2138,
+      "correlation": 0.554198
+    },
+    "interpretation": "Interior left/right nearly identical: separating channels cannot disentangle interior speakers. Tail differs, possibly stereo outro; no speech/content conclusion inferred."
+  },
+  "publication": {
+    "registered": false,
+    "merged": false,
+    "deployed": false,
+    "requiredNextEpisode": 13
+  },
+  "nextSteps": [
+    "Continue episode13 in PR354 only. Complete original source is frozen, all123 unique independent windows have been read, latest JSON/SRT contain961 paired cues and attribute all4808 source words. Do not rerun full ASR or start14.",
+    "Resolve actual remaining low CTC paths587,669,689,690,729,930 individually. For587 check the quiet reply after Lazy Sun without stretching into the next turn. For669 require an independently bounded acknowledgement path instead of a window-edge forced vowel. For689/690 verify simultaneous speakers: focused V3 confirms Áno budú expandovať earlier than the sequential CTC cue, while broad V3 confirms Slnko brutálne narastie; handle genuine overlap in a natural paired caption block rather than accepting incorrect serial timing.",
+    "For729 inspect the unstable core aside against both voices; mark only genuinely unestablished speech. For930 resolve the interrupted prefix rather than guessing a continuation. Also resolve internal almost-zero function-word concerns in source128-129/223 despite their higher whole-cue means, and verify the possible Mhm2082.8–2083.28 (only0.1686 independent confidence). Four other low-score uncertainties are individually documented in episode-13-reviewed-low-score.json; the strict validator is still failing on the remaining six.",
+    "Review current exact-caption1105 mobile proposals in episode-13-layout-candidates.json and the24 screenshots in successful run46348692711 artifact15344669048. Every proposal has measured failure count0 across360/390px,100/130%,CZ/SK,MP3/video surfaces; no layouts have yet been selected/applied or finally visually approved. Apply only reviewed word-preserving choices, inspect CZ/SK MP3/video/reader at large font, and review90 fast cues/137 language variants over25cps. Natural reader reflow must be distinguished from avoidable fixed-break orphans.",
+    "After text/segmentation changes, rerun only changed actual Slovak CTC groups, inspect all current low characters,79 actual gap probes, distributed anchors and endpoints. Preserve the Mimochodom restoration and corrected Neexistuje reply; do not reintroduce the unsupported English quote. Recompute exact caption/layout request hashes after each real change.",
+    "Only after full exact-hash acoustic and mobile approval pass strict source/JSON/SRT/audio/seek checks, register13, build versioned offline cache, run caption-clock and relevant V2/PWA CI on exact final head, merge with expected SHA and verify Pages plus live JSON/both SRT hashes. Native executor disconnected during screenshot review; current data and checks are durable in branch/PR. No registration, merge or deployment has occurred."
+  ],
+  "completedAdditionalEvidence": {
+    "pass5": {
+      "file": "captions/source/episode-13-followup-5-checks.sk.json",
+      "requestedWindows": 40,
+      "actualMergedWindows": 38,
+      "allRead": true,
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
+    },
+    "restoredMimochodom": {
+      "spoken": [
+        671.52,
+        671.84
+      ],
+      "confidence": 0.7664,
+      "slovak": "Mimochodom…",
+      "czech": "Mimochodem…",
+      "sourceWordRange": [
+        1481,
+        1481
+      ],
+      "canonicalCommit": "6f543bf686d19a402e86bf4e2a64654f7f626660",
+      "status": "restored-with-all-other-words-preserved-awaiting-new-acoustic-boundaries"
+    },
+    "removedUnsupportedEnglishQuote": {
+      "commit": "91c65ffab85e6685ab53752330441f1ae599edbd",
+      "sourceCues": "409-410",
+      "retainedSlovak": "A potom nad tým sú také… Áno.",
+      "retainedCzech": "A potom nad tím jsou takové… Ano.",
+      "frozenWordIDsStillContiguouslyAttributed": true,
+      "reason": "The quote duplicates the syllables of actual sú také. Initial/pass3/pass5 omit it, neutral Slovak and native-English CTC do not establish it; final text review records complete evidence. Do not publish an invented English aside or its Czech interpretation."
+    },
+    "gapCandidateStillUnapproved": {
+      "text": "Mhm.",
+      "window": [
+        2082.8,
+        2083.28
+      ],
+      "confidence": 0.1686,
+      "source": "captions/source/episode-13-followup-5-checks.sk.json",
+      "status": "requires-focused-acoustic-verification-not-yet-asserted-as-caption-or-silence"
+    }
+  },
+  "strictValidationRun": "https://github.com/Berniocal/vedator/actions/runs/46349109057",
+  "reviewedCurrentGapProbeCount": 79,
+  "completeGapApproval": false,
+  "currentCaptionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+  "individuallyDocumentedLowScoreDecisions": {
+    "episode": 13,
+    "captionSha256": "90fe06ce7c9b90c27adc2612403dd647b39b76dd67045f1cea48f274ddbdc42a",
+    "status": "partial-individual-acoustic-decisions-not-final-approval",
+    "completeFinalAcousticReview": false,
+    "humanListeningVerified": false,
+    "exceptions": [
+      {
+        "cue": 2,
+        "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+        "timingUncertaintySeconds": 0.12,
+        "reason": "Displayed content is explicitly [nezrozumiteľné], not the working budeš zabávať phonetic hypothesis. Independent no-VAD V3 conflicts (môj závod / budeš zabávať), so no lexical meaning is asserted. Actual unforced Slovak path contains vojzava; the retained original-audio character path has strong z15.768,a15.848,v15.928,a15.988 anchors inside the independently located15.46–16.1 fragment. The first/last proxy consonants remain weak; record approximately0.12s residual edge uncertainty rather than inventing words or increasing the score.",
+        "text": "[nezrozumiteľné]",
+        "start": 15.548,
+        "end": 16.088,
+        "score": 0.3317
+      },
+      {
+        "cue": 789,
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "timingUncertaintySeconds": 0.15,
+        "reason": "After removal of the duplicated English hallucination, initial, pass3 and focused pass5 independently recognize the same actual Slovak sú také in the preceding clause; focused words sú1776.0–1776.02 and také1776.02–1776.42. Neutral original-audio Slovak CTC gives reduced stkei syllables with anchors1776.05–1776.37. The new forced canonical sú také path has strong ú but weak reduced t/a/k/é; its1775.916–1776.279 edges differ from independent word timing by about0.08/0.14s. Retain the supported interrupted Slovak phrase with explicit0.15s boundary uncertainty, not the invented English quote, and do not select a phonetic spelling just to raise the mean.",
+        "text": "sú také…",
+        "start": 1775.916,
+        "end": 1776.279,
+        "score": 0.1703
+      },
+      {
+        "cue": 862,
+        "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+        "timingUncertaintySeconds": 0.1,
+        "reason": "Focused independent no-VAD V3 explicitly confirms Pracujú áno1929.38–1930.02 with word probabilities0.9344/0.998; primary turbo also supplies the same short response. Original-audio unforced/group CTC contains reduced pracujú/áno syllables, and preserved forced characters strongly anchor u1929.527,n1929.888,o1929.928 while several rapidly reduced initial consonants score0. Current1929.366–1929.948 boundaries are within0.1s of independent endpoints. Preserve the confirmed echoed response and actual low-scoring path with that specific residual uncertainty; no threshold change or guessed shift.",
+        "text": "Pracujú, áno.",
+        "start": 1929.366,
+        "end": 1929.948,
+        "score": 0.3
+      },
+      {
+        "cue": 961,
+        "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+        "timingUncertaintySeconds": 0.3,
+        "reason": "Three independent original-audio no-VAD V3 windows (passes1,3,5) recognize the faint post-farewell No dobre/dobré; focused pass5 locates dobré2137.22–2137.72, and pass3 locates the phrase2136.96–2137.68. Neutral tail CTC contains a nasal/rhotic fragment; preserved original-group path strongly anchors n2137.219 and partially r2137.62, but other off-mic syllables are weak. The wider-context candidate incorrectly began2134.354 in preceding silence and was explicitly rejected; the retained original-group2137.219–2137.68 path matches the final independent word end. Record0.3s onset uncertainty and faint masked speech, not a claim of clear human listening or exact independent lip/audio agreement.",
+        "text": "No, dobre.",
+        "start": 2137.219,
+        "end": 2137.68,
+        "score": 0.1723
+      }
+    ],
+    "characterExceptions": [],
+    "stillUnresolved": [
+      587,
+      669,
+      689,
+      690,
+      729,
+      930
+    ],
+    "additionalOpenConcerns": [
+      "Internal weak words in source128-129/223",
+      "Possible low-confidence Mhm in the2082.8–2083.28 gap",
+      "Complete current mobile visual review and exact-hash layout application"
+    ]
+  }
+}

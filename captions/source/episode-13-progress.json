@@ -1,0 +1,174 @@
+{
+  "episode": 13,
+  "title": "Vedátorský podcast 13 - Slnko, seno a pár faktov",
+  "guid": "vedatorskypodcast.podbean.com/ebd8a538-1441-5342-bea3-e6b515d51300",
+  "audio": "https://mcdn.podbean.com/mf/web/ngtf68/podcast_ep13.mp3",
+  "baseMainSha": "0c61309fa65292417ca30f61dc985ad8bb295217",
+  "status": "registered-and-reviewed-awaiting-current-head-ci-merge-and-production-verification",
+  "registered": true,
+  "deployed": false,
+  "editorialReviewComplete": true,
+  "completeCzechEditorialReview": true,
+  "acousticAlignmentPerformed": true,
+  "mobileLayoutVerified": true,
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "audioBytes": 70489725,
+  "duration": 2142.275918,
+  "previousCompleteEpisodes": {
+    "11": "live JSON and both SRT verified in current successful deploy 46148394374",
+    "12": "live JSON and both SRT verified in current successful deploy 46148394374; 1271 cues; unchanged"
+  },
+  "repositoryInstructions": {
+    "AGENTS.md": "absent in repository and ancestors",
+    "V2-MAINTENANCE.md": "read",
+    "captions/README.md": "read",
+    "5to10": "actual caption first/end blocks, all review reports, schema and tools inspected; unchanged"
+  },
+  "nextSteps": [
+    "Keep episode13 only until current exact-head strict13, caption-clock, V2/PWA and relevant existing caption CI all succeed. Final captions contain958 paired cues,4808 attributed source words,133 read independent V3 windows and8 individually documented low-score uncertainties. No full ASR rerun or episode14 work.",
+    "Check final scoped diff against current main, preserve foreign catalog changes, mark PR354 ready, merge only with expected exact green head SHA.",
+    "Verify the resulting Pages build/deploy and actual production JSON/both SRT hashes and versioned offline cache. Then finish this run without starting14."
+  ],
+  "sourceWorkflowRun": "https://github.com/Berniocal/vedator/actions/runs/46218316078",
+  "exactMp3FrameAnchors": 2051,
+  "youtube": {
+    "videoId": "IQO-zk6Uo_c",
+    "fullOfficialVideoIdentityVerified": true,
+    "author": "Vedátor SK",
+    "channelId": "UCMryZl6xsxq4s54FvTgdtbA",
+    "durationSeconds": 2142,
+    "directAudioCompared": false,
+    "limitation": "Watch page and oEmbed succeeded; neither audio format exposes a directly downloadable URL. Same full title/channel and rounded duration establish identity, not acoustic matching edits or a time shift."
+  },
+  "asrWords": 4808,
+  "sourceCueCount": 494,
+  "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
+  "allSourceWordsContiguouslyCovered": true,
+  "initialEntireSlovakSourceRead": true,
+  "editorialIndependentWindowsRequested": 27,
+  "initialIndependentLargeV3Windows": 27,
+  "initialIndependentLargeV3WindowsRead": 27,
+  "ownBilingualDraftSourceGroups": 494,
+  "ownBilingualDraftCandidateParts": 958,
+  "localExecutorCurrentlyUnavailable": false,
+  "executionContinuation": "Original source and all runner evidence preserved; native execution resumed on2026-12-03. Both native Chromium153 and CI Chrome158 now pass exact final layouts. Guarded registration and full release validator passed; exact-head CI, expected-SHA merge and actual deployment remain required.",
+  "draftedThroughSourceGroup": 494,
+  "deferredSourceCueRanges": [],
+  "nextSourceGroupForCzechDraft": null,
+  "restoredSpeechIdentified": [
+    {
+      "window": [
+        785.62,
+        786.84
+      ],
+      "text": "Fact of the year.",
+      "sourceAsrWordRange": [
+        1747,
+        1747
+      ],
+      "evidence": "captions/source/episode-13-extra-checks.sk.json",
+      "status": "Included, independently evidenced and acoustically aligned in the final exact-hash captions."
+    },
+    {
+      "window": [
+        1966.84,
+        1968.42
+      ],
+      "sourceAsrWordRange": [
+        4424,
+        4424
+      ],
+      "text": "je veľmi veľa a potom ich ubúda, není",
+      "evidence": "captions/source/episode-13-followup-2-checks.sk.json",
+      "status": "Included, independently evidenced and acoustically aligned in the final exact-hash captions."
+    }
+  ],
+  "editorialIndependentPassesRequested": [
+    {
+      "pass": 1,
+      "windows": 27
+    },
+    {
+      "pass": 2,
+      "windows": 8
+    },
+    {
+      "pass": 3,
+      "windows": 16
+    },
+    {
+      "pass": 4,
+      "windows": 7
+    },
+    {
+      "pass": 5,
+      "requestedWindowsBeforeMerging": 40,
+      "status": "completed",
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901",
+      "actualMergedWindows": 38
+    },
+    {
+      "pass": 6,
+      "windows": 8,
+      "status": "completed-and-read"
+    },
+    {
+      "pass": 7,
+      "windows": 2,
+      "status": "completed-and-read"
+    }
+  ],
+  "editorialIndependentPassesCompleted": [
+    {
+      "pass": 1,
+      "windows": 27
+    },
+    {
+      "pass": 2,
+      "windows": 8,
+      "recoveredExactOriginalArtifact": true
+    },
+    {
+      "pass": 3,
+      "windows": 16
+    },
+    {
+      "pass": 4,
+      "windows": 7
+    },
+    {
+      "pass": 5,
+      "windows": 38,
+      "run": "https://github.com/Berniocal/vedator/actions/runs/46346661901"
+    },
+    {
+      "pass": 6,
+      "windows": 8,
+      "status": "completed-and-read"
+    },
+    {
+      "pass": 7,
+      "windows": 2,
+      "status": "completed-and-read"
+    }
+  ],
+  "neutralCTCWindowsRead": 30,
+  "neutralCTCComparisonSetsRead": 5,
+  "independentLargeV3UniqueWindowsRead": 133,
+  "completeFinalAcousticReview": true,
+  "requiredNextEpisode": 13,
+  "lastValidatedCaptionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+  "lastValidationReleaseReady": true,
+  "lastValidationSourceWordsCovered": 4808,
+  "lastValidationUnresolvedLowScores": 0,
+  "lastValidationLowScoreCount": 8,
+  "lastValidationDocumentedLowScoreDecisions": 8,
+  "lastStrictValidationRun": "https://github.com/Berniocal/vedator/actions/runs/47028122806",
+  "lastActualAlignmentRun": "https://github.com/Berniocal/vedator/actions/runs/47026173141",
+  "exactCurrentCaptionMobileMeasurementsComplete": true,
+  "finalLayoutApplied": true,
+  "originalBaseMainSha": "2cacb82591135b89f91a2f63284d9213f827a44f",
+  "currentGapProbeCount": 77
+}

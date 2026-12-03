@@ -91,7 +91,12 @@ try{
   };
   let renderedCases=0;
   for(const lang of ['cz','sk']){
-    await page.click(`[data-lang="${lang}"]`);
+    // Chapter checks can leave the player open or the page scrolling.
+    // Close that surface and wait for the real language control to be visible
+    // and stable before the physical click; retain all CZ/SK math/seek checks.
+    await page.evaluate(()=>{const close=document.querySelector('#player-close-v2');if(close&&close.getClientRects().length)close.click()});
+    await page.$eval(`[data-lang="${lang}"]`,button=>button.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
+    await page.locator(`[data-lang="${lang}"]`).setWaitForStableBoundingBox(true).click();
     for(const episode of cases){
       await page.evaluate(episode=>{location.hash='#episode='+episode},episode);
       const selector=episodeSummary(episode);

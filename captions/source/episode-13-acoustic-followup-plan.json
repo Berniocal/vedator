@@ -1,0 +1,64 @@
+{
+  "episode": 13,
+  "status": "actual-low-scores-require-review-not-approved",
+  "requestedPass": 4,
+  "reasons": [
+    {
+      "window": [
+        606,
+        615
+      ],
+      "reason": "Unforced final gap608.799-611.101 has possible quiet acknowledgements; broad and narrow previous ASRs disagree."
+    },
+    {
+      "window": [
+        1328,
+        1338
+      ],
+      "reason": "Newly recovered Áno after LazySun has CTC0.0002; no phonetic n/o support. Determine whether speech is intelligible; do not suppress score."
+    },
+    {
+      "window": [
+        1536,
+        1547
+      ],
+      "reason": "Four-second gap before death joke has nonlexical CTC output; inspect any omitted actual speech without guessing laughter."
+    },
+    {
+      "window": [
+        1556,
+        1576
+      ],
+      "reason": "Final cues689/690 are both low; examine wording and actual concurrent voices before timing correction."
+    },
+    {
+      "window": [
+        1647,
+        1658
+      ],
+      "reason": "Final cue729 najužšie jadro has CTC0.1815 and is absent in wider independent ASR; verify actual clause."
+    },
+    {
+      "window": [
+        1924,
+        1938
+      ],
+      "reason": "Final cue862 Pracujú,áno has CTC0.3 and lies outside the earlier independent window."
+    },
+    {
+      "window": [
+        2063,
+        2073
+      ],
+      "reason": "Final cue930 interrupted prefix has CTC0.2014; preserve only actual recognized words."
+    }
+  ],
+  "otherRequiredReview": [
+    "Native English CTC for actual English quotes to inspect the weak Slovak-model quote boundaries.",
+    "Remove zero-duration hallucinated ešte žiaden in reply timing proxy if original character path supports only neexistuje.",
+    "Review every final low, near-low, boundary character, gap, timeline anchor and endpoint.",
+    "Then actual narrow CZ/SK mobile layout, strict validation, exact-head CI, expected-SHA merge and live deployment hashes."
+  ],
+  "registered": false,
+  "deployed": false
+}

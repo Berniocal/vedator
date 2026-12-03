@@ -1,0 +1,166 @@
+{
+  "episode": 13,
+  "status": "complete-bilingual-text-acoustic-and-mobile-review-registered-awaiting-current-head-ci-and-deploy",
+  "sourceTranscriptSha256": "5d6454d6f1fd3777387078f4dccaa098e3b5a526e6829b78a3b5e6e3b13cc0d8",
+  "sourceGroupsTotal": 494,
+  "sourceWordsTotal": 4808,
+  "chunks": [
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-01.tsv",
+      "sourceCueRange": [
+        1,
+        60
+      ],
+      "matchingShortParts": 112,
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "pendingIndependentDecisions": []
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-02.tsv",
+      "sourceCueRange": [
+        61,
+        120
+      ],
+      "matchingShortParts": 114,
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false,
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "pendingIndependentDecisions": []
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-03.tsv",
+      "sourceCueRange": [
+        121,
+        180
+      ],
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 126,
+      "pendingIndependentDecisions": [],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-04.tsv",
+      "sourceCueRange": [
+        181,
+        240
+      ],
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 107,
+      "pendingIndependentDecisions": [],
+      "recoveredParts": [
+        {
+          "sourceRow": "181",
+          "part": 1,
+          "textSk": "Fact of the year.",
+          "textCs": "Fakt roku.",
+          "asrWordRange": [
+            1747,
+            1747
+          ],
+          "evidence": "captions/source/episode-13-extra-checks.sk.json",
+          "independentWordWindow": [
+            785.62,
+            786.84
+          ]
+        }
+      ],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-05.tsv",
+      "sourceCueRange": [
+        241,
+        300
+      ],
+      "representedSourceGroups": 60,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 114,
+      "pendingIndependentDecisions": [],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-06.tsv",
+      "sourceCueRange": [
+        301,
+        359
+      ],
+      "representedSourceGroups": 59,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 114,
+      "pendingIndependentDecisions": [],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-07.tsv",
+      "sourceCueRange": [
+        360,
+        420
+      ],
+      "representedSourceGroups": 61,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 122,
+      "pendingIndependentDecisions": [],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false
+    },
+    {
+      "file": "captions/source/episode-13-editorial-bilingual.part-08.tsv",
+      "sourceCueRange": [
+        421,
+        494
+      ],
+      "representedSourceGroups": 74,
+      "deferredSourceCueRanges": [],
+      "matchingShortParts": 149,
+      "pendingIndependentDecisions": [],
+      "ownCzechTranslation": true,
+      "bothLanguagesRead": true,
+      "provisional": false,
+      "independentReviewPending": false,
+      "additionalRecoveredSpeech": [
+        {
+          "sourceGroup": 423,
+          "text": "[nezrozumiteľné] hej.",
+          "reason": "Confirmed high-confidence independent hej1834.36–1834.48 restored; uncertain preceding syllables remain marked."
+        }
+      ]
+    }
+  ],
+  "completeSlovakEditorialReview": true,
+  "completeCzechEditorialReview": true,
+  "finalAcousticAlignmentPerformed": true,
+  "finalMobileLayoutVerified": true,
+  "registered": true,
+  "deployed": false,
+  "humanListeningVerified": false,
+  "next": "Require successful relevant CI on exact final head, merge PR354 with expected SHA, verify Pages and live JSON/SRT/cache. No new episode in this run.",
+  "unsettledFirstChunkSourceGroups": [],
+  "unsettledSecondChunkSourceGroups": [],
+  "canonicalTsvSha256": "55c24240bd94d21f8301df872ba52a9a15fe40d7a1450b145e7f4ef8d1b75dd9",
+  "sourcePairedPartsAfterOverlapReview": 958,
+  "independentLargeV3UniqueWindowsRead": 133
+}

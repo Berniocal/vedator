@@ -1,0 +1,50 @@
+{
+  "episode": 13,
+  "date": "2026-12-01",
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "humanListeningVerified": false,
+  "completeFinalAcousticApproval": false,
+  "evidenceFiles": [
+    "captions/source/episode-13-followup-6-checks.sk.json",
+    "captions/source/episode-13-final-ctc-checks.sk.json"
+  ],
+  "independentLargeV3WindowsRead": 131,
+  "decisions": [
+    {
+      "source": "304-308",
+      "decision": "Title and quiet reply now share a readable cue. Canonical Lazy Sun is independently confirmed with native English CTC. The following reply has no stable n/o and focused ASR6 omits it; only its actual observed a-vowel times an explicit unintelligible label. No affirmative meaning is invented."
+    },
+    {
+      "source": "349",
+      "decision": "V3 focused window confirms Áno(.894). Canonical áno and phonetic ónu have identical actual non-edge1509.242–1509.487 bounds; free CTC strongly gives ó/n/u. Keep canonical text and low-score vowel-identity uncertainty rather than choose spelling for score."
+    },
+    {
+      "source": "360-364",
+      "decision": "Broad V3 confirms Slnko brutálne narastie; two narrow windows confirm Áno budú expandovať in the same interval. Free CTC mixes both speakers. Separate target paths score.6011/.4704, joint path.2368, all1562.025–1563.678. Merge both full meanings in one two-line caption and recompute actual local joint path; serial original cues were inappropriate."
+    },
+    {
+      "source": "377-380",
+      "decision": "Initial independent V3 clearly supports To je úplne and jadro but gives malformed najústnejšie; later broad/focused windows follow only the louder Jedná sa o veľmi malý objekt. Mark disputed to najužšie, retain independently established surrounding words, and combine concurrent voices in one caption. The reduced pronunciation príjme/príjame of source noun priemer is consistently observed, so do not force an absent final r into the next speaker."
+    },
+    {
+      "source": "478-480",
+      "decision": "The broad prefix hypothesis V podstate z tých istých is omitted in three narrow windows; free CTC does not establish its words. Mark that quiet interruption and preserve the following established Kebyže turn in the same overlapping caption. No continuation is guessed."
+    },
+    {
+      "source": "481-482",
+      "decision": "Two independent windows propose Mhm with only.1686/.1124 confidence. Actual free CTC establishes i/n voicing near2083.276–2083.419, not a clear affirmative. Preserve a brief uninterpreted voiced fragment label alongside the preceding readable clause; i/n only time the label."
+    },
+    {
+      "source": "128-129",
+      "decision": "Focused V3 and free CTC consistently give na to ponaučenie stoj(í) také; no stable z toho phones. Mark the unestablished internal words instead of retaining an editorial insertion, with exact observed syllables used only as acoustic proxy."
+    },
+    {
+      "source": "223",
+      "decision": "Focused ASR6 gives No čiže ono činie také; free CTC gives onočenie. Former určite je is not established by those syllables. Mark only this uncertain fragment; the full-cue mean must not conceal it."
+    }
+  ],
+  "sourceWordCoverage": 4808,
+  "newPairedCueCount": 958,
+  "sourceWordAttribution": "All frozen IDs retained, including previously documented hallucinations; no historical/numeric claim changed.",
+  "publicationApproved": false
+}

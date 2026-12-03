@@ -1,0 +1,101 @@
+{
+  "episode": 13,
+  "status": "specifically-reviewed-original-audio-paths-with-documented-uncertainty",
+  "completeFinalAcousticReview": true,
+  "humanListeningVerified": false,
+  "exceptions": [
+    {
+      "cue": 2,
+      "evidence": "captions/source/episode-13-followup-1-checks.sk.json",
+      "timingUncertaintySeconds": 0.12,
+      "reason": "Displayed content is explicitly [nezrozumiteľné], not the working budeš zabávať phonetic hypothesis. Independent no-VAD V3 conflicts (môj závod / budeš zabávať), so no lexical meaning is asserted. Actual unforced Slovak path contains vojzava; the retained original-audio character path has strong z15.768,a15.848,v15.928,a15.988 anchors inside the independently located15.46–16.1 fragment. The first/last proxy consonants remain weak; record approximately0.12s residual edge uncertainty rather than inventing words or increasing the score.",
+      "text": "[nezrozumiteľné]",
+      "start": 15.548,
+      "end": 16.088,
+      "score": 0.3317
+    },
+    {
+      "cue": 787,
+      "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+      "timingUncertaintySeconds": 0.15,
+      "reason": "After removal of the duplicated English hallucination, initial, pass3 and focused pass5 independently recognize the same actual Slovak sú také in the preceding clause; focused words sú1776.0–1776.02 and také1776.02–1776.42. Neutral original-audio Slovak CTC gives reduced stkei syllables with anchors1776.05–1776.37. The new forced canonical sú také path has strong ú but weak reduced t/a/k/é; its1775.916–1776.279 edges differ from independent word timing by about0.08/0.14s. Retain the supported interrupted Slovak phrase with explicit0.15s boundary uncertainty, not the invented English quote, and do not select a phonetic spelling just to raise the mean.",
+      "text": "sú také…",
+      "start": 1775.916,
+      "end": 1776.279,
+      "score": 0.1703
+    },
+    {
+      "cue": 860,
+      "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+      "timingUncertaintySeconds": 0.1,
+      "reason": "Focused independent no-VAD V3 explicitly confirms Pracujú áno1929.38–1930.02 with word probabilities0.9344/0.998; primary turbo also supplies the same short response. Original-audio unforced/group CTC contains reduced pracujú/áno syllables, and preserved forced characters strongly anchor u1929.527,n1929.888,o1929.928 while several rapidly reduced initial consonants score0. Current1929.366–1929.948 boundaries are within0.1s of independent endpoints. Preserve the confirmed echoed response and actual low-scoring path with that specific residual uncertainty; no threshold change or guessed shift.",
+      "text": "Pracujú, áno.",
+      "start": 1929.366,
+      "end": 1929.948,
+      "score": 0.3
+    },
+    {
+      "cue": 958,
+      "evidence": "captions/source/episode-13-followup-5-checks.sk.json",
+      "timingUncertaintySeconds": 0.3,
+      "reason": "Three independent original-audio no-VAD V3 windows (passes1,3,5) recognize the faint post-farewell No dobre/dobré; focused pass5 locates dobré2137.22–2137.72, and pass3 locates the phrase2136.96–2137.68. Neutral tail CTC contains a nasal/rhotic fragment; preserved original-group path strongly anchors n2137.219 and partially r2137.62, but other off-mic syllables are weak. The wider-context candidate incorrectly began2134.354 in preceding silence and was explicitly rejected; the retained original-group2137.219–2137.68 path matches the final independent word end. Record0.3s onset uncertainty and faint masked speech, not a claim of clear human listening or exact independent lip/audio agreement.",
+      "text": "No, dobre.",
+      "start": 2137.219,
+      "end": 2137.68,
+      "score": 0.1723
+    },
+    {
+      "cue": 669,
+      "evidence": "captions/source/episode-13-followup-6-checks.sk.json",
+      "timingUncertaintySeconds": 0.1,
+      "reason": "Focused independent V3 explicitly confirms Áno in1508.65–1509.39(.894), in agreement with two earlier windows. A real narrow original-audio CTC comparison now gives the same1509.242–1509.487 boundaries for canonical áno and observed ónu; free phones ó/n/u are strong(.7499/1/.9995). Canonical vowel labels score0, but the onset is now an interior acoustic ó anchor, not the old window edge1508.6. Retain the canonical spoken affirmative and actual low-scoring character path with0.1s vowel-quality/edge uncertainty; no global shift or score-driven text change.",
+      "text": "Áno.",
+      "start": 1509.242,
+      "end": 1509.487,
+      "score": 0.3333
+    },
+    {
+      "cue": 689,
+      "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+      "supportingEvidence": [
+        "captions/source/episode-13-followup-6-checks.sk.json",
+        "captions/source/episode-13-final-ctc-checks.sk.json"
+      ],
+      "timingUncertaintySeconds": 0.2,
+      "reason": "This caption now contains two genuinely overlapping turns rather than two incorrectly serial captions. Broad independent V3 confirms Slnko brutálne narastie; focused passes5/6 confirm Áno budú expandovať in the same interval. On the exact1561.4–1564 original-audio window, separate Slovak CTC hypotheses score.6011/.4704 and their joint target.2368; all three paths independently give1562.025–1563.678 edges. Free phones alternate between both voices. The lower joint mean reflects masked simultaneous phonemes, not invented words. Preserve both full SK/CZ meanings in a single two-line block, actual joint character path and explicitly documented0.2s overlapping-onset uncertainty.",
+      "text": "Slnko brutálne narastie.\nÁno, budú expandovať.",
+      "start": 1562.025,
+      "end": 1563.678,
+      "score": 0.2368
+    },
+    {
+      "cue": 268,
+      "evidence": "captions/source/episode-13-followup-4-checks.sk.json",
+      "supportingEvidence": [
+        "captions/source/episode-13-final-ctc-checks.sk.json"
+      ],
+      "timingUncertaintySeconds": 0.2,
+      "reason": "Two independent no-VAD V3 windows confirm both zistiť hmotnosť Slnka and overlapping Áno áno (pass4 affirmative probabilities .9407/.9997). Their simultaneous voices produce a weak joint CTC path; actual interior i607.062,s607.142,t607.263,i607.324,ť607.425 anchors identify the start, and o608.596/n608.737 anchors identify the overlapping affirmative tail. Preserve both meanings in one block; do not pretend serial non-overlapping speech or increase the joint score. Retained607.021–608.798 boundaries differ from independent607.74–608.6 affirmative endpoints because the first voice begins earlier; residual0.2s edge uncertainty is explicit.",
+      "text": "zistiť hmotnosť Slnka. Áno, áno.",
+      "start": 607.021,
+      "end": 608.798,
+      "score": 0.2734
+    },
+    {
+      "cue": 728,
+      "evidence": "captions/source/episode-13-followup-6-checks.sk.json",
+      "supportingEvidence": [
+        "captions/source/episode-13-final-ctc-checks.sk.json"
+      ],
+      "timingUncertaintySeconds": 0.2,
+      "reason": "Quiet To je úplne … jadro overlaps louder Jedná sa o veľmi. Disputed middle words remain marked [nezroz.], not asserted from the proxy to najužšie. Independent V3 and focused neutral CTC confirm the aside and main small-object statement. The selected shared-context actual path anchors t1652.188(.9739),p1652.388(.9991), a/j/u1653.009–1653.149 and very strong final ľ/m/i1653.929–1654.069. Single-voice paths borrowing adjacent louder speech are retained only as diagnostics. Moving malý objekt into the immediately following comparison caption restores the actual word boundary after veľmi and fixes the visually observed reader orphan without dropping speech. Joint mean .2384 reflects masking; record0.2s overlap-edge uncertainty, no blind score exception.",
+      "text": "To je úplne [nezroz.]\njadro. Jedná sa o veľmi",
+      "start": 1652.188,
+      "end": 1654.069,
+      "score": 0.2384
+    }
+  ],
+  "characterExceptions": [],
+  "stillUnresolved": [],
+  "additionalOpenConcerns": []
+}

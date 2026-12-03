@@ -1,0 +1,70 @@
+{
+  "episode": 13,
+  "status": "diagnostic-evidence-read-not-final-acoustic-approval",
+  "complete": false,
+  "independentHumanListening": false,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "neutralCTCFile": "captions/source/episode-13-neutral-ctc-checks.sk.json",
+  "reviewedUnforcedWindows": 21,
+  "reviewedForcedComparisonSets": 4,
+  "decisions": [
+    {
+      "window": [
+        288,
+        298
+      ],
+      "decision": "Retain spoken fixné polomery, even though later speaker says pomery.",
+      "reason": "Both Whisper versions and unforced CTC recognize polomery; actual CTC l at295.071-295.112 supports the additional syllable. Higher average of shorter pomery hypothesis does not override observed l."
+    },
+    {
+      "window": [
+        1899,
+        1914
+      ],
+      "decision": "Retain spoken stotisíce on surface; do not replace by physics expectation.",
+      "reason": "Both Whisper versions and unforced CTC recognize sto tisíce; forced alternative sú to tisíce introduces ú and word boundary with zero probability. Earlier5500 remains also retained."
+    },
+    {
+      "window": [
+        1712,
+        1726
+      ],
+      "decision": "Unresolved negation/prefix around1719, do not choose candidate by mean score.",
+      "reason": "Both forced hovorím variants have near-zero scores on the entire disputed prefix and weak shared anchors, while unforced path is garbled. Needs narrower model context/review or bounded unintelligibility."
+    },
+    {
+      "window": [
+        629.9,
+        635.4
+      ],
+      "decision": "Numeric stumble remains unresolved; do not discard based on higher score of shorter phrase.",
+      "reason": "Longer variants forced to unsupported times, while unforced has actual tris-/tristo restarts. Need preserve audible self-repairs and resolve localized indecipherability."
+    },
+    {
+      "window": [
+        704,
+        720
+      ],
+      "decision": "Keep klesne tea joke, not guessed osladne.",
+      "reason": "Both large-v3 checks and unforced CTC recognize klesne. First interrupted prefix still unresolved."
+    },
+    {
+      "window": [
+        2090,
+        2100
+      ],
+      "decision": "Potential naňho closing response remains pending exact lexical approval.",
+      "reason": "Unforced path náho supports direction but is insufficient alone to manufacture entire phrase."
+    },
+    {
+      "window": [
+        2129,
+        2142.25
+      ],
+      "decision": "Possible No,dobre after farewell remains pending.",
+      "reason": "Unforced final námr is unclear; do not insert based solely on wide Whisper passage."
+    }
+  ],
+  "publicationApproved": false,
+  "remaining": "Finish deferred dialogue and omitted speech review, canonical full bilingual reread, final CTC alignment, strict acoustic audit and mobile layout."
+}

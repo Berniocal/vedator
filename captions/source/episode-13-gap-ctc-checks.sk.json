@@ -1,0 +1,483 @@
+{
+  "episode": 13,
+  "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "captionSha256": "c1983d1dd4bab5ab77a29f41bd883910cef2432e036b6b06ad760f6aedd2de59",
+  "forcedTranscript": false,
+  "status": "unforced-gap-probes-awaiting-editorial-audit",
+  "acousticCache": {
+    "reusedExactWindows": 77,
+    "newlyComputedWindows": 0,
+    "previousGapFileSha256": "5e2e2f72ddf56f3d87d327fdf52293b613f42f03f4563010bb8a7019f59baee2",
+    "rule": "Reuse only unforced CTC on identical original-audio SHA/model and exact millisecond window; cue labels and caption hash are updated independently. No boundary inference."
+  },
+  "passages": [
+    {
+      "start": 0,
+      "end": 13.906,
+      "label": "pre-roll",
+      "text": "gnutlubinomý mttlubiomizgnutazz"
+    },
+    {
+      "start": 16.088,
+      "end": 18.591,
+      "label": "between-2-3",
+      "text": "ahand"
+    },
+    {
+      "start": 69.939,
+      "end": 71.741,
+      "label": "between-24-25",
+      "text": "ó"
+    },
+    {
+      "start": 243.499,
+      "end": 245.08,
+      "label": "between-100-101",
+      "text": "miestme epi"
+    },
+    {
+      "start": 263.487,
+      "end": 265.128,
+      "label": "between-109-110",
+      "text": "ethmad"
+    },
+    {
+      "start": 304.6,
+      "end": 306.15,
+      "label": "between-128-129",
+      "text": "i"
+    },
+    {
+      "start": 314.237,
+      "end": 315.918,
+      "label": "between-133-134",
+      "text": "o"
+    },
+    {
+      "start": 318.22,
+      "end": 319.761,
+      "label": "between-134-135",
+      "text": "b"
+    },
+    {
+      "start": 353.409,
+      "end": 355.312,
+      "label": "between-152-153",
+      "text": "oa"
+    },
+    {
+      "start": 361.319,
+      "end": 363.16,
+      "label": "between-156-157",
+      "text": "ale osle"
+    },
+    {
+      "start": 378.319,
+      "end": 380.201,
+      "label": "between-163-164",
+      "text": "šniha"
+    },
+    {
+      "start": 398.502,
+      "end": 400.184,
+      "label": "between-173-174",
+      "text": "ý"
+    },
+    {
+      "start": 418.92,
+      "end": 422.181,
+      "label": "between-183-184",
+      "text": "nihnarot"
+    },
+    {
+      "start": 481.5,
+      "end": 483.192,
+      "label": "between-214-215",
+      "text": "ib"
+    },
+    {
+      "start": 486.748,
+      "end": 488.402,
+      "label": "between-215-216",
+      "text": "čchaľ"
+    },
+    {
+      "start": 500.319,
+      "end": 502.741,
+      "label": "between-221-222",
+      "text": "to"
+    },
+    {
+      "start": 564.139,
+      "end": 566.231,
+      "label": "between-251-252",
+      "text": "ips"
+    },
+    {
+      "start": 581.289,
+      "end": 582.87,
+      "label": "between-257-258",
+      "text": "ev"
+    },
+    {
+      "start": 608.798,
+      "end": 611.101,
+      "label": "between-268-269",
+      "text": "aomik"
+    },
+    {
+      "start": 669.73,
+      "end": 671.441,
+      "label": "between-296-297",
+      "text": "in"
+    },
+    {
+      "start": 685.599,
+      "end": 687.121,
+      "label": "between-305-306",
+      "text": "ino"
+    },
+    {
+      "start": 716.105,
+      "end": 717.866,
+      "label": "between-320-321",
+      "text": "n bachet"
+    },
+    {
+      "start": 783.959,
+      "end": 786.001,
+      "label": "between-352-353",
+      "text": "fuduptive"
+    },
+    {
+      "start": 786.882,
+      "end": 788.784,
+      "label": "between-353-354",
+      "text": "curliva"
+    },
+    {
+      "start": 889.079,
+      "end": 892.122,
+      "label": "between-393-394",
+      "text": "oihitátakal"
+    },
+    {
+      "start": 915.399,
+      "end": 916.971,
+      "label": "between-403-404",
+      "text": "i"
+    },
+    {
+      "start": 927.722,
+      "end": 929.504,
+      "label": "between-407-408",
+      "text": "g"
+    },
+    {
+      "start": 934.509,
+      "end": 936.11,
+      "label": "between-409-410",
+      "text": "imt"
+    },
+    {
+      "start": 948.98,
+      "end": 950.602,
+      "label": "between-415-416",
+      "text": "icbád"
+    },
+    {
+      "start": 958.559,
+      "end": 960.074,
+      "label": "between-419-420",
+      "text": "ed"
+    },
+    {
+      "start": 995.067,
+      "end": 996.588,
+      "label": "between-436-437",
+      "text": "is"
+    },
+    {
+      "start": 999.53,
+      "end": 1001.331,
+      "label": "between-438-439",
+      "text": "et"
+    },
+    {
+      "start": 1013.889,
+      "end": 1015.411,
+      "label": "between-446-447",
+      "text": ""
+    },
+    {
+      "start": 1081.679,
+      "end": 1083.322,
+      "label": "between-478-479",
+      "text": ""
+    },
+    {
+      "start": 1109.14,
+      "end": 1111.34,
+      "label": "between-490-491",
+      "text": "upot cokut"
+    },
+    {
+      "start": 1145.596,
+      "end": 1147.14,
+      "label": "between-508-509",
+      "text": "iohrici"
+    },
+    {
+      "start": 1190.449,
+      "end": 1193.252,
+      "label": "between-528-529",
+      "text": "b"
+    },
+    {
+      "start": 1220.32,
+      "end": 1222.051,
+      "label": "between-542-543",
+      "text": "im"
+    },
+    {
+      "start": 1232.709,
+      "end": 1234.89,
+      "label": "between-547-548",
+      "text": "em"
+    },
+    {
+      "start": 1252.22,
+      "end": 1254.36,
+      "label": "between-555-556",
+      "text": "tch"
+    },
+    {
+      "start": 1273.568,
+      "end": 1275.089,
+      "label": "between-564-565",
+      "text": "aó z"
+    },
+    {
+      "start": 1276.93,
+      "end": 1279.301,
+      "label": "between-565-566",
+      "text": ""
+    },
+    {
+      "start": 1333.04,
+      "end": 1336.071,
+      "label": "between-587-588",
+      "text": "tk chypfnáa"
+    },
+    {
+      "start": 1347.678,
+      "end": 1350.059,
+      "label": "between-592-593",
+      "text": "lew"
+    },
+    {
+      "start": 1367.25,
+      "end": 1370.011,
+      "label": "between-599-600",
+      "text": "ehfbeo"
+    },
+    {
+      "start": 1379.929,
+      "end": 1383.621,
+      "label": "between-604-605",
+      "text": "o šižov í"
+    },
+    {
+      "start": 1417.059,
+      "end": 1418.89,
+      "label": "between-622-623",
+      "text": "ip"
+    },
+    {
+      "start": 1432.597,
+      "end": 1434.318,
+      "label": "between-629-630",
+      "text": "od"
+    },
+    {
+      "start": 1459.98,
+      "end": 1461.53,
+      "label": "between-643-644",
+      "text": "i"
+    },
+    {
+      "start": 1509.487,
+      "end": 1511.041,
+      "label": "between-669-670",
+      "text": "bu"
+    },
+    {
+      "start": 1529.66,
+      "end": 1531.222,
+      "label": "between-678-679",
+      "text": "iča"
+    },
+    {
+      "start": 1538.319,
+      "end": 1542.665,
+      "label": "between-681-682",
+      "text": "predpati ľa do latnauchioatg"
+    },
+    {
+      "start": 1544.877,
+      "end": 1548.082,
+      "label": "between-683-684",
+      "text": "súhyaa"
+    },
+    {
+      "start": 1558.019,
+      "end": 1559.93,
+      "label": "between-687-688",
+      "text": "inó"
+    },
+    {
+      "start": 1641.64,
+      "end": 1643.541,
+      "label": "between-722-723",
+      "text": "ip"
+    },
+    {
+      "start": 1644.482,
+      "end": 1646.384,
+      "label": "between-723-724",
+      "text": "e noró"
+    },
+    {
+      "start": 1689.959,
+      "end": 1692.631,
+      "label": "between-745-746",
+      "text": "nenetk"
+    },
+    {
+      "start": 1736.129,
+      "end": 1737.711,
+      "label": "between-768-769",
+      "text": "og n"
+    },
+    {
+      "start": 1745.675,
+      "end": 1747.396,
+      "label": "between-772-773",
+      "text": "tal"
+    },
+    {
+      "start": 1765.391,
+      "end": 1766.973,
+      "label": "between-781-782",
+      "text": "ooló"
+    },
+    {
+      "start": 1793.549,
+      "end": 1795.721,
+      "label": "between-796-797",
+      "text": "ló"
+    },
+    {
+      "start": 1808.739,
+      "end": 1811.341,
+      "label": "between-802-803",
+      "text": "u nihnyku gkongol dete"
+    },
+    {
+      "start": 1834.569,
+      "end": 1836.521,
+      "label": "between-816-817",
+      "text": "nipck"
+    },
+    {
+      "start": 1858.559,
+      "end": 1860.06,
+      "label": "between-826-827",
+      "text": ""
+    },
+    {
+      "start": 1882.698,
+      "end": 1884.81,
+      "label": "between-837-838",
+      "text": "k"
+    },
+    {
+      "start": 1939.449,
+      "end": 1941.182,
+      "label": "between-865-866",
+      "text": "i"
+    },
+    {
+      "start": 1945.698,
+      "end": 1947.201,
+      "label": "between-869-870",
+      "text": "aina"
+    },
+    {
+      "start": 1947.343,
+      "end": 1949.032,
+      "label": "between-870-871",
+      "text": "anonit"
+    },
+    {
+      "start": 1956.089,
+      "end": 1957.822,
+      "label": "between-875-876",
+      "text": "opthal"
+    },
+    {
+      "start": 1970.298,
+      "end": 1972.201,
+      "label": "between-883-884",
+      "text": "ipt"
+    },
+    {
+      "start": 1978.519,
+      "end": 1981.131,
+      "label": "between-887-888",
+      "text": "t"
+    },
+    {
+      "start": 1997.708,
+      "end": 1999.221,
+      "label": "between-895-896",
+      "text": ""
+    },
+    {
+      "start": 2016.686,
+      "end": 2018.449,
+      "label": "between-904-905",
+      "text": "ohy"
+    },
+    {
+      "start": 2065.049,
+      "end": 2066.641,
+      "label": "between-927-928",
+      "text": "nez"
+    },
+    {
+      "start": 2110.017,
+      "end": 2111.521,
+      "label": "between-945-946",
+      "text": "exnachý"
+    },
+    {
+      "start": 2134.218,
+      "end": 2137.219,
+      "label": "between-957-958",
+      "text": "nnindanndlhe"
+    },
+    {
+      "start": 2137.68,
+      "end": 2142.25,
+      "label": "final-tail",
+      "text": "agllapovina"
+    }
+  ],
+  "preLayoutCaptionSha256": "e7417b46a56e0172cac6591cbf39d5145af8cf7eaf7278f47e04092301514b5a",
+  "layoutOnlyChange": {
+    "file": "captions/source/episode-13-layout-overrides.json",
+    "speechTextAndTimingUnchanged": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 13,
+  "recoveredOriginalBytes": true,
+  "asrRecomputed": false,
+  "run": 46222062719,
+  "job": 141218835534,
+  "artifact": 15294790872,
+  "artifactSha256": "4d86bd647d4a48bf38ee672b538a486e49e3f8c3af1b4750824fcaadf539cf58",
+  "evidenceSha256": "75365b07b95e1d8b8176c19dff5fb2b9589295b50eaf18737296a86c3cd7a0c7",
+  "completeIndependentWindows": 8,
+  "audioSha256": "84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df",
+  "cause": "ASR succeeded; subsequent git rebase failed because two passes added the shared canonical helper file. Only the valid pass-2 archive is restored; the conflicted helper is ignored."
+}

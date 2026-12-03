@@ -1,0 +1,58 @@
+name: Recover completed episode 13 ASR pass 2 without recomputing speech
+on:
+  push:
+    branches: [captions/episode-13-precise-20261129]
+    paths: [.github/workflows/recover-episode13-asr-pass2.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Retrieve original successful ASR output from the preserved artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/Berniocal/vedator/actions/artifacts/15294790872/zip > "$RUNNER_TEMP/episode13-pass2-original.zip"
+      - name: Validate exact archive and restore only the valid versioned pass
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          z=Path(os.environ['RUNNER_TEMP'])/'episode13-pass2-original.zip'
+          digest=hashlib.sha256(z.read_bytes()).hexdigest()
+          assert digest=='4d86bd647d4a48bf38ee672b538a486e49e3f8c3af1b4750824fcaadf539cf58',digest
+          with zipfile.ZipFile(z) as a:
+              names=[n for n in a.namelist() if n.endswith('episode-13-followup-2-checks.sk.json')]
+              assert len(names)==1,names
+              raw=a.read(names[0])
+          d=json.loads(raw)
+          assert d['episode']==13 and d['model']=='large-v3' and d['complete'] is True and d['vadFilter'] is False
+          assert d['audioSha256']=='84d76d767932cacdd0b038b80693589b70614864dc50eca1db51bf3ae25989df'
+          assert len(d['passages'])==d['plannedWindowCount']==8
+          s=Path('captions/source')
+          requested=json.loads((s/'episode-13-review-windows.json').read_text())
+          assert requested['passId']==2
+          assert sorted((p['start'],p['end']) for p in d['passages'])==sorted(map(tuple,requested['windows']))
+          (s/'episode-13-followup-2-checks.sk.json').write_bytes(raw)
+          result={'episode':13,'recoveredOriginalBytes':True,'asrRecomputed':False,'run':46222062719,'job':141218835534,'artifact':15294790872,'artifactSha256':digest,'evidenceSha256':hashlib.sha256(raw).hexdigest(),'completeIndependentWindows':8,'audioSha256':d['audioSha256'],'cause':'ASR succeeded; subsequent git rebase failed because two passes added the shared canonical helper file. Only the valid pass-2 archive is restored; the conflicted helper is ignored.'}
+          (s/'episode-13-followup-2-recovery.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - name: Preserve exact original completed acoustic evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captions/source/episode-13-followup-2-checks.sk.json captions/source/episode-13-followup-2-recovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Recover exact completed episode 13 ASR pass 2 from its authenticated artifact"
+            for attempt in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            done
+            exit 1
+          fi

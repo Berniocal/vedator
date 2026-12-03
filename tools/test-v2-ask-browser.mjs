@@ -57,7 +57,10 @@ try{
  await page.$eval('.ask-card-v2 a',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
  await page.locator('.ask-card-v2 a').setWaitForStableBoundingBox(true).click();await page.waitForFunction(()=>['questions','nonquestions'].includes(document.querySelector('.tab-v2.active').dataset.view));
  await page.evaluate(()=>document.querySelector('.tab-v2[data-view=ask]').click());
- await page.click('[data-lang="sk"]');assert.equal(await page.$eval('#ask-submit-v2',e=>e.textContent),'Hľadať');
+ // Catalog navigation retains a scrolled position. Stabilize the real header
+ // control before the physical language-switch click in the production PWA.
+ await page.$eval('[data-lang="sk"]',e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ await page.locator('[data-lang="sk"]').setWaitForStableBoundingBox(true).click();assert.equal(await page.$eval('#ask-submit-v2',e=>e.textContent),'Hľadať');
  await page.evaluate(()=>document.querySelector('.tab-v2[data-view=episodes]').click());
  assert.equal(await page.$eval('#ask-submit-v2',e=>e.classList.contains('hidden')),true);
  const otherTop=await page.$eval('#search-v2',e=>e.getBoundingClientRect().top);
