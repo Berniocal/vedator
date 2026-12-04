@@ -25,7 +25,9 @@
     "ffprobeDuration": 2699.650612,
     "status": "downloaded-and-metadata-checked-no-independent-listening-claim",
     "captionEndMinusAudioDuration": 0.708388,
-    "limitation": "Konec zdrojového cue přesahuje MP3 o přibližně 0,708 s. Samotné délky nedokazují rozdílný střih ani jednotný posun. Před publikací je nutné ověřit závěr i rozmístěné kotvy; stávající validační limit se neobchází."
+    "limitation": "Konec zdrojového cue přesahuje MP3 o přibližně 0,708 s. Samotné délky nedokazují rozdílný střih ani jednotný posun. Před publikací je nutné ověřit závěr i rozmístěné kotvy; stávající validační limit se neobchází.",
+    "decodedPcmDuration": 2699.624,
+    "captionEndMinusDecodedPcmDuration": 0.735
   },
   "summary": {
     "kind": "nonquestions",
@@ -67,7 +69,10 @@
     "acousticAlignmentComplete": false,
     "seekIndexComplete": false,
     "layoutComplete": false,
-    "productionVerified": false
+    "productionVerified": false,
+    "preliminaryMachineDraftGroups": 324,
+    "preliminaryMachineDraftComplete": true,
+    "nextAcousticStep": "blocked by existing source_audio assertion before independent disputed-speech ASR and CTC"
   },
   "runs": {
     "preparation": "https://github.com/Berniocal/vedator/actions/runs/47358450600",
@@ -76,13 +81,49 @@
   "releaseBlockers": [
     {
       "reason": "Current official RSS migrated enclosure URLs, links and description format to Podigee; production daily rebuild failed on old ep_webb.mp3 suffix assertion, so commit/deploy skipped. Existing acoustic and seek evidence cannot be rebound to changed media without verification.",
-      "run": "https://github.com/Berniocal/vedator/actions/runs/47272932239"
+      "run": "https://github.com/Berniocal/vedator/actions/runs/47272932239",
+      "reproducedConsequences": {
+        "fullDescription366ContainsBothCsAndSkLead": true,
+        "promisedLinksBefore": 25,
+        "promisedLinksAfter": 0,
+        "existingCaptionAudioUrlMismatches": 18
+      }
     },
     {
       "reason": "Current plain-text RSS fullDescription translation and promised-description-link bindings need explicit migration verification before publishing."
+    },
+    {
+      "reason": "Existing acoustic gate executed: AssertionError: Different program durations require investigation. Native last cue ends 2700.359; decoded RSS PCM duration is 2699.624; difference 0.735 exceeds existing 0.4 s gate. Seven sparse matching anchors do not replace investigation of the end. No gate was relaxed."
     }
   ],
-  "nextAction": "Continue episode 366 before any new episode. Inspect preparation results, independently resolve all audio questions, finish complete SK/CZ editorial work, CTC/seek/layout checks, then resolve current RSS build migration and require exact-head CI and actual production verification. Remove temporary checkpoint helper/workflow before final merge.",
+  "nextAction": "Continue episode 366 before any new episode. Preparation succeeded with 7 matching anchors. First investigate the 0.735 s source-ending discrepancy without bypassing the existing duration gate; independently resolve all audio questions, finish complete SK/CZ editorial work, CTC/seek/layout checks, then resolve current RSS build migration and require exact-head CI and actual production verification.",
   "humanListeningVerified": false,
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-04",
+  "clockChecks": {
+    "run": "https://github.com/Berniocal/vedator/actions/runs/47358450600",
+    "conclusion": "success",
+    "model": "large-v3-turbo",
+    "matchedProbeCount": 7,
+    "approximateOffsetSpread": 0.299,
+    "checkOffsets": [
+      0.124,
+      -0.035,
+      0.046,
+      0.053,
+      0.16,
+      0.159,
+      0.264
+    ],
+    "matchedWords": [
+      14,
+      18,
+      56,
+      20,
+      11,
+      14,
+      10
+    ],
+    "status": "seven-sampled-anchors-support-shared-timeline-not-final-caption-approval",
+    "manualShiftApplied": 0
+  }
 }
