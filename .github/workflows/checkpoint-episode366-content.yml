@@ -1,0 +1,44 @@
+name: Checkpoint episode 366 public promises content
+on:
+  push:
+    branches: [content/episode-366-20261204]
+    paths:
+      - tools/checkpoint-episode366-content.py
+      - .github/workflows/checkpoint-episode366-content.yml
+permissions:
+  contents: write
+concurrency:
+  group: episode366-content-checkpoint
+  cancel-in-progress: false
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Record complete source reading and public findings
+        run: |
+          python tools/checkpoint-episode366-content.py
+          node tools/consolidate-sliby.cjs
+          node tools/test-sliby-content-scope.cjs
+          node tools/test-sliby-episode-scope.cjs
+          node tools/test-sliby-duplicate-batch.cjs
+          node tools/test-sliby-duplicate-third-batch.cjs
+          node tools/test-sliby-links.cjs
+          node tools/test-sliby-player.cjs
+          node tools/test-sliby-personal-state.cjs
+      - name: Preserve content checkpoint on the same working branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sliby/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record full episode 366 public promise review and pending release'
+            for attempt in 1 2 3 4; do
+              git pull --rebase origin "$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            done
+            exit 1
+          fi
