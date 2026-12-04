@@ -11,13 +11,13 @@ const DATA={
       ]
     },
     {
-      "time": "06:57",
-      "seconds": 417,
-      "title": "Proč tělo nezůstává stále v pohotovosti?",
+      "time": "06:00",
+      "seconds": 360,
+      "title": "Proč tělo nevyrábí všechny hormony neustále?",
       "points": [
         "Pohled na medvěda ilustruje propojení vjemu, mozku a vyplavení adrenalinu.",
         "Dlouhodobá pohotovost by zbytečně spotřebovávala energii a zatěžovala tělo.",
-        "Produkce i odbourávání hormonů umožňují průběžně regulovat sílu signálu."
+        "Zásobní váčky by nenahradily jemnou regulaci; hostka zvažuje i rozklad uložených molekul."
       ]
     },
     {
@@ -163,13 +163,13 @@ const DATA={
       ]
     },
     {
-      "time": "06:57",
-      "seconds": 417,
-      "title": "Prečo telo nezostáva stále v pohotovosti?",
+      "time": "06:00",
+      "seconds": 360,
+      "title": "Prečo telo nevyrába všetky hormóny neustále?",
       "points": [
         "Pohľad na medveďa ilustruje prepojenie vnemu, mozgu a vyplavenia adrenalínu.",
         "Dlhodobá pohotovosť by zbytočne spotrebúvala energiu a zaťažovala telo.",
-        "Produkcia aj odbúravanie hormónov umožňujú priebežne regulovať silu signálu."
+        "Zásobné vačky by nenahradili jemnú reguláciu; hostka zvažuje aj rozklad uložených molekúl."
       ]
     },
     {

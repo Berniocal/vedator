@@ -1,0 +1,88 @@
+{
+  "episode": 366,
+  "guid": "vedatorskypodcast.podbean.com/a25cb62b-46e2-3925-900f-77824a666e93",
+  "youtubeId": "duPHf5o86Mw",
+  "status": "pending-not-registered-not-deployed",
+  "sourceSrt": {
+    "repository": "Berniocal/vedator-test",
+    "commit": "fc488001e17db9c5e491c82acee4aadb504a0e17",
+    "path": "titulky/vedatorsky-podcast-366-testosteron.srt",
+    "sha256": "37f467c58b142702975e72eeb191836170c768dda23b68fa18cc6d529ce6eef7",
+    "cueCount": 1206,
+    "firstCueStart": 1.309,
+    "lastCueEnd": 2700.359,
+    "fullRead": true,
+    "readPurpose": [
+      "thematic-summary",
+      "public-promises",
+      "preliminary-Slovak-editorial-review"
+    ]
+  },
+  "audioMetadata": {
+    "url": "https://audio.podigee-cdn.net/2668341-m-e8e3d456d511427e71f998ac76919057.mp3?source=feed",
+    "sha256": "57d895423b84457ace44303b8604206dbf2be572433fc548e1fdfe9a31b5aff4",
+    "bytes": 38245243,
+    "ffprobeDuration": 2699.650612,
+    "status": "downloaded-and-metadata-checked-no-independent-listening-claim",
+    "captionEndMinusAudioDuration": 0.708388,
+    "limitation": "Konec zdrojového cue přesahuje MP3 o přibližně 0,708 s. Samotné délky nedokazují rozdílný střih ani jednotný posun. Před publikací je nutné ověřit závěr i rozmístěné kotvy; stávající validační limit se neobchází."
+  },
+  "summary": {
+    "kind": "nonquestions",
+    "cs": 15,
+    "sk": 15,
+    "cleanIntervals": [
+      [
+        229.12,
+        2540.96
+      ]
+    ],
+    "cleanSeconds": 2311.84,
+    "maximumChapters": 19,
+    "timelineStatus": "native-YouTube-times-RSS-acoustic-verification-pending"
+  },
+  "publicPromises": {
+    "fullSourceRead": true,
+    "newFirmPromises": 0,
+    "newIdeas": 2,
+    "attachedMentions": 1,
+    "olderPromisesFulfilled": 1,
+    "newCandidateIds": [
+      1959,
+      1960,
+      1961
+    ],
+    "sourceTimestampReview": "native-cue-starts-acoustic-refinement-pending",
+    "excluded": "Paid Labák/Herohero and other inaccessible bonuses; third-party plans, scientific hypotheses, withdrawn operation joke and general study encouragement."
+  },
+  "ownCaptions": {
+    "csCueCount": 0,
+    "skCueCount": 0,
+    "registered": false,
+    "fullSourceGroups": 324,
+    "preliminarySkSpellingEdits": 47,
+    "audioQuestions": 94,
+    "fullCzechReviewComplete": false,
+    "fullSlovakEditorialComplete": false,
+    "acousticAlignmentComplete": false,
+    "seekIndexComplete": false,
+    "layoutComplete": false,
+    "productionVerified": false
+  },
+  "runs": {
+    "preparation": "https://github.com/Berniocal/vedator/actions/runs/47358450600",
+    "promisesCheckpoint": "https://github.com/Berniocal/vedator/actions/runs/47359672718"
+  },
+  "releaseBlockers": [
+    {
+      "reason": "Current official RSS migrated enclosure URLs, links and description format to Podigee; production daily rebuild failed on old ep_webb.mp3 suffix assertion, so commit/deploy skipped. Existing acoustic and seek evidence cannot be rebound to changed media without verification.",
+      "run": "https://github.com/Berniocal/vedator/actions/runs/47272932239"
+    },
+    {
+      "reason": "Current plain-text RSS fullDescription translation and promised-description-link bindings need explicit migration verification before publishing."
+    }
+  ],
+  "nextAction": "Continue episode 366 before any new episode. Inspect preparation results, independently resolve all audio questions, finish complete SK/CZ editorial work, CTC/seek/layout checks, then resolve current RSS build migration and require exact-head CI and actual production verification. Remove temporary checkpoint helper/workflow before final merge.",
+  "humanListeningVerified": false,
+  "checkedAt": "2026-12-04"
+}
