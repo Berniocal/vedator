@@ -4,6 +4,7 @@ on:
     branches: [content/episode-366-20261204]
     paths:
       - tools/checkpoint-episode366-content.py
+      - tools/test-sliby-player.cjs
       - .github/workflows/checkpoint-episode366-content.yml
 permissions:
   contents: write
