@@ -33,8 +33,15 @@ window.MediaMetadata=function(value){Object.assign(this,value)};
 const ready=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('ready timeout')),5000);window.addEventListener('vedator-v2-ready',()=>{clearTimeout(timer);resolve()},{once:true})});
 window.eval(app);window.document.dispatchEvent(new window.Event('DOMContentLoaded',{bubbles:true}));await ready;await new Promise(resolve=>setTimeout(resolve,40));
 
+// Historical fixtures can move beyond the first lazy batch as new episodes arrive.
+for(let page=0;!window.document.querySelector('#episodes-v2 .episode-card-v2[data-episode="346"]')&&page<data.episodes.length;page++){
+  const more=window.document.querySelector('#episodes-v2 .parity-sentinel');
+  assert(more,'Episode 346 missing from paginated catalog');
+  more.click();await new Promise(resolve=>setTimeout(resolve,20));
+}
+
 const card346=window.document.querySelector('#episodes-v2 .episode-card-v2[data-episode="346"]');
-assert(card346,'Episode 346 must be in the first batch');
+assert(card346,'Episode 346 must be in the paginated catalog');
 card346.querySelector('.actions .play').click();await new Promise(resolve=>setTimeout(resolve,20));
 const prev=window.document.querySelector('#player-prev-v2'),next=window.document.querySelector('#player-next-v2');
 assert(!prev.disabled&&!next.disabled,'Previous and next should be enabled around episode 346');
