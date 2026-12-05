@@ -54,6 +54,13 @@ assert(window.document.querySelector('#eyebrow-v2').textContent==='Neoficiální
 assert(window.document.querySelector('#heading-v2').textContent==='Vedátorský podcast podle témat','Czech heading changed after runtime render');
 assert(window.document.querySelector('.tab-v2.active'),'No active tab');
 
+// Historical fixtures can move beyond the first lazy batch as new episodes arrive.
+for(let page=0;!window.document.querySelector('#episodes-v2 .episode-card-v2[data-episode="346"]')&&page<data.episodes.length;page++){
+  const more=window.document.querySelector('#episodes-v2 .parity-sentinel');
+  assert(more,'Episode 346 missing from paginated catalog');
+  more.click();await new Promise(resolve=>setTimeout(resolve,20));
+}
+
 const progressCard=window.document.querySelector('#episodes-v2 .episode-card-v2[data-episode="346"]');
 assert(progressCard,'Episode 346 card missing');
 const badge=progressCard.querySelector('.listen-status.progress');
