@@ -1,0 +1,101 @@
+{
+  "episode": 366,
+  "status": "editorial-candidates-not-final-audio-resolutions",
+  "canonicalEvidence": "captions/source/episode-366-youtube-independent-audio-review.json",
+  "groupCoverageSource": "Selected flagged groups in the contiguous 154–209 Czech source pass",
+  "groups": {
+    "161": {
+      "evidencePassages": [
+        26
+      ],
+      "reason": "Independent audio confirms the broken conjunction and sentence restart. It does not support the stray word “stud”.",
+      "textSk": "viacej. Áno, môže to byť aj vrodené, ale že… Alebo možno aj tým, ako si hovorila, že sa zmení tá fyziológia troška tým prispôsobením. Že aj týmto."
+    },
+    "163": {
+      "evidencePassages": [
+        27
+      ],
+      "reason": "Independent audio plainly retains 10 tisíc; this is the speaker's hypothetical example, not a study citation."
+    },
+    "166": {
+      "evidencePassages": [
+        28
+      ],
+      "reason": "Independent audio recognizes three uses of podtyp; competing short overlap and whether the term androgén is spoken still deserve the separately requested acoustic follow-up.",
+      "pending": true
+    },
+    "173": {
+      "evidencePassages": [
+        29
+      ],
+      "reason": "Both transcriptions support the claim about different study results and averaging. Correct the obvious lexical confusion napriek/naprieč only.",
+      "textSk": "hovoria tak a niektoré hovoria naopak. A keď sa to spriemeruje naprieč dosť veľkou oblasťou, tak väčšina týchto vecí neplatí. Napríklad, že aj na tú agresiu"
+    },
+    "174": {
+      "evidencePassages": [
+        29
+      ],
+      "reason": "Independent audio supports je ten vplyv, motika vystrelí and prihreje polievočku. Preserve the idioms and their scope.",
+      "textSk": "je ten vplyv relatívne malý, ale každý si dokáže vybrať tú jednu štúdiu, kde motika vystrelí nejakým spôsobom, a potom si k tomu prihreje tú polievočku,"
+    },
+    "178": {
+      "evidencePassages": [
+        30
+      ],
+      "reason": "Retain the approximate age bracket 20–25 and the colloquial joke. Independent audio confirms both."
+    },
+    "179": {
+      "evidencePassages": [
+        30
+      ],
+      "reason": "Independent audio supports čiastočne and both negations; do not make a stronger causation claim.",
+      "textSk": "a potom to zase ustúpi. A že za to čiastočne môže ten testosterón, ktorý ale nespôsobí ani ochotu riskovať, ani ochotu byť agresívnejší, ale že"
+    },
+    "180": {
+      "evidencePassages": [
+        30
+      ],
+      "reason": "Retain the anecdote as illustrative rhetoric. Independent audio confirms the scope but both recognitions are unclear before the Mammoth example.",
+      "pending": true
+    },
+    "181": {
+      "evidencePassages": [
+        30
+      ],
+      "reason": "Both tracks confirm the example and the claim about multiple studies. Slovak source is clearer for podliehať tlaku okolia."
+    },
+    "182": {
+      "evidencePassages": [
+        31
+      ],
+      "reason": "Source and independent ASR both render racionálne despite later contrast. Do not silently add an implied negation; independent targeted model and phonetic contrast are underway.",
+      "pending": true
+    },
+    "192": {
+      "evidencePassages": [
+        32
+      ],
+      "reason": "Both agree on menopauza and androgénna pauza. Source additionally contains audible self-correction and andropauza candidate; keep it pending targeted check rather than delete.",
+      "pending": true
+    },
+    "195": {
+      "evidencePassages": [
+        33
+      ],
+      "reason": "Independent audio agrees on TRT, testosterone replacement therapy. Preserve the interrupting question and the next speaker's uncertainty."
+    },
+    "198": {
+      "evidencePassages": [
+        34
+      ],
+      "reason": "The comparison compares categories of people. Correct a standard auto-ASR vedci/veci confusion. Preserve the role distinction and conversational framing."
+    },
+    "204": {
+      "evidencePassages": [
+        35
+      ],
+      "reason": "Both agree this is a hypothesis; garbled bridge tags question versus negation. Prefer a brief uncertain marker if targeted review cannot distinguish terminal nie.",
+      "pending": true
+    }
+  }
+}

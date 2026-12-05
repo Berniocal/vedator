@@ -2,7 +2,7 @@
   "episode": 366,
   "guid": "vedatorskypodcast.podbean.com/a25cb62b-46e2-3925-900f-77824a666e93",
   "youtubeId": "duPHf5o86Mw",
-  "status": "public-episode-content-live-own-captions-not-registered",
+  "status": "evidence-gathered-czech-source-review-complete-final-editorial-pending",
   "sourceSrt": {
     "repository": "Berniocal/vedator-test",
     "commit": "fc488001e17db9c5e491c82acee4aadb504a0e17",
@@ -72,11 +72,31 @@
     "productionVerified": false,
     "preliminaryMachineDraftGroups": 324,
     "preliminaryMachineDraftComplete": true,
-    "nextAcousticStep": "Run independent ASR over 67 merged review windows and provisional Slovak CTC on the 324 draft groups against the live Podbean audio. Evidence-based display-tail adjudication and input checks passed locally; editorial resolution, alignment on final text and player validation remain pending."
+    "nextAcousticStep": "Initial CTC is not final; examine draft boundary and low-confidence reports and residual follow-up + contrast, assemble review decisions against canonical evidence, review remaining Slovak wording and Czech stitching, then align final text and verify seek index, layout, browser, and production.",
+    "czechSourceComparisonGroups": 324,
+    "independentAsr": {
+      "complete": true,
+      "windows": 67,
+      "disputedGroupCoverage": 94,
+      "standaloneGapWindows": 1,
+      "source": "captions/source/episode-366-youtube-independent-audio-review.json"
+    },
+    "initialCtcDraft": {
+      "complete": true,
+      "groups": 324,
+      "lowScoreGroups": [
+        317
+      ],
+      "overlappingGroupBoundaries": 278,
+      "source": "captions/source/episode-366-youtube-ctc-draft-alignment.json",
+      "releaseReady": false
+    }
   },
   "runs": {
     "preparation": "https://github.com/Berniocal/vedator/actions/runs/47358450600",
-    "promisesCheckpoint": "https://github.com/Berniocal/vedator/actions/runs/47359672718"
+    "promisesCheckpoint": "https://github.com/Berniocal/vedator/actions/runs/47359672718",
+    "initialDraftAlignmentAndAsr": "https://github.com/Berniocal/vedator/actions/runs/47496061101",
+    "residualAsrAndContrast": "https://github.com/Berniocal/vedator/actions/runs/47497686595"
   },
   "releaseBlockers": [
     {
@@ -93,7 +113,7 @@
       "reason": "Current plain-text RSS fullDescription translation and promised-description-link bindings need explicit migration verification before publishing."
     }
   ],
-  "nextAction": "Review independent ASR evidence, complete Slovak/Czech editorial review, regenerate the acoustic alignment for editorial text, run seek/layout/browser/PWA and exact-head CI before merging. Keep the global feed migration separate; the verified live episode content and YouTube binding are already deployed.",
+  "nextAction": "Continue on this draft only. Already live: video, Czech description, nonquestions, Sliby. Own captions remain unregistered. Keep the global feed migration separate.",
   "humanListeningVerified": false,
   "checkedAt": "2026-12-05",
   "clockChecks": {
