@@ -1,0 +1,49 @@
+name: Draft acoustic alignment of episode 366
+on:
+  push:
+    branches: [captions/align-366-20261205]
+    paths: [.github/workflows/align-episode366-reviewed.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  align:
+    timeout-minutes: 100
+    runs-on: ubuntu-latest
+    env:
+      VEDATOR_BATCH_AUDIO: /tmp/vedator-youtube-batch-audio
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vedator-youtube-caption-final-models-v1
+          restore-keys: |
+            vedator-youtube-caption-audio-models-v1
+      - name: Install existing caption-alignment dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
+          python -m pip install --disable-pip-version-check transformers==4.45.2 sentencepiece 'numpy<2' num2words==0.5.14
+      - name: Run existing finalizer on the verified media
+        run: python tools/finalize-youtube-caption-batch.py 366
+      - name: Preserve audit and draft captions for review, without publishing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-366-verified-media-alignment
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            captions/episode-366.*
+            captions/source/episode-366-youtube-final-alignment.json
+            captions/source/episode-366-youtube-seek-index.json
