@@ -7,7 +7,7 @@ const mappings=JSON.parse(fs.readFileSync('episode-videos.json','utf8'));
 const captions=JSON.parse(fs.readFileSync('captions/episode-1.json','utf8'));
 const captionAt=(time,lang)=>captions.cues.find(c=>c.start<=time&&time<c.end)?.text[lang]||'';
 const unavailable=data.episodes.find(e=>!e.youtubeId);assert(unavailable);
-const fixtureNumbers=new Set([1,2,3,4,10,11,142,1642,1701,1715,unavailable.number]);
+const fixtureNumbers=new Set([1,2,3,4,10,11,142,1642,1701,1715,366,unavailable.number]);
 const fixture={...data,episodes:data.episodes.filter(e=>fixtureNumbers.has(e.number)),series:[],questions:[]};
 const wait=()=>new Promise(resolve=>setTimeout(resolve,25));
 async function boot(storage={},api=true,captionMode='ok',nativeMode='ready'){
@@ -157,3 +157,27 @@ try{
   assert.equal(delayed.errors.length,0,delayed.errors.map(String).join('\n'));
 }finally{delayed.dom.window.close()}
 console.log('YouTube player OK: expanded regular/special episode catalog, exact iframe IDs, seek, language/off, MP3 handoff, video-only episodes, unavailable links and stale callbacks.');
+
+if(mappings.find(m=>m.episode===366)?.captionFile){
+  const actual=JSON.parse(fs.readFileSync('captions/episode-366.json','utf8'));
+  const cue=actual.cues.find(c=>c.start>60&&c.end-c.start>1.5);
+  const middle=(cue.start+cue.end)/2;
+  const t366=await boot();
+  try{
+    await t366.play(366);
+    assert.deepEqual(t366.captionRequests,['./captions/episode-366.json']);
+    for(const lang of ['cs','sk']){
+      await t366.captionLanguage(lang);
+      t366.audio.currentTime=middle;t366.audio.dispatchEvent(new t366.w.Event('timeupdate'));await wait();
+      assert.equal(t366.$('#player-caption-text-v2').textContent,cue.text[lang]);
+    }
+    await t366.click('#player-video-v2');
+    const p=t366.players.at(-1);p.ready();await wait();
+    assert(t366.$('#player-youtube-frame-v2').src.includes('/duPHf5o86Mw?'));
+    assert.equal(t366.$('#player-video-caption-v2').textContent,cue.text.sk);
+    await t366.captionLanguage('cs');
+    assert.equal(t366.$('#player-video-caption-v2').textContent,cue.text.cs);
+    assert.equal(t366.errors.length,0,t366.errors.map(String).join('\n'));
+    console.log('Episode 366 Czech and Slovak captions rendered in MP3 and YT player fixtures.');
+  }finally{t366.dom.window.close()}
+}

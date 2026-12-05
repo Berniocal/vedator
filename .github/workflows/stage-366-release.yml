@@ -39,6 +39,8 @@ jobs:
           python scripts/release-366/review.py
       - name: Check text, exact recording identity, seek and caption registration
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
           python tools/test-youtube-caption-layout.py
           node tools/build-content-v2.mjs
           python tools/validate-youtube-caption-batch.py --register 366
