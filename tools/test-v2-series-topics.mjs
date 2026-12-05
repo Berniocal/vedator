@@ -35,9 +35,9 @@ assert(built.filter(item=>item.kind==='series').length===21,'Built data lost ser
 assert(built.filter(item=>item.kind==='topic').length===20,'Built data lost topic entries');
 assert(built.find(item=>item.name==='Ženy ve vědě')?.legacyNames?.includes('Vědkyně'),'Built data lost Vědkyně legacy alias');
 assert(built.find(item=>item.name==='Částice a částicová fyzika')?.legacyNames?.includes('Částice'),'Built data lost Částice legacy alias');
-for(const name of ['Ženy ve vědě','Biologie','Člověk a zdraví','Mozek a mysl']){
+for(const [name,expected] of [['Ženy ve vědě',0],['Biologie',1],['Člověk a zdraví',1],['Mozek a mysl',1]]){
   for(const collection of [byName.get(name),built.find(item=>item.name===name)]){
-    assert(collection?.episodes.filter(number=>number===366).length===1,`Testosterón must appear exactly once in ${name}`);
+    assert(collection?.episodes.filter(number=>number===366).length===expected,`Testosterón must appear ${expected} times in ${name}`);
   }
 }
 
