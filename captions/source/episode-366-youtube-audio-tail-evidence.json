@@ -1,0 +1,79 @@
+{
+  "episode": 366,
+  "guid": "vedatorskypodcast.podbean.com/a25cb62b-46e2-3925-900f-77824a666e93",
+  "youtubeId": "duPHf5o86Mw",
+  "status": "tail-verified-review-and-registration-pending",
+  "verifiedOn": "2026-12-05",
+  "publicRelease": {
+    "commit": "4131c901209e94ff7315d863f367021414734bd6",
+    "successfulDeployment": "https://github.com/Berniocal/vedator/actions/runs/47494357002",
+    "verified": [
+      "YouTube mapping",
+      "Czech description",
+      "15 Czech and 15 Slovak chapters",
+      "Sliby entries"
+    ],
+    "appCaptionRegistered": false
+  },
+  "media": {
+    "podbean": {
+      "url": "https://mcdn.podbean.com/mf/web/3gua9a8hwiewjkj6/Vedatorsky_podcast_366_MAINafpgy.mp3",
+      "sha256": "f1947a7046e68f439910dd908eac13e7bf6df6679df99ecf2db1afb4b805213a",
+      "localTemporaryPath": "/tmp/root-366-live.mp3"
+    },
+    "podigee": {
+      "url": "https://audio.podigee-cdn.net/2668341-m-e8e3d456d511427e71f998ac76919057.mp3?source=feed",
+      "sha256": "57d895423b84457ace44303b8604206dbf2be572433fc548e1fdfe9a31b5aff4",
+      "localTemporaryPath": "/tmp/dot-366-source.mp3"
+    },
+    "decodedDurationSeconds": 2699.6245,
+    "monoCrossComparison": {
+      "sampleRateHz": 4000,
+      "positionsSeconds": [
+        15,
+        120,
+        350,
+        600,
+        1000,
+        1420,
+        1800,
+        2300,
+        2600,
+        2688
+      ],
+      "observedOffsetSeconds": 0,
+      "normalizedCorrelationRange": [
+        0.9993,
+        0.9999
+      ]
+    }
+  },
+  "nativeLastCue": {
+    "cue": 1206,
+    "begin": 2696.599,
+    "end": 2700.359
+  },
+  "independentTailCheck": {
+    "input": "Podigee, ffmpeg extracted from 2679 seconds, mono PCM at 16000 Hz",
+    "temporaryWav": "/tmp/dot-366-tail.wav",
+    "model": "Systran/faster-whisper-small",
+    "language": "sk",
+    "settings": {
+      "beamSize": 5,
+      "vad": false,
+      "previousText": false,
+      "wordTimestamps": true
+    },
+    "rawLastWords": "ďakujeme za vašu podperu.",
+    "lastSpeechStart": 2696.5,
+    "lastSpeechEnd": 2697.74,
+    "lastWordScore": 0.768,
+    "classification": "Final spoken thanks detected in full; source display cue lingers beyond speech and beyond decoded audio. Measured ffmpeg silence from 2699.239 to EOF at -42 dB for Podigee (2699.251 for Podbean). This is machine evidence, not independent human listening."
+  },
+  "nextActions": [
+    "Preserve original SRT exactly. Use a separate measured last-speech/program-identity evidence record to adjudicate the existing <0.4 second source-duration gate only for this known caption display overhang; do not lower or remove that guard generally.",
+    "Bind final caption timing proof and MP3 index to the actual catalog enclosure and exact SHA256. The currently live Podbean clock matches Podigee but the encodings/seek maps differ.",
+    "Perform full independent disputed/missing speech ASR and both-language editorial review (draft 324 groups, 94 questions), acoustic CTC alignment and mobile cue layout, coverage, seeks, browser and exact-live checks before registration.",
+    "Current global RSS migration is distinct. Avoid importing untested historical changed enclosures for a scoped release."
+  ]
+}
