@@ -17,7 +17,7 @@ def validate(number, registered=False):
     edited=batch.read(CAP/f'episode-{number}.edited.json')
     alignment=batch.read(SOURCE/f'episode-{number}-youtube-final-alignment.json')
     groups,resolutions=finalize.reviewed_groups(number)
-    proof=batch.read(SOURCE/f'episode-{number}-youtube-audio-clock-probes.json')
+    proof=finalize.audio.verified_clock_proof(number)
     mapping=next(v for v in batch.read(ROOT/'episode-videos.json') if v['episode']==number)
     episode=next(v for v in batch.read(ROOT/'content-v2.json')['episodes'] if v['number']==number)
     errors=[]
@@ -28,6 +28,12 @@ def validate(number, registered=False):
         evidence=SOURCE/f'episode-{number}-youtube-{suffix}.json'
         check(evidence.exists() and resolutions.get(hash_key)==batch.digest(evidence),f'Stale {suffix} review evidence')
     followup=batch.read(SOURCE/f'episode-{number}-youtube-followup-audio.json')
+    if number==366:
+        check(followup.get('episode')==number and followup.get('audioSha256')==proof['audioSha256'],'Followup belongs to different media')
+        shard_names={f'episode-{number}-youtube-followup-audio-shard-{i}.json' for i in range(4)}
+        check(set(followup.get('sourceShards',{}))==shard_names,'Missing followup shards')
+        for name,value in followup.get('sourceShards',{}).items():
+            check(name in shard_names and (SOURCE/name).exists() and batch.digest(SOURCE/name)==value,'Followup shard digest mismatch')
     for key,item in resolutions['groups'].items():
         if not item.get('evidencePassages'):
             check(item.get('followupEvidenceFile')==f'captions/source/episode-{number}-youtube-followup-audio.json' and any(int(key) in p['groups'] for p in followup['passages']),f'Missing independent followup for group {key}')
@@ -49,6 +55,24 @@ def validate(number, registered=False):
             allowed={f'captions/source/episode-{number}-youtube-independent-audio-review.json',f'captions/source/episode-{number}-youtube-followup-audio.json'}
             evidence=batch.read(ROOT/evidence_name) if evidence_name in allowed else {'passages':[]}
             check(evidence_name in allowed and any(g['group'] in p['groups'] for p in evidence['passages']),f'Low-score group {g["group"]} lacks independent recognition evidence')
+            if number==366:
+                correction=item.get('displayCorrection')
+                check(bool(correction),'Low-confidence 366 display requires independent clock correction')
+                if correction:
+                    reconstructed=[c for c in final['cues'] if c['sourceGroup']==g['group']]
+                    preceding=[c for c in final['cues'] if c['sourceGroup']==correction['pairedSourceGroup']]
+                    lo,hi=correction['wordWindow']
+                    models={p.get('model') for p in evidence['passages'] if g['group'] in p['groups']
+                            and any(lo<=w['start']<w['end']<=hi and w['text'].strip(' .,!?').casefold()==correction['word'].casefold()
+                                    for seg in p['segments'] for w in seg.get('words',[]))}
+                    check(batch.digest(SOURCE/f'episode-{number}-youtube-final-alignment.json')==correction['rawAlignmentSha256'],'Raw CTC audit differs from corrected display source')
+                    check(len(models-{None})>=3,'Corrected 366 word clock not independently confirmed')
+                    check(len(reconstructed)==1 and bool(preceding) and preceding[-1]['end']==reconstructed[0]['start']==correction['boundary']
+                          and reconstructed[0]['end']==correction['end'] and lo<=correction['boundary']<=hi
+                          and correction['end']-hi<1.0 and correction['end']>hi
+                          and all(len(reconstructed[0]['text'][lang].splitlines())==2 for lang in ('cs','sk')),
+                          'Corrected overlapping dialogue not displayed on its verified clock')
+
         check(bool(g.get('characters')) and bool(g.get('independentCtcDecode')),'Missing acoustic evidence')
         check(bool(g.get('chunkKey')),'Alignment must use joint neighboring-utterance path')
     check(not alignment.get('largeBoundaryConflicts'),'Acoustic boundaries overlap by more than 0.3 seconds')

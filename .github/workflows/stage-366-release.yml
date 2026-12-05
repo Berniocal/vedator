@@ -1,0 +1,66 @@
+name: Assemble the verified episode 366 release branch
+on:
+  push:
+    branches: [captions/release-366-20261205]
+    paths: [.github/workflows/stage-366-release.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/captions/release-366-20261205'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47533015233
+          name: episode-366-verified-media-alignment
+          path: /tmp/aligned-366
+      - name: Bind downloaded captions to approved draft and original artifacts
+        run: |
+          (cd /tmp/aligned-366; sha256sum --check "$GITHUB_WORKSPACE/scripts/release-366/artifact.sha256")
+          git fetch --depth 1 origin content/episode-366-20261204
+          test "$(git rev-parse FETCH_HEAD)" = 8aaf8208e85ad177b3de8da033ccb32c904f47ce
+          draft=$(git rev-parse FETCH_HEAD)
+          for suffix in audio-clock-probes audio-resolutions audio-tail-evidence bilingual-draft contrast-audio czech-editorial-review editorial-review followup-audio-shard-0 followup-audio-shard-1 followup-audio-shard-2 followup-audio-shard-3 independent-audio-review normalized.sk; do
+            file="captions/source/episode-366-youtube-${suffix}.json"
+            git show "$draft:$file" > "$file"
+          done
+          file=captions/source/youtube-episode-366-manifest.json
+          git show "$draft:$file" > "$file"
+          cp /tmp/aligned-366/episode-366.* captions/
+          cp /tmp/aligned-366/source/episode-366-youtube-*.json captions/source/
+          python scripts/release-366/review.py
+      - name: Check text, exact recording identity, seek and caption registration
+        run: |
+          python tools/test-youtube-caption-layout.py
+          node tools/build-content-v2.mjs
+          python tools/validate-youtube-caption-batch.py --register 366
+          node tools/build-content-v2.mjs
+          python tools/validate-youtube-caption-batch.py --registered 366
+          node tools/test-video-catalog.mjs
+          node tools/augment-v2-extra-nonquestions.mjs
+          node tools/augment-v2-episode-descriptions.mjs
+          node tools/augment-v2-full-descriptions.mjs
+          node tools/augment-v2-parity-content.mjs
+          node tools/test-content-v2.mjs
+          node tools/test-v2-faq-integrity.mjs
+          node tools/test-v2-series-topics.mjs
+          node tools/prepare-production-index.mjs
+          node tools/build-production-sw.mjs
+          node tools/test-production-pwa.mjs
+      - name: Preserve the validated output on the release branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/stage-366-release.yml scripts/release-366/*
+          git add captions/episode-366.* captions/source/*366*.json episode-videos.json audio-seek-index.json
+          git diff --cached --stat
+          git commit -m 'Add verified Czech and Slovak captions for episode 366'
+          git push origin HEAD:refs/heads/captions/release-366-20261205
