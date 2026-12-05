@@ -24,14 +24,38 @@ def source_audio(number):
     assert proof['matchedProbeCount']>=6,'Not enough matching MP3/YouTube clock anchors'
     assert proof['approximateOffsetSpread']<.8,'Nonlinear MP3/YouTube shift needs a separate timeline'
     assert max(abs(c['videoMinusAudioSeconds']) for c in proof['checks'] if c['videoMinusAudioSeconds'] is not None)<.8,'Clock origin differs; do not silently shift captions'
-    assert abs(proof['audioDuration']-proof['youtubeCaptionEnd'])<.4,'Different program durations require investigation'
+    last_display=proof['youtubeCaptionEnd']
+    evidence_path=SOURCE/f'episode-{number}-youtube-audio-tail-evidence.json'
+    if abs(proof['audioDuration']-last_display)>=.4:
+        # Keep the original duration gate unless independent evidence verifies
+        # the final speech, the native display overhang and the live encoding.
+        assert evidence_path.exists(),'Different program durations require investigation'
+        evidence=batch.read(evidence_path)
+        media=evidence['media']
+        tail=evidence['independentTailCheck']
+        cue=evidence['nativeLastCue']
+        assert evidence['episode']==number and evidence['guid']==proof['guid'] and evidence['youtubeId']==proof['youtubeId']
+        assert media['podigee']['sha256']==proof['audioSha256'] and media['podigee']['url']==proof['audio']
+        assert abs(media['decodedDurationSeconds']-proof['audioDuration'])<.005 and cue['end']==last_display
+        assert cue['begin']-.4<=tail['lastSpeechStart']<tail['lastSpeechEnd']<proof['audioDuration']<last_display
+        assert tail['lastWordScore']>=.7 and 0<last_display-proof['audioDuration']<1
+        clock=media['monoCrossComparison']
+        assert len(clock['positionsSeconds'])>=10 and clock['positionsSeconds'][-1]>proof['audioDuration']-15
+        assert abs(clock['observedOffsetSeconds'])<.02 and clock['normalizedCorrelationRange'][0]>=.99
+        # Clamp only the display tail, not the native SRT, words or clocks.
+        proof={**proof,'nativeDisplayEnd':last_display,'effectiveDisplayEnd':proof['audioDuration'],
+                'audio':media['podbean']['url'],'audioSha256':media['podbean']['sha256']}
+        last_display=proof['effectiveDisplayEnd']
+    assert abs(proof['audioDuration']-last_display)<.4,'Different program durations require investigation'
     path=Path(os.environ.get('VEDATOR_BATCH_AUDIO','/tmp/vedator-youtube-batch-audio'))/f'episode-{number}.mp3'
     path.parent.mkdir(parents=True,exist_ok=True)
     if not path.exists():subprocess.run(['curl','--fail','--location','--retry','3','--max-time','240',proof['audio'],'-o',str(path)],check=True)
     assert batch.digest(path)==proof['audioSha256'],'Source audio changed since clock checks'
     import numpy as np
     pcm=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-f','f32le','-ac','1','-ar','16000','-'])
-    return proof,np.frombuffer(pcm,dtype=np.float32).copy()
+    wave=np.frombuffer(pcm,dtype=np.float32).copy()
+    if 'effectiveDisplayEnd' in proof:assert abs(len(wave)/16000-proof['audioDuration'])<.015,'Decoded program duration differs from tail evidence'
+    return proof,wave
 
 def windows_for_review(review,groups,duration):
     windows=[]
