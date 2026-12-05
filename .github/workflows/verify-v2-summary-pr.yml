@@ -46,6 +46,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund jsdom@26
           node tools/build-content-v2.mjs
+          node tools/augment-v2-extra-nonquestions.mjs
           node tools/test-v2-youtube-player.mjs
   verify:
     runs-on: ubuntu-latest
@@ -117,4 +118,3 @@ jobs:
           node tools/test-production-pwa.mjs
       - name: Verify ask in prepared production PWA
         run: node tools/test-v2-ask-browser.mjs
-
