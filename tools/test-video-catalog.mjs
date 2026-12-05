@@ -29,5 +29,10 @@ for(const entries of byVideo.values())if(entries.length>1)assert.equal(new Set(e
 assert.equal(data.episodes.filter(e=>e.youtubeId).length,mappings.length);
 for(let number=1;number<=363;number++)assert(byEpisode.has(number),'The reviewed regular episodes 1–363 retain their verified videos');
 assert.notEqual(byEpisode.get(142).youtubeId,byEpisode.get(1642).youtubeId,'The two episodes numbered 142 must retain their separate videos');
+const episode366=byGuid.get('vedatorskypodcast.podbean.com/a25cb62b-46e2-3925-900f-77824a666e93');
+assert.equal(episode366?.number,366,'Testosterón must keep its regular episode identity');
+assert.equal(episode366.youtubeId,'duPHf5o86Mw','Episode 366 uses the official full YouTube video');
+assert.match(episode366.i18n?.cs?.description??'',/^Jak fungují hormony/,'Episode 366 contains the Czech lead');
+for(const lang of ['cs','sk'])assert.equal(data.nonquestions.episodes[366]?.[lang]?.length,15,'Episode 366 contains all verified chapters');
 for(const row of audit.unmatched){assert(byGuid.has(row.guid));assert(row.reason)}
 console.log(`Video catalog OK: ${mappings.length} episode mappings, ${audit.addedCount} added, original caption bindings unchanged, ${audit.unmatched.length} unavailable/unmatched.`);
