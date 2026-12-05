@@ -33,11 +33,11 @@ jobs:
           node tools/build-content-v2.mjs
           python tools/test-youtube-caption-layout.py
           python tools/validate-youtube-caption-batch.py --registered 366
-          node tools/test-video-catalog.mjs
           node tools/augment-v2-extra-nonquestions.mjs
           node tools/augment-v2-episode-descriptions.mjs
           node tools/augment-v2-full-descriptions.mjs
           node tools/augment-v2-parity-content.mjs
+          node tools/test-video-catalog.mjs
           node tools/test-content-v2.mjs
           node tools/test-v2-series-topics.mjs
           node tools/prepare-production-index.mjs
