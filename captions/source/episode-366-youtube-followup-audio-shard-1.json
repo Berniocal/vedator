@@ -1,0 +1,3507 @@
+{
+  "episode": 366,
+  "audioSha256": "f1947a7046e68f439910dd908eac13e7bf6df6679df99ecf2db1afb4b805213a",
+  "status": "independent-ASR-evidence-requires-editorial-decision",
+  "passages": [
+    {
+      "start": 35.32,
+      "end": 48.479,
+      "groups": [
+        5
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 35.32,
+          "end": 35.9,
+          "text": "smirná loď.",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 35.32,
+              "end": 35.72,
+              "text": " smirná",
+              "probability": 0.7033103629946709
+            },
+            {
+              "start": 35.72,
+              "end": 35.9,
+              "text": " loď.",
+              "probability": 0.6991222202777863
+            }
+          ]
+        },
+        {
+          "start": 36.54,
+          "end": 37.5,
+          "text": "A čo takto?",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 36.54,
+              "end": 37.06,
+              "text": " A",
+              "probability": 0.9953761100769043
+            },
+            {
+              "start": 37.06,
+              "end": 37.24,
+              "text": " čo",
+              "probability": 0.9983645975589752
+            },
+            {
+              "start": 37.24,
+              "end": 37.5,
+              "text": " takto?",
+              "probability": 0.921640157699585
+            }
+          ]
+        },
+        {
+          "start": 39.46,
+          "end": 41.04,
+          "text": "Myslíš Nia-Ci-Namit?",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 39.46,
+              "end": 39.98,
+              "text": " Myslíš",
+              "probability": 0.7500123044010252
+            },
+            {
+              "start": 39.98,
+              "end": 40.4,
+              "text": " Nia",
+              "probability": 0.35337522625923157
+            },
+            {
+              "start": 40.4,
+              "end": 40.68,
+              "text": "-Ci",
+              "probability": 0.5646501779556274
+            },
+            {
+              "start": 40.68,
+              "end": 41.04,
+              "text": "-Namit?",
+              "probability": 0.7988487035036087
+            }
+          ]
+        },
+        {
+          "start": 41.54,
+          "end": 42.76,
+          "text": "Áno, Nia-Ci-Namit.",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 41.54,
+              "end": 41.78,
+              "text": " Áno,",
+              "probability": 0.9810954928398132
+            },
+            {
+              "start": 41.88,
+              "end": 42.04,
+              "text": " Nia",
+              "probability": 0.9967622458934784
+            },
+            {
+              "start": 42.04,
+              "end": 42.26,
+              "text": "-Ci",
+              "probability": 0.9966987570126852
+            },
+            {
+              "start": 42.26,
+              "end": 42.76,
+              "text": "-Namit.",
+              "probability": 0.9986654371023178
+            }
+          ]
+        },
+        {
+          "start": 43.22,
+          "end": 44.76,
+          "text": "Tiež som to prečítal, ale",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 43.22,
+              "end": 43.58,
+              "text": " Tiež",
+              "probability": 0.8817826509475708
+            },
+            {
+              "start": 43.58,
+              "end": 43.68,
+              "text": " som",
+              "probability": 0.9875212907791138
+            },
+            {
+              "start": 43.68,
+              "end": 43.8,
+              "text": " to",
+              "probability": 0.9999103546142578
+            },
+            {
+              "start": 43.8,
+              "end": 44.36,
+              "text": " prečítal,",
+              "probability": 0.9984069019556046
+            },
+            {
+              "start": 44.5,
+              "end": 44.76,
+              "text": " ale",
+              "probability": 0.9987664222717285
+            }
+          ]
+        },
+        {
+          "start": 44.76,
+          "end": 46.18,
+          "text": "znie to dosť vymyslené, nie?",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 44.76,
+              "end": 45.16,
+              "text": " znie",
+              "probability": 0.9629736244678497
+            },
+            {
+              "start": 45.16,
+              "end": 45.28,
+              "text": " to",
+              "probability": 0.998740017414093
+            },
+            {
+              "start": 45.28,
+              "end": 45.46,
+              "text": " dosť",
+              "probability": 0.9992020428180695
+            },
+            {
+              "start": 45.46,
+              "end": 46.04,
+              "text": " vymyslené,",
+              "probability": 0.9362249851226807
+            },
+            {
+              "start": 46.12,
+              "end": 46.18,
+              "text": " nie?",
+              "probability": 0.9848577976226807
+            }
+          ]
+        },
+        {
+          "start": 46.68,
+          "end": 48.44,
+          "text": "No a nebolo by super, že sa konečne v tom",
+          "avgLogprob": -0.26739380429399773,
+          "words": [
+            {
+              "start": 46.68,
+              "end": 46.98,
+              "text": " No",
+              "probability": 0.9970414042472839
+            },
+            {
+              "start": 46.98,
+              "end": 47.08,
+              "text": " a",
+              "probability": 0.9985775947570801
+            },
+            {
+              "start": 47.08,
+              "end": 47.36,
+              "text": " nebolo",
+              "probability": 0.996261994043986
+            },
+            {
+              "start": 47.36,
+              "end": 47.46,
+              "text": " by",
+              "probability": 0.9981970191001892
+            },
+            {
+              "start": 47.46,
+              "end": 47.74,
+              "text": " super,",
+              "probability": 0.9948703050613403
+            },
+            {
+              "start": 47.84,
+              "end": 47.84,
+              "text": " že",
+              "probability": 0.6657982468605042
+            },
+            {
+              "start": 47.84,
+              "end": 47.94,
+              "text": " sa",
+              "probability": 0.8677098155021667
+            },
+            {
+              "start": 47.94,
+              "end": 48.26,
+              "text": " konečne",
+              "probability": 0.9966992884874344
+            },
+            {
+              "start": 48.26,
+              "end": 48.34,
+              "text": " v",
+              "probability": 0.9998078942298889
+            },
+            {
+              "start": 48.34,
+              "end": 48.44,
+              "text": " tom",
+              "probability": 0.9997580647468567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 969.76,
+      "end": 982.799,
+      "groups": [
+        118
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 971.26,
+          "end": 972.52,
+          "text": "Nedá sa to zošieba siť, že...",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 971.26,
+              "end": 971.62,
+              "text": " Nedá",
+              "probability": 0.6687505841255188
+            },
+            {
+              "start": 971.62,
+              "end": 971.74,
+              "text": " sa",
+              "probability": 0.9988730549812317
+            },
+            {
+              "start": 971.74,
+              "end": 971.84,
+              "text": " to",
+              "probability": 0.870211660861969
+            },
+            {
+              "start": 971.84,
+              "end": 972.26,
+              "text": " zošieba",
+              "probability": 0.4591614902019501
+            },
+            {
+              "start": 972.26,
+              "end": 972.36,
+              "text": " siť,",
+              "probability": 0.5714635103940964
+            },
+            {
+              "start": 972.48,
+              "end": 972.52,
+              "text": " že...",
+              "probability": 0.9549919962882996
+            }
+          ]
+        },
+        {
+          "start": 972.52,
+          "end": 973.98,
+          "text": "Pojím ti pravdu, ľudí, čo poznám, čo berú veľa",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 972.52,
+              "end": 972.52,
+              "text": " Pojím",
+              "probability": 0.40309346715609234
+            },
+            {
+              "start": 972.52,
+              "end": 972.52,
+              "text": " ti",
+              "probability": 0.1849789023399353
+            },
+            {
+              "start": 972.52,
+              "end": 972.52,
+              "text": " pravdu,",
+              "probability": 0.9878928263982137
+            },
+            {
+              "start": 972.6,
+              "end": 972.8,
+              "text": " ľudí,",
+              "probability": 0.9769500643014908
+            },
+            {
+              "start": 972.88,
+              "end": 972.96,
+              "text": " čo",
+              "probability": 0.9986026883125305
+            },
+            {
+              "start": 972.96,
+              "end": 973.28,
+              "text": " poznám,",
+              "probability": 0.9939751029014587
+            },
+            {
+              "start": 973.36,
+              "end": 973.46,
+              "text": " čo",
+              "probability": 0.9934507310390472
+            },
+            {
+              "start": 973.46,
+              "end": 973.7,
+              "text": " berú",
+              "probability": 0.9815065264701843
+            },
+            {
+              "start": 973.7,
+              "end": 973.98,
+              "text": " veľa",
+              "probability": 0.9990640083948771
+            }
+          ]
+        },
+        {
+          "start": 973.98,
+          "end": 976.02,
+          "text": "testosteronu, nie sú moc veľkí akademici.",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 973.98,
+              "end": 974.62,
+              "text": " testosteronu,",
+              "probability": 0.5369045287370682
+            },
+            {
+              "start": 974.64,
+              "end": 974.72,
+              "text": " nie",
+              "probability": 0.573651909828186
+            },
+            {
+              "start": 974.72,
+              "end": 974.86,
+              "text": " sú",
+              "probability": 0.9981561303138733
+            },
+            {
+              "start": 974.86,
+              "end": 975.04,
+              "text": " moc",
+              "probability": 0.9128308892250061
+            },
+            {
+              "start": 975.04,
+              "end": 975.34,
+              "text": " veľkí",
+              "probability": 0.9949308484792709
+            },
+            {
+              "start": 975.34,
+              "end": 976.02,
+              "text": " akademici.",
+              "probability": 0.791376918554306
+            }
+          ]
+        },
+        {
+          "start": 979.16,
+          "end": 980.02,
+          "text": "Hej, robili sa",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 979.16,
+              "end": 979.52,
+              "text": " Hej,",
+              "probability": 0.9891360998153687
+            },
+            {
+              "start": 979.62,
+              "end": 979.9,
+              "text": " robili",
+              "probability": 0.9987944662570953
+            },
+            {
+              "start": 979.9,
+              "end": 980.02,
+              "text": " sa",
+              "probability": 0.9997513890266418
+            }
+          ]
+        },
+        {
+          "start": 980.02,
+          "end": 981.82,
+          "text": "aj také výskumy, že či náhodou",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 980.02,
+              "end": 980.12,
+              "text": " aj",
+              "probability": 0.9938040971755981
+            },
+            {
+              "start": 980.12,
+              "end": 980.42,
+              "text": " také",
+              "probability": 0.9995022714138031
+            },
+            {
+              "start": 980.42,
+              "end": 981.14,
+              "text": " výskumy,",
+              "probability": 0.9623845338821411
+            },
+            {
+              "start": 981.2,
+              "end": 981.24,
+              "text": " že",
+              "probability": 0.9925336837768555
+            },
+            {
+              "start": 981.24,
+              "end": 981.5,
+              "text": " či",
+              "probability": 0.9512613117694855
+            },
+            {
+              "start": 981.5,
+              "end": 981.82,
+              "text": " náhodou",
+              "probability": 0.8328755100568136
+            }
+          ]
+        },
+        {
+          "start": 981.82,
+          "end": 982.76,
+          "text": "teda napríklad...",
+          "avgLogprob": -0.3376644958431522,
+          "words": [
+            {
+              "start": 981.82,
+              "end": 982.16,
+              "text": " teda",
+              "probability": 0.9365673363208771
+            },
+            {
+              "start": 982.16,
+              "end": 982.76,
+              "text": " napríklad...",
+              "probability": 0.9444364070892334
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1756.76,
+      "end": 1770.119,
+      "groups": [
+        210
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 1756.76,
+          "end": 1758.5,
+          "text": "a aj mitochondrie, ktoré...",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1756.76,
+              "end": 1756.94,
+              "text": " a",
+              "probability": 0.12165872752666473
+            },
+            {
+              "start": 1756.94,
+              "end": 1757.04,
+              "text": " aj",
+              "probability": 0.8372926115989685
+            },
+            {
+              "start": 1757.04,
+              "end": 1757.86,
+              "text": " mitochondrie,",
+              "probability": 0.9948394000530243
+            },
+            {
+              "start": 1758.0,
+              "end": 1758.5,
+              "text": " ktoré...",
+              "probability": 0.966785117983818
+            }
+          ]
+        },
+        {
+          "start": 1758.5,
+          "end": 1759.44,
+          "text": "Čiže žijeme rýchlo a divoko.",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1758.5,
+              "end": 1758.5,
+              "text": " Čiže",
+              "probability": 0.9600987434387207
+            },
+            {
+              "start": 1758.5,
+              "end": 1758.62,
+              "text": " žijeme",
+              "probability": 0.9879075487454733
+            },
+            {
+              "start": 1758.62,
+              "end": 1758.92,
+              "text": " rýchlo",
+              "probability": 0.9991482098897299
+            },
+            {
+              "start": 1758.92,
+              "end": 1759.08,
+              "text": " a",
+              "probability": 0.999038577079773
+            },
+            {
+              "start": 1759.08,
+              "end": 1759.44,
+              "text": " divoko.",
+              "probability": 0.996882438659668
+            }
+          ]
+        },
+        {
+          "start": 1760.48,
+          "end": 1761.08,
+          "text": "Áno.",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1760.48,
+              "end": 1761.08,
+              "text": " Áno.",
+              "probability": 0.9968430697917938
+            }
+          ]
+        },
+        {
+          "start": 1761.52,
+          "end": 1762.68,
+          "text": "O 5%.",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1761.52,
+              "end": 1762.04,
+              "text": " O",
+              "probability": 0.9155576229095459
+            },
+            {
+              "start": 1762.04,
+              "end": 1762.68,
+              "text": " 5%.",
+              "probability": 0.8995443284511566
+            }
+          ]
+        },
+        {
+          "start": 1763.62,
+          "end": 1766.0,
+          "text": "A teda tieto škodlivé látky",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1763.62,
+              "end": 1764.22,
+              "text": " A",
+              "probability": 0.41331714391708374
+            },
+            {
+              "start": 1764.22,
+              "end": 1764.68,
+              "text": " teda",
+              "probability": 0.9965051710605621
+            },
+            {
+              "start": 1764.68,
+              "end": 1765.16,
+              "text": " tieto",
+              "probability": 0.9971708655357361
+            },
+            {
+              "start": 1765.16,
+              "end": 1765.72,
+              "text": " škodlivé",
+              "probability": 0.9794386863708496
+            },
+            {
+              "start": 1765.72,
+              "end": 1766.0,
+              "text": " látky",
+              "probability": 0.9068061709403992
+            }
+          ]
+        },
+        {
+          "start": 1766.0,
+          "end": 1767.88,
+          "text": "sa volajú reaktívnej formy kyslíka",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1766.0,
+              "end": 1766.14,
+              "text": " sa",
+              "probability": 0.9991182684898376
+            },
+            {
+              "start": 1766.14,
+              "end": 1766.4,
+              "text": " volajú",
+              "probability": 0.8443703452746073
+            },
+            {
+              "start": 1766.4,
+              "end": 1767.0,
+              "text": " reaktívnej",
+              "probability": 0.8403719514608383
+            },
+            {
+              "start": 1767.0,
+              "end": 1767.34,
+              "text": " formy",
+              "probability": 0.9056204855442047
+            },
+            {
+              "start": 1767.34,
+              "end": 1767.88,
+              "text": " kyslíka",
+              "probability": 0.9681034684181213
+            }
+          ]
+        },
+        {
+          "start": 1767.88,
+          "end": 1769.94,
+          "text": "a o nich sa vie, že súvisia so stárnutím.",
+          "avgLogprob": -0.21784026150045724,
+          "words": [
+            {
+              "start": 1767.88,
+              "end": 1768.1,
+              "text": " a",
+              "probability": 0.9641610383987427
+            },
+            {
+              "start": 1768.1,
+              "end": 1768.22,
+              "text": " o",
+              "probability": 0.9957773685455322
+            },
+            {
+              "start": 1768.22,
+              "end": 1768.3,
+              "text": " nich",
+              "probability": 0.9998283386230469
+            },
+            {
+              "start": 1768.3,
+              "end": 1768.46,
+              "text": " sa",
+              "probability": 0.9998014569282532
+            },
+            {
+              "start": 1768.46,
+              "end": 1768.66,
+              "text": " vie,",
+              "probability": 0.9987389445304871
+            },
+            {
+              "start": 1768.76,
+              "end": 1768.84,
+              "text": " že",
+              "probability": 0.99977046251297
+            },
+            {
+              "start": 1768.84,
+              "end": 1769.28,
+              "text": " súvisia",
+              "probability": 0.997974713643392
+            },
+            {
+              "start": 1769.28,
+              "end": 1769.4,
+              "text": " so",
+              "probability": 0.9049778580665588
+            },
+            {
+              "start": 1769.4,
+              "end": 1769.94,
+              "text": " stárnutím.",
+              "probability": 0.895247757434845
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2007.039,
+      "end": 2016.999,
+      "groups": [
+        240
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 2007.039,
+          "end": 2008.999,
+          "text": "vo vede. On si povedal, asi mal",
+          "avgLogprob": -0.11399847087125446,
+          "words": [
+            {
+              "start": 2007.039,
+              "end": 2007.219,
+              "text": " vo",
+              "probability": 0.15887761116027832
+            },
+            {
+              "start": 2007.219,
+              "end": 2007.459,
+              "text": " vede.",
+              "probability": 0.9642327725887299
+            },
+            {
+              "start": 2007.659,
+              "end": 2008.019,
+              "text": " On",
+              "probability": 0.9829293489456177
+            },
+            {
+              "start": 2008.019,
+              "end": 2008.159,
+              "text": " si",
+              "probability": 0.9998077750205994
+            },
+            {
+              "start": 2008.159,
+              "end": 2008.599,
+              "text": " povedal,",
+              "probability": 0.9998278617858887
+            },
+            {
+              "start": 2008.679,
+              "end": 2008.819,
+              "text": " asi",
+              "probability": 0.9939509630203247
+            },
+            {
+              "start": 2008.819,
+              "end": 2008.999,
+              "text": " mal",
+              "probability": 0.9993438124656677
+            }
+          ]
+        },
+        {
+          "start": 2008.999,
+          "end": 2010.779,
+          "text": "na dvore nejakých kohutov, že zobere",
+          "avgLogprob": -0.11399847087125446,
+          "words": [
+            {
+              "start": 2008.999,
+              "end": 2009.119,
+              "text": " na",
+              "probability": 0.9871107339859009
+            },
+            {
+              "start": 2009.119,
+              "end": 2009.379,
+              "text": " dvore",
+              "probability": 0.9947676459948221
+            },
+            {
+              "start": 2009.379,
+              "end": 2009.739,
+              "text": " nejakých",
+              "probability": 0.9995639522870382
+            },
+            {
+              "start": 2009.739,
+              "end": 2010.199,
+              "text": " kohutov,",
+              "probability": 0.9045595824718475
+            },
+            {
+              "start": 2010.319,
+              "end": 2010.419,
+              "text": " že",
+              "probability": 0.9992881417274475
+            },
+            {
+              "start": 2010.419,
+              "end": 2010.779,
+              "text": " zobere",
+              "probability": 0.5629713833332062
+            }
+          ]
+        },
+        {
+          "start": 2010.779,
+          "end": 2013.119,
+          "text": "kohutov a my už kohuto vo vede",
+          "avgLogprob": -0.11399847087125446,
+          "words": [
+            {
+              "start": 2010.779,
+              "end": 2011.359,
+              "text": " kohutov",
+              "probability": 0.9932070374488831
+            },
+            {
+              "start": 2011.359,
+              "end": 2011.799,
+              "text": " a",
+              "probability": 0.47256821393966675
+            },
+            {
+              "start": 2011.799,
+              "end": 2012.179,
+              "text": " my",
+              "probability": 0.9990227222442627
+            },
+            {
+              "start": 2012.179,
+              "end": 2012.339,
+              "text": " už",
+              "probability": 0.9996861219406128
+            },
+            {
+              "start": 2012.339,
+              "end": 2012.739,
+              "text": " kohuto",
+              "probability": 0.9643981456756592
+            },
+            {
+              "start": 2012.739,
+              "end": 2012.899,
+              "text": " vo",
+              "probability": 0.9800198078155518
+            },
+            {
+              "start": 2012.899,
+              "end": 2013.119,
+              "text": " vede",
+              "probability": 0.9980769455432892
+            }
+          ]
+        },
+        {
+          "start": 2013.119,
+          "end": 2014.859,
+          "text": "veľmi nepoužívame akože",
+          "avgLogprob": -0.11399847087125446,
+          "words": [
+            {
+              "start": 2013.119,
+              "end": 2013.739,
+              "text": " veľmi",
+              "probability": 0.9940711061159769
+            },
+            {
+              "start": 2013.739,
+              "end": 2014.559,
+              "text": " nepoužívame",
+              "probability": 0.998680317401886
+            },
+            {
+              "start": 2014.559,
+              "end": 2014.859,
+              "text": " akože",
+              "probability": 0.8696680068969727
+            }
+          ]
+        },
+        {
+          "start": 2014.859,
+          "end": 2016.979,
+          "text": "na skôr. To sa chcel opýtať, že koľko máš kohutov?",
+          "avgLogprob": -0.11399847087125446,
+          "words": [
+            {
+              "start": 2014.859,
+              "end": 2014.979,
+              "text": " na",
+              "probability": 0.7440853118896484
+            },
+            {
+              "start": 2014.979,
+              "end": 2015.319,
+              "text": " skôr.",
+              "probability": 0.7905213832855225
+            },
+            {
+              "start": 2015.319,
+              "end": 2015.399,
+              "text": " To",
+              "probability": 0.6745304465293884
+            },
+            {
+              "start": 2015.399,
+              "end": 2015.519,
+              "text": " sa",
+              "probability": 0.9738600254058838
+            },
+            {
+              "start": 2015.519,
+              "end": 2015.659,
+              "text": " chcel",
+              "probability": 0.9561805129051208
+            },
+            {
+              "start": 2015.659,
+              "end": 2016.059,
+              "text": " opýtať,",
+              "probability": 0.9891761243343353
+            },
+            {
+              "start": 2016.139,
+              "end": 2016.159,
+              "text": " že",
+              "probability": 0.9574887752532959
+            },
+            {
+              "start": 2016.159,
+              "end": 2016.419,
+              "text": " koľko",
+              "probability": 0.9951969186464945
+            },
+            {
+              "start": 2016.419,
+              "end": 2016.559,
+              "text": " máš",
+              "probability": 0.9926481544971466
+            },
+            {
+              "start": 2016.559,
+              "end": 2016.979,
+              "text": " kohutov?",
+              "probability": 0.8227728456258774
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2173.96,
+      "end": 2188.12,
+      "groups": [
+        259
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 2174.6,
+          "end": 2175.38,
+          "text": "Áno, chvala.",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2174.6,
+              "end": 2175.16,
+              "text": " Áno,",
+              "probability": 0.9554062783718109
+            },
+            {
+              "start": 2175.28,
+              "end": 2175.38,
+              "text": " chvala.",
+              "probability": 0.7860750555992126
+            }
+          ]
+        },
+        {
+          "start": 2175.46,
+          "end": 2177.38,
+          "text": "Akože taký dlhšie, ale...",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2175.46,
+              "end": 2175.72,
+              "text": " Akože",
+              "probability": 0.8768218755722046
+            },
+            {
+              "start": 2175.72,
+              "end": 2176.0,
+              "text": " taký",
+              "probability": 0.8967462182044983
+            },
+            {
+              "start": 2176.0,
+              "end": 2176.5,
+              "text": " dlhšie,",
+              "probability": 0.9161355048418045
+            },
+            {
+              "start": 2176.56,
+              "end": 2177.38,
+              "text": " ale...",
+              "probability": 0.9838162958621979
+            }
+          ]
+        },
+        {
+          "start": 2178.58,
+          "end": 2179.42,
+          "text": "Dobre, ale",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2178.58,
+              "end": 2179.14,
+              "text": " Dobre,",
+              "probability": 0.904958575963974
+            },
+            {
+              "start": 2179.26,
+              "end": 2179.42,
+              "text": " ale",
+              "probability": 0.9985242486000061
+            }
+          ]
+        },
+        {
+          "start": 2180.22,
+          "end": 2181.82,
+          "text": "potom sa začal tiež",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2180.22,
+              "end": 2180.78,
+              "text": " potom",
+              "probability": 0.6503531336784363
+            },
+            {
+              "start": 2180.78,
+              "end": 2180.88,
+              "text": " sa",
+              "probability": 0.9997466206550598
+            },
+            {
+              "start": 2180.88,
+              "end": 2181.24,
+              "text": " začal",
+              "probability": 0.9458190600077311
+            },
+            {
+              "start": 2181.24,
+              "end": 2181.82,
+              "text": " tiež",
+              "probability": 0.998192310333252
+            }
+          ]
+        },
+        {
+          "start": 2181.82,
+          "end": 2183.8,
+          "text": "podobne ako inzulín syntetizovať",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2181.82,
+              "end": 2182.28,
+              "text": " podobne",
+              "probability": 0.9856651723384857
+            },
+            {
+              "start": 2182.28,
+              "end": 2182.42,
+              "text": " ako",
+              "probability": 0.9874419569969177
+            },
+            {
+              "start": 2182.42,
+              "end": 2182.86,
+              "text": " inzulín",
+              "probability": 0.9445871859788895
+            },
+            {
+              "start": 2182.86,
+              "end": 2183.8,
+              "text": " syntetizovať",
+              "probability": 0.986502468585968
+            }
+          ]
+        },
+        {
+          "start": 2183.8,
+          "end": 2185.06,
+          "text": "umelo, ale",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2183.8,
+              "end": 2184.52,
+              "text": " umelo,",
+              "probability": 0.9912839531898499
+            },
+            {
+              "start": 2184.86,
+              "end": 2185.06,
+              "text": " ale",
+              "probability": 0.9994829893112183
+            }
+          ]
+        },
+        {
+          "start": 2185.06,
+          "end": 2188.1,
+          "text": "ak máš ešte nejaké doplnenie k tomuto historickému...",
+          "avgLogprob": -0.20061716078275657,
+          "words": [
+            {
+              "start": 2185.06,
+              "end": 2185.82,
+              "text": " ak",
+              "probability": 0.9906488060951233
+            },
+            {
+              "start": 2185.82,
+              "end": 2186.06,
+              "text": " máš",
+              "probability": 0.9974639415740967
+            },
+            {
+              "start": 2186.06,
+              "end": 2186.22,
+              "text": " ešte",
+              "probability": 0.9996459484100342
+            },
+            {
+              "start": 2186.22,
+              "end": 2186.48,
+              "text": " nejaké",
+              "probability": 0.9929691553115845
+            },
+            {
+              "start": 2186.48,
+              "end": 2186.88,
+              "text": " doplnenie",
+              "probability": 0.986657902598381
+            },
+            {
+              "start": 2186.88,
+              "end": 2186.98,
+              "text": " k",
+              "probability": 0.9984579086303711
+            },
+            {
+              "start": 2186.98,
+              "end": 2187.2,
+              "text": " tomuto",
+              "probability": 0.967531830072403
+            },
+            {
+              "start": 2187.2,
+              "end": 2188.1,
+              "text": " historickému...",
+              "probability": 0.8537962555885314
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2600.959,
+      "end": 2628.959,
+      "groups": [
+        311,
+        312,
+        313
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3-turbo",
+      "segments": [
+        {
+          "start": 2600.959,
+          "end": 2601.819,
+          "text": "Piatej a siedmej?",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2600.959,
+              "end": 2601.339,
+              "text": " Piatej",
+              "probability": 0.7316119372844696
+            },
+            {
+              "start": 2601.339,
+              "end": 2601.499,
+              "text": " a",
+              "probability": 0.998969316482544
+            },
+            {
+              "start": 2601.499,
+              "end": 2601.819,
+              "text": " siedmej?",
+              "probability": 0.9365768581628799
+            }
+          ]
+        },
+        {
+          "start": 2602.479,
+          "end": 2603.099,
+          "text": "Ty, kokšo.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2602.479,
+              "end": 2602.639,
+              "text": " Ty,",
+              "probability": 0.3212491571903229
+            },
+            {
+              "start": 2602.779,
+              "end": 2603.099,
+              "text": " kokšo.",
+              "probability": 0.837675948937734
+            }
+          ]
+        },
+        {
+          "start": 2604.019,
+          "end": 2604.739,
+          "text": "Klobúk dole.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2604.019,
+              "end": 2604.539,
+              "text": " Klobúk",
+              "probability": 0.8631672143936158
+            },
+            {
+              "start": 2604.539,
+              "end": 2604.739,
+              "text": " dole.",
+              "probability": 0.9966305196285248
+            }
+          ]
+        },
+        {
+          "start": 2605.319,
+          "end": 2607.059,
+          "text": "Chcem sa s tebou potom porozprávať.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2605.319,
+              "end": 2605.839,
+              "text": " Chcem",
+              "probability": 0.9923602938652039
+            },
+            {
+              "start": 2605.839,
+              "end": 2605.979,
+              "text": " sa",
+              "probability": 0.9996217489242554
+            },
+            {
+              "start": 2605.979,
+              "end": 2606.099,
+              "text": " s",
+              "probability": 0.9961740374565125
+            },
+            {
+              "start": 2606.099,
+              "end": 2606.259,
+              "text": " tebou",
+              "probability": 0.9307779669761658
+            },
+            {
+              "start": 2606.259,
+              "end": 2606.499,
+              "text": " potom",
+              "probability": 0.9975341856479645
+            },
+            {
+              "start": 2606.499,
+              "end": 2607.059,
+              "text": " porozprávať.",
+              "probability": 0.9961170256137848
+            }
+          ]
+        },
+        {
+          "start": 2607.179,
+          "end": 2609.339,
+          "text": "Uvidíme, ako to s mojimi hormónmi zamáva toto.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2607.179,
+              "end": 2607.559,
+              "text": " Uvidíme,",
+              "probability": 0.9371823668479919
+            },
+            {
+              "start": 2607.679,
+              "end": 2607.679,
+              "text": " ako",
+              "probability": 0.8817205429077148
+            },
+            {
+              "start": 2607.679,
+              "end": 2607.759,
+              "text": " to",
+              "probability": 0.9971885085105896
+            },
+            {
+              "start": 2607.759,
+              "end": 2607.879,
+              "text": " s",
+              "probability": 0.9876229763031006
+            },
+            {
+              "start": 2607.879,
+              "end": 2608.079,
+              "text": " mojimi",
+              "probability": 0.955410917599996
+            },
+            {
+              "start": 2608.079,
+              "end": 2608.599,
+              "text": " hormónmi",
+              "probability": 0.9139154950777689
+            },
+            {
+              "start": 2608.599,
+              "end": 2609.019,
+              "text": " zamáva",
+              "probability": 0.9777946670850118
+            },
+            {
+              "start": 2609.019,
+              "end": 2609.339,
+              "text": " toto.",
+              "probability": 0.9112387299537659
+            }
+          ]
+        },
+        {
+          "start": 2610.159,
+          "end": 2611.759,
+          "text": "Dojde sebe ti nejaké byče varlata.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2610.159,
+              "end": 2610.399,
+              "text": " Dojde",
+              "probability": 0.6324416299661001
+            },
+            {
+              "start": 2610.399,
+              "end": 2610.579,
+              "text": " sebe",
+              "probability": 0.3950216472148895
+            },
+            {
+              "start": 2610.579,
+              "end": 2610.699,
+              "text": " ti",
+              "probability": 0.49411097168922424
+            },
+            {
+              "start": 2610.699,
+              "end": 2611.039,
+              "text": " nejaké",
+              "probability": 0.8934610883394877
+            },
+            {
+              "start": 2611.039,
+              "end": 2611.379,
+              "text": " byče",
+              "probability": 0.7387611269950867
+            },
+            {
+              "start": 2611.379,
+              "end": 2611.759,
+              "text": " varlata.",
+              "probability": 0.7938178579012553
+            }
+          ]
+        },
+        {
+          "start": 2613.019,
+          "end": 2614.519,
+          "text": "Samko má novú knižku,",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2613.019,
+              "end": 2613.539,
+              "text": " Samko",
+              "probability": 0.6505248844623566
+            },
+            {
+              "start": 2613.539,
+              "end": 2613.659,
+              "text": " má",
+              "probability": 0.9919217824935913
+            },
+            {
+              "start": 2613.659,
+              "end": 2613.919,
+              "text": " novú",
+              "probability": 0.9993664026260376
+            },
+            {
+              "start": 2613.919,
+              "end": 2614.519,
+              "text": " knižku,",
+              "probability": 0.9750373959541321
+            }
+          ]
+        },
+        {
+          "start": 2615.579,
+          "end": 2616.619,
+          "text": "vesmírna kolíska",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2615.579,
+              "end": 2616.099,
+              "text": " vesmírna",
+              "probability": 0.9213636964559555
+            },
+            {
+              "start": 2616.099,
+              "end": 2616.619,
+              "text": " kolíska",
+              "probability": 0.7817358473936716
+            }
+          ]
+        },
+        {
+          "start": 2616.619,
+          "end": 2618.799,
+          "text": "a Dominika má tiež knižku,",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2616.619,
+              "end": 2617.319,
+              "text": " a",
+              "probability": 0.837323784828186
+            },
+            {
+              "start": 2617.319,
+              "end": 2617.799,
+              "text": " Dominika",
+              "probability": 0.9949975609779358
+            },
+            {
+              "start": 2617.799,
+              "end": 2618.039,
+              "text": " má",
+              "probability": 0.9908281564712524
+            },
+            {
+              "start": 2618.039,
+              "end": 2618.419,
+              "text": " tiež",
+              "probability": 0.9986780285835266
+            },
+            {
+              "start": 2618.419,
+              "end": 2618.799,
+              "text": " knižku,",
+              "probability": 0.9997763186693192
+            }
+          ]
+        },
+        {
+          "start": 2618.879,
+          "end": 2619.339,
+          "text": "tiež novú.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2618.879,
+              "end": 2619.059,
+              "text": " tiež",
+              "probability": 0.9989435076713562
+            },
+            {
+              "start": 2619.059,
+              "end": 2619.339,
+              "text": " novú.",
+              "probability": 0.9995468556880951
+            }
+          ]
+        },
+        {
+          "start": 2619.859,
+          "end": 2620.599,
+          "text": "Ale, áno.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2619.859,
+              "end": 2620.059,
+              "text": " Ale,",
+              "probability": 0.9462721347808838
+            },
+            {
+              "start": 2620.319,
+              "end": 2620.599,
+              "text": " áno.",
+              "probability": 0.7558301389217377
+            }
+          ]
+        },
+        {
+          "start": 2620.959,
+          "end": 2623.079,
+          "text": "Ja by som ju nazval novú, takže...",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2620.959,
+              "end": 2621.479,
+              "text": " Ja",
+              "probability": 0.9270695447921753
+            },
+            {
+              "start": 2621.479,
+              "end": 2621.579,
+              "text": " by",
+              "probability": 0.9997321963310242
+            },
+            {
+              "start": 2621.579,
+              "end": 2621.739,
+              "text": " som",
+              "probability": 0.9961826205253601
+            },
+            {
+              "start": 2621.739,
+              "end": 2621.799,
+              "text": " ju",
+              "probability": 0.9796978235244751
+            },
+            {
+              "start": 2621.799,
+              "end": 2622.099,
+              "text": " nazval",
+              "probability": 0.9249502718448639
+            },
+            {
+              "start": 2622.099,
+              "end": 2622.499,
+              "text": " novú,",
+              "probability": 0.9888137578964233
+            },
+            {
+              "start": 2622.719,
+              "end": 2623.079,
+              "text": " takže...",
+              "probability": 0.9306378960609436
+            }
+          ]
+        },
+        {
+          "start": 2623.079,
+          "end": 2623.819,
+          "text": "Som ju navýšlo, no.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2623.079,
+              "end": 2623.159,
+              "text": " Som",
+              "probability": 0.4501799941062927
+            },
+            {
+              "start": 2623.159,
+              "end": 2623.299,
+              "text": " ju",
+              "probability": 0.98680579662323
+            },
+            {
+              "start": 2623.299,
+              "end": 2623.679,
+              "text": " navýšlo,",
+              "probability": 0.7478483319282532
+            },
+            {
+              "start": 2623.799,
+              "end": 2623.819,
+              "text": " no.",
+              "probability": 0.7468195557594299
+            }
+          ]
+        },
+        {
+          "start": 2624.299,
+          "end": 2626.719,
+          "text": "Len názvu, prosím ťa, lebo som si ho nezapamätal.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2624.299,
+              "end": 2624.819,
+              "text": " Len",
+              "probability": 0.8687568306922913
+            },
+            {
+              "start": 2624.819,
+              "end": 2625.159,
+              "text": " názvu,",
+              "probability": 0.7910469174385071
+            },
+            {
+              "start": 2625.219,
+              "end": 2625.459,
+              "text": " prosím",
+              "probability": 0.9987096190452576
+            },
+            {
+              "start": 2625.459,
+              "end": 2625.599,
+              "text": " ťa,",
+              "probability": 0.9336459835370382
+            },
+            {
+              "start": 2625.699,
+              "end": 2625.719,
+              "text": " lebo",
+              "probability": 0.9900778830051422
+            },
+            {
+              "start": 2625.719,
+              "end": 2625.839,
+              "text": " som",
+              "probability": 0.9980611205101013
+            },
+            {
+              "start": 2625.839,
+              "end": 2625.979,
+              "text": " si",
+              "probability": 0.9844730496406555
+            },
+            {
+              "start": 2625.979,
+              "end": 2626.059,
+              "text": " ho",
+              "probability": 0.5464444160461426
+            },
+            {
+              "start": 2626.059,
+              "end": 2626.719,
+              "text": " nezapamätal.",
+              "probability": 0.9653538266817728
+            }
+          ]
+        },
+        {
+          "start": 2626.799,
+          "end": 2627.299,
+          "text": "Yes, hlavne...",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2626.799,
+              "end": 2626.979,
+              "text": " Yes,",
+              "probability": 0.09376070648431778
+            },
+            {
+              "start": 2627.179,
+              "end": 2627.299,
+              "text": " hlavne...",
+              "probability": 0.899593859910965
+            }
+          ]
+        },
+        {
+          "start": 2627.299,
+          "end": 2628.939,
+          "text": "Robím túto propagatúra.",
+          "avgLogprob": -0.29348812510327593,
+          "words": [
+            {
+              "start": 2627.299,
+              "end": 2627.879,
+              "text": " Robím",
+              "probability": 0.5487215146422386
+            },
+            {
+              "start": 2627.879,
+              "end": 2628.179,
+              "text": " túto",
+              "probability": 0.9517057240009308
+            },
+            {
+              "start": 2628.179,
+              "end": 2628.939,
+              "text": " propagatúra.",
+              "probability": 0.7658818513154984
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 35.32,
+      "end": 48.479,
+      "groups": [
+        5
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 35.32,
+          "end": 37.42,
+          "text": "smírná loď. A čo takto",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 35.32,
+              "end": 35.6,
+              "text": " smírná",
+              "probability": 0.5938812643289566
+            },
+            {
+              "start": 35.6,
+              "end": 35.9,
+              "text": " loď.",
+              "probability": 0.9590173959732056
+            },
+            {
+              "start": 36.54,
+              "end": 37.02,
+              "text": " A",
+              "probability": 0.9936989545822144
+            },
+            {
+              "start": 37.02,
+              "end": 37.16,
+              "text": " čo",
+              "probability": 0.9953965842723846
+            },
+            {
+              "start": 37.16,
+              "end": 37.42,
+              "text": " takto",
+              "probability": 0.8952365219593048
+            }
+          ]
+        },
+        {
+          "start": 38.82,
+          "end": 39.3,
+          "text": "niacinamid?",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 38.82,
+              "end": 39.3,
+              "text": " niacinamid?",
+              "probability": 0.7188089102506637
+            }
+          ]
+        },
+        {
+          "start": 39.42,
+          "end": 40.98,
+          "text": "Myslíš niacinamid?",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 39.42,
+              "end": 39.88,
+              "text": " Myslíš",
+              "probability": 0.9910676777362823
+            },
+            {
+              "start": 39.88,
+              "end": 40.98,
+              "text": " niacinamid?",
+              "probability": 0.9509731531143188
+            }
+          ]
+        },
+        {
+          "start": 41.26,
+          "end": 42.66,
+          "text": "Áno, niacinamid.",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 41.26,
+              "end": 41.74,
+              "text": " Áno,",
+              "probability": 0.9945396184921265
+            },
+            {
+              "start": 41.74,
+              "end": 42.66,
+              "text": " niacinamid.",
+              "probability": 0.9998409032821656
+            }
+          ]
+        },
+        {
+          "start": 43.1,
+          "end": 45.2,
+          "text": "Tiež som to prečítal, ale znie to",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 43.1,
+              "end": 43.58,
+              "text": " Tiež",
+              "probability": 0.8445844948291779
+            },
+            {
+              "start": 43.58,
+              "end": 43.6,
+              "text": " som",
+              "probability": 0.9997228980064392
+            },
+            {
+              "start": 43.6,
+              "end": 43.72,
+              "text": " to",
+              "probability": 0.9999856948852539
+            },
+            {
+              "start": 43.72,
+              "end": 44.34,
+              "text": " prečítal,",
+              "probability": 0.996484786272049
+            },
+            {
+              "start": 44.34,
+              "end": 44.56,
+              "text": " ale",
+              "probability": 0.9999291896820068
+            },
+            {
+              "start": 44.56,
+              "end": 45.14,
+              "text": " znie",
+              "probability": 0.9065258204936981
+            },
+            {
+              "start": 45.14,
+              "end": 45.2,
+              "text": " to",
+              "probability": 0.999154806137085
+            }
+          ]
+        },
+        {
+          "start": 45.2,
+          "end": 47.38,
+          "text": "dosť vymyslenenie. No a nebolo by",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 45.2,
+              "end": 45.44,
+              "text": " dosť",
+              "probability": 0.9945545196533203
+            },
+            {
+              "start": 45.44,
+              "end": 46.06,
+              "text": " vymyslenenie.",
+              "probability": 0.8199789226055145
+            },
+            {
+              "start": 46.44,
+              "end": 46.92,
+              "text": " No",
+              "probability": 0.9981759786605835
+            },
+            {
+              "start": 46.92,
+              "end": 47.02,
+              "text": " a",
+              "probability": 0.9962126016616821
+            },
+            {
+              "start": 47.02,
+              "end": 47.3,
+              "text": " nebolo",
+              "probability": 0.9970972736676534
+            },
+            {
+              "start": 47.3,
+              "end": 47.38,
+              "text": " by",
+              "probability": 0.9998272061347961
+            }
+          ]
+        },
+        {
+          "start": 47.38,
+          "end": 48.44,
+          "text": "super, že sa konečne v tom...",
+          "avgLogprob": -0.20535169066963616,
+          "words": [
+            {
+              "start": 47.38,
+              "end": 47.62,
+              "text": " super,",
+              "probability": 0.9961434006690979
+            },
+            {
+              "start": 47.72,
+              "end": 47.84,
+              "text": " že",
+              "probability": 0.5228326320648193
+            },
+            {
+              "start": 47.84,
+              "end": 47.86,
+              "text": " sa",
+              "probability": 0.922324538230896
+            },
+            {
+              "start": 47.86,
+              "end": 48.2,
+              "text": " konečne",
+              "probability": 0.9981629699468613
+            },
+            {
+              "start": 48.2,
+              "end": 48.32,
+              "text": " v",
+              "probability": 0.9973515272140503
+            },
+            {
+              "start": 48.32,
+              "end": 48.44,
+              "text": " tom...",
+              "probability": 0.9283495843410492
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 969.76,
+      "end": 982.799,
+      "groups": [
+        118
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 971.12,
+          "end": 972.08,
+          "text": "nedá sa to zašiebať.",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 971.12,
+              "end": 971.56,
+              "text": " nedá",
+              "probability": 0.5288716517388821
+            },
+            {
+              "start": 971.56,
+              "end": 971.62,
+              "text": " sa",
+              "probability": 0.999752938747406
+            },
+            {
+              "start": 971.62,
+              "end": 971.7,
+              "text": " to",
+              "probability": 0.9837878942489624
+            },
+            {
+              "start": 971.7,
+              "end": 972.08,
+              "text": " zašiebať.",
+              "probability": 0.5654419839382172
+            }
+          ]
+        },
+        {
+          "start": 972.34,
+          "end": 974.58,
+          "text": "Ľudí, čo poznám, čo berú veľa testosteróny,",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 972.34,
+              "end": 972.78,
+              "text": " Ľudí,",
+              "probability": 0.8221983164548874
+            },
+            {
+              "start": 972.78,
+              "end": 972.92,
+              "text": " čo",
+              "probability": 0.9989784955978394
+            },
+            {
+              "start": 972.92,
+              "end": 973.24,
+              "text": " poznám,",
+              "probability": 0.9966092904408773
+            },
+            {
+              "start": 973.24,
+              "end": 973.4,
+              "text": " čo",
+              "probability": 0.9976329505443573
+            },
+            {
+              "start": 973.4,
+              "end": 973.66,
+              "text": " berú",
+              "probability": 0.9902034103870392
+            },
+            {
+              "start": 973.66,
+              "end": 973.88,
+              "text": " veľa",
+              "probability": 0.9823494950930277
+            },
+            {
+              "start": 973.88,
+              "end": 974.58,
+              "text": " testosteróny,",
+              "probability": 0.7863461275895437
+            }
+          ]
+        },
+        {
+          "start": 974.58,
+          "end": 975.86,
+          "text": "nie sú moc veľkí akadémici.",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 974.58,
+              "end": 974.66,
+              "text": " nie",
+              "probability": 0.7187390327453613
+            },
+            {
+              "start": 974.66,
+              "end": 974.82,
+              "text": " sú",
+              "probability": 0.997730553150177
+            },
+            {
+              "start": 974.82,
+              "end": 974.96,
+              "text": " moc",
+              "probability": 0.9704350233078003
+            },
+            {
+              "start": 974.96,
+              "end": 975.28,
+              "text": " veľkí",
+              "probability": 0.9976728111505508
+            },
+            {
+              "start": 975.28,
+              "end": 975.86,
+              "text": " akadémici.",
+              "probability": 0.7482742369174957
+            }
+          ]
+        },
+        {
+          "start": 978.94,
+          "end": 980.4,
+          "text": "Hej, robili sa aj také",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 978.94,
+              "end": 979.38,
+              "text": " Hej,",
+              "probability": 0.9388896226882935
+            },
+            {
+              "start": 979.38,
+              "end": 979.82,
+              "text": " robili",
+              "probability": 0.9996250569820404
+            },
+            {
+              "start": 979.82,
+              "end": 979.96,
+              "text": " sa",
+              "probability": 0.9990895986557007
+            },
+            {
+              "start": 979.96,
+              "end": 980.06,
+              "text": " aj",
+              "probability": 0.9977889060974121
+            },
+            {
+              "start": 980.06,
+              "end": 980.4,
+              "text": " také",
+              "probability": 0.9998892843723297
+            }
+          ]
+        },
+        {
+          "start": 980.4,
+          "end": 982.06,
+          "text": "výskumy, že či nehodou teda",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 980.4,
+              "end": 981.12,
+              "text": " výskumy,",
+              "probability": 0.9914377212524415
+            },
+            {
+              "start": 981.12,
+              "end": 981.2,
+              "text": " že",
+              "probability": 0.9564567804336548
+            },
+            {
+              "start": 981.2,
+              "end": 981.42,
+              "text": " či",
+              "probability": 0.9922896921634674
+            },
+            {
+              "start": 981.42,
+              "end": 981.84,
+              "text": " nehodou",
+              "probability": 0.7590416471163431
+            },
+            {
+              "start": 981.84,
+              "end": 982.06,
+              "text": " teda",
+              "probability": 0.8599769175052643
+            }
+          ]
+        },
+        {
+          "start": 982.06,
+          "end": 982.76,
+          "text": "napríklad",
+          "avgLogprob": -0.258446325738746,
+          "words": [
+            {
+              "start": 982.06,
+              "end": 982.76,
+              "text": " napríklad",
+              "probability": 0.968632698059082
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1756.76,
+      "end": 1770.119,
+      "groups": [
+        210
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 1756.76,
+          "end": 1758.16,
+          "text": "aby aj mitochondrie, ktoré...",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1756.76,
+              "end": 1756.84,
+              "text": " aby",
+              "probability": 0.20302675664424896
+            },
+            {
+              "start": 1756.84,
+              "end": 1756.9,
+              "text": " aj",
+              "probability": 0.979401171207428
+            },
+            {
+              "start": 1756.9,
+              "end": 1757.84,
+              "text": " mitochondrie,",
+              "probability": 0.7935986816883087
+            },
+            {
+              "start": 1757.92,
+              "end": 1758.16,
+              "text": " ktoré...",
+              "probability": 0.8676004409790039
+            }
+          ]
+        },
+        {
+          "start": 1758.16,
+          "end": 1759.34,
+          "text": "Čiže žijeme rýchlo a divoko.",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1758.16,
+              "end": 1758.32,
+              "text": " Čiže",
+              "probability": 0.9793736040592194
+            },
+            {
+              "start": 1758.32,
+              "end": 1758.58,
+              "text": " žijeme",
+              "probability": 0.9688676993052164
+            },
+            {
+              "start": 1758.58,
+              "end": 1758.9,
+              "text": " rýchlo",
+              "probability": 0.9993165731430054
+            },
+            {
+              "start": 1758.9,
+              "end": 1758.98,
+              "text": " a",
+              "probability": 0.9991368651390076
+            },
+            {
+              "start": 1758.98,
+              "end": 1759.34,
+              "text": " divoko.",
+              "probability": 0.9989210665225983
+            }
+          ]
+        },
+        {
+          "start": 1760.46,
+          "end": 1761.0,
+          "text": "Áno.",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1760.46,
+              "end": 1761.0,
+              "text": " Áno.",
+              "probability": 0.9978823065757751
+            }
+          ]
+        },
+        {
+          "start": 1761.38,
+          "end": 1762.54,
+          "text": "O 5%.",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1761.38,
+              "end": 1761.92,
+              "text": " O",
+              "probability": 0.7332799434661865
+            },
+            {
+              "start": 1761.92,
+              "end": 1762.54,
+              "text": " 5%.",
+              "probability": 0.9002057313919067
+            }
+          ]
+        },
+        {
+          "start": 1762.54,
+          "end": 1766.36,
+          "text": "A teda tieto škodlivé látky sa volajú",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1762.54,
+              "end": 1763.18,
+              "text": " A",
+              "probability": 0.7320156693458557
+            },
+            {
+              "start": 1763.18,
+              "end": 1764.64,
+              "text": " teda",
+              "probability": 0.9982649981975555
+            },
+            {
+              "start": 1764.64,
+              "end": 1765.08,
+              "text": " tieto",
+              "probability": 0.9922645688056946
+            },
+            {
+              "start": 1765.08,
+              "end": 1765.66,
+              "text": " škodlivé",
+              "probability": 0.9985552072525025
+            },
+            {
+              "start": 1765.66,
+              "end": 1765.92,
+              "text": " látky",
+              "probability": 0.9829285144805908
+            },
+            {
+              "start": 1765.92,
+              "end": 1766.08,
+              "text": " sa",
+              "probability": 0.9992511868476868
+            },
+            {
+              "start": 1766.08,
+              "end": 1766.36,
+              "text": " volajú",
+              "probability": 0.9540772040685018
+            }
+          ]
+        },
+        {
+          "start": 1766.36,
+          "end": 1768.58,
+          "text": "reaktívnej formy kyslíka a o nich sa vie,",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1766.36,
+              "end": 1766.94,
+              "text": " reaktívnej",
+              "probability": 0.8482802957296371
+            },
+            {
+              "start": 1766.94,
+              "end": 1767.3,
+              "text": " formy",
+              "probability": 0.7674200534820557
+            },
+            {
+              "start": 1767.3,
+              "end": 1767.76,
+              "text": " kyslíka",
+              "probability": 0.9744258373975754
+            },
+            {
+              "start": 1767.76,
+              "end": 1768.04,
+              "text": " a",
+              "probability": 0.9716061949729919
+            },
+            {
+              "start": 1768.04,
+              "end": 1768.1,
+              "text": " o",
+              "probability": 0.9909303784370422
+            },
+            {
+              "start": 1768.1,
+              "end": 1768.26,
+              "text": " nich",
+              "probability": 0.9998894929885864
+            },
+            {
+              "start": 1768.26,
+              "end": 1768.38,
+              "text": " sa",
+              "probability": 0.9999138116836548
+            },
+            {
+              "start": 1768.38,
+              "end": 1768.58,
+              "text": " vie,",
+              "probability": 0.9967159032821655
+            }
+          ]
+        },
+        {
+          "start": 1768.68,
+          "end": 1769.92,
+          "text": "že súvisia so starnutím.",
+          "avgLogprob": -0.2136643248042841,
+          "words": [
+            {
+              "start": 1768.68,
+              "end": 1768.78,
+              "text": " že",
+              "probability": 0.9996892213821411
+            },
+            {
+              "start": 1768.78,
+              "end": 1769.24,
+              "text": " súvisia",
+              "probability": 0.9983324209849039
+            },
+            {
+              "start": 1769.24,
+              "end": 1769.34,
+              "text": " so",
+              "probability": 0.7806304693222046
+            },
+            {
+              "start": 1769.34,
+              "end": 1769.92,
+              "text": " starnutím.",
+              "probability": 0.9437296688556671
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2007.039,
+      "end": 2016.999,
+      "groups": [
+        240
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 2007.039,
+          "end": 2008.579,
+          "text": "vo vede. On si povedal,",
+          "avgLogprob": -0.1452403883026405,
+          "words": [
+            {
+              "start": 2007.039,
+              "end": 2007.159,
+              "text": " vo",
+              "probability": 0.1722385734319687
+            },
+            {
+              "start": 2007.159,
+              "end": 2007.419,
+              "text": " vede.",
+              "probability": 0.9553709924221039
+            },
+            {
+              "start": 2007.559,
+              "end": 2007.959,
+              "text": " On",
+              "probability": 0.9516552686691284
+            },
+            {
+              "start": 2007.959,
+              "end": 2008.079,
+              "text": " si",
+              "probability": 0.999895453453064
+            },
+            {
+              "start": 2008.079,
+              "end": 2008.579,
+              "text": " povedal,",
+              "probability": 0.9999001224835714
+            }
+          ]
+        },
+        {
+          "start": 2008.579,
+          "end": 2010.759,
+          "text": "asi mal na dvore nejakých kohutov, že zoberie",
+          "avgLogprob": -0.1452403883026405,
+          "words": [
+            {
+              "start": 2008.579,
+              "end": 2008.739,
+              "text": " asi",
+              "probability": 0.9866053462028503
+            },
+            {
+              "start": 2008.739,
+              "end": 2008.939,
+              "text": " mal",
+              "probability": 0.9993016719818115
+            },
+            {
+              "start": 2008.939,
+              "end": 2009.059,
+              "text": " na",
+              "probability": 0.9697889089584351
+            },
+            {
+              "start": 2009.059,
+              "end": 2009.299,
+              "text": " dvore",
+              "probability": 0.9931562542915344
+            },
+            {
+              "start": 2009.299,
+              "end": 2009.699,
+              "text": " nejakých",
+              "probability": 0.9995900193850199
+            },
+            {
+              "start": 2009.699,
+              "end": 2010.139,
+              "text": " kohutov,",
+              "probability": 0.9593865424394608
+            },
+            {
+              "start": 2010.159,
+              "end": 2010.339,
+              "text": " že",
+              "probability": 0.9996975660324097
+            },
+            {
+              "start": 2010.339,
+              "end": 2010.759,
+              "text": " zoberie",
+              "probability": 0.8686301509539286
+            }
+          ]
+        },
+        {
+          "start": 2010.759,
+          "end": 2012.839,
+          "text": "kohutov a my už kohutovo",
+          "avgLogprob": -0.1452403883026405,
+          "words": [
+            {
+              "start": 2010.759,
+              "end": 2011.299,
+              "text": " kohutov",
+              "probability": 0.9942901432514191
+            },
+            {
+              "start": 2011.299,
+              "end": 2011.599,
+              "text": " a",
+              "probability": 0.8050282597541809
+            },
+            {
+              "start": 2011.599,
+              "end": 2012.119,
+              "text": " my",
+              "probability": 0.9994556307792664
+            },
+            {
+              "start": 2012.119,
+              "end": 2012.259,
+              "text": " už",
+              "probability": 0.9997702240943909
+            },
+            {
+              "start": 2012.259,
+              "end": 2012.839,
+              "text": " kohutovo",
+              "probability": 0.8848274201154709
+            }
+          ]
+        },
+        {
+          "start": 2012.839,
+          "end": 2014.819,
+          "text": "vede veľmi nepoužívame, akože",
+          "avgLogprob": -0.1452403883026405,
+          "words": [
+            {
+              "start": 2012.839,
+              "end": 2013.039,
+              "text": " vede",
+              "probability": 0.7404376566410065
+            },
+            {
+              "start": 2013.039,
+              "end": 2013.679,
+              "text": " veľmi",
+              "probability": 0.9380113085110983
+            },
+            {
+              "start": 2013.679,
+              "end": 2014.519,
+              "text": " nepoužívame,",
+              "probability": 0.9986119389533996
+            },
+            {
+              "start": 2014.519,
+              "end": 2014.819,
+              "text": " akože",
+              "probability": 0.9161470830440521
+            }
+          ]
+        },
+        {
+          "start": 2014.819,
+          "end": 2016.939,
+          "text": "na skôr. To sa chcel opýtať, že koľko máš kohutov?",
+          "avgLogprob": -0.1452403883026405,
+          "words": [
+            {
+              "start": 2014.819,
+              "end": 2014.919,
+              "text": " na",
+              "probability": 0.6952009797096252
+            },
+            {
+              "start": 2014.919,
+              "end": 2015.259,
+              "text": " skôr.",
+              "probability": 0.9256958961486816
+            },
+            {
+              "start": 2015.319,
+              "end": 2015.379,
+              "text": " To",
+              "probability": 0.5649445652961731
+            },
+            {
+              "start": 2015.379,
+              "end": 2015.459,
+              "text": " sa",
+              "probability": 0.6454285383224487
+            },
+            {
+              "start": 2015.459,
+              "end": 2015.639,
+              "text": " chcel",
+              "probability": 0.9686861336231232
+            },
+            {
+              "start": 2015.639,
+              "end": 2015.999,
+              "text": " opýtať,",
+              "probability": 0.899627149105072
+            },
+            {
+              "start": 2016.039,
+              "end": 2016.119,
+              "text": " že",
+              "probability": 0.994525671005249
+            },
+            {
+              "start": 2016.119,
+              "end": 2016.379,
+              "text": " koľko",
+              "probability": 0.9992332061131796
+            },
+            {
+              "start": 2016.379,
+              "end": 2016.519,
+              "text": " máš",
+              "probability": 0.996790736913681
+            },
+            {
+              "start": 2016.519,
+              "end": 2016.939,
+              "text": " kohutov?",
+              "probability": 0.9629693776369095
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2173.96,
+      "end": 2188.12,
+      "groups": [
+        259
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 2173.96,
+          "end": 2176.38,
+          "text": "akože taký dlhšie",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2173.96,
+              "end": 2175.66,
+              "text": " akože",
+              "probability": 0.3935350636020303
+            },
+            {
+              "start": 2175.66,
+              "end": 2175.94,
+              "text": " taký",
+              "probability": 0.9785662293434143
+            },
+            {
+              "start": 2175.94,
+              "end": 2176.38,
+              "text": " dlhšie",
+              "probability": 0.956883043050766
+            }
+          ]
+        },
+        {
+          "start": 2176.38,
+          "end": 2176.6,
+          "text": "ale",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2176.38,
+              "end": 2176.6,
+              "text": " ale",
+              "probability": 0.4086674451828003
+            }
+          ]
+        },
+        {
+          "start": 2176.6,
+          "end": 2180.1,
+          "text": "dobre ale že ako",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2176.6,
+              "end": 2178.0,
+              "text": " dobre",
+              "probability": 0.586585521697998
+            },
+            {
+              "start": 2178.0,
+              "end": 2179.24,
+              "text": " ale",
+              "probability": 0.7125959396362305
+            },
+            {
+              "start": 2179.24,
+              "end": 2179.78,
+              "text": " že",
+              "probability": 0.9229183793067932
+            },
+            {
+              "start": 2179.78,
+              "end": 2180.1,
+              "text": " ako",
+              "probability": 0.973604679107666
+            }
+          ]
+        },
+        {
+          "start": 2180.1,
+          "end": 2182.36,
+          "text": "potom sa začal tiež podobne ako",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2180.1,
+              "end": 2180.76,
+              "text": " potom",
+              "probability": 0.9923052489757538
+            },
+            {
+              "start": 2180.76,
+              "end": 2180.82,
+              "text": " sa",
+              "probability": 0.993962824344635
+            },
+            {
+              "start": 2180.82,
+              "end": 2181.14,
+              "text": " začal",
+              "probability": 0.9957771301269531
+            },
+            {
+              "start": 2181.14,
+              "end": 2181.8,
+              "text": " tiež",
+              "probability": 0.9990593791007996
+            },
+            {
+              "start": 2181.8,
+              "end": 2182.26,
+              "text": " podobne",
+              "probability": 0.9576307833194733
+            },
+            {
+              "start": 2182.26,
+              "end": 2182.36,
+              "text": " ako",
+              "probability": 0.9965248703956604
+            }
+          ]
+        },
+        {
+          "start": 2182.36,
+          "end": 2184.38,
+          "text": "inzulín syntetizovať umelo",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2182.36,
+              "end": 2182.76,
+              "text": " inzulín",
+              "probability": 0.883955180644989
+            },
+            {
+              "start": 2182.76,
+              "end": 2183.7,
+              "text": " syntetizovať",
+              "probability": 0.9899003267288208
+            },
+            {
+              "start": 2183.7,
+              "end": 2184.38,
+              "text": " umelo",
+              "probability": 0.9257778227329254
+            }
+          ]
+        },
+        {
+          "start": 2184.38,
+          "end": 2186.4,
+          "text": "ale ak máš ešte nejaké",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2184.38,
+              "end": 2184.88,
+              "text": " ale",
+              "probability": 0.9459553360939026
+            },
+            {
+              "start": 2184.88,
+              "end": 2185.72,
+              "text": " ak",
+              "probability": 0.9964949488639832
+            },
+            {
+              "start": 2185.72,
+              "end": 2185.98,
+              "text": " máš",
+              "probability": 0.9989953935146332
+            },
+            {
+              "start": 2185.98,
+              "end": 2186.16,
+              "text": " ešte",
+              "probability": 0.9999284744262695
+            },
+            {
+              "start": 2186.16,
+              "end": 2186.4,
+              "text": " nejaké",
+              "probability": 0.9990235169728597
+            }
+          ]
+        },
+        {
+          "start": 2186.4,
+          "end": 2187.86,
+          "text": "doplnenie k tomuto historickému",
+          "avgLogprob": -0.2062946809849269,
+          "words": [
+            {
+              "start": 2186.4,
+              "end": 2186.84,
+              "text": " doplnenie",
+              "probability": 0.9814525991678238
+            },
+            {
+              "start": 2186.84,
+              "end": 2186.94,
+              "text": " k",
+              "probability": 0.9947205781936646
+            },
+            {
+              "start": 2186.94,
+              "end": 2187.16,
+              "text": " tomuto",
+              "probability": 0.9781424105167389
+            },
+            {
+              "start": 2187.16,
+              "end": 2187.86,
+              "text": " historickému",
+              "probability": 0.9818104654550552
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 2600.959,
+      "end": 2628.959,
+      "groups": [
+        311,
+        312,
+        313
+      ],
+      "language": "sk",
+      "reason": "Resolve residual wording, speech boundary or missing line in the complete preliminary bilingual review; do not infer uncertain words.",
+      "model": "large-v3",
+      "segments": [
+        {
+          "start": 2600.959,
+          "end": 2602.999,
+          "text": "5. a 7.? Ty kokšo.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2600.959,
+              "end": 2601.139,
+              "text": " 5.",
+              "probability": 0.6829649209976196
+            },
+            {
+              "start": 2601.259,
+              "end": 2601.379,
+              "text": " a",
+              "probability": 0.9389813542366028
+            },
+            {
+              "start": 2601.379,
+              "end": 2601.819,
+              "text": " 7.?",
+              "probability": 0.8024591505527496
+            },
+            {
+              "start": 2601.819,
+              "end": 2602.559,
+              "text": " Ty",
+              "probability": 0.8591319918632507
+            },
+            {
+              "start": 2602.559,
+              "end": 2602.999,
+              "text": " kokšo.",
+              "probability": 0.9520001212755839
+            }
+          ]
+        },
+        {
+          "start": 2603.959,
+          "end": 2604.699,
+          "text": "Klobúk dole.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2603.959,
+              "end": 2604.479,
+              "text": " Klobúk",
+              "probability": 0.8694099426269531
+            },
+            {
+              "start": 2604.479,
+              "end": 2604.699,
+              "text": " dole.",
+              "probability": 0.9996770322322845
+            }
+          ]
+        },
+        {
+          "start": 2605.279,
+          "end": 2607.019,
+          "text": "Chcem sa s tebou potom porozprávať.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2605.279,
+              "end": 2605.799,
+              "text": " Chcem",
+              "probability": 0.9989027976989746
+            },
+            {
+              "start": 2605.799,
+              "end": 2605.919,
+              "text": " sa",
+              "probability": 0.9998476505279541
+            },
+            {
+              "start": 2605.919,
+              "end": 2606.019,
+              "text": " s",
+              "probability": 0.9891560077667236
+            },
+            {
+              "start": 2606.019,
+              "end": 2606.159,
+              "text": " tebou",
+              "probability": 0.9962373971939087
+            },
+            {
+              "start": 2606.159,
+              "end": 2606.459,
+              "text": " potom",
+              "probability": 0.993852436542511
+            },
+            {
+              "start": 2606.459,
+              "end": 2607.019,
+              "text": " porozprávať.",
+              "probability": 0.9995352427164713
+            }
+          ]
+        },
+        {
+          "start": 2607.099,
+          "end": 2609.259,
+          "text": "Uvidíme, ako to s mojimi hormónmi zamáva toto.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2607.099,
+              "end": 2607.479,
+              "text": " Uvidíme,",
+              "probability": 0.9857192486524582
+            },
+            {
+              "start": 2607.499,
+              "end": 2607.619,
+              "text": " ako",
+              "probability": 0.9624359607696533
+            },
+            {
+              "start": 2607.619,
+              "end": 2607.679,
+              "text": " to",
+              "probability": 0.9947715401649475
+            },
+            {
+              "start": 2607.679,
+              "end": 2607.859,
+              "text": " s",
+              "probability": 0.9815121293067932
+            },
+            {
+              "start": 2607.859,
+              "end": 2607.959,
+              "text": " mojimi",
+              "probability": 0.992120365301768
+            },
+            {
+              "start": 2607.959,
+              "end": 2608.519,
+              "text": " hormónmi",
+              "probability": 0.979471762975057
+            },
+            {
+              "start": 2608.519,
+              "end": 2608.939,
+              "text": " zamáva",
+              "probability": 0.9405792355537415
+            },
+            {
+              "start": 2608.939,
+              "end": 2609.259,
+              "text": " toto.",
+              "probability": 0.7766335308551788
+            }
+          ]
+        },
+        {
+          "start": 2609.779,
+          "end": 2610.979,
+          "text": "Dojde sa mi tiež nejaké",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2609.779,
+              "end": 2610.299,
+              "text": " Dojde",
+              "probability": 0.7837288777033488
+            },
+            {
+              "start": 2610.299,
+              "end": 2610.399,
+              "text": " sa",
+              "probability": 0.7348456382751465
+            },
+            {
+              "start": 2610.399,
+              "end": 2610.479,
+              "text": " mi",
+              "probability": 0.21910667419433594
+            },
+            {
+              "start": 2610.479,
+              "end": 2610.739,
+              "text": " tiež",
+              "probability": 0.5710730850696564
+            },
+            {
+              "start": 2610.739,
+              "end": 2610.979,
+              "text": " nejaké",
+              "probability": 0.9918335874875387
+            }
+          ]
+        },
+        {
+          "start": 2610.979,
+          "end": 2611.679,
+          "text": "byče varlata.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2610.979,
+              "end": 2611.279,
+              "text": " byče",
+              "probability": 0.725692609945933
+            },
+            {
+              "start": 2611.279,
+              "end": 2611.679,
+              "text": " varlata.",
+              "probability": 0.8544976909955343
+            }
+          ]
+        },
+        {
+          "start": 2612.979,
+          "end": 2614.439,
+          "text": "Samko má novú knižku,",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2612.979,
+              "end": 2613.499,
+              "text": " Samko",
+              "probability": 0.6975410580635071
+            },
+            {
+              "start": 2613.499,
+              "end": 2613.599,
+              "text": " má",
+              "probability": 0.9977458119392395
+            },
+            {
+              "start": 2613.599,
+              "end": 2613.879,
+              "text": " novú",
+              "probability": 0.9998475015163422
+            },
+            {
+              "start": 2613.879,
+              "end": 2614.439,
+              "text": " knižku,",
+              "probability": 0.9671996384859085
+            }
+          ]
+        },
+        {
+          "start": 2615.419,
+          "end": 2616.459,
+          "text": "Vesmírna kolíska",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2615.419,
+              "end": 2615.939,
+              "text": " Vesmírna",
+              "probability": 0.9014000415802002
+            },
+            {
+              "start": 2615.939,
+              "end": 2616.459,
+              "text": " kolíska",
+              "probability": 0.9208801587422689
+            }
+          ]
+        },
+        {
+          "start": 2616.459,
+          "end": 2618.779,
+          "text": "a Dominika má tiež knižku,",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2616.459,
+              "end": 2617.039,
+              "text": " a",
+              "probability": 0.6783071160316467
+            },
+            {
+              "start": 2617.039,
+              "end": 2617.719,
+              "text": " Dominika",
+              "probability": 0.9976081252098083
+            },
+            {
+              "start": 2617.719,
+              "end": 2617.979,
+              "text": " má",
+              "probability": 0.9977635145187378
+            },
+            {
+              "start": 2617.979,
+              "end": 2618.399,
+              "text": " tiež",
+              "probability": 0.9990376532077789
+            },
+            {
+              "start": 2618.399,
+              "end": 2618.779,
+              "text": " knižku,",
+              "probability": 0.9995414763689041
+            }
+          ]
+        },
+        {
+          "start": 2618.779,
+          "end": 2620.519,
+          "text": "tiež novú. Ale áno.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2618.779,
+              "end": 2618.979,
+              "text": " tiež",
+              "probability": 0.9979726076126099
+            },
+            {
+              "start": 2618.979,
+              "end": 2619.339,
+              "text": " novú.",
+              "probability": 0.9997188746929169
+            },
+            {
+              "start": 2619.479,
+              "end": 2619.999,
+              "text": " Ale",
+              "probability": 0.8497303128242493
+            },
+            {
+              "start": 2619.999,
+              "end": 2620.519,
+              "text": " áno.",
+              "probability": 0.7773704826831818
+            }
+          ]
+        },
+        {
+          "start": 2620.619,
+          "end": 2622.459,
+          "text": "Ja by som ju nazval novú.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2620.619,
+              "end": 2620.939,
+              "text": " Ja",
+              "probability": 0.976450502872467
+            },
+            {
+              "start": 2620.939,
+              "end": 2621.019,
+              "text": " by",
+              "probability": 0.9998922348022461
+            },
+            {
+              "start": 2621.019,
+              "end": 2621.179,
+              "text": " som",
+              "probability": 0.999832272529602
+            },
+            {
+              "start": 2621.179,
+              "end": 2621.739,
+              "text": " ju",
+              "probability": 0.9968885779380798
+            },
+            {
+              "start": 2621.739,
+              "end": 2622.059,
+              "text": " nazval",
+              "probability": 0.8667630851268768
+            },
+            {
+              "start": 2622.059,
+              "end": 2622.459,
+              "text": " novú.",
+              "probability": 0.9695747494697571
+            }
+          ]
+        },
+        {
+          "start": 2622.579,
+          "end": 2623.779,
+          "text": "Som ju navýšla, no.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2622.579,
+              "end": 2623.099,
+              "text": " Som",
+              "probability": 0.350624680519104
+            },
+            {
+              "start": 2623.099,
+              "end": 2623.239,
+              "text": " ju",
+              "probability": 0.9850856065750122
+            },
+            {
+              "start": 2623.239,
+              "end": 2623.599,
+              "text": " navýšla,",
+              "probability": 0.8022240251302719
+            },
+            {
+              "start": 2623.679,
+              "end": 2623.779,
+              "text": " no.",
+              "probability": 0.8213242292404175
+            }
+          ]
+        },
+        {
+          "start": 2623.979,
+          "end": 2625.539,
+          "text": "A len názvu, prosímte,",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2623.979,
+              "end": 2624.199,
+              "text": " A",
+              "probability": 0.03279945254325867
+            },
+            {
+              "start": 2624.199,
+              "end": 2624.519,
+              "text": " len",
+              "probability": 0.787007749080658
+            },
+            {
+              "start": 2624.519,
+              "end": 2625.139,
+              "text": " názvu,",
+              "probability": 0.9310514529546102
+            },
+            {
+              "start": 2625.159,
+              "end": 2625.539,
+              "text": " prosímte,",
+              "probability": 0.755183070898056
+            }
+          ]
+        },
+        {
+          "start": 2625.539,
+          "end": 2626.659,
+          "text": "lebo som si ho nezapamätal.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2625.539,
+              "end": 2625.659,
+              "text": " lebo",
+              "probability": 0.9961041808128357
+            },
+            {
+              "start": 2625.659,
+              "end": 2625.799,
+              "text": " som",
+              "probability": 0.9988499879837036
+            },
+            {
+              "start": 2625.799,
+              "end": 2625.919,
+              "text": " si",
+              "probability": 0.9763426184654236
+            },
+            {
+              "start": 2625.919,
+              "end": 2626.019,
+              "text": " ho",
+              "probability": 0.9541090726852417
+            },
+            {
+              "start": 2626.019,
+              "end": 2626.659,
+              "text": " nezapamätal.",
+              "probability": 0.9863765239715576
+            }
+          ]
+        },
+        {
+          "start": 2627.319,
+          "end": 2628.819,
+          "text": "Robím túto propagatúru.",
+          "avgLogprob": -0.26554442524279237,
+          "words": [
+            {
+              "start": 2627.319,
+              "end": 2627.839,
+              "text": " Robím",
+              "probability": 0.8325197994709015
+            },
+            {
+              "start": 2627.839,
+              "end": 2628.139,
+              "text": " túto",
+              "probability": 0.898944079875946
+            },
+            {
+              "start": 2628.139,
+              "end": 2628.819,
+              "text": " propagatúru.",
+              "probability": 0.8963436633348465
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
