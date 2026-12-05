@@ -1,6 +1,6 @@
 {
   "episode": 366,
-  "status": "partial-audio-editorial-checkpoint-do-not-register",
+  "status": "all-flagged-groups-have-editorial-candidates-do-not-register",
   "sourceDraftCommit": "3b1de5f4f42c76b23d185d78ba71cd92d32ce01c",
   "groups": {
     "2": {
@@ -26,6 +26,30 @@
       "textSk": "A čo takto? Niacinamid. Myslíš niacinamid? Áno, niacinamid. Tiež som to prečítal, ale znie to dosť vymyslene, nie?",
       "textCs": "A co třeba tohle? Niacinamid. Myslíš niacinamid? Ano, niacinamid. Taky jsem to četl, ale zní to dost vymyšleně, ne?",
       "reason": "Tři pokusy o vyslovení téhož slova doloženy large-v3. Přesné rozdíly v nezvyklé výslovnosti nejsou jisté."
+    },
+    "7": {
+      "evidencePassages": [
+        2
+      ],
+      "textSk": "kozmetika, ktorú možno poznáš pod názvom Dulcia Natural. [nezrozumiteľné]",
+      "textCs": "kosmetika, kterou možná znáš pod názvem Dulcia Natural. [nesrozumitelné]",
+      "reason": "Původní záznam nese název, nezávislý přepis v tomto okně téměř mlčí. Závěr nebyl doplněn."
+    },
+    "14": {
+      "evidencePassages": [
+        3
+      ],
+      "textSk": "Tak so všetkým týmto ti vedia pomôcť. Stačí, keď pôjdeš na [nejasná webová adresa]. Pozri sa, čo všetko pre teba majú.",
+      "textCs": "S tím vším ti můžou pomoct. Stačí zajít na [nejasná webová adresa]. Podívej se, co všechno pro tebe mají.",
+      "reason": "Oba přepisy znějí jako lucila.sk, ale nejistá podoba značky se nemá měnit na vymyšlenou adresu."
+    },
+    "15": {
+      "evidencePassages": [
+        3
+      ],
+      "textSk": "Pozriem. Dobre. Super. A ešte niečo: pri prvej objednávke na [nejasná webová adresa] dostaneš ako darček kolagénové sérum.",
+      "textCs": "Podívám se. Dobře. Super. A ještě něco: při první objednávce na [nejasná webová adresa] dostaneš jako dárek kolagenové sérum.",
+      "reason": "Doplňkový přepis potvrzuje dostaneš; URL označena stejně jako v předchozí skupině."
     },
     "17": {
       "evidencePassages": [
@@ -59,6 +83,22 @@
       "textCs": "Ano, ano. Děkujeme organizátorům i všem, kdo jste přišli. Moc si toho vážíme a snad se staneme seneckou stálicí. [smích]",
       "reason": "Oba zdroje dokládají Seneckou a nejisté přání, nikoliv závazek."
     },
+    "25": {
+      "evidencePassages": [
+        7
+      ],
+      "textSk": "Veľmi nenápadné umenie sa niekam pozvať. Po dlhej dobe znova s Dominikou. Prečo sme mali takú prestávku? Priznaj sa, si mala toľko…",
+      "textCs": "Velice nenápadné umění někam se pozvat. Po dlouhé době zase s Dominikou. Proč jsme měli takovou pauzu? Přiznej se, měla jsi tolik…",
+      "reason": "Opravené členění, poslední slova mají nejasnou hranici; ponechán podklad z původního titulku."
+    },
+    "29": {
+      "evidencePassages": [
+        8
+      ],
+      "textSk": "mechanizmom, ale nie som odborník na testosterón. To som chcela [nezrozumiteľné]. Čo sme už vlastne prebrali, ktoré hormóny? Lebo vlastne hormóny sú…",
+      "textCs": "mechanismům, ale nejsem odborník na testosteron. To jsem chtěla [nesrozumitelné]. Co jsme vlastně už probrali, které hormony? Protože vlastně hormony jsou…",
+      "reason": "Před otázkou se rozpoznání neshodují v jednom slově; negace odbornosti je zřejmá."
+    },
     "39": {
       "evidencePassages": [
         9
@@ -66,6 +106,14 @@
       "textSk": "Áno. Keď ti človek povie kľudný hormón, tak čo to vlastne je?",
       "textCs": "Ano. Když ti někdo řekne klidný hormon, co to vlastně je?",
       "reason": "Oba přepisy podporují kľudný; neměnit na libovolný podle očekávání."
+    },
+    "41": {
+      "evidencePassages": [
+        10
+      ],
+      "textSk": "nepamätám, tak skús to [nezrozumiteľné]. To som práve chcela, či mi vy nezopakujete, čo ste si zapamätali z tej epizódy, ale kľudne môžem. Akože",
+      "textCs": "nepamatuju, tak to zkus [nesrozumitelné]. Právě jsem chtěla, jestli mi nezopakujete, co jste si z toho dílu zapamatovali, ale klidně můžu. Jakože",
+      "reason": "Nejasný konec první věty nepřepisovat domněnkou, zbytek je přítomen v obou přepisech."
     },
     "51": {
       "evidencePassages": [
@@ -75,6 +123,14 @@
       "textCs": "Takže se vyvinuly mechanismy, které… A pán vzadu už stihl usnout. [nesrozumitelné] [smích] Deset minut.",
       "reason": "Jádro repliky i údaj deset minut jsou zřetelné. Zdroj i samostatné rozpoznání se rozcházejí v několika slovech před údajem; místo zůstává značené."
     },
+    "52": {
+      "evidencePassages": [
+        11
+      ],
+      "textSk": "že vlastne potrebujú reagovať na nejakú situáciu. Teda nie je energeticky výhodné mať to [nezrozumiteľné]. Na nejaký iný faktor musia reagovať. Ako",
+      "textCs": "že vlastně potřebují reagovat na nějakou situaci. Není tedy energeticky výhodné mít to [nesrozumitelné]. Musejí reagovat na nějaký jiný faktor. Třeba",
+      "reason": "Neshoda u části o vyplavování, bez doplnění odborného tvrzení; ponechána negace energetické výhodnosti."
+    },
     "63": {
       "evidencePassages": [
         12
@@ -82,6 +138,14 @@
       "textSk": "váčok, ten vypustí, keď potrebuje. Vieš, že by sme mali vo vnútri proste desať rôznych vačkov a v každom je pripravený nejaký hormón. A potom by telo len tak, že…",
       "textCs": "váček, ten vypustí, když potřebuje. Že bychom uvnitř měli deset různých váčků a v každém byl připravený nějaký hormon. A tělo by pak jen tak…",
       "reason": "ASR potvrzuje dokončení potrebuje, počet i konec nedokončené věty."
+    },
+    "67": {
+      "evidencePassages": [
+        13
+      ],
+      "textSk": "už len tak flegmaticky pozeráš, lebo zostane prázdny. A čo medveď?",
+      "textCs": "už se jen tak flegmaticky díváš, protože zůstane prázdný. A co medvěd?",
+      "reason": "ASR potvrzuje hlavní repliku, otázka zůstává ze zdroje, stroj ji v tomto okně nezachytil."
     },
     "81": {
       "evidencePassages": [
@@ -202,6 +266,14 @@
       "textSk": "Telo vypustí testosterón, tu sa zachytí a spustí nejakú reakciu. Tu sa zachytí a spôsobí väčšiu tvorbu svalov. Tu spôsobí hustnutie kostí. A v mozgu teda čo",
       "textCs": "Tělo uvolní testosteron, tady se zachytí a spustí nějakou reakci. Tady se zachytí a způsobí větší tvorbu svalů. Tady zvýší hustotu kostí. A co tedy v mozku",
       "reason": "Nezávislý přepis potvrzuje slovo hustnutie; poslední sloveso nepatří ještě do 144."
+    },
+    "149": {
+      "evidencePassages": [
+        23
+      ],
+      "textSk": "Ďakujem. [pauza] Že takto…",
+      "textCs": "Děkuju. [pauza] Že takhle…",
+      "reason": "Ticho mezi krátkými replikami; ASR potvrzuje druhý útržek."
     },
     "151": {
       "evidencePassages": [
@@ -366,6 +438,14 @@
       "textCs": "Takže žijeme rychle a divoce. Ano. O pět procent. [smích] A těmhle škodlivým látkám se říká reaktivní formy kyslíku a",
       "reason": "Všechny tři nezávislé výstupy přecházejí od pěti procent rovnou k reaktivním formám kyslíku; další slova po procentu nemají oporu."
     },
+    "211": {
+      "evidencePassages": [
+        36
+      ],
+      "textSk": "vie, že súvisia so starnutím. Takže keď máte veľa testosterónu, veľa… Proste dávate palivo tým mitochondriám. Tie ale ako vedľajší",
+      "textCs": "ví, že souvisejí se stárnutím. Takže když máte hodně testosteronu, hodně… Prostě dodáváte palivo těm mitochondriím. Ty ale jako vedlejší",
+      "reason": "ASR potvrzuje vlastní přerušení a vysvětlující vedľajší; podstatné jméno patří do 212."
+    },
     "215": {
       "evidencePassages": [
         37
@@ -425,6 +505,22 @@
           "model": "large-v3"
         }
       ]
+    },
+    "220": {
+      "evidencePassages": [
+        39
+      ],
+      "textSk": "taký ulízanec trochu. Vlastne vyhlásil, že sa… Nosí mejkap. Vyhlásil, že si vojaci budú musieť merať hladinu testosterónu, že či",
+      "textCs": "takový trochu ulízanec. Vlastně prohlásil, že se… Nosí make-up. Prohlásil, že si vojáci budou muset měřit hladinu testosteronu, jestli",
+      "reason": "Zachována vsuvka i přerušení, tvrzení přepsáno jako přisouzená řeč mluvčího."
+    },
+    "223": {
+      "evidencePassages": [
+        40
+      ],
+      "textSk": "si to vyrába a kým niekto nemá diagnostikovanú nejakú poruchu alebo to nie je navrhnuté ako liečba, tak je to úplná zbytočnosť. No ja napríklad",
+      "textCs": "si ho vyrábí, a pokud někdo nemá diagnostikovanou poruchu nebo to není navržené jako léčba, je to úplná zbytečnost. Já třeba",
+      "reason": "Ponechány obě výslovné negace; spojka je kvůli nejasné samohlásce redakčně upravená."
     },
     "225": {
       "evidencePassages": [
@@ -490,6 +586,14 @@
       "textCs": "Gurmánská specialita. Kohouti na smetišti, tak asi. Přestali se chovat tím typickým způsobem… Fakt přemýšlím, jak na to přišel…",
       "reason": "Shodné zdroje dokládají kohouty a smetiště, následované popisem změny chování; zkomolený adjektivní tvar opraven podle zvuku a stejné výslovnosti."
     },
+    "245": {
+      "evidencePassages": [
+        45
+      ],
+      "textSk": "A na iné miesto. Na iné miesto? Áno. Prezraď, aké. To neviem, ale dočítala som sa, lebo je to podľa mňa dosť náročná operácia, že on ich potom iba niekam…",
+      "textCs": "A na jiné místo. Na jiné místo? Ano. Prozraď, jaké. To nevím, ale dočetla jsem se, protože je to podle mě dost náročná operace, že je pak jen někam…",
+      "reason": "Mluvčí výslovně neví kam; nesrozumitelný konec zůstává nedokončený a nic se nedoplňuje."
+    },
     "249": {
       "evidencePassages": [
         46
@@ -554,6 +658,14 @@
       "textCs": "varlat. Ano. Takže tam šlo spíš o nějaký placebo efekt. A kolik ho denně vyprodukujeme? Muži asi deset miligramů denně. Takže",
       "reason": "Číslo je vyslovené, jde o přepis řeči, nikoli ověřování medicínského údaje."
     },
+    "258": {
+      "evidencePassages": [
+        49
+      ],
+      "textSk": "Sto kíl býčích semenníkov. Nice. To je takmer na tričko toto. [smiech] Áno, chalani.",
+      "textCs": "Sto kilo býčích varlat. Nice. Tohle je skoro na tričko. [smích] Ano, kluci.",
+      "reason": "Počet i žert potvrzené nezávisle, česky a slovensky zachována anglická vsuvka ze zdroje."
+    },
     "259": {
       "evidencePassages": [
         49
@@ -561,6 +673,14 @@
       "textSk": "Akože taký dlhšie, ale… No dobre, ale ako sa potom začal tiež podobne ako inzulín syntetizovať umelo? Ale ak máš ešte nejaké",
       "textCs": "Jakože takový delší, ale… No dobře, a jak ho pak začali uměle syntetizovat, podobně jako inzulin? Jestli teda ještě máš co",
       "reason": "Všechny nezávislé verze potvrzují začátek jako nedokončenou vsuvku."
+    },
+    "263": {
+      "evidencePassages": [
+        50
+      ],
+      "textSk": "inzulíny a tak ďalej, aké tam boli obrovské skoky. Človek si občas predstaví, že keby sa všetci normálne zorganizovali, o koľko skôr sme tieto objavy mohli mať, že",
+      "textCs": "inzulíny a tak dál, jak obrovské tam byly skoky. Člověk si občas představí, že kdyby se všichni normálně zorganizovali, o kolik dřív jsme ty objevy mohli mít, že",
+      "reason": "Potvrzena otázka o dřívějším uskutečnění objevů; počet let zůstává na následujícím řádku."
     },
     "267": {
       "evidencePassages": [
@@ -578,6 +698,14 @@
       "textCs": "zpětně. Před pár lety se Hubbleův zákon přejmenoval na Hubbleův–Lemaîtrův zákon. Aha, dobře.",
       "reason": "Obě jména i koncová reakce jsou doložené; následující mezera je zvláštní případ."
     },
+    "269": {
+      "evidencePassages": [
+        53
+      ],
+      "textSk": "Aha, dobre. Ja som myslela, dúfala som, že aj môj… Mňa by zaujímalo, len mi vysvetli, keď na to máme čas, prečo keď ja si dám testosterón alebo",
+      "textCs": "Aha, dobře. Myslela jsem, doufala jsem, že i můj… Mě by zajímalo, jen mi vysvětli, jestli na to máme čas, proč když si dám testosteron nebo",
+      "reason": "Oba zdroje dokládají přerušenou první větu; otázka pokračuje dál."
+    },
     "271": {
       "evidencePassages": [
         54
@@ -593,6 +721,14 @@
       "textSk": "stále zapnuté a produkujú proteíny, hej, alebo teda prepisujú sa do proteínov. No a tieto receptory a táto kaskáda spustia to, že sa povie, že",
       "textCs": "pořád zapnuté a produkují proteiny, jo, nebo se tedy přepisují do proteinů. A tyhle receptory a tahle kaskáda spustí to, že se řekne, že",
       "reason": "Zachováno vyslovené zjednodušení bez věcného přepisování výkladu."
+    },
+    "280": {
+      "evidencePassages": [
+        56
+      ],
+      "textSk": "Takže tá regulácia prebieha takýmto… Vau. Ale ja som si myslel, že je to oveľa čistejšie, že to musí prejsť, ako hovoríš, cez veľmi veľa levelov.",
+      "textCs": "Takže ta regulace probíhá takhle… Páni. Já myslel, že je to mnohem přímočařejší. Ono to tedy, jak říkáš, musí projít hodně úrovněmi.",
+      "reason": "ASR potvrzuje samostatnou reakci Vau a zmínku o mnoha úrovních; nezaměňovat začátek věty za vysvětlení."
     },
     "284": {
       "evidencePassages": [
@@ -610,6 +746,14 @@
       "textCs": "potom vlastní reakci. To je nádhera. Ty bys měl psát knihy. [smích] Pak mi dej nějaké tipy.",
       "reason": "Přepis podporuje dej a tipy používáme ve významu doporučení."
     },
+    "290": {
+      "evidencePassages": [
+        59
+      ],
+      "textSk": "posilke, takže si počul? Máš s tým skúsenosti? Raz sa mi stalo… Ja už som hovoril túto príhodu. Keď som začal cvičiť,",
+      "textCs": "posilovně, takže jsi to slyšel? Máš s tím zkušenosti? Jednou se mi stalo… Tuhle příhodu už jsem vyprávěl. Když jsem začal cvičit,",
+      "reason": "Zachována nedokončená věta a následný restart; příchod muže patří do 291."
+    },
     "291": {
       "evidencePassages": [
         59
@@ -617,6 +761,14 @@
       "textSk": "tak prišiel ku mne taký pán, strašne veľký ako skriňa, a hovorí, či by som nechcel byť ako on. A ja, že jasné, veď kto nechce byť ako skriňa. Hlavne keď má",
       "textCs": "tak ke mně přišel pán, veliký jako skříň, a říká, jestli bych nechtěl být jako on. A já že jasně, kdo by nechtěl být jako skříň. Hlavně když má",
       "reason": "Shoda obou přepisů po opravě zkomoleného jak/kto; věk zůstává v následujícím úseku."
+    },
+    "294": {
+      "evidencePassages": [
+        60
+      ],
+      "textSk": "pozitíva a negatíva. Zistil som, že díleri takto nefungujú, a on mi povedal, že nič, len greatness je",
+      "textCs": "plusy a mínusy. Zjistil jsem, že takhle dealeři nefungují, a on mi řekl, že nic, jen greatness je",
+      "reason": "Nezávislý přepis dokládá díleri a anglické greatness, nedokončení ponecháno."
     },
     "296": {
       "evidencePassages": [
@@ -685,6 +837,14 @@
           "model": "large-v3"
         }
       ]
+    },
+    "307": {
+      "evidencePassages": [
+        62
+      ],
+      "textSk": "Yes. Áno, presne takto získavam študentov. [smiech] [nezrozumiteľné] A koľko kilogramov varľa treba?",
+      "textCs": "Yes. Ano, přesně takhle získávám studenty. [smích] [nesrozumitelné] A kolik kilogramů varlat je potřeba?",
+      "reason": "První replika i poslední otázka jsou doložené, překryv mezi nimi je v přepisech rozporný."
     },
     "309": {
       "evidencePassages": [
@@ -840,32 +1000,11 @@
       ]
     }
   },
-  "notes": "Pracovní CZ/SK kandidáti; zachovat původní přepis a zvukové důkazy. Nejisté věty a překryvy jsou označené, skutkové výroky se redakčně nepřepisují. Nejde o finální audio-resolutions ani označení připravenosti k publikaci.",
+  "notes": "Všechny označené skupiny mají dvojjazyčné znění s konkrétním akustickým podkladem. Nejasná místa nesou značku; je nutné společné akustické zarovnání a kontrola výsledku před zveřejněním.",
   "audioSha256": "f1947a7046e68f439910dd908eac13e7bf6df6679df99ecf2db1afb4b805213a",
   "independentReviewSha256": "a98393adaec32e8c7e9b8dc1dc731c16b394f8872f205b3432db3440190fafcd",
   "remaining": {
-    "unresolvedFlaggedGroups": [
-      7,
-      14,
-      15,
-      25,
-      29,
-      41,
-      52,
-      67,
-      149,
-      211,
-      220,
-      223,
-      245,
-      258,
-      263,
-      269,
-      280,
-      290,
-      294,
-      307
-    ],
+    "unresolvedFlaggedGroups": [],
     "requiresListening": [
       51,
       118,
@@ -882,13 +1021,14 @@
       313,
       316
     ],
-    "gapReviewPending": true,
+    "gapReviewPending": false,
     "finalJointAlignmentPending": true,
     "gap": {
       "evidencePassage": 52,
       "start": 2260.339,
       "end": 2264.859,
-      "observation": "Nezávislý výstup pouze „Uh,“; do vydání ověřit, zda jde o skutečnou krátkou repliku, nebo zvuk publika."
+      "classification": "no recoverable lexical speech",
+      "evidence": "Independent large-v3 rendered only “Uh,”. Exact production audio is below -37 dB from 2260.492 to 2264.351 (FFmpeg silencedetect); the only isolated transient at the start lasts 0.081 s. Speech near the far edge is already in 269. No distinct words to recover."
     }
   },
   "verification": {
@@ -898,7 +1038,7 @@
     "exactLiveMp3Bytes": 86462448,
     "verifiedOn": "2026-12-05",
     "liveCatalogCaptionMappingPresent": false,
-    "editorialCheckpointCount": 74,
-    "captionCandidatesAddedFromExistingAudioComparisons": 31
+    "editorialCheckpointCount": 94,
+    "captionCandidatesAddedFromExistingAudioComparisons": 51
   }
 }
