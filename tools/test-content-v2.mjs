@@ -12,6 +12,25 @@ if(!Array.isArray(data.episodes)||data.episodes.length<380)fail(`Too few episode
 if(!Array.isArray(data.questions)||data.questions.length<700)fail(`Questions missing or unexpectedly few: ${data.questions?.length}`);
 if(data.questions.some(q=>!q.title||!Array.isArray(q.points)||!q.points.length))fail('Question with missing title/answer detected');
 if(data.questions.some(q=>!q.i18n?.cs?.title||!q.i18n?.sk?.title||!Array.isArray(q.i18n.cs.points)||!Array.isArray(q.i18n.sk.points)))fail('Question translation bundle missing');
+
+// References belong to the spoken chapter in both languages, never to a
+// separate summary footer. Compare with the fully augmented catalogue.
+const chapterTime=value=>/^\d+:\d{2}(?::\d{2})?$/.test(String(value||''))
+  ? String(value).split(':').reduce((total,part)=>total*60+Number(part),0) : NaN;
+for(const episode of data.episodes.filter(e=>e.references?.length)){
+  const faq=data.questions.filter(q=>Number(q.episode)===Number(episode.number));
+  for(const lang of ['cs','sk']){
+    const chapters=faq.length?faq.map(q=>chapterTime(q.sourceTime||q.time)):
+      (data.nonquestions?.episodes?.[String(episode.number)]?.[lang]||[]).map(q=>chapterTime(q.time));
+    for(const ref of episode.references){
+      const ctx=`reference ${episode.number} → ${ref.episode} at ${ref.at} (${lang})`;
+      if(!Number.isInteger(ref.chapterAt)||chapters.filter(at=>at===ref.chapterAt).length!==1)fail(`No unique chapter assigned to ${ctx}`);
+      const next=Math.min(Infinity,...chapters.filter(at=>at>ref.chapterAt));
+      if(ref.at<ref.chapterAt||ref.at>=next)fail(`Mention outside the assigned chapter for ${ctx}`);
+    }
+  }
+}
+
 if(!Array.isArray(seriesConfig)||!Array.isArray(data.series)||data.series.length!==seriesConfig.length)fail('Series configuration mismatch');
 if(data.series.some(series=>!series.i18n?.cs||!series.i18n?.sk))fail('Series translation missing');
 

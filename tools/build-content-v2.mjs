@@ -422,6 +422,7 @@ if(exists('episode-references.json')){
     const invalid=message=>{throw new Error('Episode reference '+(from?.number??entry.fromGuid)+' → '+(to?.number??entry.toGuid)+': '+message)};
     if(!from||!to||from===to||!(Date.parse(to.date)<Date.parse(from.date)))invalid('target is not a distinct, already released episode');
     if(!Number.isFinite(entry.at)||entry.at<0||!normalized(entry.evidence))invalid('missing speaking time or evidence');
+    if(!Number.isInteger(entry.chapterAt)||entry.chapterAt<0||entry.chapterAt>entry.at)invalid('missing or invalid verified chapter start');
     if(!['cs','sk'].every(lang=>typeof entry.topic?.[lang]==='string'&&normalized(entry.topic[lang])&&entry.topic[lang].length<=120))invalid('neither language may lack a topic label');
     const key=from.number+':'+entry.at, slot=slots.get(key)||new Set();
     if(slot.has(to.number))invalid('duplicate reference at the same time');
@@ -436,7 +437,7 @@ if(exists('episode-references.json')){
         if(typeof phrase!=='string'||normalized(phrase)!==phrase||!phrase||line.split(phrase).length!==2)invalid('caption wording must match exactly once in '+lang);
       }
     }
-    (from.references??=[]).push({episode:to.number,at:entry.at,topic:entry.topic,...(entry.phrase?{phrase:entry.phrase}:{})});
+    (from.references??=[]).push({episode:to.number,at:entry.at,chapterAt:entry.chapterAt,topic:entry.topic,...(entry.phrase?{phrase:entry.phrase}:{})});
   }
   for(const episode of episodes)episode.references?.sort((a,b)=>a.at-b.at||a.episode-b.episode);
 }

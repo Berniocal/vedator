@@ -81,8 +81,8 @@ const DATA={
       ]
     },
     {
-      "time": "19:41",
-      "seconds": 1181,
+      "time": "18:51",
+      "seconds": 1131,
       "title": "Mohly by zamrzlé pozůstatky tvořit temnou hmotu?",
       "points": [
         "Hypotetické pozůstatky by byly neviditelné a současně gravitačně působily.",
@@ -128,6 +128,26 @@ const DATA={
         "Unruhovo záření má ve vakuu vnímat zrychlující pozorovatel.",
         "Diskuse uvažuje o prudce urychlených částicích a hledání stop tohoto tepelného působení.",
         "Samuel pokládá jeho průkaz za významnou podporu Hawkingova jevu; úspěšný experiment zde neuvádí."
+      ]
+    },
+    {
+      "time": "36:05",
+      "seconds": 2165,
+      "title": "Co měla ve sluchátkách žena, kterou potkali u Vajnorské doliny?",
+      "points": [
+        "Moderátoři ji potkali při seběhu směrem k Vajnorům.",
+        "Později se jim ozvala na Stravě.",
+        "Ve sluchátkách zrovna měla jejich díl o Enricu Fermim."
+      ]
+    },
+    {
+      "time": "38:00",
+      "seconds": 2280,
+      "title": "Jak příběh Kontakt připomněl díl o Carlu Saganovi?",
+      "points": [
+        "Kontakt připomínají jako sci-fi příběh známý z knihy i filmu.",
+        "Spojují ho se svým dřívějším dílem o Carlu Saganovi.",
+        "Vzpomínají, že v něm mluvili o dalším dílu o Voyageru, až bude vzdálený jeden světelný den."
       ]
     }
   ],
@@ -213,8 +233,8 @@ const DATA={
       ]
     },
     {
-      "time": "19:41",
-      "seconds": 1181,
+      "time": "18:51",
+      "seconds": 1131,
       "title": "Mohli by zamrznuté pozostatky tvoriť tmavú hmotu?",
       "points": [
         "Hypotetické pozostatky by boli neviditeľné a súčasne gravitačne pôsobili.",
@@ -260,6 +280,26 @@ const DATA={
         "Unruhovo žiarenie má vo vákuu vnímať zrýchľujúci pozorovateľ.",
         "Diskusia uvažuje o prudko urýchlených časticiach a hľadaní stôp tohto tepelného pôsobenia.",
         "Samuel pokladá jeho dôkaz za významnú podporu Hawkingovho javu; úspešný experiment tu neuvádza."
+      ]
+    },
+    {
+      "time": "36:05",
+      "seconds": 2165,
+      "title": "Čo mala v slúchadlách žena, ktorú stretli pri Vajnorskej doline?",
+      "points": [
+        "Moderátori ju stretli pri zbiehaní smerom k Vajnorom.",
+        "Neskôr sa im ozvala na Strave.",
+        "V slúchadlách práve mala ich diel o Enricovi Fermim."
+      ]
+    },
+    {
+      "time": "38:00",
+      "seconds": 2280,
+      "title": "Ako príbeh Kontakt pripomenul diel o Carlovi Saganovi?",
+      "points": [
+        "Kontakt pripomínajú ako sci-fi príbeh známy z knihy aj filmu.",
+        "Spájajú ho so svojím skorším dielom o Carlovi Saganovi.",
+        "Spomínajú, že v ňom hovorili o ďalšom diele o Voyageri, keď bude vzdialený jeden svetelný deň."
       ]
     }
   ]
