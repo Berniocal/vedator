@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 STYLE = "pair-continuations-and-midpoint-gaps-v1"
+HOLD_PREVIOUS = "pair-continuations-and-hold-previous-v1"
 
 def _load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -26,8 +27,9 @@ def validate_display(root, episode):
     cap = root / "captions"
     active = _load(cap / f"episode-{episode}.json")
     p = active.get("presentation")
-    if not p or p.get("style") != STYLE:
-        raise ValueError(f"{episode}: missing midpoint display metadata")
+    if not p or p.get("style") not in (STYLE, HOLD_PREVIOUS):
+        raise ValueError(f"{episode}: missing display timing metadata")
+    hold_previous = p["style"] == HOLD_PREVIOUS
     rel = f"captions/source/episode-{episode}-presentation-anchor.json"
     baseline_path = root / rel
     if p.get("sourceFile") != rel or hashlib.sha256(baseline_path.read_bytes()).hexdigest() != p.get("originalSha256"):
@@ -63,15 +65,20 @@ def validate_display(root, episode):
             raise ValueError(f"{episode}: overlapped source intervals")
         return (x + y + 1) // 2
     for i, (q, (a0, a1)) in enumerate(zip(dst, anchors)):
-        left = middle(anchors[i-1][1], a0) if i else a0
-        right = middle(a1, anchors[i+1][0]) if i+1 < len(anchors) else a1
+        left = a0 if hold_previous or not i else middle(anchors[i-1][1], a0)
+        if i+1 == len(anchors):
+            right = a1
+        else:
+            next_start = anchors[i+1][0]
+            cut = middle(a1, next_start)
+            right = next_start if hold_previous else cut
         if _ms(q["start"]) != left or _ms(q["end"]) != right or not 0 <= left < right:
-            raise ValueError(f"{episode}: display cue {i+1} is not bounded by the audited pair and adjacent midpoints")
+            raise ValueError(f"{episode}: display cue {i+1} does not match the audited speech and its reading-time rule")
     for lang in ("cs", "sk"):
         text = "\n\n".join(f"{i}\n{_clock(_ms(q['start']))} --> {_clock(_ms(q['end']))}\n{q['text'][lang]}" for i,q in enumerate(dst,1))+"\n"
         if (cap/f"episode-{episode}.{lang}.srt").read_text(encoding="utf-8") != text:
             raise ValueError(f"{episode}: {lang} SRT differs")
-    return {"episode":episode,"ok":True,"baselineCues":len(src),"displayCues":len(dst),"pairMerges":len(src)-len(dst),"sharedMidpoints":len(dst)-1}
+    return {"episode":episode,"ok":True,"baselineCues":len(src),"displayCues":len(dst),"pairMerges":len(src)-len(dst),"gapTreatment":p["style"],"sharedBoundaries":len(dst)-1}
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
