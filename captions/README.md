@@ -179,3 +179,9 @@ Oproti předchozí verzi se mezera nedělí napůl. Po přirozeném seskupení z
 Celý slovenský přepis má 3298 zdrojových slov v 670 segmentech. Česká i slovenská znění prošla společnou redakcí. Časová kotva vychází z původní podcastové MP3. Zvuk byl prověřen znakem CTC ve 158 základních oknech, dále na výsledných titulcích a při 16 nezávislých kontrolách problematických míst. U několika nejistých úseků jsou výslovné značky nesrozumitelné řeči. Přímá akustická shoda YouTube videa s MP3 se netvrdí.
 
 K poslechu je 435 bloků obou jazyků. Dva řádky se používají jen u souvisejících slov; vnitřní pauza slouží výhradně k dočtení předchozího titulku, další se ukáže až s řečí. Časová kotva je oddělená od zobrazovaných intervalů a obě SRT se shodují s JSON. Původní MP3 má přesný index s 1 352 body; přehrávač i čtečka byly zkontrolovány pro češtinu a slovenštinu na 360/390px se zvětšením, včetně přetáčení reálné MP3.
+
+## Epizoda 16 – Gravitačný prak
+
+Obě jazykové verze po společné redakci; 654 zdrojových řečových úseků, 545 zobrazených titulků. Porovnání osmi oken původní MP3 s aktuálním RSS potvrzuje stejnou časovou osu. Slovenskou časovou kotvu prošlo 159 skupin akustického zarovnání; problematická místa, čísla a úvod a konec ověřily nezávislé zvukové kontroly v 34 oknech. Shoda zvuku s YouTube nebyla akusticky ověřena.
+
+Celá vnitřní pauza patří předchozímu titulku. Přirozené jednořádky a dvojřádky prošly kontrolou při šířkách 360 a 390 px a s větším písmem. Obě SRT se shodují s JSON; přetáčení 12 potvrzených pozic původní MP3 a čtečka prošly. Přesný seek index obsahuje 1 424 bodů.
