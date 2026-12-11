@@ -1,0 +1,55 @@
+{
+  "episode": 14,
+  "title": "Vedátorský podcast 14 – Vesmírny šum",
+  "guid": "vedatorskypodcast.podbean.com/20f653df-3288-5a8b-9c18-0e6addb8e0fa",
+  "audio": "https://audio.podigee-cdn.net/2595265-m-d435abb746112faca0faf1c2b09f9515.mp3?source=feed",
+  "baseMainSha": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
+  "status": "authenticated-official-source-preparing-complete-ASR-not-release-ready",
+  "registered": false,
+  "deployed": false,
+  "editorialReviewComplete": false,
+  "completeCzechEditorialReview": false,
+  "acousticAlignmentPerformed": false,
+  "mobileLayoutVerified": false,
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "sourceIdentityFile": "captions/source/episode-14-source-identity.json",
+  "hostMigrationComparisonFile": "captions/source/episode-14-host-audio-comparison.json",
+  "selection": {
+    "liveRegisteredNumbered": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366
+    ],
+    "liveCatalogSha256": "bcd4799e5accffef28039045781d3b9c64c9b08f1596eaa34090bafa83763198",
+    "oldEpisode14BranchHasNoSourceASRorCaptions": true,
+    "openOtherWork": [
+      "PR359 episode367: do not touch",
+      "PR328 unrelated sliby: do not touch"
+    ]
+  },
+  "nextSteps": [
+    "Complete and freeze full faster-whisper large-v3-turbo Slovak transcript with word times from authenticated current RSS MP3. Do not reuse the damaged old SRT or rerun an already frozen full source.",
+    "Read every Slovak source group and produce own complete Czech translation in short semantic pairs. Independently recheck suspect text and omissions using large-v3 without VAD.",
+    "Run actual Slovak CTC character alignment; inspect every low score, all gaps, distributed anchors and endpoints. Maintain all source-word lineage and exact matching JSON/SRT.",
+    "Verify official full YouTube identity and separate timeline; disclose any unavailable direct audio comparison.",
+    "Measure actual all-cue CZ/SK MP3/video/reader at360/390px and100/130% font. Review individual balance/orphan cases and screenshots. Register only after full exact-hash text/acoustic/mobile approval.",
+    "Migrate only episode14 catalog enclosure to the verified current RSS URL, add exact frame seek index, preserve all other episodes and foreign changes. Require exact-head relevant CI, expected-SHA merge, Pages success and actual live JSON/SRT/cache hashes. Do not start15 in this run."
+  ]
+}
