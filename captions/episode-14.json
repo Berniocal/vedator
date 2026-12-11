@@ -18,12 +18,13 @@
     "wordTimestamps": true,
     "type": "original-MP3-ASR-and-CTC-review",
     "alignmentModel": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
-    "review": "Complete bilingual editorial review with independent model-assisted spot checks. The time reference is the original podcast MP3. Short undecipherable fragments are marked. No independent human listening or direct acoustic comparison with YouTube is asserted."
+    "review": "Complete bilingual editorial review with independent model-assisted spot checks. The time reference is the original podcast MP3. Short undecipherable fragments are marked. No independent human listening or direct acoustic comparison with YouTube is asserted.",
+    "presentation": "Readable bilingual grouping, continuous through conversational gaps. Cue display bounds share the available pause, not exact speech-only boundaries."
   },
   "cues": [
     {
       "start": 11.02,
-      "end": 12.643,
+      "end": 14.152,
       "kind": "speech",
       "text": {
         "cs": "Dobře, tři, čtyři.",
@@ -31,8 +32,8 @@
       }
     },
     {
-      "start": 14.462,
-      "end": 17.482,
+      "start": 14.152,
+      "end": 17.643,
       "kind": "speech",
       "text": {
         "cs": "Od rekombinace přes\nrelikty až po radiaci.",
@@ -40,26 +41,17 @@
       }
     },
     {
-      "start": 17.742,
-      "end": 19.463,
-      "kind": "speech",
-      "text": {
-        "cs": "Věda nás obklopuje\nna každém kroku.",
-        "sk": "Veda nás obklopuje\nna každom kroku."
-      }
-    },
-    {
-      "start": 19.75,
+      "start": 17.643,
       "end": 20.21,
       "kind": "speech",
       "text": {
-        "cs": "Vítejte",
-        "sk": "Vítajte"
+        "cs": "Věda nás obklopuje\nna každém kroku. Vítejte",
+        "sk": "Veda nás obklopuje\nna každom kroku. Vítajte"
       }
     },
     {
       "start": 20.21,
-      "end": 21.61,
+      "end": 21.63,
       "kind": "speech",
       "text": {
         "cs": "u Vedátorského podcastu,",
@@ -67,8 +59,8 @@
       }
     },
     {
-      "start": 21.643,
-      "end": 24.582,
+      "start": 21.63,
+      "end": 24.825,
       "kind": "speech",
       "text": {
         "cs": "ve kterém budeme mluvit\no vědě a přírodě kolem nás.",
@@ -76,8 +68,8 @@
       }
     },
     {
-      "start": 24.974,
-      "end": 26.814,
+      "start": 24.825,
+      "end": 28.144,
       "kind": "speech",
       "text": {
         "cs": "Já jsem Jozef.\nA já jsem Samuel.",
@@ -85,8 +77,8 @@
       }
     },
     {
-      "start": 28.454,
-      "end": 30.794,
+      "start": 28.144,
+      "end": 31.303,
       "kind": "speech",
       "text": {
         "cs": "Ahoj, Samueli. Dnes\nmáme zajímavé téma.",
@@ -94,8 +86,8 @@
       }
     },
     {
-      "start": 31.613,
-      "end": 37.014,
+      "start": 31.303,
+      "end": 37.088,
       "kind": "speech",
       "text": {
         "cs": "CMB. Cosmic\nMicrowave… Co to je?",
@@ -103,8 +95,8 @@
       }
     },
     {
-      "start": 37.134,
-      "end": 38.654,
+      "start": 37.088,
+      "end": 39.453,
       "kind": "speech",
       "text": {
         "cs": "Microwave Background, ano.",
@@ -112,8 +104,8 @@
       }
     },
     {
-      "start": 39.763,
-      "end": 43.523,
+      "start": 39.453,
+      "end": 44.353,
       "kind": "speech",
       "text": {
         "cs": "Nebo kosmické záření,\nnebo reliktní záření.",
@@ -121,8 +113,8 @@
       }
     },
     {
-      "start": 44.663,
-      "end": 47.422,
+      "start": 44.353,
+      "end": 47.571,
       "kind": "speech",
       "text": {
         "cs": "Nejdřív si vyjasněme,",
@@ -130,8 +122,8 @@
       }
     },
     {
-      "start": 47.663,
-      "end": 49.363,
+      "start": 47.571,
+      "end": 50.31,
       "kind": "speech",
       "text": {
         "cs": "jak jsme se před chvílí bavili,",
@@ -139,7 +131,7 @@
       }
     },
     {
-      "start": 50.62,
+      "start": 50.31,
       "end": 53.47,
       "kind": "speech",
       "text": {
@@ -149,7 +141,7 @@
     },
     {
       "start": 53.47,
-      "end": 56.31,
+      "end": 56.724,
       "kind": "speech",
       "text": {
         "cs": "pokud se ty tři\npojmy vůbec liší.",
@@ -157,8 +149,8 @@
       }
     },
     {
-      "start": 56.978,
-      "end": 59.798,
+      "start": 56.724,
+      "end": 60.244,
       "kind": "speech",
       "text": {
         "cs": "A ještě než začneme,\nmám malé překvapení.",
@@ -166,8 +158,8 @@
       }
     },
     {
-      "start": 60.518,
-      "end": 62.258,
+      "start": 60.244,
+      "end": 63.91,
       "kind": "speech",
       "text": {
         "cs": "Konečně jsme\nna Google Podcastech.",
@@ -175,8 +167,8 @@
       }
     },
     {
-      "start": 64.22,
-      "end": 66.58,
+      "start": 63.91,
+      "end": 67.21,
       "kind": "speech",
       "text": {
         "cs": "Páni, slyšeli jste\nto tady jako první.",
@@ -184,8 +176,8 @@
       }
     },
     {
-      "start": 67.52,
-      "end": 69.32,
+      "start": 67.21,
+      "end": 69.332,
       "kind": "speech",
       "text": {
         "cs": "Tak jsme\nna Google Podcastech.",
@@ -193,8 +185,8 @@
       }
     },
     {
-      "start": 69.34,
-      "end": 71.82,
+      "start": 69.332,
+      "end": 72.192,
       "kind": "speech",
       "text": {
         "cs": "Takže už nemáte\nžádnou výmluvu.",
@@ -202,8 +194,8 @@
       }
     },
     {
-      "start": 72.42,
-      "end": 74.92,
+      "start": 72.192,
+      "end": 75.893,
       "kind": "speech",
       "text": {
         "cs": "Ano, už nemáte žádnou\nvýmluvu nás neposlouchat.",
@@ -211,8 +203,8 @@
       }
     },
     {
-      "start": 76.203,
-      "end": 79.243,
+      "start": 75.893,
+      "end": 80.5,
       "kind": "speech",
       "text": {
         "cs": "Takže chci, aby ta\nčísla šla nahoru.",
@@ -220,8 +212,8 @@
       }
     },
     {
-      "start": 80.81,
-      "end": 83.11,
+      "start": 80.5,
+      "end": 83.259,
       "kind": "speech",
       "text": {
         "cs": "Všech těch pět\nmilionů minus tisíc.",
@@ -229,25 +221,16 @@
       }
     },
     {
-      "start": 83.35,
-      "end": 84.67,
+      "start": 83.259,
+      "end": 87.612,
       "kind": "speech",
       "text": {
-        "cs": "Teď je vaše chvíle.",
-        "sk": "Teraz je vaša chvíľa."
+        "cs": "Teď je vaše chvíle.\nAno, teď je tam.",
+        "sk": "Teraz je vaša chvíľa.\nÁno, teraz je tam."
       }
     },
     {
-      "start": 84.802,
-      "end": 87.142,
-      "kind": "speech",
-      "text": {
-        "cs": "Ano, teď je tam.",
-        "sk": "Áno, teraz je tam."
-      }
-    },
-    {
-      "start": 87.9,
+      "start": 87.612,
       "end": 88.98,
       "kind": "speech",
       "text": {
@@ -257,7 +240,7 @@
     },
     {
       "start": 88.98,
-      "end": 90.94,
+      "end": 91.009,
       "kind": "speech",
       "text": {
         "cs": "se k pěknému číslu\nnašeho podcastu,",
@@ -265,8 +248,8 @@
       }
     },
     {
-      "start": 91.052,
-      "end": 93.153,
+      "start": 91.009,
+      "end": 93.905,
       "kind": "speech",
       "text": {
         "cs": "ale zatím ho neprozradíme.",
@@ -274,8 +257,8 @@
       }
     },
     {
-      "start": 94.215,
-      "end": 96.295,
+      "start": 93.905,
+      "end": 97.652,
       "kind": "speech",
       "text": {
         "cs": "Nevím totiž, kdy\npřesně tenhle díl vyjde.",
@@ -283,8 +266,8 @@
       }
     },
     {
-      "start": 97.962,
-      "end": 102.462,
+      "start": 97.652,
+      "end": 102.76,
       "kind": "speech",
       "text": {
         "cs": "Takže se vraťme k tématu\nCMB neboli reliktní záření.",
@@ -292,8 +275,8 @@
       }
     },
     {
-      "start": 102.942,
-      "end": 105.682,
+      "start": 102.76,
+      "end": 105.732,
       "kind": "speech",
       "text": {
         "cs": "Samko, co to je? Řekni nám\nto na úvod aspoň stručně.",
@@ -301,8 +284,8 @@
       }
     },
     {
-      "start": 105.762,
-      "end": 106.983,
+      "start": 105.732,
+      "end": 107.044,
       "kind": "speech",
       "text": {
         "cs": "A pak se pojďme bavit o tom,",
@@ -310,8 +293,8 @@
       }
     },
     {
-      "start": 107.082,
-      "end": 109.782,
+      "start": 107.044,
+      "end": 110.192,
       "kind": "speech",
       "text": {
         "cs": "jak jsme se o něm\ndozvěděli, a tak dál.",
@@ -319,8 +302,8 @@
       }
     },
     {
-      "start": 110.444,
-      "end": 114.724,
+      "start": 110.192,
+      "end": 114.798,
       "kind": "speech",
       "text": {
         "cs": "Úplně stručně,\nreliktní záření je záření,",
@@ -328,8 +311,8 @@
       }
     },
     {
-      "start": 114.843,
-      "end": 118.403,
+      "start": 114.798,
+      "end": 118.465,
       "kind": "speech",
       "text": {
         "cs": "tedy světlo, které\nvyplňuje celý vesmír.",
@@ -337,8 +320,8 @@
       }
     },
     {
-      "start": 118.503,
-      "end": 122.903,
+      "start": 118.465,
+      "end": 124.263,
       "kind": "speech",
       "text": {
         "cs": "To je v podstatě ta\nnejjednodušší definice.",
@@ -346,8 +329,8 @@
       }
     },
     {
-      "start": 124.573,
-      "end": 126.373,
+      "start": 124.263,
+      "end": 126.385,
       "kind": "speech",
       "text": {
         "cs": "Světlo, které\nvyplňuje celý vesmír.",
@@ -355,8 +338,8 @@
       }
     },
     {
-      "start": 126.392,
-      "end": 128.952,
+      "start": 126.385,
+      "end": 129.982,
       "kind": "speech",
       "text": {
         "cs": "Ano, je hrozně slabé.\nTo zní až biblicky.",
@@ -364,44 +347,26 @@
       }
     },
     {
-      "start": 130.292,
-      "end": 132.252,
+      "start": 129.982,
+      "end": 134.823,
       "kind": "speech",
       "text": {
-        "cs": "K tomu se víceméně\ntaky dostaneme.",
-        "sk": "Dostaneme sa\naj k tomu, viac-menej."
+        "cs": "K tomu se víceméně taky\ndostaneme. Dobře, ano, ano.",
+        "sk": "Dostaneme sa aj k tomu,\nviac-menej. Dobre, áno, áno."
       }
     },
     {
-      "start": 132.952,
-      "end": 133.992,
-      "kind": "speech",
-      "text": {
-        "cs": "Dobře, ano, ano.",
-        "sk": "Dobre, áno, áno."
-      }
-    },
-    {
-      "start": 135.133,
-      "end": 138.033,
-      "kind": "speech",
-      "text": {
-        "cs": "Takže světlo, které\nvyplňuje celý vesmír.",
-        "sk": "Takže svetlo, ktoré\nvypĺňa celý vesmír."
-      }
-    },
-    {
-      "start": 138.09,
+      "start": 134.823,
       "end": 138.81,
       "kind": "speech",
       "text": {
-        "cs": "Ale asi si ho",
-        "sk": "Ale asi si ho"
+        "cs": "Takže světlo, které vyplňuje\ncelý vesmír. Ale asi si ho",
+        "sk": "Takže svetlo, ktoré vypĺňa\ncelý vesmír. Ale asi si ho"
       }
     },
     {
       "start": 138.81,
-      "end": 141.65,
+      "end": 142.096,
       "kind": "speech",
       "text": {
         "cs": "nemáme představovat\njako sluneční světlo?",
@@ -409,8 +374,8 @@
       }
     },
     {
-      "start": 142.37,
-      "end": 143.47,
+      "start": 142.096,
+      "end": 143.484,
       "kind": "speech",
       "text": {
         "cs": "Ne, nemáme si",
@@ -418,8 +383,8 @@
       }
     },
     {
-      "start": 143.493,
-      "end": 144.843,
+      "start": 143.484,
+      "end": 144.862,
       "kind": "speech",
       "text": {
         "cs": "ho představovat\njako sluneční světlo.",
@@ -427,8 +392,8 @@
       }
     },
     {
-      "start": 144.873,
-      "end": 146.493,
+      "start": 144.862,
+      "end": 146.828,
       "kind": "speech",
       "text": {
         "cs": "Toho si asi lidé všimli,\nže je v noci tma.",
@@ -436,7 +401,7 @@
       }
     },
     {
-      "start": 147.033,
+      "start": 146.828,
       "end": 148.942,
       "kind": "speech",
       "text": {
@@ -446,7 +411,7 @@
     },
     {
       "start": 148.942,
-      "end": 150.492,
+      "end": 150.714,
       "kind": "speech",
       "text": {
         "cs": "Ano, je to neviditelné světlo.",
@@ -454,8 +419,8 @@
       }
     },
     {
-      "start": 150.85,
-      "end": 153.39,
+      "start": 150.714,
+      "end": 153.441,
       "kind": "speech",
       "text": {
         "cs": "Je to světlo neviditelné\npro lidské oči,",
@@ -463,26 +428,17 @@
       }
     },
     {
-      "start": 153.472,
-      "end": 154.435,
+      "start": 153.441,
+      "end": 156.167,
       "kind": "speech",
       "text": {
-        "cs": "tak je to ještě přesnější.",
-        "sk": "ešte to je presnejšie."
+        "cs": "tak je to ještě přesnější.\nTak je to přesnější,",
+        "sk": "ešte to je presnejšie.\nTak to je presnejšie,"
       }
     },
     {
-      "start": 154.79,
-      "end": 156.13,
-      "kind": "speech",
-      "text": {
-        "cs": "Tak je to přesnější,",
-        "sk": "Tak to je presnejšie,"
-      }
-    },
-    {
-      "start": 156.19,
-      "end": 158.47,
+      "start": 156.167,
+      "end": 158.72,
       "kind": "speech",
       "text": {
         "cs": "protože neviditelné světlo\nje takový oxymóron.",
@@ -490,8 +446,8 @@
       }
     },
     {
-      "start": 158.873,
-      "end": 160.532,
+      "start": 158.72,
+      "end": 160.804,
       "kind": "speech",
       "text": {
         "cs": "Dobře, a proč je neviditelné?",
@@ -499,8 +455,8 @@
       }
     },
     {
-      "start": 160.97,
-      "end": 163.81,
+      "start": 160.804,
+      "end": 163.884,
       "kind": "speech",
       "text": {
         "cs": "Má strašně vysokou vlnovou",
@@ -508,8 +464,8 @@
       }
     },
     {
-      "start": 163.93,
-      "end": 165.73,
+      "start": 163.884,
+      "end": 165.829,
       "kind": "speech",
       "text": {
         "cs": "délku? Tedy velkou,\nnebo malou?",
@@ -517,7 +473,7 @@
       }
     },
     {
-      "start": 165.89,
+      "start": 165.829,
       "end": 167.59,
       "kind": "speech",
       "text": {
@@ -527,7 +483,7 @@
     },
     {
       "start": 167.59,
-      "end": 170.47,
+      "end": 170.892,
       "kind": "speech",
       "text": {
         "cs": "jedním hrozně\nzajímavým příběhem.",
@@ -535,7 +491,7 @@
       }
     },
     {
-      "start": 171.15,
+      "start": 170.892,
       "end": 172.23,
       "kind": "speech",
       "text": {
@@ -545,7 +501,7 @@
     },
     {
       "start": 172.23,
-      "end": 175.61,
+      "end": 175.785,
       "kind": "speech",
       "text": {
         "cs": "strašně moc takových\npěkných lidských příběhů,",
@@ -553,8 +509,8 @@
       }
     },
     {
-      "start": 175.893,
-      "end": 178.493,
+      "start": 175.785,
+      "end": 179.502,
       "kind": "speech",
       "text": {
         "cs": "kde si osud takhle\npohrál s výzkumníky.",
@@ -562,8 +518,8 @@
       }
     },
     {
-      "start": 179.812,
-      "end": 182.493,
+      "start": 179.502,
+      "end": 183.33,
       "kind": "speech",
       "text": {
         "cs": "A tohle je podle mě jeden\nz nejkrásnějších příběhů.",
@@ -571,7 +527,7 @@
       }
     },
     {
-      "start": 183.64,
+      "start": 183.33,
       "end": 185.58,
       "kind": "speech",
       "text": {
@@ -581,7 +537,7 @@
     },
     {
       "start": 185.58,
-      "end": 189.3,
+      "end": 189.624,
       "kind": "speech",
       "text": {
         "cs": "Pověz nám, kdo jsou\nPenzias a Wilson.",
@@ -589,8 +545,8 @@
       }
     },
     {
-      "start": 189.822,
-      "end": 194.342,
+      "start": 189.624,
+      "end": 194.367,
       "kind": "speech",
       "text": {
         "cs": "Arno Penzias a Robert\nWilson byli dva výzkumníci,",
@@ -598,8 +554,8 @@
       }
     },
     {
-      "start": 194.382,
-      "end": 197.682,
+      "start": 194.367,
+      "end": 198.732,
       "kind": "speech",
       "text": {
         "cs": "kteří pracovali\nv Bellových laboratořích.",
@@ -607,8 +563,8 @@
       }
     },
     {
-      "start": 199.042,
-      "end": 201.362,
+      "start": 198.732,
+      "end": 201.387,
       "kind": "speech",
       "text": {
         "cs": "Bellovy laboratoře jsou\nznámé výzkumné centrum,",
@@ -616,8 +572,8 @@
       }
     },
     {
-      "start": 201.403,
-      "end": 204.482,
+      "start": 201.387,
+      "end": 205.85,
       "kind": "speech",
       "text": {
         "cs": "kde se zkoumala spousta\nnových technologií.",
@@ -625,7 +581,7 @@
       }
     },
     {
-      "start": 206.16,
+      "start": 205.85,
       "end": 207.72,
       "kind": "speech",
       "text": {
@@ -635,7 +591,7 @@
     },
     {
       "start": 207.72,
-      "end": 210.36,
+      "end": 210.602,
       "kind": "speech",
       "text": {
         "cs": "se zabývali\nrádiovou komunikací.",
@@ -643,8 +599,8 @@
       }
     },
     {
-      "start": 210.75,
-      "end": 212.81,
+      "start": 210.602,
+      "end": 212.861,
       "kind": "speech",
       "text": {
         "cs": "Zkoumali rádiové vlny,",
@@ -652,8 +608,8 @@
       }
     },
     {
-      "start": 212.893,
-      "end": 216.773,
+      "start": 212.861,
+      "end": 217.118,
       "kind": "speech",
       "text": {
         "cs": "které se dají zachytit\njen velmi těžko.",
@@ -661,8 +617,8 @@
       }
     },
     {
-      "start": 217.33,
-      "end": 219.73,
+      "start": 217.118,
+      "end": 219.893,
       "kind": "speech",
       "text": {
         "cs": "Tak si vyrobili něco,\nco vypadalo jako",
@@ -670,8 +626,8 @@
       }
     },
     {
-      "start": 219.993,
-      "end": 222.473,
+      "start": 219.893,
+      "end": 223.202,
       "kind": "speech",
       "text": {
         "cs": "pětimetrové naslouchátko\nna rádiové vlny.",
@@ -679,8 +635,8 @@
       }
     },
     {
-      "start": 223.512,
-      "end": 225.392,
+      "start": 223.202,
+      "end": 225.442,
       "kind": "speech",
       "text": {
         "cs": "Klidně si na Googlu",
@@ -688,8 +644,8 @@
       }
     },
     {
-      "start": 225.473,
-      "end": 226.713,
+      "start": 225.442,
+      "end": 227.482,
       "kind": "speech",
       "text": {
         "cs": "vyhledejte Penzias a Wilson.",
@@ -697,8 +653,8 @@
       }
     },
     {
-      "start": 227.792,
-      "end": 229.332,
+      "start": 227.482,
+      "end": 230.162,
       "kind": "speech",
       "text": {
         "cs": "A už teď můžeme\nGoogle zmiňovat.",
@@ -706,26 +662,17 @@
       }
     },
     {
-      "start": 230.472,
-      "end": 231.613,
+      "start": 230.162,
+      "end": 234.644,
       "kind": "speech",
       "text": {
-        "cs": "Ano, můžeme.",
-        "sk": "Áno, môžeme."
+        "cs": "Ano, můžeme. A na té\nfotce fakt vypadají,",
+        "sk": "Áno, môžeme. A naozaj\nten obrázok vyzerá,"
       }
     },
     {
-      "start": 232.37,
-      "end": 234.63,
-      "kind": "speech",
-      "text": {
-        "cs": "A na té fotce fakt vypadají,",
-        "sk": "A naozaj ten obrázok vyzerá,"
-      }
-    },
-    {
-      "start": 234.653,
-      "end": 236.773,
+      "start": 234.644,
+      "end": 237.232,
       "kind": "speech",
       "text": {
         "cs": "jako by se chystali\nvydat nejlepší album",
@@ -733,8 +680,8 @@
       }
     },
     {
-      "start": 237.513,
-      "end": 240.333,
+      "start": 237.232,
+      "end": 240.382,
       "kind": "speech",
       "text": {
         "cs": "fyzikálního světa 19. století.",
@@ -742,7 +689,7 @@
       }
     },
     {
-      "start": 240.412,
+      "start": 240.382,
       "end": 242.35,
       "kind": "speech",
       "text": {
@@ -752,7 +699,7 @@
     },
     {
       "start": 242.35,
-      "end": 245.355,
+      "end": 245.488,
       "kind": "speech",
       "text": {
         "cs": "Trochu to vypadá jako\nmlýn nebo něco takového.",
@@ -760,8 +707,8 @@
       }
     },
     {
-      "start": 245.57,
-      "end": 247.61,
+      "start": 245.488,
+      "end": 247.66,
       "kind": "speech",
       "text": {
         "cs": "Ale když se na to\nčlověk podívá,",
@@ -769,8 +716,8 @@
       }
     },
     {
-      "start": 247.69,
-      "end": 249.59,
+      "start": 247.66,
+      "end": 249.653,
       "kind": "speech",
       "text": {
         "cs": "fakt to vypadá jako\nobří naslouchátko.",
@@ -778,8 +725,8 @@
       }
     },
     {
-      "start": 249.692,
-      "end": 253.532,
+      "start": 249.653,
+      "end": 253.828,
       "kind": "speech",
       "text": {
         "cs": "Jen opravím, že už 20.\nstoletí, rok 1964.",
@@ -787,7 +734,7 @@
       }
     },
     {
-      "start": 254.01,
+      "start": 253.828,
       "end": 255.29,
       "kind": "speech",
       "text": {
@@ -806,7 +753,7 @@
     },
     {
       "start": 258.57,
-      "end": 260.09,
+      "end": 260.363,
       "kind": "speech",
       "text": {
         "cs": "a začali ho zkoušet.",
@@ -814,8 +761,8 @@
       }
     },
     {
-      "start": 260.53,
-      "end": 262.55,
+      "start": 260.363,
+      "end": 262.601,
       "kind": "speech",
       "text": {
         "cs": "A to zkoušení\nsamozřejmě probíhá tak,",
@@ -823,8 +770,8 @@
       }
     },
     {
-      "start": 262.632,
-      "end": 264.772,
+      "start": 262.601,
+      "end": 264.796,
       "kind": "speech",
       "text": {
         "cs": "že musíš odstranit\nspoustu věcí,",
@@ -832,8 +779,8 @@
       }
     },
     {
-      "start": 264.81,
-      "end": 265.75,
+      "start": 264.796,
+      "end": 265.961,
       "kind": "speech",
       "text": {
         "cs": "Protože ti tam něco",
@@ -841,8 +788,8 @@
       }
     },
     {
-      "start": 266.09,
-      "end": 268.17,
+      "start": 265.961,
+      "end": 268.209,
       "kind": "speech",
       "text": {
         "cs": "duní, já nevím, slyšíš\ntřeba projet kamion.",
@@ -850,8 +797,8 @@
       }
     },
     {
-      "start": 268.233,
-      "end": 270.212,
+      "start": 268.209,
+      "end": 271.262,
       "kind": "speech",
       "text": {
         "cs": "To všechno musíš\npostupně odstranit.",
@@ -859,8 +806,8 @@
       }
     },
     {
-      "start": 271.572,
-      "end": 274.812,
+      "start": 271.262,
+      "end": 274.887,
       "kind": "speech",
       "text": {
         "cs": "Všechny ty rušivé\nvlivy prostředí,",
@@ -868,8 +815,8 @@
       }
     },
     {
-      "start": 274.933,
-      "end": 277.152,
+      "start": 274.887,
+      "end": 277.435,
       "kind": "speech",
       "text": {
         "cs": "aby ses mohl soustředit\nna to, co potřebuješ.",
@@ -877,8 +824,8 @@
       }
     },
     {
-      "start": 277.652,
-      "end": 278.553,
+      "start": 277.435,
+      "end": 278.565,
       "kind": "speech",
       "text": {
         "cs": "Přesně. Potřebuješ",
@@ -886,8 +833,8 @@
       }
     },
     {
-      "start": 278.572,
-      "end": 281.113,
+      "start": 278.565,
+      "end": 281.262,
       "kind": "speech",
       "text": {
         "cs": "dosáhnout určitého\npoměru signálu a šumu.",
@@ -895,8 +842,8 @@
       }
     },
     {
-      "start": 281.353,
-      "end": 284.293,
+      "start": 281.262,
+      "end": 285.3,
       "kind": "speech",
       "text": {
         "cs": "A toho běžně dosáhneš tak,\nže šum co nejvíc potlačíš.",
@@ -904,7 +851,7 @@
       }
     },
     {
-      "start": 285.69,
+      "start": 285.3,
       "end": 286.43,
       "kind": "speech",
       "text": {
@@ -914,7 +861,7 @@
     },
     {
       "start": 286.43,
-      "end": 288.65,
+      "end": 288.762,
       "kind": "speech",
       "text": {
         "cs": "O tom bychom mohli\nvyprávět v našem podcastu.",
@@ -922,7 +869,7 @@
       }
     },
     {
-      "start": 288.83,
+      "start": 288.762,
       "end": 290.13,
       "kind": "speech",
       "text": {
@@ -932,7 +879,7 @@
     },
     {
       "start": 290.13,
-      "end": 292.27,
+      "end": 293.56,
       "kind": "speech",
       "text": {
         "cs": "zkušenosti a taky jsme\nto potlačili, jak to jen šlo.",
@@ -940,26 +887,17 @@
       }
     },
     {
-      "start": 293.87,
-      "end": 295.21,
-      "kind": "speech",
-      "text": {
-        "cs": "Ano, ano, [nesrozumitelné].",
-        "sk": "Áno, áno, [nezrozumiteľné]."
-      }
-    },
-    {
-      "start": 295.75,
+      "start": 293.56,
       "end": 297.47,
       "kind": "speech",
       "text": {
-        "cs": "Dobře, takže se snažili",
-        "sk": "Dobre, takže oni sa snažili"
+        "cs": "Ano, ano, [nesrozumitelné].\nDobře, takže se snažili",
+        "sk": "Áno, áno, [nezrozumiteľné].\nDobre, takže oni sa snažili"
       }
     },
     {
       "start": 297.47,
-      "end": 299.77,
+      "end": 300.092,
       "kind": "speech",
       "text": {
         "cs": "ten šum potlačit\ntím naslouchátkem?",
@@ -967,7 +905,7 @@
       }
     },
     {
-      "start": 300.29,
+      "start": 300.092,
       "end": 301.47,
       "kind": "speech",
       "text": {
@@ -977,7 +915,7 @@
     },
     {
       "start": 301.47,
-      "end": 304.11,
+      "end": 304.16,
       "kind": "speech",
       "text": {
         "cs": "A aby jim to naslouchátko\nbylo k něčemu,",
@@ -985,8 +923,8 @@
       }
     },
     {
-      "start": 304.19,
-      "end": 305.49,
+      "start": 304.16,
+      "end": 305.564,
       "kind": "speech",
       "text": {
         "cs": "museli odstranit\nvšechny šumy,",
@@ -994,8 +932,8 @@
       }
     },
     {
-      "start": 305.61,
-      "end": 307.31,
+      "start": 305.564,
+      "end": 307.374,
       "kind": "speech",
       "text": {
         "cs": "které v něm slyšeli,",
@@ -1003,8 +941,8 @@
       }
     },
     {
-      "start": 307.413,
-      "end": 309.293,
+      "start": 307.374,
+      "end": 309.764,
       "kind": "speech",
       "text": {
         "cs": "aby se nakonec mohli\nsoustředit jen na signál.",
@@ -1012,8 +950,8 @@
       }
     },
     {
-      "start": 310.053,
-      "end": 312.393,
+      "start": 309.764,
+      "end": 312.641,
       "kind": "speech",
       "text": {
         "cs": "No a co se jim stalo? Pořád\njim to tam prostě šumělo.",
@@ -1021,26 +959,17 @@
       }
     },
     {
-      "start": 312.793,
-      "end": 314.093,
+      "start": 312.641,
+      "end": 317.24,
       "kind": "speech",
       "text": {
-        "cs": "Nedokázali s tím nic udělat.",
-        "sk": "Nevedeli s tým pohnúť."
+        "cs": "Nedokázali s tím nic udělat.\nA i když všechno odstranili,",
+        "sk": "Nevedeli s tým pohnúť.\nA aj keď odstránili všetko,"
       }
     },
     {
-      "start": 315.44,
-      "end": 316.98,
-      "kind": "speech",
-      "text": {
-        "cs": "A i když všechno odstranili,",
-        "sk": "A aj keď odstránili všetko,"
-      }
-    },
-    {
-      "start": 317.4,
-      "end": 319.46,
+      "start": 317.24,
+      "end": 319.536,
       "kind": "speech",
       "text": {
         "cs": "pořád tam bylo nějaké rušení.",
@@ -1048,8 +977,8 @@
       }
     },
     {
-      "start": 319.582,
-      "end": 321.483,
+      "start": 319.536,
+      "end": 321.742,
       "kind": "speech",
       "text": {
         "cs": "Když už si mysleli,\nže odstranili všechno,",
@@ -1057,8 +986,8 @@
       }
     },
     {
-      "start": 321.9,
-      "end": 322.84,
+      "start": 321.742,
+      "end": 322.916,
       "kind": "speech",
       "text": {
         "cs": "tak zjistili, že v tom",
@@ -1066,8 +995,8 @@
       }
     },
     {
-      "start": 322.962,
-      "end": 326.102,
+      "start": 322.916,
+      "end": 326.126,
       "kind": "speech",
       "text": {
         "cs": "naslouchátku v uvozovkách\njim zahnízdili holubi.",
@@ -1075,8 +1004,8 @@
       }
     },
     {
-      "start": 326.14,
-      "end": 329.42,
+      "start": 326.126,
+      "end": 329.494,
       "kind": "speech",
       "text": {
         "cs": "A všechno jim to tam",
@@ -1084,7 +1013,7 @@
       }
     },
     {
-      "start": 329.54,
+      "start": 329.494,
       "end": 331.62,
       "kind": "speech",
       "text": {
@@ -1103,25 +1032,16 @@
     },
     {
       "start": 333.1,
-      "end": 334.7,
+      "end": 338.772,
       "kind": "speech",
       "text": {
-        "cs": "a všechno vydrhli.",
-        "sk": "a všetko vydrhli."
+        "cs": "a všechno vydrhli. A ten\nšum tam pořád zůstával.",
+        "sk": "a všetko vydrhli. A ten\nšum tam stále zostával."
       }
     },
     {
-      "start": 335.442,
-      "end": 336.902,
-      "kind": "speech",
-      "text": {
-        "cs": "A ten šum tam\npořád zůstával.",
-        "sk": "A ten šum tam stále zostával."
-      }
-    },
-    {
-      "start": 339.082,
-      "end": 342.542,
+      "start": 338.772,
+      "end": 342.567,
       "kind": "speech",
       "text": {
         "cs": "Takže už to začínalo\nbýt trochu podezřelé.",
@@ -1129,26 +1049,17 @@
       }
     },
     {
-      "start": 342.582,
-      "end": 344.123,
+      "start": 342.567,
+      "end": 345.032,
       "kind": "speech",
       "text": {
-        "cs": "Ten šum možná\nnebyl náhoda.",
-        "sk": "šum možno nie je\núplne taká náhoda."
+        "cs": "Ten šum možná nebyl\nnáhoda. Tak začali přemýšlet,",
+        "sk": "šum možno nie je úplne taká\nnáhoda. Tak začali rozmýšľať,"
       }
     },
     {
-      "start": 344.2,
-      "end": 345.02,
-      "kind": "speech",
-      "text": {
-        "cs": "Tak začali přemýšlet,",
-        "sk": "Tak začali rozmýšľať,"
-      }
-    },
-    {
-      "start": 345.04,
-      "end": 346.84,
+      "start": 345.032,
+      "end": 348.262,
       "kind": "speech",
       "text": {
         "cs": "co by mohlo být\nzdrojem šumu.",
@@ -1156,8 +1067,8 @@
       }
     },
     {
-      "start": 348.572,
-      "end": 350.913,
+      "start": 348.262,
+      "end": 351.359,
       "kind": "speech",
       "text": {
         "cs": "No a tak zvedli\ntelefon a zavolali.",
@@ -1165,8 +1076,8 @@
       }
     },
     {
-      "start": 351.632,
-      "end": 354.593,
+      "start": 351.359,
+      "end": 354.63,
       "kind": "speech",
       "text": {
         "cs": "My bychom to dnes\nhledali na internetu.",
@@ -1174,26 +1085,17 @@
       }
     },
     {
-      "start": 354.653,
-      "end": 356.873,
+      "start": 354.63,
+      "end": 359.438,
       "kind": "speech",
       "text": {
-        "cs": "Oni někomu zavolali.",
-        "sk": "tak oni sa niekomu ozvali."
+        "cs": "Oni někomu zavolali.\nA zavolali skupině,",
+        "sk": "tak oni sa niekomu ozvali.\nA ozvali sa skupine,"
       }
     },
     {
-      "start": 358.175,
-      "end": 359.336,
-      "kind": "speech",
-      "text": {
-        "cs": "A zavolali skupině,",
-        "sk": "A ozvali sa skupine,"
-      }
-    },
-    {
-      "start": 359.5,
-      "end": 362.28,
+      "start": 359.438,
+      "end": 362.69,
       "kind": "speech",
       "text": {
         "cs": "která pracovala na něčem\nhodně podobném.",
@@ -1201,8 +1103,8 @@
       }
     },
     {
-      "start": 362.942,
-      "end": 364.642,
+      "start": 362.69,
+      "end": 365.137,
       "kind": "speech",
       "text": {
         "cs": "A k tomu jménu\nse dostaneme později.",
@@ -1210,8 +1112,8 @@
       }
     },
     {
-      "start": 365.44,
-      "end": 368.04,
+      "start": 365.137,
+      "end": 368.091,
       "kind": "speech",
       "text": {
         "cs": "Ale na druhé straně té\ntelefonní linky byl někdo,",
@@ -1219,26 +1121,17 @@
       }
     },
     {
-      "start": 368.123,
-      "end": 368.938,
+      "start": 368.091,
+      "end": 373.327,
       "kind": "speech",
       "text": {
-        "cs": "kdo se jmenoval Dicke.",
-        "sk": "kto sa volal Dicke."
+        "cs": "kdo se jmenoval Dicke. A jeho\ntým zrovna stavěl zařízení,",
+        "sk": "kto sa volal Dicke. A jeho tím\npráve konštruoval zariadenie,"
       }
     },
     {
-      "start": 370.402,
-      "end": 373.302,
-      "kind": "speech",
-      "text": {
-        "cs": "A jeho tým zrovna\nstavěl zařízení,",
-        "sk": "A jeho tím práve\nkonštruoval zariadenie,"
-      }
-    },
-    {
-      "start": 373.342,
-      "end": 376.482,
+      "start": 373.327,
+      "end": 376.928,
       "kind": "speech",
       "text": {
         "cs": "kterým se snažili\nnajít reliktní záření.",
@@ -1246,8 +1139,8 @@
       }
     },
     {
-      "start": 377.202,
-      "end": 380.042,
+      "start": 376.928,
+      "end": 380.414,
       "kind": "speech",
       "text": {
         "cs": "Tedy slabý šum, který\npřichází z vesmíru.",
@@ -1255,7 +1148,7 @@
       }
     },
     {
-      "start": 380.642,
+      "start": 380.414,
       "end": 382.952,
       "kind": "speech",
       "text": {
@@ -1265,7 +1158,7 @@
     },
     {
       "start": 382.952,
-      "end": 384.942,
+      "end": 384.967,
       "kind": "speech",
       "text": {
         "cs": "A oni jim řekli:\nTo není problém.",
@@ -1273,8 +1166,8 @@
       }
     },
     {
-      "start": 384.982,
-      "end": 386.942,
+      "start": 384.967,
+      "end": 388.022,
       "kind": "speech",
       "text": {
         "cs": "Tohle je na Nobelovu cenu.",
@@ -1282,8 +1175,8 @@
       }
     },
     {
-      "start": 388.332,
-      "end": 389.812,
+      "start": 388.022,
+      "end": 389.936,
       "kind": "speech",
       "text": {
         "cs": "A opravdu tu\nNobelovu cenu dostali.",
@@ -1291,8 +1184,8 @@
       }
     },
     {
-      "start": 390.012,
-      "end": 393.273,
+      "start": 389.936,
+      "end": 393.31,
       "kind": "speech",
       "text": {
         "cs": "A oni zavolali tomu týmu,\nkterý hledal ten šum?",
@@ -1300,26 +1193,17 @@
       }
     },
     {
-      "start": 393.332,
-      "end": 393.892,
+      "start": 393.31,
+      "end": 397.407,
       "kind": "speech",
       "text": {
-        "cs": "Ano.",
-        "sk": "Áno."
+        "cs": "Ano. Takže druhý… Jako\nkdyby někdo zkoumal,",
+        "sk": "Áno. Čiže druhý… Takže ako\nkeby niekto robí výskum,"
       }
     },
     {
-      "start": 394.37,
-      "end": 397.37,
-      "kind": "speech",
-      "text": {
-        "cs": "Takže druhý… Jako\nkdyby někdo zkoumal,",
-        "sk": "Čiže druhý… Takže ako\nkeby niekto robí výskum,"
-      }
-    },
-    {
-      "start": 397.43,
-      "end": 399.13,
+      "start": 397.407,
+      "end": 399.194,
       "kind": "speech",
       "text": {
         "cs": "já nevím, gravitační vlny,",
@@ -1327,7 +1211,7 @@
       }
     },
     {
-      "start": 399.233,
+      "start": 399.194,
       "end": 402.951,
       "kind": "speech",
       "text": {
@@ -1337,7 +1221,7 @@
     },
     {
       "start": 402.951,
-      "end": 404.17,
+      "end": 404.244,
       "kind": "speech",
       "text": {
         "cs": "A on by mu řekl: Tak",
@@ -1345,8 +1229,8 @@
       }
     },
     {
-      "start": 404.29,
-      "end": 406.65,
+      "start": 404.244,
+      "end": 406.627,
       "kind": "speech",
       "text": {
         "cs": "děkuju, já to tu můžu zavřít,",
@@ -1354,8 +1238,8 @@
       }
     },
     {
-      "start": 406.673,
-      "end": 408.46,
+      "start": 406.627,
+      "end": 408.479,
       "kind": "speech",
       "text": {
         "cs": "protože ty jsi to právě\nprokázal… Ano, přesně tak.",
@@ -1363,8 +1247,8 @@
       }
     },
     {
-      "start": 408.49,
-      "end": 409.35,
+      "start": 408.479,
+      "end": 409.518,
       "kind": "speech",
       "text": {
         "cs": "Tedy někdo mu zavolá:",
@@ -1372,8 +1256,8 @@
       }
     },
     {
-      "start": 409.41,
-      "end": 411.05,
+      "start": 409.518,
+      "end": 411.101,
       "kind": "speech",
       "text": {
         "cs": "Poslyšte, mně se to\ntu pořád chvěje,",
@@ -1381,7 +1265,7 @@
       }
     },
     {
-      "start": 411.132,
+      "start": 411.101,
       "end": 412.91,
       "kind": "speech",
       "text": {
@@ -1391,7 +1275,7 @@
     },
     {
       "start": 412.91,
-      "end": 413.97,
+      "end": 414.04,
       "kind": "speech",
       "text": {
         "cs": "My se tohle chvění",
@@ -1399,8 +1283,8 @@
       }
     },
     {
-      "start": 413.97,
-      "end": 416.373,
+      "start": 414.04,
+      "end": 416.485,
       "kind": "speech",
       "text": {
         "cs": "snažíme zachytit a vy\njste nás teda předběhli",
@@ -1408,8 +1292,8 @@
       }
     },
     {
-      "start": 416.553,
-      "end": 417.973,
+      "start": 416.485,
+      "end": 419.5,
       "kind": "speech",
       "text": {
         "cs": "a máte strašně\ndobré naslouchátko.",
@@ -1417,8 +1301,8 @@
       }
     },
     {
-      "start": 419.81,
-      "end": 422.61,
+      "start": 419.5,
+      "end": 422.672,
       "kind": "speech",
       "text": {
         "cs": "A to tedy znamená, že ta\ndruhá skupina už tušila,",
@@ -1426,8 +1310,8 @@
       }
     },
     {
-      "start": 422.71,
-      "end": 424.25,
+      "start": 422.672,
+      "end": 424.473,
       "kind": "speech",
       "text": {
         "cs": "že by vesmír měl\nbýt vyplněný",
@@ -1435,8 +1319,8 @@
       }
     },
     {
-      "start": 424.61,
-      "end": 425.77,
+      "start": 424.473,
+      "end": 425.844,
       "kind": "speech",
       "text": {
         "cs": "takovým jemným šumem,",
@@ -1444,8 +1328,8 @@
       }
     },
     {
-      "start": 425.89,
-      "end": 427.71,
+      "start": 425.844,
+      "end": 428.86,
       "kind": "speech",
       "text": {
         "cs": "takovým velmi\nslabým světlem,",
@@ -1453,7 +1337,7 @@
       }
     },
     {
-      "start": 429.17,
+      "start": 428.86,
       "end": 431.85,
       "kind": "speech",
       "text": {
@@ -1463,7 +1347,7 @@
     },
     {
       "start": 431.85,
-      "end": 434.05,
+      "end": 434.535,
       "kind": "speech",
       "text": {
         "cs": "citlivým naslouchátkem\nnebo tedy koukátkem",
@@ -1471,8 +1355,8 @@
       }
     },
     {
-      "start": 434.833,
-      "end": 435.493,
+      "start": 434.535,
+      "end": 435.826,
       "kind": "speech",
       "text": {
         "cs": "zachytitelným.",
@@ -1480,8 +1364,8 @@
       }
     },
     {
-      "start": 436.03,
-      "end": 438.13,
+      "start": 435.826,
+      "end": 438.168,
       "kind": "speech",
       "text": {
         "cs": "Takže Penzias a Wilson\nzavolali a oni řekli,",
@@ -1489,8 +1373,8 @@
       }
     },
     {
-      "start": 438.192,
-      "end": 441.052,
+      "start": 438.168,
+      "end": 441.076,
       "kind": "speech",
       "text": {
         "cs": "že jo, dostali jste nás.\nPředběhli jste nás.",
@@ -1498,7 +1382,7 @@
       }
     },
     {
-      "start": 441.09,
+      "start": 441.076,
       "end": 443.37,
       "kind": "speech",
       "text": {
@@ -1508,25 +1392,16 @@
     },
     {
       "start": 443.37,
-      "end": 444.41,
-      "kind": "speech",
-      "text": {
-        "cs": "dostali Nobelovu cenu.",
-        "sk": "neskôr Nobelovu cenu."
-      }
-    },
-    {
-      "start": 445.94,
       "end": 446.86,
       "kind": "speech",
       "text": {
-        "cs": "A co vlastně hledali?",
-        "sk": "No a teda, čo to"
+        "cs": "dostali Nobelovu cenu.\nA co vlastně hledali?",
+        "sk": "neskôr Nobelovu cenu.\nNo a teda, čo to"
       }
     },
     {
       "start": 446.86,
-      "end": 449.56,
+      "end": 451.07,
       "kind": "speech",
       "text": {
         "cs": "Ta druhá skupina to\ntotiž hledala záměrně.",
@@ -1534,7 +1409,7 @@
       }
     },
     {
-      "start": 451.38,
+      "start": 451.07,
       "end": 453.84,
       "kind": "speech",
       "text": {
@@ -1544,7 +1419,7 @@
     },
     {
       "start": 453.84,
-      "end": 454.9,
+      "end": 455.063,
       "kind": "speech",
       "text": {
         "cs": "cenu, myslím, že letos.",
@@ -1552,8 +1427,8 @@
       }
     },
     {
-      "start": 455.163,
-      "end": 457.222,
+      "start": 455.063,
+      "end": 458.68,
       "kind": "speech",
       "text": {
         "cs": "A klíčové jméno\nje James Peebles.",
@@ -1561,7 +1436,7 @@
       }
     },
     {
-      "start": 458.99,
+      "start": 458.68,
       "end": 460.83,
       "kind": "speech",
       "text": {
@@ -1580,7 +1455,7 @@
     },
     {
       "start": 463.51,
-      "end": 465.27,
+      "end": 465.53,
       "kind": "speech",
       "text": {
         "cs": "jako bych neřekl\npřímo pavěda,",
@@ -1588,26 +1463,17 @@
       }
     },
     {
-      "start": 465.69,
-      "end": 468.74,
+      "start": 465.53,
+      "end": 471.09,
       "kind": "speech",
       "text": {
-        "cs": "ale spíš jako mávání rukama",
-        "sk": "ale viac ako mávanie rukami,"
+        "cs": "ale spíš jako mávání rukama\nnež jako exaktní věda.",
+        "sk": "ale viac ako mávanie rukami,\nnež ako taká exaktná veda."
       }
     },
     {
-      "start": 468.832,
-      "end": 470.153,
-      "kind": "speech",
-      "text": {
-        "cs": "než jako exaktní věda.",
-        "sk": "než ako taká exaktná veda."
-      }
-    },
-    {
-      "start": 471.4,
-      "end": 473.36,
+      "start": 471.09,
+      "end": 473.434,
       "kind": "speech",
       "text": {
         "cs": "Chyběly totiž\njakékoli rovnice,",
@@ -1615,8 +1481,8 @@
       }
     },
     {
-      "start": 473.48,
-      "end": 476.4,
+      "start": 473.434,
+      "end": 476.856,
       "kind": "speech",
       "text": {
         "cs": "které by popisovaly úplně\nraná stádia vesmíru.",
@@ -1624,8 +1490,8 @@
       }
     },
     {
-      "start": 477.136,
-      "end": 478.875,
+      "start": 476.856,
+      "end": 478.952,
       "kind": "speech",
       "text": {
         "cs": "Brala se tak,\nže můžete povídat, co",
@@ -1633,8 +1499,8 @@
       }
     },
     {
-      "start": 479.0,
-      "end": 480.44,
+      "start": 478.952,
+      "end": 480.576,
       "kind": "speech",
       "text": {
         "cs": "možná bylo a co\nmožná nebylo,",
@@ -1642,7 +1508,7 @@
       }
     },
     {
-      "start": 480.66,
+      "start": 480.576,
       "end": 481.86,
       "kind": "speech",
       "text": {
@@ -1652,7 +1518,7 @@
     },
     {
       "start": 481.86,
-      "end": 485.4,
+      "end": 486.05,
       "kind": "speech",
       "text": {
         "cs": "a nedokážete nic\nověřitelného předpovědět.",
@@ -1660,7 +1526,7 @@
       }
     },
     {
-      "start": 486.36,
+      "start": 486.05,
       "end": 487.62,
       "kind": "speech",
       "text": {
@@ -1670,7 +1536,7 @@
     },
     {
       "start": 487.62,
-      "end": 489.3,
+      "end": 489.401,
       "kind": "speech",
       "text": {
         "cs": "kdo si vyhrnul rukávy a řekl:",
@@ -1678,8 +1544,8 @@
       }
     },
     {
-      "start": 489.463,
-      "end": 491.583,
+      "start": 489.401,
+      "end": 492.35,
       "kind": "speech",
       "text": {
         "cs": "Tak se zkusme zamyslet,\nco se tam asi mohlo dít.",
@@ -1687,8 +1553,8 @@
       }
     },
     {
-      "start": 492.66,
-      "end": 493.88,
+      "start": 492.35,
+      "end": 493.954,
       "kind": "speech",
       "text": {
         "cs": "Zkusme spočítat něco,",
@@ -1696,8 +1562,8 @@
       }
     },
     {
-      "start": 494.0,
-      "end": 495.66,
+      "start": 493.954,
+      "end": 497.073,
       "kind": "speech",
       "text": {
         "cs": "co by šlo pozorovat\nještě dnes.",
@@ -1705,8 +1571,8 @@
       }
     },
     {
-      "start": 497.383,
-      "end": 500.502,
+      "start": 497.073,
+      "end": 501.093,
       "kind": "speech",
       "text": {
         "cs": "Byl jeden z prvních,\nkdo si uvědomil,",
@@ -1714,8 +1580,8 @@
       }
     },
     {
-      "start": 501.403,
-      "end": 504.843,
+      "start": 501.093,
+      "end": 505.041,
       "kind": "speech",
       "text": {
         "cs": "že by těsně po velkém třesku\nmělo vzniknout záření,",
@@ -1723,8 +1589,8 @@
       }
     },
     {
-      "start": 505.163,
-      "end": 506.523,
+      "start": 505.041,
+      "end": 507.006,
       "kind": "speech",
       "text": {
         "cs": "které vlastně\nnikam nezmizelo,",
@@ -1732,8 +1598,8 @@
       }
     },
     {
-      "start": 507.302,
-      "end": 510.562,
+      "start": 507.006,
+      "end": 513.063,
       "kind": "speech",
       "text": {
         "cs": "jen prostě, jako by\nve vesmíru řídlo.",
@@ -1741,8 +1607,8 @@
       }
     },
     {
-      "start": 513.373,
-      "end": 514.853,
+      "start": 513.063,
+      "end": 514.865,
       "kind": "speech",
       "text": {
         "cs": "Řídlo kvůli rozpínání?",
@@ -1750,8 +1616,8 @@
       }
     },
     {
-      "start": 514.873,
-      "end": 516.273,
+      "start": 514.865,
+      "end": 517.043,
       "kind": "speech",
       "text": {
         "cs": "Řídlo kvůli rozpínání.",
@@ -1759,8 +1625,8 @@
       }
     },
     {
-      "start": 517.353,
-      "end": 520.253,
+      "start": 517.043,
+      "end": 521.162,
       "kind": "speech",
       "text": {
         "cs": "Hned se k tomu\ndostaneme. Ale co to, že",
@@ -1768,8 +1634,8 @@
       }
     },
     {
-      "start": 521.472,
-      "end": 524.393,
+      "start": 521.162,
+      "end": 525.473,
       "kind": "speech",
       "text": {
         "cs": "krátce po velkém třesku\nvůbec vzniklo nějaké světlo?",
@@ -1777,8 +1643,8 @@
       }
     },
     {
-      "start": 525.783,
-      "end": 528.062,
+      "start": 525.473,
+      "end": 528.932,
       "kind": "speech",
       "text": {
         "cs": "A ty jsi říkal,\nže na počátku bylo světlo.",
@@ -1786,8 +1652,8 @@
       }
     },
     {
-      "start": 529.242,
-      "end": 531.862,
+      "start": 528.932,
+      "end": 532.8,
       "kind": "speech",
       "text": {
         "cs": "Řekl bych, že úplně\nna počátku ne.",
@@ -1795,7 +1661,7 @@
       }
     },
     {
-      "start": 533.11,
+      "start": 532.8,
       "end": 536.29,
       "kind": "speech",
       "text": {
@@ -1805,7 +1671,7 @@
     },
     {
       "start": 536.29,
-      "end": 538.21,
+      "end": 538.249,
       "kind": "speech",
       "text": {
         "cs": "první zlomek sekundy\npo velkém třesku.",
@@ -1813,8 +1679,8 @@
       }
     },
     {
-      "start": 538.273,
-      "end": 540.053,
+      "start": 538.249,
+      "end": 540.512,
       "kind": "speech",
       "text": {
         "cs": "Jé, dávej si pozor,\nco řekneš dál.",
@@ -1822,8 +1688,8 @@
       }
     },
     {
-      "start": 540.793,
-      "end": 542.332,
+      "start": 540.512,
+      "end": 542.419,
       "kind": "speech",
       "text": {
         "cs": "Jo, teď to může\nhodně klesnout.",
@@ -1831,26 +1697,17 @@
       }
     },
     {
-      "start": 542.472,
-      "end": 544.273,
+      "start": 542.419,
+      "end": 546.546,
       "kind": "speech",
       "text": {
-        "cs": "Víš, to je teď,",
-        "sk": "Vieš, to je teraz,"
+        "cs": "Víš, to je teď, nevím,\nkolik máme křesťanských",
+        "sk": "Vieš, to je teraz, neviem,\nkoľko máme kresťanských"
       }
     },
     {
-      "start": 545.014,
-      "end": 546.534,
-      "kind": "speech",
-      "text": {
-        "cs": "nevím, kolik\nmáme křesťanských",
-        "sk": "neviem, koľko\nmáme kresťanských"
-      }
-    },
-    {
-      "start": 546.554,
-      "end": 549.314,
+      "start": 546.546,
+      "end": 549.338,
       "kind": "speech",
       "text": {
         "cs": "fundamentalistů, ale možná\njich pár odpadne.",
@@ -1858,8 +1715,8 @@
       }
     },
     {
-      "start": 549.353,
-      "end": 552.753,
+      "start": 549.338,
+      "end": 553.162,
       "kind": "speech",
       "text": {
         "cs": "Posluchačů. Ale doufáme,\nže nás berete s rezervou.",
@@ -1867,21 +1724,12 @@
       }
     },
     {
-      "start": 553.413,
-      "end": 554.013,
-      "kind": "speech",
-      "text": {
-        "cs": "Dobře.",
-        "sk": "Dobre."
-      }
-    },
-    {
-      "start": 555.87,
+      "start": 553.162,
       "end": 557.27,
       "kind": "speech",
       "text": {
-        "cs": "Z hlediska fyziky\ntedy nevíme,",
-        "sk": "Čiže fyzikálne nevieme, čo"
+        "cs": "Dobře. Z hlediska\nfyziky tedy nevíme,",
+        "sk": "Dobre. Čiže fyzikálne\nnevieme, čo"
       }
     },
     {
@@ -1895,7 +1743,7 @@
     },
     {
       "start": 559.09,
-      "end": 560.25,
+      "end": 560.3,
       "kind": "speech",
       "text": {
         "cs": "sekundy po velkém třesku.",
@@ -1903,8 +1751,8 @@
       }
     },
     {
-      "start": 560.33,
-      "end": 562.09,
+      "start": 560.3,
+      "end": 562.288,
       "kind": "speech",
       "text": {
         "cs": "To je pořád\nzahalené tajemstvím.",
@@ -1912,8 +1760,8 @@
       }
     },
     {
-      "start": 562.41,
-      "end": 563.65,
+      "start": 562.288,
+      "end": 563.662,
       "kind": "speech",
       "text": {
         "cs": "Ale docela dobře víme,",
@@ -1921,8 +1769,8 @@
       }
     },
     {
-      "start": 563.67,
-      "end": 566.01,
+      "start": 563.662,
+      "end": 566.073,
       "kind": "speech",
       "text": {
         "cs": "co se dělo už třeba\nsetiny sekundy",
@@ -1930,8 +1778,8 @@
       }
     },
     {
-      "start": 566.112,
-      "end": 567.312,
+      "start": 566.073,
+      "end": 567.337,
       "kind": "speech",
       "text": {
         "cs": "po velkém třesku.",
@@ -1939,8 +1787,8 @@
       }
     },
     {
-      "start": 567.352,
-      "end": 569.612,
+      "start": 567.337,
+      "end": 570.33,
       "kind": "speech",
       "text": {
         "cs": "Nebo máme rovnice, které\nto popisují velmi přesně.",
@@ -1948,8 +1796,8 @@
       }
     },
     {
-      "start": 570.64,
-      "end": 574.44,
+      "start": 570.33,
+      "end": 575.632,
       "kind": "speech",
       "text": {
         "cs": "Rovnice říkají, že byl vesmír\nstrašně hustý a horký.",
@@ -1957,8 +1805,8 @@
       }
     },
     {
-      "start": 575.942,
-      "end": 578.082,
+      "start": 575.632,
+      "end": 578.613,
       "kind": "speech",
       "text": {
         "cs": "Když je hmota horká,\nnedrží pohromadě.",
@@ -1966,8 +1814,8 @@
       }
     },
     {
-      "start": 578.923,
-      "end": 580.742,
+      "start": 578.613,
+      "end": 580.754,
       "kind": "speech",
       "text": {
         "cs": "Vesmír byl tedy strašně\ndlouho ve stavu,",
@@ -1975,7 +1823,7 @@
       }
     },
     {
-      "start": 580.762,
+      "start": 580.754,
       "end": 583.151,
       "kind": "speech",
       "text": {
@@ -1985,7 +1833,7 @@
     },
     {
       "start": 583.151,
-      "end": 586.3,
+      "end": 586.38,
       "kind": "speech",
       "text": {
         "cs": "a neutrony. Pak se spojily\na vytvořily jádra.",
@@ -1993,8 +1841,8 @@
       }
     },
     {
-      "start": 586.46,
-      "end": 587.46,
+      "start": 586.38,
+      "end": 587.51,
       "kind": "speech",
       "text": {
         "cs": "Ale strašně dlouho trvalo,",
@@ -2002,7 +1850,7 @@
       }
     },
     {
-      "start": 587.54,
+      "start": 587.51,
       "end": 589.6,
       "kind": "speech",
       "text": {
@@ -2012,7 +1860,7 @@
     },
     {
       "start": 589.6,
-      "end": 591.44,
+      "end": 591.478,
       "kind": "speech",
       "text": {
         "cs": "a vytvořila atomy,\njak je známe",
@@ -2020,8 +1868,8 @@
       }
     },
     {
-      "start": 591.502,
-      "end": 592.663,
+      "start": 591.478,
+      "end": 593.363,
       "kind": "speech",
       "text": {
         "cs": "a jak je vidíme kolem sebe.",
@@ -2029,8 +1877,8 @@
       }
     },
     {
-      "start": 593.673,
-      "end": 595.732,
+      "start": 593.363,
+      "end": 597.233,
       "kind": "speech",
       "text": {
         "cs": "Do té doby to bylo něco\njako horké plazma.",
@@ -2038,8 +1886,8 @@
       }
     },
     {
-      "start": 597.543,
-      "end": 599.462,
+      "start": 597.233,
+      "end": 599.487,
       "kind": "speech",
       "text": {
         "cs": "A světlo má\ntakovou vlastnost…",
@@ -2047,8 +1895,8 @@
       }
     },
     {
-      "start": 599.502,
-      "end": 602.762,
+      "start": 599.487,
+      "end": 602.836,
       "kind": "speech",
       "text": {
         "cs": "Celý vesmír vyplňovalo\nhorké plazma",
@@ -2056,26 +1904,17 @@
       }
     },
     {
-      "start": 602.882,
-      "end": 604.722,
+      "start": 602.836,
+      "end": 606.02,
       "kind": "speech",
       "text": {
-        "cs": "a světlo plazmatem neprojde.",
-        "sk": "a cez plazmu svetlo\nnevie prenikať."
+        "cs": "a světlo plazmatem\nneprojde. Takže technicky",
+        "sk": "a cez plazmu svetlo nevie\nprenikať. Čiže technicky"
       }
     },
     {
-      "start": 605.0,
-      "end": 605.92,
-      "kind": "speech",
-      "text": {
-        "cs": "Takže technicky",
-        "sk": "Čiže technicky"
-      }
-    },
-    {
-      "start": 606.082,
-      "end": 609.883,
+      "start": 606.02,
+      "end": 609.9,
       "kind": "speech",
       "text": {
         "cs": "vzato v prvním období\npo velkém třesku",
@@ -2083,8 +1922,8 @@
       }
     },
     {
-      "start": 609.91,
-      "end": 611.97,
+      "start": 609.9,
+      "end": 612.044,
       "kind": "speech",
       "text": {
         "cs": "byl vesmír plný světla,",
@@ -2092,8 +1931,8 @@
       }
     },
     {
-      "start": 612.09,
-      "end": 614.23,
+      "start": 612.044,
+      "end": 614.354,
       "kind": "speech",
       "text": {
         "cs": "ale světla, které\nse nemohlo nikam pohnout.",
@@ -2101,7 +1940,7 @@
       }
     },
     {
-      "start": 614.43,
+      "start": 614.354,
       "end": 616.15,
       "kind": "speech",
       "text": {
@@ -2111,7 +1950,7 @@
     },
     {
       "start": 616.15,
-      "end": 617.51,
+      "end": 619.163,
       "kind": "speech",
       "text": {
         "cs": "tak nějak se tam mlelo.",
@@ -2119,8 +1958,8 @@
       }
     },
     {
-      "start": 619.473,
-      "end": 624.113,
+      "start": 619.163,
+      "end": 624.983,
       "kind": "speech",
       "text": {
         "cs": "A jak se vesmír\nrozpínal, chladl.",
@@ -2128,8 +1967,8 @@
       }
     },
     {
-      "start": 625.293,
-      "end": 628.373,
+      "start": 624.983,
+      "end": 628.869,
       "kind": "speech",
       "text": {
         "cs": "Až vychladl natolik,\nže se atomy mohly",
@@ -2137,8 +1976,8 @@
       }
     },
     {
-      "start": 629.173,
-      "end": 630.913,
+      "start": 628.869,
+      "end": 630.95,
       "kind": "speech",
       "text": {
         "cs": "pospojovat a zneutralizovat.",
@@ -2146,8 +1985,8 @@
       }
     },
     {
-      "start": 630.973,
-      "end": 633.093,
+      "start": 630.95,
+      "end": 634.833,
       "kind": "speech",
       "text": {
         "cs": "Elektrony se tedy\nspojily s jádry.",
@@ -2155,8 +1994,8 @@
       }
     },
     {
-      "start": 635.143,
-      "end": 637.882,
+      "start": 634.833,
+      "end": 637.968,
       "kind": "speech",
       "text": {
         "cs": "a vytvořily neutrální atomy.\nVesmír byl najednou plný",
@@ -2164,8 +2003,8 @@
       }
     },
     {
-      "start": 638.02,
-      "end": 640.98,
+      "start": 637.968,
+      "end": 641.178,
       "kind": "speech",
       "text": {
         "cs": "převážně vodíkového plynu,",
@@ -2173,8 +2012,8 @@
       }
     },
     {
-      "start": 641.3,
-      "end": 643.48,
+      "start": 641.178,
+      "end": 643.717,
       "kind": "speech",
       "text": {
         "cs": "který je pro světlo průhledný.",
@@ -2182,8 +2021,8 @@
       }
     },
     {
-      "start": 643.862,
-      "end": 647.043,
+      "start": 643.717,
+      "end": 647.08,
       "kind": "speech",
       "text": {
         "cs": "Světlo se tedy najednou\nmohlo rozletět a volně šířit,",
@@ -2191,8 +2030,8 @@
       }
     },
     {
-      "start": 647.102,
-      "end": 649.062,
+      "start": 647.08,
+      "end": 650.06,
       "kind": "speech",
       "text": {
         "cs": "aniž by se sráželo s částicemi.",
@@ -2200,8 +2039,8 @@
       }
     },
     {
-      "start": 650.37,
-      "end": 653.25,
+      "start": 650.06,
+      "end": 653.436,
       "kind": "speech",
       "text": {
         "cs": "To nastalo, jestli se nepletu,",
@@ -2209,26 +2048,17 @@
       }
     },
     {
-      "start": 653.55,
-      "end": 655.29,
+      "start": 653.436,
+      "end": 656.92,
       "kind": "speech",
       "text": {
-        "cs": "asi 300 tisíc let",
-        "sk": "myslím si, že okolo\n300 tisíc rokov"
+        "cs": "asi 300 tisíc let\npo velkém třesku.",
+        "sk": "myslím si, že okolo 300 tisíc\nrokov po veľkom tresku."
       }
     },
     {
-      "start": 655.393,
-      "end": 656.153,
-      "kind": "speech",
-      "text": {
-        "cs": "po velkém třesku.",
-        "sk": "po veľkom tresku."
-      }
-    },
-    {
-      "start": 657.23,
-      "end": 658.25,
+      "start": 656.92,
+      "end": 658.287,
       "kind": "speech",
       "text": {
         "cs": "Říkal jsem krátce",
@@ -2236,7 +2066,7 @@
       }
     },
     {
-      "start": 658.31,
+      "start": 658.287,
       "end": 661.67,
       "kind": "speech",
       "text": {
@@ -2246,34 +2076,16 @@
     },
     {
       "start": 661.67,
-      "end": 662.69,
+      "end": 665.31,
       "kind": "speech",
       "text": {
-        "cs": "Ale z kosmologického",
-        "sk": "Ale z kozmologického"
+        "cs": "Ale z kosmologického\nhlediska. 300 tisíc je…",
+        "sk": "Ale z kozmologického\nhľadiska. 300 tisíc je…"
       }
     },
     {
-      "start": 662.712,
-      "end": 663.263,
-      "kind": "speech",
-      "text": {
-        "cs": "hlediska.",
-        "sk": "hľadiska."
-      }
-    },
-    {
-      "start": 663.293,
-      "end": 664.072,
-      "kind": "speech",
-      "text": {
-        "cs": "300 tisíc je…",
-        "sk": "300 tisíc je…"
-      }
-    },
-    {
-      "start": 665.62,
-      "end": 667.66,
+      "start": 665.31,
+      "end": 667.734,
       "kind": "speech",
       "text": {
         "cs": "Jasně, když mluvíme\no miliardách let,",
@@ -2281,7 +2093,7 @@
       }
     },
     {
-      "start": 667.78,
+      "start": 667.734,
       "end": 669.5,
       "kind": "speech",
       "text": {
@@ -2291,7 +2103,7 @@
     },
     {
       "start": 669.5,
-      "end": 673.26,
+      "end": 673.372,
       "kind": "speech",
       "text": {
         "cs": "No… Nepamatuju si,\njestli to bylo 300, nebo 400,",
@@ -2299,8 +2111,8 @@
       }
     },
     {
-      "start": 673.44,
-      "end": 674.86,
+      "start": 673.372,
+      "end": 674.911,
       "kind": "speech",
       "text": {
         "cs": "nebo něco mezi tím.",
@@ -2308,8 +2120,8 @@
       }
     },
     {
-      "start": 674.942,
-      "end": 677.482,
+      "start": 674.911,
+      "end": 678.873,
       "kind": "speech",
       "text": {
         "cs": "Prostě pár set tisíc let.\nTo je v zásadě jedno.",
@@ -2317,8 +2129,8 @@
       }
     },
     {
-      "start": 679.183,
-      "end": 681.183,
+      "start": 678.873,
+      "end": 681.22,
       "kind": "speech",
       "text": {
         "cs": "V kosmologických\nměřítkách to nic není.",
@@ -2326,26 +2138,17 @@
       }
     },
     {
-      "start": 681.243,
-      "end": 681.842,
+      "start": 681.22,
+      "end": 684.322,
       "kind": "speech",
       "text": {
-        "cs": "Ano.",
-        "sk": "Áno."
+        "cs": "Ano. Dobře. Jsme\ntedy ve stavu, kdy",
+        "sk": "Áno. Dobre, tak vlastne\nsme v nejakom stave,"
       }
     },
     {
-      "start": 682.14,
-      "end": 684.26,
-      "kind": "speech",
-      "text": {
-        "cs": "Dobře. Jsme tedy\nve stavu, kdy",
-        "sk": "Dobre, tak vlastne\nsme v nejakom stave,"
-      }
-    },
-    {
-      "start": 684.36,
-      "end": 686.68,
+      "start": 684.322,
+      "end": 686.793,
       "kind": "speech",
       "text": {
         "cs": "se světlo už může šířit",
@@ -2353,8 +2156,8 @@
       }
     },
     {
-      "start": 686.863,
-      "end": 690.342,
+      "start": 686.793,
+      "end": 691.092,
       "kind": "speech",
       "text": {
         "cs": "ustavily se první prvky,\nkterými může projít.",
@@ -2362,8 +2165,8 @@
       }
     },
     {
-      "start": 691.402,
-      "end": 694.142,
+      "start": 691.092,
+      "end": 694.525,
       "kind": "speech",
       "text": {
         "cs": "Co se dělo potom?\nPak se vesmír rozpínal.",
@@ -2371,8 +2174,8 @@
       }
     },
     {
-      "start": 694.76,
-      "end": 697.04,
+      "start": 694.525,
+      "end": 697.077,
       "kind": "speech",
       "text": {
         "cs": "Jak se rozpínal, máme",
@@ -2380,8 +2183,8 @@
       }
     },
     {
-      "start": 697.1,
-      "end": 699.42,
+      "start": 697.077,
+      "end": 699.47,
       "kind": "speech",
       "text": {
         "cs": "zmapováno třeba díky světlu",
@@ -2389,7 +2192,7 @@
       }
     },
     {
-      "start": 699.5,
+      "start": 699.47,
       "end": 701.14,
       "kind": "speech",
       "text": {
@@ -2399,7 +2202,7 @@
     },
     {
       "start": 701.14,
-      "end": 702.12,
+      "end": 702.449,
       "kind": "speech",
       "text": {
         "cs": "ze vzdálených supernov.",
@@ -2407,8 +2210,8 @@
       }
     },
     {
-      "start": 702.65,
-      "end": 705.35,
+      "start": 702.449,
+      "end": 705.387,
       "kind": "speech",
       "text": {
         "cs": "Máme tedy celkem\ndobrou představu o tom,",
@@ -2416,8 +2219,8 @@
       }
     },
     {
-      "start": 705.41,
-      "end": 706.79,
+      "start": 705.387,
+      "end": 707.189,
       "kind": "speech",
       "text": {
         "cs": "jak se vesmír rozpínal",
@@ -2425,8 +2228,8 @@
       }
     },
     {
-      "start": 707.433,
-      "end": 709.272,
+      "start": 707.189,
+      "end": 710.363,
       "kind": "speech",
       "text": {
         "cs": "téměř od velkého\ntřesku až dodnes.",
@@ -2434,8 +2237,8 @@
       }
     },
     {
-      "start": 710.673,
-      "end": 713.653,
+      "start": 710.363,
+      "end": 713.75,
       "kind": "speech",
       "text": {
         "cs": "A co se dělo se světlem,\nkdyž se vesmír rozpínal?",
@@ -2443,8 +2246,8 @@
       }
     },
     {
-      "start": 713.81,
-      "end": 715.97,
+      "start": 713.75,
+      "end": 716.057,
       "kind": "speech",
       "text": {
         "cs": "Zaprvé řídlo v tom smyslu,",
@@ -2452,8 +2255,8 @@
       }
     },
     {
-      "start": 716.11,
-      "end": 718.19,
+      "start": 716.057,
+      "end": 718.402,
       "kind": "speech",
       "text": {
         "cs": "že když máš dvakrát\nvětší objem,",
@@ -2461,8 +2264,8 @@
       }
     },
     {
-      "start": 718.532,
-      "end": 720.352,
+      "start": 718.402,
+      "end": 720.736,
       "kind": "speech",
       "text": {
         "cs": "klesne počet fotonů\nna jednotku objemu.",
@@ -2470,8 +2273,8 @@
       }
     },
     {
-      "start": 720.972,
-      "end": 722.412,
+      "start": 720.736,
+      "end": 722.883,
       "kind": "speech",
       "text": {
         "cs": "Těch fotonů je prostě méně.",
@@ -2479,8 +2282,8 @@
       }
     },
     {
-      "start": 723.172,
-      "end": 725.212,
+      "start": 722.883,
+      "end": 725.472,
       "kind": "speech",
       "text": {
         "cs": "Dvojnásobný objem,\npoloviční hustota.",
@@ -2488,8 +2291,8 @@
       }
     },
     {
-      "start": 725.632,
-      "end": 726.272,
+      "start": 725.472,
+      "end": 727.692,
       "kind": "speech",
       "text": {
         "cs": "To je jednoduché.",
@@ -2497,8 +2300,8 @@
       }
     },
     {
-      "start": 728.002,
-      "end": 730.102,
+      "start": 727.692,
+      "end": 730.114,
       "kind": "speech",
       "text": {
         "cs": "Ale se světlem se děla\nještě druhá věc.",
@@ -2506,8 +2309,8 @@
       }
     },
     {
-      "start": 730.122,
-      "end": 731.382,
+      "start": 730.114,
+      "end": 731.406,
       "kind": "speech",
       "text": {
         "cs": "Když se vesmír roztahuje,",
@@ -2515,7 +2318,7 @@
       }
     },
     {
-      "start": 731.42,
+      "start": 731.406,
       "end": 734.18,
       "kind": "speech",
       "text": {
@@ -2525,7 +2328,7 @@
     },
     {
       "start": 734.18,
-      "end": 736.58,
+      "end": 737.213,
       "kind": "speech",
       "text": {
         "cs": "vlna roztahuje spolu s ním.",
@@ -2533,8 +2336,8 @@
       }
     },
     {
-      "start": 737.523,
-      "end": 740.642,
+      "start": 737.213,
+      "end": 741.513,
       "kind": "speech",
       "text": {
         "cs": "Vlnová délka světla se od té\ndoby strašně prodloužila.",
@@ -2542,8 +2345,8 @@
       }
     },
     {
-      "start": 741.823,
-      "end": 743.903,
+      "start": 741.513,
+      "end": 744.533,
       "kind": "speech",
       "text": {
         "cs": "Od chvíle, kdy vzniklo\npůvodní světlo,",
@@ -2551,8 +2354,8 @@
       }
     },
     {
-      "start": 744.843,
-      "end": 745.723,
+      "start": 744.533,
+      "end": 747.662,
       "kind": "speech",
       "text": {
         "cs": "tak se protáhlo",
@@ -2560,8 +2363,8 @@
       }
     },
     {
-      "start": 747.972,
-      "end": 749.452,
+      "start": 747.662,
+      "end": 750.683,
       "kind": "speech",
       "text": {
         "cs": "tisícstokrát.",
@@ -2569,8 +2372,8 @@
       }
     },
     {
-      "start": 750.993,
-      "end": 754.592,
+      "start": 750.683,
+      "end": 754.617,
       "kind": "speech",
       "text": {
         "cs": "Tedy tehdy od… Tisícstokrát\nod vzniku vesmíru",
@@ -2578,26 +2381,17 @@
       }
     },
     {
-      "start": 754.633,
-      "end": 757.572,
+      "start": 754.617,
+      "end": 759.983,
       "kind": "speech",
       "text": {
-        "cs": "se prodloužila vlnová délka.",
-        "sk": "sa natiahla tá svetelná dĺžka."
+        "cs": "se prodloužila vlnová\ndélka. Ano, tehdy světlo",
+        "sk": "sa natiahla tá svetelná\ndĺžka. Áno, vtedy to svetlo"
       }
     },
     {
-      "start": 758.112,
-      "end": 759.092,
-      "kind": "speech",
-      "text": {
-        "cs": "Ano, tehdy světlo",
-        "sk": "Áno, vtedy to svetlo"
-      }
-    },
-    {
-      "start": 760.293,
-      "end": 762.473,
+      "start": 759.983,
+      "end": 763.223,
       "kind": "speech",
       "text": {
         "cs": "odpovídalo světlu\nz horkého plazmatu,",
@@ -2605,8 +2399,8 @@
       }
     },
     {
-      "start": 763.533,
-      "end": 764.692,
+      "start": 763.223,
+      "end": 764.742,
       "kind": "speech",
       "text": {
         "cs": "ale když se světlo natahuje,",
@@ -2614,8 +2408,8 @@
       }
     },
     {
-      "start": 764.773,
-      "end": 767.713,
+      "start": 764.742,
+      "end": 767.763,
       "kind": "speech",
       "text": {
         "cs": "jak se prodlužuje jeho\nvlnová délka, klesá energie.",
@@ -2623,8 +2417,8 @@
       }
     },
     {
-      "start": 767.793,
-      "end": 772.053,
+      "start": 767.763,
+      "end": 772.79,
       "kind": "speech",
       "text": {
         "cs": "Takže najednou\npo 13 miliardách let",
@@ -2632,7 +2426,7 @@
       }
     },
     {
-      "start": 773.1,
+      "start": 772.79,
       "end": 776.96,
       "kind": "speech",
       "text": {
@@ -2642,7 +2436,7 @@
     },
     {
       "start": 776.96,
-      "end": 778.68,
+      "end": 778.731,
       "kind": "speech",
       "text": {
         "cs": "jsou to mikrovlny,",
@@ -2650,8 +2444,8 @@
       }
     },
     {
-      "start": 778.763,
-      "end": 780.263,
+      "start": 778.731,
+      "end": 780.722,
       "kind": "speech",
       "text": {
         "cs": "které mají strašně\nmalou energii.",
@@ -2659,8 +2453,8 @@
       }
     },
     {
-      "start": 781.003,
-      "end": 783.103,
+      "start": 780.722,
+      "end": 783.574,
       "kind": "speech",
       "text": {
         "cs": "Proto se tomu říká\nmikrovlnné reliktní záření.",
@@ -2668,8 +2462,8 @@
       }
     },
     {
-      "start": 783.863,
-      "end": 786.702,
+      "start": 783.574,
+      "end": 787.493,
       "kind": "speech",
       "text": {
         "cs": "A zároveň je to záření velmi\nřídké v tom smyslu, že",
@@ -2677,8 +2471,8 @@
       }
     },
     {
-      "start": 787.803,
-      "end": 789.863,
+      "start": 787.493,
+      "end": 789.875,
       "kind": "speech",
       "text": {
         "cs": "na metr krychlový\npřipadá oproti",
@@ -2686,8 +2480,8 @@
       }
     },
     {
-      "start": 789.883,
-      "end": 792.683,
+      "start": 789.875,
+      "end": 794.29,
       "kind": "speech",
       "text": {
         "cs": "dřívějšku třeba\nmnohem méně fotonů.",
@@ -2695,7 +2489,7 @@
       }
     },
     {
-      "start": 794.6,
+      "start": 794.29,
       "end": 795.56,
       "kind": "speech",
       "text": {
@@ -2705,7 +2499,7 @@
     },
     {
       "start": 795.56,
-      "end": 798.64,
+      "end": 798.678,
       "kind": "speech",
       "text": {
         "cs": "rozpínal a teď je ho víc,",
@@ -2713,8 +2507,8 @@
       }
     },
     {
-      "start": 798.702,
-      "end": 800.562,
+      "start": 798.678,
+      "end": 800.697,
       "kind": "speech",
       "text": {
         "cs": "než ho bylo na začátku.\nAno, vesmíru je víc.",
@@ -2722,8 +2516,8 @@
       }
     },
     {
-      "start": 800.78,
-      "end": 803.0,
+      "start": 800.697,
+      "end": 803.025,
       "kind": "speech",
       "text": {
         "cs": "Takhle. Jestli je\nvesmír nekonečný, je",
@@ -2731,26 +2525,17 @@
       }
     },
     {
-      "start": 803.04,
-      "end": 805.02,
+      "start": 803.025,
+      "end": 807.34,
       "kind": "speech",
       "text": {
-        "cs": "to teď větší nekonečno",
-        "sk": "tak je to väčšie\nnekonečno teraz,"
+        "cs": "to teď větší\nnekonečno než dřív.",
+        "sk": "tak je to väčšie nekonečno\nteraz, ako to bolo predtým."
       }
     },
     {
-      "start": 805.143,
-      "end": 806.062,
-      "kind": "speech",
-      "text": {
-        "cs": "než dřív.",
-        "sk": "ako to bolo predtým."
-      }
-    },
-    {
-      "start": 807.65,
-      "end": 809.59,
+      "start": 807.34,
+      "end": 809.64,
       "kind": "speech",
       "text": {
         "cs": "Ej, ano. To je jeden\nz konceptů, se kterými",
@@ -2758,26 +2543,17 @@
       }
     },
     {
-      "start": 809.67,
-      "end": 812.03,
-      "kind": "speech",
-      "text": {
-        "cs": "jsem si nikdy nevěděl rady.",
-        "sk": "čo som nikdy nevedel"
-      }
-    },
-    {
-      "start": 812.03,
+      "start": 809.64,
       "end": 814.43,
       "kind": "speech",
       "text": {
-        "cs": "Člověk si řekne,",
-        "sk": "nejako okolo\ntoho, lebo človek"
+        "cs": "jsem si nikdy nevěděl\nrady. Člověk si řekne,",
+        "sk": "čo som nikdy nevedel nejako\nokolo toho, lebo človek"
       }
     },
     {
       "start": 814.43,
-      "end": 815.93,
+      "end": 815.976,
       "kind": "speech",
       "text": {
         "cs": "že nekonečno je jen jedno,",
@@ -2785,8 +2561,8 @@
       }
     },
     {
-      "start": 816.005,
-      "end": 819.405,
+      "start": 815.976,
+      "end": 819.447,
       "kind": "speech",
       "text": {
         "cs": "ale vyvedli mě z omylu,",
@@ -2794,7 +2570,7 @@
       }
     },
     {
-      "start": 819.472,
+      "start": 819.447,
       "end": 822.241,
       "kind": "speech",
       "text": {
@@ -2804,7 +2580,7 @@
     },
     {
       "start": 822.241,
-      "end": 823.91,
+      "end": 823.997,
       "kind": "speech",
       "text": {
         "cs": "Měli jsme teď na Vedátorovi\nčlánek o tom,",
@@ -2812,26 +2588,17 @@
       }
     },
     {
-      "start": 824.05,
-      "end": 825.17,
+      "start": 823.997,
+      "end": 827.53,
       "kind": "speech",
       "text": {
-        "cs": "jak porovnávat nekonečna,",
-        "sk": "ako porovnávať nekonečná,"
+        "cs": "jak porovnávat nekonečna,\ntak si to můžeš dostudovat.",
+        "sk": "ako porovnávať nekonečná,\ntak si môžeš doštudovať."
       }
     },
     {
-      "start": 825.232,
-      "end": 826.393,
-      "kind": "speech",
-      "text": {
-        "cs": "tak si to můžeš dostudovat.",
-        "sk": "tak si môžeš doštudovať."
-      }
-    },
-    {
-      "start": 827.84,
-      "end": 830.78,
+      "start": 827.53,
+      "end": 830.842,
       "kind": "speech",
       "text": {
         "cs": "Ano, podívám se a doufám,",
@@ -2839,26 +2606,17 @@
       }
     },
     {
-      "start": 830.88,
-      "end": 832.56,
+      "start": 830.842,
+      "end": 833.427,
       "kind": "speech",
       "text": {
-        "cs": "že i někteří naši posluchači.",
-        "sk": "že aj nejakí naši poslucháči."
+        "cs": "že i někteří naši posluchači.\nVšichni. Dobře,",
+        "sk": "že aj nejakí naši\nposlucháči. Všetci. Dobre,"
       }
     },
     {
-      "start": 832.636,
-      "end": 833.276,
-      "kind": "speech",
-      "text": {
-        "cs": "Všichni. Dobře,",
-        "sk": "Všetci. Dobre,"
-      }
-    },
-    {
-      "start": 833.52,
-      "end": 835.92,
+      "start": 833.427,
+      "end": 836.071,
       "kind": "speech",
       "text": {
         "cs": "takže jsme vlastně\nvšichni, všichni, už teď,",
@@ -2866,8 +2624,8 @@
       }
     },
     {
-      "start": 836.163,
-      "end": 837.623,
+      "start": 836.071,
+      "end": 838.473,
       "kind": "speech",
       "text": {
         "cs": "Když jsme na Google\npodcastu, všichni.",
@@ -2875,26 +2633,17 @@
       }
     },
     {
-      "start": 838.783,
-      "end": 839.423,
+      "start": 838.473,
+      "end": 842.213,
       "kind": "speech",
       "text": {
-        "cs": "Dobře.",
-        "sk": "Dobre,"
+        "cs": "Dobře. Teď jsme vlastně",
+        "sk": "Dobre, sme teraz vlastne"
       }
     },
     {
-      "start": 840.062,
-      "end": 841.023,
-      "kind": "speech",
-      "text": {
-        "cs": "Teď jsme vlastně",
-        "sk": "sme teraz vlastne"
-      }
-    },
-    {
-      "start": 842.523,
-      "end": 846.322,
+      "start": 842.213,
+      "end": 846.496,
       "kind": "speech",
       "text": {
         "cs": "asi 13,5 miliardy let\nod začátku, nebo 14.",
@@ -2902,7 +2651,7 @@
       }
     },
     {
-      "start": 846.602,
+      "start": 846.496,
       "end": 848.721,
       "kind": "speech",
       "text": {
@@ -2930,25 +2679,16 @@
     },
     {
       "start": 855.02,
-      "end": 857.38,
+      "end": 859.951,
       "kind": "speech",
       "text": {
-        "cs": "číslice, tak toho víme víc.",
-        "sk": "k tomu, tak vieme viacej."
+        "cs": "číslice, tak toho víme víc.\nDobře, řekněme 13,8,",
+        "sk": "k tomu, tak vieme viacej.\nDobre, povedzme, že 13,8,"
       }
     },
     {
-      "start": 857.842,
-      "end": 859.903,
-      "kind": "speech",
-      "text": {
-        "cs": "Dobře, řekněme 13,8,",
-        "sk": "Dobre, povedzme, že 13,8,"
-      }
-    },
-    {
-      "start": 859.98,
-      "end": 861.44,
+      "start": 859.951,
+      "end": 861.762,
       "kind": "speech",
       "text": {
         "cs": "ať je to číslo\ntrochu zajímavější.",
@@ -2956,7 +2696,7 @@
       }
     },
     {
-      "start": 861.96,
+      "start": 861.762,
       "end": 864.02,
       "kind": "speech",
       "text": {
@@ -2966,7 +2706,7 @@
     },
     {
       "start": 864.02,
-      "end": 865.84,
+      "end": 866.032,
       "kind": "speech",
       "text": {
         "cs": "teď vlastně znamená\nreliktní záření?",
@@ -2974,8 +2714,8 @@
       }
     },
     {
-      "start": 866.15,
-      "end": 868.89,
+      "start": 866.032,
+      "end": 869.17,
       "kind": "speech",
       "text": {
         "cs": "Nevidíme ho, protože\nse tak protáhlo,",
@@ -2983,44 +2723,26 @@
       }
     },
     {
-      "start": 869.342,
-      "end": 873.102,
-      "kind": "speech",
-      "text": {
-        "cs": "že je pro nás neviditelné,",
-        "sk": "že je pre nás neviditeľné,"
-      }
-    },
-    {
-      "start": 873.77,
+      "start": 869.17,
       "end": 875.23,
       "kind": "speech",
       "text": {
-        "cs": "pro lidské oko.",
-        "sk": "pre naše ľudské oko,"
+        "cs": "že je pro nás neviditelné,\npro lidské oko.",
+        "sk": "že je pre nás neviditeľné,\npre naše ľudské oko,"
       }
     },
     {
       "start": 875.23,
-      "end": 877.23,
+      "end": 880.343,
       "kind": "speech",
       "text": {
-        "cs": "Ale asi ho umíme\nnějak zachytit.",
-        "sk": "ale vieme ho asi\nnejako zachytiť."
+        "cs": "Ale asi ho umíme nějak\nzachytit. Jak ho zachytili",
+        "sk": "ale vieme ho asi nejako\nzachytiť. Jak ho zachytili"
       }
     },
     {
-      "start": 877.632,
-      "end": 878.512,
-      "kind": "speech",
-      "text": {
-        "cs": "Jak ho zachytili",
-        "sk": "Jak ho zachytili"
-      }
-    },
-    {
-      "start": 880.653,
-      "end": 882.933,
+      "start": 880.343,
+      "end": 883.85,
       "kind": "speech",
       "text": {
         "cs": "v tom pokusu,\ntím naslouchátkem?",
@@ -3028,8 +2750,8 @@
       }
     },
     {
-      "start": 884.16,
-      "end": 886.68,
+      "start": 883.85,
+      "end": 886.73,
       "kind": "speech",
       "text": {
         "cs": "Ano. Pro naše oči\nje neviditelné,",
@@ -3037,8 +2759,8 @@
       }
     },
     {
-      "start": 886.76,
-      "end": 888.22,
+      "start": 886.73,
+      "end": 888.283,
       "kind": "speech",
       "text": {
         "cs": "protože jsou nastavené",
@@ -3046,8 +2768,8 @@
       }
     },
     {
-      "start": 888.322,
-      "end": 891.282,
+      "start": 888.283,
+      "end": 892.57,
       "kind": "speech",
       "text": {
         "cs": "na vlnové délky\nněkolika set nanometrů.",
@@ -3055,7 +2777,7 @@
       }
     },
     {
-      "start": 892.88,
+      "start": 892.57,
       "end": 895.2,
       "kind": "speech",
       "text": {
@@ -3065,7 +2787,7 @@
     },
     {
       "start": 895.2,
-      "end": 897.26,
+      "end": 897.311,
       "kind": "speech",
       "text": {
         "cs": "má mikrovlnné vlnové délky,",
@@ -3073,8 +2795,8 @@
       }
     },
     {
-      "start": 897.342,
-      "end": 899.803,
+      "start": 897.311,
+      "end": 900.592,
       "kind": "speech",
       "text": {
         "cs": "což je několikanásobně víc,",
@@ -3082,8 +2804,8 @@
       }
     },
     {
-      "start": 900.902,
-      "end": 902.862,
+      "start": 900.592,
+      "end": 902.874,
       "kind": "speech",
       "text": {
         "cs": "takže na ně naše\noči nejsou citlivé.",
@@ -3091,8 +2813,8 @@
       }
     },
     {
-      "start": 902.882,
-      "end": 904.312,
+      "start": 902.874,
+      "end": 904.331,
       "kind": "speech",
       "text": {
         "cs": "I když ti takové světlo\ndopadne do oka,",
@@ -3100,8 +2822,8 @@
       }
     },
     {
-      "start": 904.342,
-      "end": 905.502,
+      "start": 904.331,
+      "end": 905.836,
       "kind": "speech",
       "text": {
         "cs": "oko si ho vůbec nevšimne.",
@@ -3109,7 +2831,7 @@
       }
     },
     {
-      "start": 906.04,
+      "start": 905.836,
       "end": 909.64,
       "kind": "speech",
       "text": {
@@ -3119,7 +2841,7 @@
     },
     {
       "start": 909.64,
-      "end": 911.08,
+      "end": 911.154,
       "kind": "speech",
       "text": {
         "cs": "Oni měli něco,\nčemu se říká anténa.",
@@ -3127,7 +2849,7 @@
       }
     },
     {
-      "start": 911.2,
+      "start": 911.154,
       "end": 912.6,
       "kind": "speech",
       "text": {
@@ -3137,7 +2859,7 @@
     },
     {
       "start": 912.6,
-      "end": 916.24,
+      "end": 916.316,
       "kind": "speech",
       "text": {
         "cs": "zachytit i takhle slabý signál.",
@@ -3145,8 +2867,8 @@
       }
     },
     {
-      "start": 916.363,
-      "end": 918.183,
+      "start": 916.316,
+      "end": 919.952,
       "kind": "speech",
       "text": {
         "cs": "Musí na něj\nale být nastavená.",
@@ -3154,8 +2876,8 @@
       }
     },
     {
-      "start": 920.262,
-      "end": 922.922,
+      "start": 919.952,
+      "end": 923.084,
       "kind": "speech",
       "text": {
         "cs": "Jasně, aby zachytila\nreliktní záření.",
@@ -3163,8 +2885,8 @@
       }
     },
     {
-      "start": 923.183,
-      "end": 925.002,
+      "start": 923.084,
+      "end": 925.474,
       "kind": "speech",
       "text": {
         "cs": "Ano, přesně. Takže existují…",
@@ -3172,8 +2894,8 @@
       }
     },
     {
-      "start": 925.763,
-      "end": 929.003,
+      "start": 925.474,
+      "end": 930.192,
       "kind": "speech",
       "text": {
         "cs": "existují způsoby,\njak ho zachytit.",
@@ -3181,8 +2903,8 @@
       }
     },
     {
-      "start": 930.502,
-      "end": 932.882,
+      "start": 930.192,
+      "end": 933.054,
       "kind": "speech",
       "text": {
         "cs": "A… No a pověz\nnám o nich něco.",
@@ -3190,8 +2912,8 @@
       }
     },
     {
-      "start": 933.16,
-      "end": 935.02,
+      "start": 933.054,
+      "end": 935.071,
       "kind": "speech",
       "text": {
         "cs": "Ještě, konečně\njsem se dopátral…",
@@ -3199,8 +2921,8 @@
       }
     },
     {
-      "start": 935.102,
-      "end": 936.322,
+      "start": 935.071,
+      "end": 936.321,
       "kind": "speech",
       "text": {
         "cs": "Chvíli jsem tu musel blábolit,",
@@ -3208,8 +2930,8 @@
       }
     },
     {
-      "start": 936.36,
-      "end": 937.3,
+      "start": 936.321,
+      "end": 937.451,
       "kind": "speech",
       "text": {
         "cs": "abych našel to číslo.",
@@ -3217,8 +2939,8 @@
       }
     },
     {
-      "start": 937.38,
-      "end": 939.86,
+      "start": 937.451,
+      "end": 940.412,
       "kind": "speech",
       "text": {
         "cs": "Vlnová délka je zhruba\nřádově milimetr,",
@@ -3226,8 +2948,8 @@
       }
     },
     {
-      "start": 940.722,
-      "end": 941.362,
+      "start": 940.412,
+      "end": 942.11,
       "kind": "speech",
       "text": {
         "cs": "toho světla.",
@@ -3235,8 +2957,8 @@
       }
     },
     {
-      "start": 942.42,
-      "end": 945.18,
+      "start": 942.11,
+      "end": 945.231,
       "kind": "speech",
       "text": {
         "cs": "To je tedy mikrovlnná vlnová\ndélka. Mimochodem…",
@@ -3244,26 +2966,17 @@
       }
     },
     {
-      "start": 945.262,
-      "end": 946.112,
+      "start": 945.231,
+      "end": 947.695,
       "kind": "speech",
       "text": {
-        "cs": "ty malé dírky,",
-        "sk": "také tie malé dierky,"
+        "cs": "ty malé dírky,\nna mikrovlnkách",
+        "sk": "také tie malé dierky,\nčo sú na mikrovlnkách,"
       }
     },
     {
-      "start": 946.142,
-      "end": 947.262,
-      "kind": "speech",
-      "text": {
-        "cs": "na mikrovlnkách",
-        "sk": "čo sú na mikrovlnkách,"
-      }
-    },
-    {
-      "start": 947.96,
-      "end": 948.82,
+      "start": 947.695,
+      "end": 948.857,
       "kind": "speech",
       "text": {
         "cs": "jsou udělané tak, aby",
@@ -3271,26 +2984,17 @@
       }
     },
     {
-      "start": 948.88,
-      "end": 950.84,
+      "start": 948.857,
+      "end": 952.033,
       "kind": "speech",
       "text": {
-        "cs": "se do nich v uvozovkách\nnevešlo světlo,",
-        "sk": "aby sa do nich v úvodzovkách\nnezmestilo svetlo,"
+        "cs": "se do nich v uvozovkách\nnevešlo světlo, jako to",
+        "sk": "aby sa do nich v úvodzovkách\nnezmestilo svetlo, akože tie"
       }
     },
     {
-      "start": 951.281,
-      "end": 951.921,
-      "kind": "speech",
-      "text": {
-        "cs": "jako to",
-        "sk": "akože tie"
-      }
-    },
-    {
-      "start": 952.102,
-      "end": 955.242,
+      "start": 952.033,
+      "end": 955.911,
       "kind": "speech",
       "text": {
         "cs": "elektromagnetické vlnění.\nMají tedy rozměr zhruba",
@@ -3298,8 +3002,8 @@
       }
     },
     {
-      "start": 956.221,
-      "end": 959.581,
+      "start": 955.911,
+      "end": 959.593,
       "kind": "speech",
       "text": {
         "cs": "jako mikrovlnné záření.\nI reliktní záření,",
@@ -3307,7 +3011,7 @@
       }
     },
     {
-      "start": 959.601,
+      "start": 959.593,
       "end": 960.811,
       "kind": "speech",
       "text": {
@@ -3317,7 +3021,7 @@
     },
     {
       "start": 960.811,
-      "end": 962.2,
+      "end": 962.25,
       "kind": "speech",
       "text": {
         "cs": "je zhruba tak velké jako ty",
@@ -3325,8 +3029,8 @@
       }
     },
     {
-      "start": 962.28,
-      "end": 963.28,
+      "start": 962.25,
+      "end": 965.53,
       "kind": "speech",
       "text": {
         "cs": "dírky na mikrovlnce.",
@@ -3334,8 +3038,8 @@
       }
     },
     {
-      "start": 965.84,
-      "end": 966.7,
+      "start": 965.53,
+      "end": 966.776,
       "kind": "speech",
       "text": {
         "cs": "Takže se před",
@@ -3343,8 +3047,8 @@
       }
     },
     {
-      "start": 966.822,
-      "end": 969.263,
+      "start": 966.776,
+      "end": 969.288,
       "kind": "speech",
       "text": {
         "cs": "reliktním zářením můžeme\nchránit mikrovlnkami.",
@@ -3352,8 +3056,8 @@
       }
     },
     {
-      "start": 969.303,
-      "end": 971.623,
+      "start": 969.288,
+      "end": 972.032,
       "kind": "speech",
       "text": {
         "cs": "Konečně něco.\nPřinejhorším. Konečně.",
@@ -3361,8 +3065,8 @@
       }
     },
     {
-      "start": 972.283,
-      "end": 974.822,
+      "start": 972.032,
+      "end": 974.834,
       "kind": "speech",
       "text": {
         "cs": "Díky, vědo. Takže\nho umíme zachytit.",
@@ -3370,8 +3074,8 @@
       }
     },
     {
-      "start": 974.86,
-      "end": 975.84,
+      "start": 974.834,
+      "end": 975.964,
       "kind": "speech",
       "text": {
         "cs": "Úplně první krok",
@@ -3379,8 +3083,8 @@
       }
     },
     {
-      "start": 976.04,
-      "end": 977.88,
+      "start": 975.964,
+      "end": 978.204,
       "kind": "speech",
       "text": {
         "cs": "byl vůbec zachytit ten šum.",
@@ -3388,26 +3092,17 @@
       }
     },
     {
-      "start": 978.403,
-      "end": 979.942,
+      "start": 978.204,
+      "end": 983.302,
       "kind": "speech",
       "text": {
-        "cs": "Bum, Nobelovka, hotovo.",
-        "sk": "Boom, Nobelovka, vybavené."
+        "cs": "Bum, Nobelovka,\nhotovo. Jo, ale…",
+        "sk": "Boom, Nobelovka,\nvybavené. Áno. No ale"
       }
     },
     {
-      "start": 981.472,
-      "end": 982.293,
-      "kind": "speech",
-      "text": {
-        "cs": "Jo, ale…",
-        "sk": "Áno. No ale"
-      }
-    },
-    {
-      "start": 983.612,
-      "end": 986.633,
+      "start": 983.302,
+      "end": 986.869,
       "kind": "speech",
       "text": {
         "cs": "tohle je jeden z nejcennějších\nzdrojů informací,",
@@ -3415,8 +3110,8 @@
       }
     },
     {
-      "start": 987.013,
-      "end": 989.872,
+      "start": 986.869,
+      "end": 990.008,
       "kind": "speech",
       "text": {
         "cs": "které máme\no raném vesmíru.",
@@ -3424,8 +3119,8 @@
       }
     },
     {
-      "start": 990.092,
-      "end": 992.293,
+      "start": 990.008,
+      "end": 993.752,
       "kind": "speech",
       "text": {
         "cs": "Jak jsme říkali, světlo",
@@ -3433,8 +3128,8 @@
       }
     },
     {
-      "start": 994.062,
-      "end": 998.043,
+      "start": 993.752,
+      "end": 998.912,
       "kind": "speech",
       "text": {
         "cs": "s hmotou interagovalo\ndo doby tří set tisíc a něco let,",
@@ -3442,8 +3137,8 @@
       }
     },
     {
-      "start": 999.222,
-      "end": 1000.122,
+      "start": 998.912,
+      "end": 1000.146,
       "kind": "speech",
       "text": {
         "cs": "od té doby už vůbec ne.",
@@ -3451,8 +3146,8 @@
       }
     },
     {
-      "start": 1000.16,
-      "end": 1001.58,
+      "start": 1000.146,
+      "end": 1002.43,
       "kind": "speech",
       "text": {
         "cs": "Od té doby se volně\nšíří vesmírem.",
@@ -3460,8 +3155,8 @@
       }
     },
     {
-      "start": 1002.74,
-      "end": 1005.32,
+      "start": 1002.43,
+      "end": 1005.432,
       "kind": "speech",
       "text": {
         "cs": "Pořád tedy nese\ninformaci o tom,",
@@ -3469,8 +3164,8 @@
       }
     },
     {
-      "start": 1005.5,
-      "end": 1007.46,
+      "start": 1005.432,
+      "end": 1007.586,
       "kind": "speech",
       "text": {
         "cs": "jak vypadal vesmír",
@@ -3478,26 +3173,17 @@
       }
     },
     {
-      "start": 1007.663,
-      "end": 1009.783,
+      "start": 1007.586,
+      "end": 1011.319,
       "kind": "speech",
       "text": {
-        "cs": "poměrně těsně\npo velkém třesku.",
-        "sk": "relatívne tesne\npo veľkom tresku."
+        "cs": "poměrně těsně po velkém\ntřesku. Jak vypadal v tom",
+        "sk": "relatívne tesne po veľkom\ntresku. Rozložený v zmysle,"
       }
     },
     {
-      "start": 1010.32,
-      "end": 1011.22,
-      "kind": "speech",
-      "text": {
-        "cs": "Jak vypadal v tom",
-        "sk": "Rozložený v zmysle,"
-      }
-    },
-    {
-      "start": 1011.38,
-      "end": 1014.08,
+      "start": 1011.319,
+      "end": 1014.144,
       "kind": "speech",
       "text": {
         "cs": "smyslu, kde byla teplejší\na kde chladnější místa,",
@@ -3505,8 +3191,8 @@
       }
     },
     {
-      "start": 1014.183,
-      "end": 1015.903,
+      "start": 1014.144,
+      "end": 1017.652,
       "kind": "speech",
       "text": {
         "cs": "kde byla o něco hustší\na kde méně hustá.",
@@ -3514,7 +3200,7 @@
       }
     },
     {
-      "start": 1017.962,
+      "start": 1017.652,
       "end": 1020.841,
       "kind": "speech",
       "text": {
@@ -3524,7 +3210,7 @@
     },
     {
       "start": 1020.841,
-      "end": 1022.54,
+      "end": 1022.578,
       "kind": "speech",
       "text": {
         "cs": "světlo protáhlo tisícstokrát,",
@@ -3532,8 +3218,8 @@
       }
     },
     {
-      "start": 1022.602,
-      "end": 1025.743,
+      "start": 1022.578,
+      "end": 1026.71,
       "kind": "speech",
       "text": {
         "cs": "pořád si uchovává\ninformaci o",
@@ -3541,26 +3227,17 @@
       }
     },
     {
-      "start": 1027.02,
-      "end": 1029.65,
+      "start": 1026.71,
+      "end": 1033.274,
       "kind": "speech",
       "text": {
-        "cs": "[nesrozumitelné]",
-        "sk": "[nezrozumiteľné]"
+        "cs": "[nesrozumitelné] Ano,\npřesně. Ta informace je",
+        "sk": "[nezrozumiteľné] Áno,\npresne. V podstate ide o to,"
       }
     },
     {
-      "start": 1031.28,
-      "end": 1033.2,
-      "kind": "speech",
-      "text": {
-        "cs": "Ano, přesně. Ta informace je",
-        "sk": "Áno, presne.\nV podstate ide o to,"
-      }
-    },
-    {
-      "start": 1033.32,
-      "end": 1036.76,
+      "start": 1033.274,
+      "end": 1036.798,
       "kind": "speech",
       "text": {
         "cs": "uložená v tom, že se podíváš",
@@ -3568,8 +3245,8 @@
       }
     },
     {
-      "start": 1036.822,
-      "end": 1039.822,
+      "start": 1036.798,
+      "end": 1040.43,
       "kind": "speech",
       "text": {
         "cs": "jedním směrem a pak\no úplně maličký",
@@ -3577,7 +3254,7 @@
       }
     },
     {
-      "start": 1040.74,
+      "start": 1040.43,
       "end": 1041.86,
       "kind": "speech",
       "text": {
@@ -3587,7 +3264,7 @@
     },
     {
       "start": 1041.86,
-      "end": 1044.52,
+      "end": 1044.571,
       "kind": "speech",
       "text": {
         "cs": "Z toho směru\no kousek doprava",
@@ -3595,8 +3272,8 @@
       }
     },
     {
-      "start": 1044.602,
-      "end": 1045.842,
+      "start": 1044.571,
+      "end": 1046.219,
       "kind": "speech",
       "text": {
         "cs": "přichází trochu jiné světlo.",
@@ -3604,7 +3281,7 @@
       }
     },
     {
-      "start": 1046.45,
+      "start": 1046.219,
       "end": 1048.91,
       "kind": "speech",
       "text": {
@@ -3614,7 +3291,7 @@
     },
     {
       "start": 1048.91,
-      "end": 1051.17,
+      "end": 1051.88,
       "kind": "speech",
       "text": {
         "cs": "různě silné reliktní záření.",
@@ -3622,7 +3299,7 @@
       }
     },
     {
-      "start": 1052.19,
+      "start": 1051.88,
       "end": 1054.61,
       "kind": "speech",
       "text": {
@@ -3632,7 +3309,7 @@
     },
     {
       "start": 1054.61,
-      "end": 1056.43,
+      "end": 1056.802,
       "kind": "speech",
       "text": {
         "cs": "teplotě prostředí,\nodkud vycházelo.",
@@ -3640,7 +3317,7 @@
       }
     },
     {
-      "start": 1057.03,
+      "start": 1056.802,
       "end": 1059.29,
       "kind": "speech",
       "text": {
@@ -3650,25 +3327,16 @@
     },
     {
       "start": 1059.29,
-      "end": 1060.35,
-      "kind": "speech",
-      "text": {
-        "cs": "musel být vesmír",
-        "sk": "že aký musel byť vesmír"
-      }
-    },
-    {
-      "start": 1060.35,
       "end": 1061.73,
       "kind": "speech",
       "text": {
-        "cs": "na začátku, jak",
-        "sk": "na začiatku, aká"
+        "cs": "musel být vesmír\nna začátku, jak",
+        "sk": "že aký musel byť\nvesmír na začiatku, aká"
       }
     },
     {
       "start": 1061.73,
-      "end": 1064.21,
+      "end": 1064.843,
       "kind": "speech",
       "text": {
         "cs": "v něm musely být\nrozložené energie a hmota,",
@@ -3676,8 +3344,8 @@
       }
     },
     {
-      "start": 1065.153,
-      "end": 1068.353,
+      "start": 1064.843,
+      "end": 1069.103,
       "kind": "speech",
       "text": {
         "cs": "aby vznikly takové\nnerovnosti, jaké pozorujeme.",
@@ -3685,8 +3353,8 @@
       }
     },
     {
-      "start": 1069.413,
-      "end": 1070.593,
+      "start": 1069.103,
+      "end": 1071.015,
       "kind": "speech",
       "text": {
         "cs": "Pozorujeme teď?",
@@ -3694,25 +3362,16 @@
       }
     },
     {
-      "start": 1071.273,
-      "end": 1072.332,
+      "start": 1071.015,
+      "end": 1074.824,
       "kind": "speech",
       "text": {
-        "cs": "Tedy teď",
-        "sk": "Čiže teraz"
+        "cs": "Tedy teď natočí to\nnaslouchátko jedním směrem",
+        "sk": "Čiže teraz natočia to\nnačúvatko jedným smerom,"
       }
     },
     {
-      "start": 1073.05,
-      "end": 1074.75,
-      "kind": "speech",
-      "text": {
-        "cs": "natočí to naslouchátko\njedním směrem",
-        "sk": "natočia to načúvatko\njedným smerom,"
-      }
-    },
-    {
-      "start": 1074.87,
+      "start": 1074.824,
       "end": 1076.49,
       "kind": "speech",
       "text": {
@@ -3731,7 +3390,7 @@
     },
     {
       "start": 1078.63,
-      "end": 1080.51,
+      "end": 1081.472,
       "kind": "speech",
       "text": {
         "cs": "vedle a v tom reliktním záření",
@@ -3739,8 +3398,8 @@
       }
     },
     {
-      "start": 1081.782,
-      "end": 1083.152,
+      "start": 1081.472,
+      "end": 1083.171,
       "kind": "speech",
       "text": {
         "cs": "uvidí drobný rozdíl.",
@@ -3748,8 +3407,8 @@
       }
     },
     {
-      "start": 1083.182,
-      "end": 1084.762,
+      "start": 1083.171,
+      "end": 1084.774,
       "kind": "speech",
       "text": {
         "cs": "Je na čtvrtém desetinném",
@@ -3757,8 +3416,8 @@
       }
     },
     {
-      "start": 1084.782,
-      "end": 1085.822,
+      "start": 1084.774,
+      "end": 1086.306,
       "kind": "speech",
       "text": {
         "cs": "místě, je trochu",
@@ -3766,8 +3425,8 @@
       }
     },
     {
-      "start": 1086.602,
-      "end": 1090.042,
+      "start": 1086.306,
+      "end": 1090.278,
       "kind": "speech",
       "text": {
         "cs": "kratší nebo…\nAle ten rozdíl je vidět.",
@@ -3775,8 +3434,8 @@
       }
     },
     {
-      "start": 1090.422,
-      "end": 1092.662,
+      "start": 1090.278,
+      "end": 1092.71,
       "kind": "speech",
       "text": {
         "cs": "Ano. Nebo spíš se dá změřit.",
@@ -3784,7 +3443,7 @@
       }
     },
     {
-      "start": 1092.74,
+      "start": 1092.71,
       "end": 1095.72,
       "kind": "speech",
       "text": {
@@ -3794,24 +3453,15 @@
     },
     {
       "start": 1095.72,
-      "end": 1096.84,
+      "end": 1098.85,
       "kind": "speech",
       "text": {
-        "cs": "jen jsou v něm",
-        "sk": "žiarenie, ale sú v tom"
+        "cs": "jen jsou v něm úplně\ndrobné rozdíly.",
+        "sk": "žiarenie, ale sú v tom\núplne drobné rozdiely."
       }
     },
     {
-      "start": 1097.023,
-      "end": 1098.162,
-      "kind": "speech",
-      "text": {
-        "cs": "úplně drobné rozdíly.",
-        "sk": "úplne drobné rozdiely."
-      }
-    },
-    {
-      "start": 1099.16,
+      "start": 1098.85,
       "end": 1102.0,
       "kind": "speech",
       "text": {
@@ -3830,7 +3480,7 @@
     },
     {
       "start": 1103.5,
-      "end": 1107.28,
+      "end": 1107.318,
       "kind": "speech",
       "text": {
         "cs": "tak přesně, abys v něm\ntyhle rozdíly rozeznal,",
@@ -3838,26 +3488,17 @@
       }
     },
     {
-      "start": 1107.342,
-      "end": 1108.674,
+      "start": 1107.318,
+      "end": 1111.21,
       "kind": "speech",
       "text": {
-        "cs": "abys je dokázal uvidět.",
-        "sk": "aby si ich tam\ndokázal uvidieť."
+        "cs": "abys je dokázal\nuvidět. A v podstatě",
+        "sk": "aby si ich tam dokázal\nuvidieť. A v podstate"
       }
     },
     {
-      "start": 1109.683,
-      "end": 1110.342,
-      "kind": "speech",
-      "text": {
-        "cs": "A v podstatě",
-        "sk": "A v podstate"
-      }
-    },
-    {
-      "start": 1111.52,
-      "end": 1114.58,
+      "start": 1111.21,
+      "end": 1114.84,
       "kind": "speech",
       "text": {
         "cs": "v úplně prvním přiblížení,\nkdyž slyšíš ten",
@@ -3865,8 +3506,8 @@
       }
     },
     {
-      "start": 1115.0,
-      "end": 1116.42,
+      "start": 1114.84,
+      "end": 1116.52,
       "kind": "speech",
       "text": {
         "cs": "šum, vůbec nevíš,",
@@ -3874,8 +3515,8 @@
       }
     },
     {
-      "start": 1116.582,
-      "end": 1118.382,
+      "start": 1116.52,
+      "end": 1119.312,
       "kind": "speech",
       "text": {
         "cs": "z kterého směru\nho přichází víc.",
@@ -3883,21 +3524,12 @@
       }
     },
     {
-      "start": 1119.622,
-      "end": 1120.907,
-      "kind": "speech",
-      "text": {
-        "cs": "Jako bys byl",
-        "sk": "Ako keby si bol"
-      }
-    },
-    {
-      "start": 1120.907,
+      "start": 1119.312,
       "end": 1122.45,
       "kind": "speech",
       "text": {
-        "cs": "úplně prostorově slepý. Pak si",
-        "sk": "úplne priestorovo\nslepý. A potom"
+        "cs": "Jako bys byl úplně\nprostorově slepý. Pak si",
+        "sk": "Ako keby si bol úplne\npriestorovo slepý. A potom"
       }
     },
     {
@@ -3911,7 +3543,7 @@
     },
     {
       "start": 1124.93,
-      "end": 1126.85,
+      "end": 1126.875,
       "kind": "speech",
       "text": {
         "cs": "obraz. A najednou vidíš,",
@@ -3919,7 +3551,7 @@
       }
     },
     {
-      "start": 1126.89,
+      "start": 1126.875,
       "end": 1129.91,
       "kind": "speech",
       "text": {
@@ -3929,7 +3561,7 @@
     },
     {
       "start": 1129.91,
-      "end": 1130.97,
+      "end": 1131.206,
       "kind": "speech",
       "text": {
         "cs": "trochu chladnější.",
@@ -3937,8 +3569,8 @@
       }
     },
     {
-      "start": 1131.35,
-      "end": 1133.79,
+      "start": 1131.206,
+      "end": 1133.816,
       "kind": "speech",
       "text": {
         "cs": "Pak přišly tři\ngenerace teleskopů,",
@@ -3946,8 +3578,8 @@
       }
     },
     {
-      "start": 1133.832,
-      "end": 1136.852,
+      "start": 1133.816,
+      "end": 1137.623,
       "kind": "speech",
       "text": {
         "cs": "které nám ukazovaly\nčím dál lepší obraz toho,",
@@ -3955,8 +3587,8 @@
       }
     },
     {
-      "start": 1137.933,
-      "end": 1140.673,
+      "start": 1137.623,
+      "end": 1140.87,
       "kind": "speech",
       "text": {
         "cs": "jak byl vesmír rozložený\ntěsně po velkém třesku.",
@@ -3964,8 +3596,8 @@
       }
     },
     {
-      "start": 1140.99,
-      "end": 1143.09,
+      "start": 1140.87,
+      "end": 1143.152,
       "kind": "speech",
       "text": {
         "cs": "Dokázaly totiž změřit",
@@ -3973,8 +3605,8 @@
       }
     },
     {
-      "start": 1143.19,
-      "end": 1145.43,
+      "start": 1143.152,
+      "end": 1145.469,
       "kind": "speech",
       "text": {
         "cs": "takzvané anizotropie",
@@ -3982,26 +3614,17 @@
       }
     },
     {
-      "start": 1145.493,
-      "end": 1146.533,
+      "start": 1145.469,
+      "end": 1148.107,
       "kind": "speech",
       "text": {
-        "cs": "reliktního záření.",
-        "sk": "reliktového žiarenia."
+        "cs": "reliktního záření.\nAnizotropie znamená,",
+        "sk": "reliktového žiarenia.\nAnizotropia znamená,"
       }
     },
     {
-      "start": 1147.19,
-      "end": 1148.07,
-      "kind": "speech",
-      "text": {
-        "cs": "Anizotropie znamená,",
-        "sk": "Anizotropia znamená,"
-      }
-    },
-    {
-      "start": 1148.13,
-      "end": 1149.85,
+      "start": 1148.107,
+      "end": 1151.502,
       "kind": "speech",
       "text": {
         "cs": "že z různých směrů\nje záření trochu jiné.",
@@ -4009,8 +3632,8 @@
       }
     },
     {
-      "start": 1151.812,
-      "end": 1152.692,
+      "start": 1151.502,
+      "end": 1155.592,
       "kind": "speech",
       "text": {
         "cs": "Nerovnosti.",
@@ -4018,8 +3641,8 @@
       }
     },
     {
-      "start": 1155.902,
-      "end": 1157.882,
+      "start": 1155.592,
+      "end": 1159.09,
       "kind": "speech",
       "text": {
         "cs": "Takže teď jsme",
@@ -4027,8 +3650,8 @@
       }
     },
     {
-      "start": 1159.4,
-      "end": 1161.32,
+      "start": 1159.09,
+      "end": 1161.382,
       "kind": "speech",
       "text": {
         "cs": "u třetí generace teleskopů,",
@@ -4036,26 +3659,17 @@
       }
     },
     {
-      "start": 1161.42,
-      "end": 1163.1,
+      "start": 1161.382,
+      "end": 1164.54,
       "kind": "speech",
       "text": {
-        "cs": "které nám s tím pomohly.",
-        "sk": "ktoré nám toto pomohli."
+        "cs": "které nám s tím pomohly.\nA co jsme se dozvěděli,",
+        "sk": "ktoré nám toto pomohli.\nA čo sme sa z toho dozvedeli?"
       }
     },
     {
-      "start": 1163.363,
-      "end": 1164.503,
-      "kind": "speech",
-      "text": {
-        "cs": "A co jsme se dozvěděli,",
-        "sk": "A čo sme sa z toho dozvedeli?"
-      }
-    },
-    {
-      "start": 1164.562,
-      "end": 1168.223,
+      "start": 1164.54,
+      "end": 1168.322,
       "kind": "speech",
       "text": {
         "cs": "když jsme to reliktní\nzáření zmapovali?",
@@ -4063,8 +3677,8 @@
       }
     },
     {
-      "start": 1168.383,
-      "end": 1170.322,
+      "start": 1168.322,
+      "end": 1170.482,
       "kind": "speech",
       "text": {
         "cs": "Co jsme tam vlastně viděli?",
@@ -4072,8 +3686,8 @@
       }
     },
     {
-      "start": 1170.58,
-      "end": 1173.06,
+      "start": 1170.482,
+      "end": 1173.097,
       "kind": "speech",
       "text": {
         "cs": "Jedna z nejdůležitějších\nvěcí je třeba",
@@ -4081,26 +3695,17 @@
       }
     },
     {
-      "start": 1173.12,
-      "end": 1174.56,
+      "start": 1173.097,
+      "end": 1176.746,
       "kind": "speech",
       "text": {
-        "cs": "složení vesmíru.",
-        "sk": "že zloženie vesmíru."
+        "cs": "složení vesmíru. Kolik\nje ve vesmíru hmoty,",
+        "sk": "že zloženie vesmíru.\nKoľko je vo vesmíre hmoty,"
       }
     },
     {
-      "start": 1175.24,
-      "end": 1176.56,
-      "kind": "speech",
-      "text": {
-        "cs": "Kolik je ve vesmíru hmoty,",
-        "sk": "Koľko je vo vesmíre hmoty,"
-      }
-    },
-    {
-      "start": 1176.86,
-      "end": 1179.72,
+      "start": 1176.746,
+      "end": 1180.185,
       "kind": "speech",
       "text": {
         "cs": "kolik je ve vesmíru temné\nhmoty, temné energie.",
@@ -4108,7 +3713,7 @@
       }
     },
     {
-      "start": 1180.47,
+      "start": 1180.185,
       "end": 1182.49,
       "kind": "speech",
       "text": {
@@ -4118,7 +3723,7 @@
     },
     {
       "start": 1182.49,
-      "end": 1184.49,
+      "end": 1185.577,
       "kind": "speech",
       "text": {
         "cs": "a porovnáme to s tím,\nco vidíme dnes.",
@@ -4126,8 +3731,8 @@
       }
     },
     {
-      "start": 1185.887,
-      "end": 1186.987,
+      "start": 1185.577,
+      "end": 1186.995,
       "kind": "speech",
       "text": {
         "cs": "A dokážeme dopočítat,",
@@ -4135,8 +3740,8 @@
       }
     },
     {
-      "start": 1187.0,
-      "end": 1189.36,
+      "start": 1186.995,
+      "end": 1190.48,
       "kind": "speech",
       "text": {
         "cs": "co se mezitím při rozpínání\nvesmíru muselo stát.",
@@ -4144,7 +3749,7 @@
       }
     },
     {
-      "start": 1190.79,
+      "start": 1190.48,
       "end": 1192.83,
       "kind": "speech",
       "text": {
@@ -4172,7 +3777,7 @@
     },
     {
       "start": 1195.75,
-      "end": 1197.53,
+      "end": 1198.163,
       "kind": "speech",
       "text": {
         "cs": "dokážeme vyčíst\ni geometrii vesmíru.",
@@ -4180,8 +3785,8 @@
       }
     },
     {
-      "start": 1198.473,
-      "end": 1200.293,
+      "start": 1198.163,
+      "end": 1200.91,
       "kind": "speech",
       "text": {
         "cs": "zda je vesmír uzavřený,",
@@ -4189,8 +3794,8 @@
       }
     },
     {
-      "start": 1201.22,
-      "end": 1202.56,
+      "start": 1200.91,
+      "end": 1202.61,
       "kind": "speech",
       "text": {
         "cs": "že kdybys šel jedním směrem,",
@@ -4198,26 +3803,17 @@
       }
     },
     {
-      "start": 1202.64,
-      "end": 1204.52,
+      "start": 1202.61,
+      "end": 1206.343,
       "kind": "speech",
       "text": {
-        "cs": "dřív nebo později\nse vrátíš na stejné místo,",
-        "sk": "tak skôr či neskôr sa\nvrátiš na to isté miesto"
+        "cs": "dřív nebo později se vrátíš\nna stejné místo, Nebo ne.",
+        "sk": "tak skôr či neskôr sa vrátiš\nna to isté miesto alebo nie."
       }
     },
     {
-      "start": 1204.642,
-      "end": 1205.282,
-      "kind": "speech",
-      "text": {
-        "cs": "Nebo ne.",
-        "sk": "alebo nie."
-      }
-    },
-    {
-      "start": 1206.653,
-      "end": 1208.392,
+      "start": 1206.343,
+      "end": 1210.022,
       "kind": "speech",
       "text": {
         "cs": "A zdá se, že vesmír\nnení uzavřený.",
@@ -4225,8 +3821,8 @@
       }
     },
     {
-      "start": 1210.332,
-      "end": 1212.133,
+      "start": 1210.022,
+      "end": 1212.367,
       "kind": "speech",
       "text": {
         "cs": "Takže díky reliktnímu\nzáření jsme dokázali…",
@@ -4234,8 +3830,8 @@
       }
     },
     {
-      "start": 1212.51,
-      "end": 1213.917,
+      "start": 1212.367,
+      "end": 1214.384,
       "kind": "speech",
       "text": {
         "cs": "Tohle díky reliktnímu\nzáření víme.",
@@ -4243,7 +3839,7 @@
       }
     },
     {
-      "start": 1214.67,
+      "start": 1214.384,
       "end": 1216.95,
       "kind": "speech",
       "text": {
@@ -4253,25 +3849,16 @@
     },
     {
       "start": 1216.95,
-      "end": 1218.47,
+      "end": 1220.282,
       "kind": "speech",
       "text": {
-        "cs": "že to byl jeden z největších",
-        "sk": "že to bola jedna z najväčších"
+        "cs": "že to byl jeden\nz největších informačních…",
+        "sk": "že to bola jedna\nz najväčších informačných"
       }
     },
     {
-      "start": 1218.633,
-      "end": 1219.433,
-      "kind": "speech",
-      "text": {
-        "cs": "informačních…",
-        "sk": "informačných"
-      }
-    },
-    {
-      "start": 1220.592,
-      "end": 1224.152,
+      "start": 1220.282,
+      "end": 1224.164,
       "kind": "speech",
       "text": {
         "cs": "nebo přímo největší zdroj\ninformací v kosmologii.",
@@ -4279,8 +3866,8 @@
       }
     },
     {
-      "start": 1224.19,
-      "end": 1225.17,
+      "start": 1224.164,
+      "end": 1225.294,
       "kind": "speech",
       "text": {
         "cs": "Chvíli se myslelo,",
@@ -4288,8 +3875,8 @@
       }
     },
     {
-      "start": 1225.37,
-      "end": 1228.35,
+      "start": 1225.294,
+      "end": 1228.81,
       "kind": "speech",
       "text": {
         "cs": "že se v něm podařilo najít\nstopy gravitačních vln.",
@@ -4297,8 +3884,8 @@
       }
     },
     {
-      "start": 1229.092,
-      "end": 1230.592,
+      "start": 1228.81,
+      "end": 1230.629,
       "kind": "speech",
       "text": {
         "cs": "Když byl vesmír hodně hustý,",
@@ -4306,8 +3893,8 @@
       }
     },
     {
-      "start": 1230.652,
-      "end": 1233.233,
+      "start": 1230.629,
+      "end": 1233.369,
       "kind": "speech",
       "text": {
         "cs": "vznikaly v něm poměrně\nběžně gravitační vlny,",
@@ -4315,8 +3902,8 @@
       }
     },
     {
-      "start": 1233.453,
-      "end": 1235.112,
+      "start": 1233.369,
+      "end": 1235.743,
       "kind": "speech",
       "text": {
         "cs": "podle toho, jak se tam\npřeskupovala hmota.",
@@ -4324,8 +3911,8 @@
       }
     },
     {
-      "start": 1236.053,
-      "end": 1239.033,
+      "start": 1235.743,
+      "end": 1239.157,
       "kind": "speech",
       "text": {
         "cs": "A tohle by v sobě\nreliktní záření uchovalo.",
@@ -4333,8 +3920,8 @@
       }
     },
     {
-      "start": 1239.233,
-      "end": 1241.253,
+      "start": 1239.157,
+      "end": 1241.612,
       "kind": "speech",
       "text": {
         "cs": "a tohle by zanechalo\ntakový otisk,",
@@ -4342,8 +3929,8 @@
       }
     },
     {
-      "start": 1241.832,
-      "end": 1243.332,
+      "start": 1241.612,
+      "end": 1243.357,
       "kind": "speech",
       "text": {
         "cs": "ne teď konkrétně\njen v anizotropiích,",
@@ -4351,8 +3938,8 @@
       }
     },
     {
-      "start": 1243.372,
-      "end": 1245.332,
+      "start": 1243.357,
+      "end": 1245.418,
       "kind": "speech",
       "text": {
         "cs": "ale v něčem\ntrochu složitějším.",
@@ -4360,7 +3947,7 @@
       }
     },
     {
-      "start": 1245.47,
+      "start": 1245.418,
       "end": 1247.93,
       "kind": "speech",
       "text": {
@@ -4370,25 +3957,16 @@
     },
     {
       "start": 1247.93,
-      "end": 1248.91,
-      "kind": "speech",
-      "text": {
-        "cs": "podaří vyčíst.",
-        "sk": "žiarenia vytiahnuť."
-      }
-    },
-    {
-      "start": 1249.4,
       "end": 1250.58,
       "kind": "speech",
       "text": {
-        "cs": "Dokonce se říkalo,",
-        "sk": "A dokonca bolo známe,"
+        "cs": "podaří vyčíst.\nDokonce se říkalo,",
+        "sk": "žiarenia vytiahnuť.\nA dokonca bolo známe,"
       }
     },
     {
       "start": 1250.58,
-      "end": 1252.44,
+      "end": 1252.99,
       "kind": "speech",
       "text": {
         "cs": "že se to podařilo.\nPak to odvolali.",
@@ -4396,8 +3974,8 @@
       }
     },
     {
-      "start": 1253.3,
-      "end": 1254.94,
+      "start": 1252.99,
+      "end": 1254.952,
       "kind": "speech",
       "text": {
         "cs": "A mám pocit,\nže problém byl v tom,",
@@ -4405,8 +3983,8 @@
       }
     },
     {
-      "start": 1254.96,
-      "end": 1256.2,
+      "start": 1254.952,
+      "end": 1256.388,
       "kind": "speech",
       "text": {
         "cs": "že na tom dělaly dvě skupiny",
@@ -4414,8 +3992,8 @@
       }
     },
     {
-      "start": 1256.503,
-      "end": 1258.122,
+      "start": 1256.388,
+      "end": 1258.832,
       "kind": "speech",
       "text": {
         "cs": "a jedna nechtěla\nzveřejnit svoje data.",
@@ -4423,8 +4001,8 @@
       }
     },
     {
-      "start": 1259.142,
-      "end": 1262.043,
+      "start": 1258.832,
+      "end": 1262.61,
       "kind": "speech",
       "text": {
         "cs": "Ukázala je ale na slajdu\nna konferenci.",
@@ -4432,7 +4010,7 @@
       }
     },
     {
-      "start": 1262.92,
+      "start": 1262.61,
       "end": 1264.56,
       "kind": "speech",
       "text": {
@@ -4442,7 +4020,7 @@
     },
     {
       "start": 1264.56,
-      "end": 1267.14,
+      "end": 1267.07,
       "kind": "speech",
       "text": {
         "cs": "potom vyfotil nebo\nho našel na webu",
@@ -4450,8 +4028,8 @@
       }
     },
     {
-      "start": 1267.202,
-      "end": 1268.165,
+      "start": 1267.07,
+      "end": 1268.2,
       "kind": "speech",
       "text": {
         "cs": "a z grafu se snažili",
@@ -4459,8 +4037,8 @@
       }
     },
     {
-      "start": 1268.222,
-      "end": 1270.662,
+      "start": 1268.2,
+      "end": 1271.07,
       "kind": "speech",
       "text": {
         "cs": "vyčíst čísla a použít\nje ve výpočtu.",
@@ -4468,7 +4046,7 @@
       }
     },
     {
-      "start": 1271.32,
+      "start": 1271.07,
       "end": 1273.18,
       "kind": "speech",
       "text": {
@@ -4478,7 +4056,7 @@
     },
     {
       "start": 1273.18,
-      "end": 1274.94,
+      "end": 1275.004,
       "kind": "speech",
       "text": {
         "cs": "nepřesné a vneslo to\ndo výpočtu chybu,",
@@ -4486,26 +4064,17 @@
       }
     },
     {
-      "start": 1275.043,
-      "end": 1276.562,
+      "start": 1275.004,
+      "end": 1279.402,
       "kind": "speech",
       "text": {
-        "cs": "takže ty výsledky\nnakonec neseděly.",
-        "sk": "čiže tie výsledky\nnakoniec nesedeli."
+        "cs": "takže ty výsledky nakonec\nneseděly. Jo, jasně.",
+        "sk": "čiže tie výsledky nakoniec\nnesedeli. Aha, jasné."
       }
     },
     {
-      "start": 1277.832,
-      "end": 1278.592,
-      "kind": "speech",
-      "text": {
-        "cs": "Jo, jasně.",
-        "sk": "Aha, jasné."
-      }
-    },
-    {
-      "start": 1279.712,
-      "end": 1283.252,
+      "start": 1279.402,
+      "end": 1283.289,
       "kind": "speech",
       "text": {
         "cs": "Tak to je až tak skutečné.\nAno, ale potom se tam…",
@@ -4513,8 +4082,8 @@
       }
     },
     {
-      "start": 1283.312,
-      "end": 1284.652,
+      "start": 1283.289,
+      "end": 1285.203,
       "kind": "speech",
       "text": {
         "cs": "K takovým\nproblémům dochází.",
@@ -4522,7 +4091,7 @@
       }
     },
     {
-      "start": 1285.513,
+      "start": 1285.203,
       "end": 1286.731,
       "kind": "speech",
       "text": {
@@ -4541,7 +4110,7 @@
     },
     {
       "start": 1289.43,
-      "end": 1292.07,
+      "end": 1292.282,
       "kind": "speech",
       "text": {
         "cs": "takhle nepodařilo\nzkoumat, nebo…?",
@@ -4549,8 +4118,8 @@
       }
     },
     {
-      "start": 1292.412,
-      "end": 1295.132,
+      "start": 1292.282,
+      "end": 1295.157,
       "kind": "speech",
       "text": {
         "cs": "Gravitační vlny nevyšly.\nTeď si myslím,",
@@ -4558,8 +4127,8 @@
       }
     },
     {
-      "start": 1295.172,
-      "end": 1297.352,
+      "start": 1295.157,
+      "end": 1297.389,
       "kind": "speech",
       "text": {
         "cs": "že by to v principu možná šlo,",
@@ -4567,8 +4136,8 @@
       }
     },
     {
-      "start": 1297.412,
-      "end": 1299.312,
+      "start": 1297.389,
+      "end": 1299.659,
       "kind": "speech",
       "text": {
         "cs": "ale potřebovali bychom\nještě přesnější pozorování.",
@@ -4576,8 +4145,8 @@
       }
     },
     {
-      "start": 1299.872,
-      "end": 1301.293,
+      "start": 1299.659,
+      "end": 1301.305,
       "kind": "speech",
       "text": {
         "cs": "K tomu se můžeme\ndostat později.",
@@ -4585,8 +4154,8 @@
       }
     },
     {
-      "start": 1301.312,
-      "end": 1304.892,
+      "start": 1301.305,
+      "end": 1304.94,
       "kind": "speech",
       "text": {
         "cs": "Možná u další generace.\nHodně zajímavé je ještě,",
@@ -4594,7 +4163,7 @@
       }
     },
     {
-      "start": 1304.97,
+      "start": 1304.94,
       "end": 1306.93,
       "kind": "speech",
       "text": {
@@ -4613,7 +4182,7 @@
     },
     {
       "start": 1309.25,
-      "end": 1311.77,
+      "end": 1311.857,
       "kind": "speech",
       "text": {
         "cs": "o rozložení galaxií.",
@@ -4621,7 +4190,7 @@
       }
     },
     {
-      "start": 1311.91,
+      "start": 1311.857,
       "end": 1314.91,
       "kind": "speech",
       "text": {
@@ -4640,7 +4209,7 @@
     },
     {
       "start": 1317.09,
-      "end": 1318.45,
+      "end": 1320.022,
       "kind": "speech",
       "text": {
         "cs": "měly být mezery mezi nimi.",
@@ -4648,8 +4217,8 @@
       }
     },
     {
-      "start": 1320.332,
-      "end": 1324.892,
+      "start": 1320.022,
+      "end": 1324.955,
       "kind": "speech",
       "text": {
         "cs": "Jde o to, že na začátku\nbyla hmota ve vesmíru",
@@ -4657,7 +4226,7 @@
       }
     },
     {
-      "start": 1324.993,
+      "start": 1324.955,
       "end": 1327.921,
       "kind": "speech",
       "text": {
@@ -4667,7 +4236,7 @@
     },
     {
       "start": 1327.921,
-      "end": 1329.75,
+      "end": 1330.983,
       "kind": "speech",
       "text": {
         "cs": "Všude měla téměř\nstejnou hustotu.",
@@ -4675,8 +4244,8 @@
       }
     },
     {
-      "start": 1331.293,
-      "end": 1333.053,
+      "start": 1330.983,
+      "end": 1333.064,
       "kind": "speech",
       "text": {
         "cs": "A představ si to jako želatinu.",
@@ -4684,8 +4253,8 @@
       }
     },
     {
-      "start": 1333.07,
-      "end": 1335.13,
+      "start": 1333.064,
+      "end": 1335.192,
       "kind": "speech",
       "text": {
         "cs": "Taková polévečka.\nSpíš želatina, protože",
@@ -4693,8 +4262,8 @@
       }
     },
     {
-      "start": 1335.23,
-      "end": 1336.67,
+      "start": 1335.192,
+      "end": 1336.918,
       "kind": "speech",
       "text": {
         "cs": "se v ní dobře šířily vlny.",
@@ -4702,8 +4271,8 @@
       }
     },
     {
-      "start": 1337.07,
-      "end": 1339.09,
+      "start": 1336.918,
+      "end": 1339.164,
       "kind": "speech",
       "text": {
         "cs": "Když bylo někde hustší",
@@ -4711,8 +4280,8 @@
       }
     },
     {
-      "start": 1339.21,
-      "end": 1340.63,
+      "start": 1339.164,
+      "end": 1340.644,
       "kind": "speech",
       "text": {
         "cs": "místo, hýbalo se,",
@@ -4720,8 +4289,8 @@
       }
     },
     {
-      "start": 1340.652,
-      "end": 1341.872,
+      "start": 1340.644,
+      "end": 1343.11,
       "kind": "speech",
       "text": {
         "cs": "víš, jako taková mexická vlna.",
@@ -4729,8 +4298,8 @@
       }
     },
     {
-      "start": 1343.42,
-      "end": 1345.82,
+      "start": 1343.11,
+      "end": 1345.859,
       "kind": "speech",
       "text": {
         "cs": "A pak najednou vesmír\ndocela prudce…",
@@ -4738,8 +4307,8 @@
       }
     },
     {
-      "start": 1345.883,
-      "end": 1347.27,
+      "start": 1345.859,
+      "end": 1347.289,
       "kind": "speech",
       "text": {
         "cs": "V uvozovkách se tomu říká",
@@ -4747,7 +4316,7 @@
       }
     },
     {
-      "start": 1347.3,
+      "start": 1347.289,
       "end": 1349.18,
       "kind": "speech",
       "text": {
@@ -4757,25 +4326,16 @@
     },
     {
       "start": 1349.18,
-      "end": 1351.32,
-      "kind": "speech",
-      "text": {
-        "cs": "protože vesmír ochladl.",
-        "sk": "zamrzli, lebo proste ochladol."
-      }
-    },
-    {
-      "start": 1352.42,
       "end": 1353.42,
       "kind": "speech",
       "text": {
-        "cs": "A to všechno",
-        "sk": "A postupne sa"
+        "cs": "protože vesmír\nochladl. A to všechno",
+        "sk": "zamrzli, lebo proste\nochladol. A postupne sa"
       }
     },
     {
       "start": 1353.42,
-      "end": 1356.66,
+      "end": 1357.413,
       "kind": "speech",
       "text": {
         "cs": "se pak začalo vlivem\ngravitace hroutit do sebe.",
@@ -4783,8 +4343,8 @@
       }
     },
     {
-      "start": 1357.723,
-      "end": 1361.003,
+      "start": 1357.413,
+      "end": 1361.177,
       "kind": "speech",
       "text": {
         "cs": "Zároveň se vesmír rozpínal.\nTo, jak byla v tom",
@@ -4792,8 +4352,8 @@
       }
     },
     {
-      "start": 1361.283,
-      "end": 1363.283,
+      "start": 1361.177,
+      "end": 1363.721,
       "kind": "speech",
       "text": {
         "cs": "klíčovém okamžiku\nrozložená hmota,",
@@ -4801,8 +4361,8 @@
       }
     },
     {
-      "start": 1363.99,
-      "end": 1365.53,
+      "start": 1363.721,
+      "end": 1365.58,
       "kind": "speech",
       "text": {
         "cs": "tak nakonec vedlo k tomu,",
@@ -4810,25 +4370,16 @@
       }
     },
     {
-      "start": 1365.61,
-      "end": 1367.07,
+      "start": 1365.58,
+      "end": 1370.402,
       "kind": "speech",
       "text": {
-        "cs": "že z hustších míst",
-        "sk": "že ako z hustejších miest"
+        "cs": "že z hustších míst\npostupně vznikaly galaxie",
+        "sk": "že ako z hustejších miest\npostupne vznikali galaxie"
       }
     },
     {
-      "start": 1367.172,
-      "end": 1368.672,
-      "kind": "speech",
-      "text": {
-        "cs": "postupně vznikaly galaxie",
-        "sk": "postupne vznikali galaxie"
-      }
-    },
-    {
-      "start": 1370.712,
+      "start": 1370.402,
       "end": 1372.431,
       "kind": "speech",
       "text": {
@@ -4838,7 +4389,7 @@
     },
     {
       "start": 1372.431,
-      "end": 1374.55,
+      "end": 1375.48,
       "kind": "speech",
       "text": {
         "cs": "vyprázdnila a vznikly\nz nich ty prázdné oblasti.",
@@ -4846,8 +4397,8 @@
       }
     },
     {
-      "start": 1375.79,
-      "end": 1378.25,
+      "start": 1375.48,
+      "end": 1378.3,
       "kind": "speech",
       "text": {
         "cs": "Odborně se tomu\ntuším říká akustické",
@@ -4855,8 +4406,8 @@
       }
     },
     {
-      "start": 1378.33,
-      "end": 1379.09,
+      "start": 1378.3,
+      "end": 1379.762,
       "kind": "speech",
       "text": {
         "cs": "baryonové fluktuace.",
@@ -4864,8 +4415,8 @@
       }
     },
     {
-      "start": 1380.072,
-      "end": 1382.872,
+      "start": 1379.762,
+      "end": 1382.946,
       "kind": "speech",
       "text": {
         "cs": "Děly se tam strašně\nzajímavé věci",
@@ -4873,7 +4424,7 @@
       }
     },
     {
-      "start": 1382.992,
+      "start": 1382.946,
       "end": 1384.512,
       "kind": "speech",
       "text": {
@@ -4883,7 +4434,7 @@
     },
     {
       "start": 1384.512,
-      "end": 1386.01,
+      "end": 1386.072,
       "kind": "speech",
       "text": {
         "cs": "o tom, jak vesmír\nvypadá dnes,",
@@ -4891,8 +4442,8 @@
       }
     },
     {
-      "start": 1386.11,
-      "end": 1389.37,
+      "start": 1386.072,
+      "end": 1389.805,
       "kind": "speech",
       "text": {
         "cs": "skoro o 14 miliard let později.",
@@ -4900,8 +4451,8 @@
       }
     },
     {
-      "start": 1390.072,
-      "end": 1391.632,
+      "start": 1389.805,
+      "end": 1392.583,
       "kind": "speech",
       "text": {
         "cs": "Pořád to v sobě\nnese otisky prstů",
@@ -4909,8 +4460,8 @@
       }
     },
     {
-      "start": 1392.893,
-      "end": 1395.973,
+      "start": 1392.583,
+      "end": 1395.985,
       "kind": "speech",
       "text": {
         "cs": "toho pradávného,\nprimordiálního období.",
@@ -4918,26 +4469,17 @@
       }
     },
     {
-      "start": 1395.993,
-      "end": 1397.013,
-      "kind": "speech",
-      "text": {
-        "cs": "To je tak pěkné slovo.",
-        "sk": "To je také pekné slovo."
-      }
-    },
-    {
-      "start": 1398.01,
+      "start": 1395.985,
       "end": 1399.33,
       "kind": "speech",
       "text": {
-        "cs": "Ano. Reliktní",
-        "sk": "Áno, áno. Tak"
+        "cs": "To je tak pěkné\nslovo. Ano. Reliktní",
+        "sk": "To je také pekné\nslovo. Áno, áno. Tak"
       }
     },
     {
       "start": 1399.33,
-      "end": 1403.21,
+      "end": 1403.273,
       "kind": "speech",
       "text": {
         "cs": "záření je tedy\nnabité informacemi.",
@@ -4945,8 +4487,8 @@
       }
     },
     {
-      "start": 1403.312,
-      "end": 1405.692,
+      "start": 1403.273,
+      "end": 1406.2,
       "kind": "speech",
       "text": {
         "cs": "Jo, tomuhle se věnuje\nvelká část fyziky.",
@@ -4954,8 +4496,8 @@
       }
     },
     {
-      "start": 1406.51,
-      "end": 1409.71,
+      "start": 1406.2,
+      "end": 1409.611,
       "kind": "speech",
       "text": {
         "cs": "Spousta lidí se snaží\ntřeba najít modifikované",
@@ -4963,7 +4505,7 @@
       }
     },
     {
-      "start": 1409.71,
+      "start": 1409.611,
       "end": 1410.741,
       "kind": "speech",
       "text": {
@@ -4973,7 +4515,7 @@
     },
     {
       "start": 1410.741,
-      "end": 1414.372,
+      "end": 1414.409,
       "kind": "speech",
       "text": {
         "cs": "Něco si spočítají\na výpočet převedou",
@@ -4981,8 +4523,8 @@
       }
     },
     {
-      "start": 1414.432,
-      "end": 1416.632,
+      "start": 1414.409,
+      "end": 1416.941,
       "kind": "speech",
       "text": {
         "cs": "na předpověď pro\nreliktní záření.",
@@ -4990,7 +4532,7 @@
       }
     },
     {
-      "start": 1417.13,
+      "start": 1416.941,
       "end": 1420.15,
       "kind": "speech",
       "text": {
@@ -5009,7 +4551,7 @@
     },
     {
       "start": 1422.51,
-      "end": 1424.17,
+      "end": 1424.207,
       "kind": "speech",
       "text": {
         "cs": "nebo něco jiného. Spočítám,",
@@ -5017,8 +4559,8 @@
       }
     },
     {
-      "start": 1424.23,
-      "end": 1426.37,
+      "start": 1424.207,
+      "end": 1426.531,
       "kind": "speech",
       "text": {
         "cs": "jak by se to projevilo\nv reliktním záření.",
@@ -5026,8 +4568,8 @@
       }
     },
     {
-      "start": 1426.63,
-      "end": 1429.33,
+      "start": 1426.531,
+      "end": 1429.355,
       "kind": "speech",
       "text": {
         "cs": "Pořád v něm jsou věci,\nkteré nejsou vyjasněné.",
@@ -5035,26 +4577,17 @@
       }
     },
     {
-      "start": 1429.37,
-      "end": 1430.111,
+      "start": 1429.355,
+      "end": 1432.087,
       "kind": "speech",
       "text": {
-        "cs": "Hodně toho je jasné,",
-        "sk": "že veľa je jasné,"
+        "cs": "Hodně toho je jasné,\nale je tu prostor",
+        "sk": "že veľa je jasné, ale stále\nje tam prístor na to,"
       }
     },
     {
-      "start": 1430.79,
-      "end": 1432.05,
-      "kind": "speech",
-      "text": {
-        "cs": "ale je tu prostor",
-        "sk": "ale stále je tam prístor na to,"
-      }
-    },
-    {
-      "start": 1432.11,
-      "end": 1434.15,
+      "start": 1432.087,
+      "end": 1434.622,
       "kind": "speech",
       "text": {
         "cs": "pro ještě úplnější vysvětlení.",
@@ -5062,26 +4595,17 @@
       }
     },
     {
-      "start": 1434.912,
-      "end": 1435.912,
-      "kind": "speech",
-      "text": {
-        "cs": "Tak se lidé snaží",
-        "sk": "Tak ľudia sa snažia"
-      }
-    },
-    {
-      "start": 1436.61,
+      "start": 1434.622,
       "end": 1438.25,
       "kind": "speech",
       "text": {
-        "cs": "vymyslet teorii,\nkterá to zpřesní",
-        "sk": "vymysliť teóriu,\nktorá by to ešte"
+        "cs": "Tak se lidé snaží vymyslet\nteorii, která to zpřesní",
+        "sk": "Tak ľudia sa snažia vymysliť\nteóriu, ktorá by to ešte"
       }
     },
     {
       "start": 1438.25,
-      "end": 1440.27,
+      "end": 1441.74,
       "kind": "speech",
       "text": {
         "cs": "a doplní ta neznámá místa.",
@@ -5089,8 +4613,8 @@
       }
     },
     {
-      "start": 1442.05,
-      "end": 1444.23,
+      "start": 1441.74,
+      "end": 1444.28,
       "kind": "speech",
       "text": {
         "cs": "Problém je, že, jak jsme říkali,",
@@ -5098,8 +4622,8 @@
       }
     },
     {
-      "start": 1444.31,
-      "end": 1446.31,
+      "start": 1444.28,
+      "end": 1447.532,
       "kind": "speech",
       "text": {
         "cs": "byly tři generace teleskopů.",
@@ -5107,8 +4631,8 @@
       }
     },
     {
-      "start": 1447.842,
-      "end": 1451.983,
+      "start": 1447.532,
+      "end": 1452.882,
       "kind": "speech",
       "text": {
         "cs": "Poslední se jmenoval\nteleskop Planck nebo Planck.",
@@ -5116,26 +4640,17 @@
       }
     },
     {
-      "start": 1453.192,
-      "end": 1454.972,
+      "start": 1452.882,
+      "end": 1457.134,
       "kind": "speech",
       "text": {
-        "cs": "A podle Planckovy konstanty?",
-        "sk": "Aj podľa\nPlanckovej konštanty?"
+        "cs": "A podle Planckovy\nkonstanty? Podle Plancka,",
+        "sk": "Aj podľa Planckovej\nkonštanty? Podľa Plancka,"
       }
     },
     {
-      "start": 1455.55,
-      "end": 1457.01,
-      "kind": "speech",
-      "text": {
-        "cs": "Podle Plancka,",
-        "sk": "Podľa Plancka,"
-      }
-    },
-    {
-      "start": 1457.21,
-      "end": 1459.17,
+      "start": 1457.134,
+      "end": 1460.182,
       "kind": "speech",
       "text": {
         "cs": "po kterém je pojmenovaná\ni Planckova konstanta.",
@@ -5143,8 +4658,8 @@
       }
     },
     {
-      "start": 1460.492,
-      "end": 1462.432,
+      "start": 1460.182,
+      "end": 1462.716,
       "kind": "speech",
       "text": {
         "cs": "To byly ty nejlepší brýle.",
@@ -5152,8 +4667,8 @@
       }
     },
     {
-      "start": 1462.89,
-      "end": 1464.71,
+      "start": 1462.716,
+      "end": 1464.797,
       "kind": "speech",
       "text": {
         "cs": "Předtím byly ty\ntrochu horší brýle,",
@@ -5161,26 +4676,17 @@
       }
     },
     {
-      "start": 1464.85,
-      "end": 1466.85,
+      "start": 1464.797,
+      "end": 1472.322,
       "kind": "speech",
       "text": {
-        "cs": "které se nazývaly WMAP",
-        "sk": "ktoré sa volali, že WMAP"
+        "cs": "které se nazývaly WMAP\na ještě před ním byl COBE.",
+        "sk": "ktoré sa volali, že WMAP\na ešte pred ním bol COBE."
       }
     },
     {
-      "start": 1468.672,
-      "end": 1470.812,
-      "kind": "speech",
-      "text": {
-        "cs": "a ještě před ním byl COBE.",
-        "sk": "a ešte pred ním bol COBE."
-      }
-    },
-    {
-      "start": 1472.632,
-      "end": 1474.892,
+      "start": 1472.322,
+      "end": 1474.934,
       "kind": "speech",
       "text": {
         "cs": "A COBE byl v uvozovkách",
@@ -5188,8 +4694,8 @@
       }
     },
     {
-      "start": 1474.96,
-      "end": 1476.68,
+      "start": 1474.934,
+      "end": 1476.805,
       "kind": "speech",
       "text": {
         "cs": "slepý jako patrona,",
@@ -5197,8 +4703,8 @@
       }
     },
     {
-      "start": 1476.882,
-      "end": 1479.082,
+      "start": 1476.805,
+      "end": 1479.466,
       "kind": "speech",
       "text": {
         "cs": "měl hrozně slabé\nprostorové rozlišení,",
@@ -5206,25 +4712,16 @@
       }
     },
     {
-      "start": 1479.702,
-      "end": 1480.342,
+      "start": 1479.466,
+      "end": 1483.15,
       "kind": "speech",
       "text": {
-        "cs": "ale byl to",
-        "sk": "ale bol to"
+        "cs": "ale byl to prostě první krok.",
+        "sk": "ale bol to proste prvý krok."
       }
     },
     {
-      "start": 1481.342,
-      "end": 1482.242,
-      "kind": "speech",
-      "text": {
-        "cs": "prostě první krok.",
-        "sk": "proste prvý krok."
-      }
-    },
-    {
-      "start": 1483.46,
+      "start": 1483.15,
       "end": 1485.02,
       "kind": "speech",
       "text": {
@@ -5234,7 +4731,7 @@
     },
     {
       "start": 1485.02,
-      "end": 1487.2,
+      "end": 1487.25,
       "kind": "speech",
       "text": {
         "cs": "Nedá se na to\nhned nastoupit.",
@@ -5242,7 +4739,7 @@
       }
     },
     {
-      "start": 1487.28,
+      "start": 1487.25,
       "end": 1489.48,
       "kind": "speech",
       "text": {
@@ -5252,7 +4749,7 @@
     },
     {
       "start": 1489.48,
-      "end": 1490.554,
+      "end": 1490.795,
       "kind": "speech",
       "text": {
         "cs": "a na to nabaluješ další věci.",
@@ -5260,8 +4757,8 @@
       }
     },
     {
-      "start": 1490.943,
-      "end": 1494.862,
+      "start": 1490.795,
+      "end": 1495.98,
       "kind": "speech",
       "text": {
         "cs": "Problém je, že v roce\n2013 dosloužil i Planck a",
@@ -5269,7 +4766,7 @@
       }
     },
     {
-      "start": 1496.29,
+      "start": 1495.98,
       "end": 1497.65,
       "kind": "speech",
       "text": {
@@ -5279,7 +4776,7 @@
     },
     {
       "start": 1497.65,
-      "end": 1501.63,
+      "end": 1501.78,
       "kind": "speech",
       "text": {
         "cs": "Dosloužil v tom smyslu,\nže už technika nestačí, aby…?",
@@ -5287,8 +4784,8 @@
       }
     },
     {
-      "start": 1501.872,
-      "end": 1503.312,
+      "start": 1501.78,
+      "end": 1503.61,
       "kind": "speech",
       "text": {
         "cs": "Mám pocit, nevím,\njestli mu došly…",
@@ -5296,8 +4793,8 @@
       }
     },
     {
-      "start": 1503.793,
-      "end": 1506.572,
+      "start": 1503.61,
+      "end": 1506.584,
       "kind": "speech",
       "text": {
         "cs": "Mise měla naplánovanou\ndélku, pak ho vypnuli.",
@@ -5305,8 +4802,8 @@
       }
     },
     {
-      "start": 1506.65,
-      "end": 1507.65,
+      "start": 1506.584,
+      "end": 1507.714,
       "kind": "speech",
       "text": {
         "cs": "Nevím, jestli mu došly…",
@@ -5314,8 +4811,8 @@
       }
     },
     {
-      "start": 1507.753,
-      "end": 1509.393,
+      "start": 1507.714,
+      "end": 1509.653,
       "kind": "speech",
       "text": {
         "cs": "Já vím, že byla naplánovaná.",
@@ -5323,25 +4820,16 @@
       }
     },
     {
-      "start": 1509.812,
-      "end": 1510.812,
+      "start": 1509.653,
+      "end": 1514.64,
       "kind": "speech",
       "text": {
-        "cs": "Jasně, jasně.",
-        "sk": "Jasné, jasné."
+        "cs": "Jasně, jasně. Ne každá družice\nmá možnost jako Hubble",
+        "sk": "Jasné, jasné. Nemá každý\nsatelit možnosť ako Hubble"
       }
     },
     {
-      "start": 1511.533,
-      "end": 1514.432,
-      "kind": "speech",
-      "text": {
-        "cs": "Ne každá družice má\nmožnost jako Hubble",
-        "sk": "Nemá každý satelit\nmožnosť ako Hubble"
-      }
-    },
-    {
-      "start": 1514.99,
+      "start": 1514.64,
       "end": 1515.77,
       "kind": "speech",
       "text": {
@@ -5351,7 +4839,7 @@
     },
     {
       "start": 1515.77,
-      "end": 1518.17,
+      "end": 1518.2,
       "kind": "speech",
       "text": {
         "cs": "Už nám toho ale v zásadě\nani neměl moc co říct,",
@@ -5359,7 +4847,7 @@
       }
     },
     {
-      "start": 1518.29,
+      "start": 1518.2,
       "end": 1519.33,
       "kind": "speech",
       "text": {
@@ -5369,7 +4857,7 @@
     },
     {
       "start": 1519.33,
-      "end": 1522.09,
+      "end": 1522.179,
       "kind": "speech",
       "text": {
         "cs": "Když s nimi zmapuje oblohu,",
@@ -5377,26 +4865,17 @@
       }
     },
     {
-      "start": 1522.233,
-      "end": 1523.733,
-      "kind": "speech",
-      "text": {
-        "cs": "tak to končí.",
-        "sk": "tak tam to končí."
-      }
-    },
-    {
-      "start": 1524.37,
+      "start": 1522.179,
       "end": 1525.43,
       "kind": "speech",
       "text": {
-        "cs": "Už prostě… Jasně.",
-        "sk": "Už proste… Jasné."
+        "cs": "tak to končí. Už\nprostě… Jasně.",
+        "sk": "tak tam to končí.\nUž proste… Jasné."
       }
     },
     {
       "start": 1525.43,
-      "end": 1527.85,
+      "end": 1527.877,
       "kind": "speech",
       "text": {
         "cs": "Může ještě věci\nověřovat a koukat se,",
@@ -5404,8 +4883,8 @@
       }
     },
     {
-      "start": 1527.893,
-      "end": 1529.633,
+      "start": 1527.877,
+      "end": 1529.695,
       "kind": "speech",
       "text": {
         "cs": "jak se mění, ale už to\nnebude o moc lepší.",
@@ -5413,8 +4892,8 @@
       }
     },
     {
-      "start": 1529.733,
-      "end": 1531.233,
+      "start": 1529.695,
+      "end": 1531.306,
       "kind": "speech",
       "text": {
         "cs": "Jo, jenže se potřebujeme\nposunout dál.",
@@ -5422,8 +4901,8 @@
       }
     },
     {
-      "start": 1531.35,
-      "end": 1534.77,
+      "start": 1531.306,
+      "end": 1534.857,
       "kind": "speech",
       "text": {
         "cs": "No jo. Problém je,\nže pokud vím,",
@@ -5431,8 +4910,8 @@
       }
     },
     {
-      "start": 1534.91,
-      "end": 1536.71,
+      "start": 1534.857,
+      "end": 1536.724,
       "kind": "speech",
       "text": {
         "cs": "nástupce zatím ani není",
@@ -5440,7 +4919,7 @@
       }
     },
     {
-      "start": 1536.733,
+      "start": 1536.724,
       "end": 1539.51,
       "kind": "speech",
       "text": {
@@ -5450,7 +4929,7 @@
     },
     {
       "start": 1539.51,
-      "end": 1543.013,
+      "end": 1544.632,
       "kind": "speech",
       "text": {
         "cs": "Ani naplánovaný… které\nstojí 100 milionů eur.",
@@ -5458,8 +4937,8 @@
       }
     },
     {
-      "start": 1544.942,
-      "end": 1546.322,
+      "start": 1544.632,
+      "end": 1546.707,
       "kind": "speech",
       "text": {
         "cs": "a… V zásadě,",
@@ -5467,8 +4946,8 @@
       }
     },
     {
-      "start": 1546.943,
-      "end": 1549.842,
+      "start": 1546.707,
+      "end": 1549.967,
       "kind": "speech",
       "text": {
         "cs": "aby projekt vznikl,\nmusíš sehnat peníze.",
@@ -5476,8 +4955,8 @@
       }
     },
     {
-      "start": 1550.043,
-      "end": 1552.643,
+      "start": 1549.967,
+      "end": 1552.978,
       "kind": "speech",
       "text": {
         "cs": "A abys dostal peníze,\nmusíš přesvědčit",
@@ -5485,8 +4964,8 @@
       }
     },
     {
-      "start": 1553.183,
-      "end": 1554.203,
+      "start": 1552.978,
+      "end": 1554.82,
       "kind": "speech",
       "text": {
         "cs": "nějakou komisi,",
@@ -5494,8 +4973,8 @@
       }
     },
     {
-      "start": 1555.13,
-      "end": 1557.77,
+      "start": 1554.82,
+      "end": 1557.795,
       "kind": "speech",
       "text": {
         "cs": "že je to dobrý projekt,\nlepší než jiný,",
@@ -5503,8 +4982,8 @@
       }
     },
     {
-      "start": 1557.81,
-      "end": 1559.25,
+      "start": 1557.795,
+      "end": 1559.548,
       "kind": "speech",
       "text": {
         "cs": "na který byste mohli\ndát sto miliard.",
@@ -5512,8 +4991,8 @@
       }
     },
     {
-      "start": 1559.73,
-      "end": 1562.11,
+      "start": 1559.548,
+      "end": 1562.197,
       "kind": "speech",
       "text": {
         "cs": "A na to by nejspíš\npotřebovali ukázat,",
@@ -5521,7 +5000,7 @@
       }
     },
     {
-      "start": 1562.25,
+      "start": 1562.197,
       "end": 1563.71,
       "kind": "speech",
       "text": {
@@ -5531,7 +5010,7 @@
     },
     {
       "start": 1563.71,
-      "end": 1566.61,
+      "end": 1567.095,
       "kind": "speech",
       "text": {
         "cs": "čeká tam nějaký\nzajímavý fyzikální objev.",
@@ -5539,8 +5018,8 @@
       }
     },
     {
-      "start": 1567.393,
-      "end": 1570.373,
+      "start": 1567.095,
+      "end": 1570.621,
       "kind": "speech",
       "text": {
         "cs": "Jo, když stavěli CERN,\nslíbili Higgsův boson.",
@@ -5548,26 +5027,17 @@
       }
     },
     {
-      "start": 1570.773,
-      "end": 1573.373,
+      "start": 1570.621,
+      "end": 1574.514,
       "kind": "speech",
       "text": {
-        "cs": "A to taky splnili, ne?",
-        "sk": "Že podľa najlep…\nA čo aj splnili?"
+        "cs": "A to taky splnili,\nne? Ano, přesně.",
+        "sk": "Že podľa najlep… A čo\naj splnili? Ano, presne, jasné,"
       }
     },
     {
-      "start": 1573.56,
-      "end": 1574.44,
-      "kind": "speech",
-      "text": {
-        "cs": "Ano, přesně.",
-        "sk": "Ano, presne, jasné,"
-      }
-    },
-    {
-      "start": 1574.56,
-      "end": 1577.64,
+      "start": 1574.514,
+      "end": 1578.862,
       "kind": "speech",
       "text": {
         "cs": "I Planck určitě leccos\nnasliboval a splnil.",
@@ -5575,7 +5045,7 @@
       }
     },
     {
-      "start": 1579.172,
+      "start": 1578.862,
       "end": 1583.61,
       "kind": "speech",
       "text": {
@@ -5585,7 +5055,7 @@
     },
     {
       "start": 1583.61,
-      "end": 1586.03,
+      "end": 1586.08,
       "kind": "speech",
       "text": {
         "cs": "Mám pocit, že teď vlastně",
@@ -5593,8 +5063,8 @@
       }
     },
     {
-      "start": 1586.11,
-      "end": 1588.37,
+      "start": 1586.08,
+      "end": 1588.829,
       "kind": "speech",
       "text": {
         "cs": "neumějí říct, co by to mohlo",
@@ -5602,7 +5072,7 @@
       }
     },
     {
-      "start": 1589.11,
+      "start": 1588.829,
       "end": 1592.13,
       "kind": "speech",
       "text": {
@@ -5612,25 +5082,16 @@
     },
     {
       "start": 1592.13,
-      "end": 1593.95,
+      "end": 1595.592,
       "kind": "speech",
       "text": {
-        "cs": "dost uspokojivé",
-        "sk": "dostatočne uspokojivé"
+        "cs": "dost uspokojivé\na nemáme teorii,",
+        "sk": "dostatočne uspokojivé\na nemáme takú teóriu,"
       }
     },
     {
-      "start": 1593.95,
-      "end": 1595.53,
-      "kind": "speech",
-      "text": {
-        "cs": "a nemáme teorii,",
-        "sk": "a nemáme takú teóriu,"
-      }
-    },
-    {
-      "start": 1595.63,
-      "end": 1597.93,
+      "start": 1595.592,
+      "end": 1599.423,
       "kind": "speech",
       "text": {
         "cs": "kterou bychom tím naléhavě\npotřebovali potvrdit.",
@@ -5638,7 +5099,7 @@
       }
     },
     {
-      "start": 1599.733,
+      "start": 1599.423,
       "end": 1602.733,
       "kind": "speech",
       "text": {
@@ -5648,7 +5109,7 @@
     },
     {
       "start": 1602.733,
-      "end": 1604.513,
+      "end": 1604.687,
       "kind": "speech",
       "text": {
         "cs": "Může tam být něco\nhodně zajímavého,",
@@ -5656,8 +5117,8 @@
       }
     },
     {
-      "start": 1604.793,
-      "end": 1606.593,
+      "start": 1604.687,
+      "end": 1606.653,
       "kind": "speech",
       "text": {
         "cs": "ale dokud nemáš\ndobrou motivaci…",
@@ -5665,8 +5126,8 @@
       }
     },
     {
-      "start": 1606.69,
-      "end": 1608.35,
+      "start": 1606.653,
+      "end": 1608.277,
       "kind": "speech",
       "text": {
         "cs": "Například s těmi\ngravitačními vlnami…",
@@ -5674,8 +5135,8 @@
       }
     },
     {
-      "start": 1608.35,
-      "end": 1609.37,
+      "start": 1608.277,
+      "end": 1609.407,
       "kind": "speech",
       "text": {
         "cs": "Radši řeknou:",
@@ -5683,8 +5144,8 @@
       }
     },
     {
-      "start": 1609.43,
-      "end": 1611.55,
+      "start": 1609.407,
+      "end": 1611.611,
       "kind": "speech",
       "text": {
         "cs": "Soustřeďme se na něco,\nkde máme větší šanci,",
@@ -5692,8 +5153,8 @@
       }
     },
     {
-      "start": 1611.649,
-      "end": 1612.508,
+      "start": 1611.611,
+      "end": 1613.252,
       "kind": "speech",
       "text": {
         "cs": "že za těch 100 miliard",
@@ -5701,8 +5162,8 @@
       }
     },
     {
-      "start": 1613.562,
-      "end": 1615.342,
+      "start": 1613.252,
+      "end": 1615.553,
       "kind": "speech",
       "text": {
         "cs": "přineseme velký objev.\nJasně, PR prodává.",
@@ -5710,25 +5171,16 @@
       }
     },
     {
-      "start": 1615.682,
-      "end": 1617.283,
+      "start": 1615.553,
+      "end": 1621.21,
       "kind": "speech",
       "text": {
-        "cs": "Ano. Jo, ano.",
-        "sk": "Áno. Áno, akože, hej."
+        "cs": "Ano. Jo, ano. Dobře, tohle\nnemusíme rozebírat dál.",
+        "sk": "Áno. Áno, akože, hej. Dobre,\nasi toto nemusíme ďalej."
       }
     },
     {
-      "start": 1618.883,
-      "end": 1621.062,
-      "kind": "speech",
-      "text": {
-        "cs": "Dobře, tohle nemusíme\nrozebírat dál.",
-        "sk": "Dobre, asi toto\nnemusíme ďalej."
-      }
-    },
-    {
-      "start": 1621.3,
+      "start": 1621.21,
       "end": 1623.6,
       "kind": "speech",
       "text": {
@@ -5738,25 +5190,16 @@
     },
     {
       "start": 1623.6,
-      "end": 1625.78,
+      "end": 1626.452,
       "kind": "speech",
       "text": {
-        "cs": "někdy udělat podcast,",
-        "sk": "o financovaní\nvedeckých projektov,"
+        "cs": "někdy udělat podcast, hlavně",
+        "sk": "o financovaní vedeckých\nprojektov, hlavne"
       }
     },
     {
-      "start": 1625.96,
-      "end": 1626.433,
-      "kind": "speech",
-      "text": {
-        "cs": "hlavně",
-        "sk": "hlavne"
-      }
-    },
-    {
-      "start": 1626.463,
-      "end": 1628.204,
+      "start": 1626.452,
+      "end": 1628.438,
       "kind": "speech",
       "text": {
         "cs": "o takových obrovských\nmezinárodních projektech.",
@@ -5764,8 +5207,8 @@
       }
     },
     {
-      "start": 1628.582,
-      "end": 1629.943,
+      "start": 1628.438,
+      "end": 1630.017,
       "kind": "speech",
       "text": {
         "cs": "[Nesrozumitelné.]",
@@ -5773,8 +5216,8 @@
       }
     },
     {
-      "start": 1630.062,
-      "end": 1633.342,
+      "start": 1630.017,
+      "end": 1633.503,
       "kind": "speech",
       "text": {
         "cs": "Ale… Jak? Trochu\nse vypláču a postěžuju si.",
@@ -5782,8 +5225,8 @@
       }
     },
     {
-      "start": 1633.602,
-      "end": 1636.422,
+      "start": 1633.503,
+      "end": 1636.477,
       "kind": "speech",
       "text": {
         "cs": "Ano. Někoho pozveme,\nuděláme panelovou diskusi.",
@@ -5791,8 +5234,8 @@
       }
     },
     {
-      "start": 1636.51,
-      "end": 1638.77,
+      "start": 1636.477,
+      "end": 1639.045,
       "kind": "speech",
       "text": {
         "cs": "Co vy na to, diváci?",
@@ -5800,8 +5243,8 @@
       }
     },
     {
-      "start": 1639.213,
-      "end": 1641.932,
+      "start": 1639.045,
+      "end": 1643.403,
       "kind": "speech",
       "text": {
         "cs": "Můžeme rozplakat všechny\nvědce, které tam pozveme.",
@@ -5809,26 +5252,17 @@
       }
     },
     {
-      "start": 1643.713,
-      "end": 1644.353,
+      "start": 1643.403,
+      "end": 1646.22,
       "kind": "speech",
       "text": {
-        "cs": "Dobře.",
-        "sk": "A dobre,"
+        "cs": "Dobře. Mám otázku. Může",
+        "sk": "A dobre, ja mám takú otázku."
       }
     },
     {
-      "start": 1644.87,
-      "end": 1646.17,
-      "kind": "speech",
-      "text": {
-        "cs": "Mám otázku. Může",
-        "sk": "ja mám takú otázku."
-      }
-    },
-    {
-      "start": 1646.25,
-      "end": 1649.11,
+      "start": 1646.22,
+      "end": 1649.471,
       "kind": "speech",
       "text": {
         "cs": "reliktní záření vidět\nobyčejný člověk?",
@@ -5836,26 +5270,17 @@
       }
     },
     {
-      "start": 1649.693,
-      "end": 1651.233,
+      "start": 1649.471,
+      "end": 1654.301,
       "kind": "speech",
       "text": {
-        "cs": "No, to je skvělá otázka.",
-        "sk": "No, to je super otázka."
+        "cs": "No, to je skvělá otázka.\nProblém je, že dnes už ne.",
+        "sk": "No, to je super otázka.\nA problém je, že dnes už nie,"
       }
     },
     {
-      "start": 1652.08,
-      "end": 1654.14,
-      "kind": "speech",
-      "text": {
-        "cs": "Problém je, že dnes už ne.",
-        "sk": "A problém je, že dnes už nie,"
-      }
-    },
-    {
-      "start": 1654.4,
-      "end": 1656.14,
+      "start": 1654.301,
+      "end": 1657.04,
       "kind": "speech",
       "text": {
         "cs": "Ale nejspíš ho\nkaždý z vás viděl.",
@@ -5863,8 +5288,8 @@
       }
     },
     {
-      "start": 1657.35,
-      "end": 1658.27,
+      "start": 1657.04,
+      "end": 1658.357,
       "kind": "speech",
       "text": {
         "cs": "Teď se možná divíte,",
@@ -5872,8 +5297,8 @@
       }
     },
     {
-      "start": 1658.41,
-      "end": 1660.69,
+      "start": 1658.357,
+      "end": 1660.728,
       "kind": "speech",
       "text": {
         "cs": "co se změnilo\nna reliktním záření",
@@ -5881,26 +5306,17 @@
       }
     },
     {
-      "start": 1660.752,
-      "end": 1661.512,
+      "start": 1660.728,
+      "end": 1663.946,
       "kind": "speech",
       "text": {
-        "cs": "V posledních letech.",
-        "sk": "za posledné roky."
+        "cs": "V posledních letech.\nNa něm se nezměnilo nic.",
+        "sk": "za posledné roky. No\na na ňom sa nezmenilo nič."
       }
     },
     {
-      "start": 1662.34,
-      "end": 1663.76,
-      "kind": "speech",
-      "text": {
-        "cs": "Na něm se nezměnilo nic.",
-        "sk": "No a na ňom sa\nnezmenilo nič."
-      }
-    },
-    {
-      "start": 1664.06,
-      "end": 1667.32,
+      "start": 1663.946,
+      "end": 1667.332,
       "kind": "speech",
       "text": {
         "cs": "Ale dnes už všichni\nsledujeme digitální televizi.",
@@ -5908,8 +5324,8 @@
       }
     },
     {
-      "start": 1667.34,
-      "end": 1668.42,
+      "start": 1667.332,
+      "end": 1668.494,
       "kind": "speech",
       "text": {
         "cs": "Ale my jsme se změnili.",
@@ -5917,8 +5333,8 @@
       }
     },
     {
-      "start": 1668.54,
-      "end": 1670.5,
+      "start": 1668.494,
+      "end": 1671.082,
       "kind": "speech",
       "text": {
         "cs": "Změnily se televize,\nna které se díváme.",
@@ -5926,8 +5342,8 @@
       }
     },
     {
-      "start": 1671.392,
-      "end": 1673.232,
+      "start": 1671.082,
+      "end": 1673.27,
       "kind": "speech",
       "text": {
         "cs": "Dnes se díváme na digitální",
@@ -5935,8 +5351,8 @@
       }
     },
     {
-      "start": 1673.293,
-      "end": 1676.053,
+      "start": 1673.27,
+      "end": 1676.065,
       "kind": "speech",
       "text": {
         "cs": "televize, ale dřív jsme\nsledovali analogové,",
@@ -5944,8 +5360,8 @@
       }
     },
     {
-      "start": 1676.072,
-      "end": 1676.992,
+      "start": 1676.065,
+      "end": 1678.092,
       "kind": "speech",
       "text": {
         "cs": "které měly anténu.",
@@ -5953,8 +5369,8 @@
       }
     },
     {
-      "start": 1678.402,
-      "end": 1681.743,
+      "start": 1678.092,
+      "end": 1682.32,
       "kind": "speech",
       "text": {
         "cs": "A ta anténa dokázala\nzachytávat reliktní záření.",
@@ -5962,8 +5378,8 @@
       }
     },
     {
-      "start": 1682.63,
-      "end": 1684.75,
+      "start": 1682.32,
+      "end": 1684.787,
       "kind": "speech",
       "text": {
         "cs": "A když jsi neměl\nnaladěný žádný",
@@ -5971,8 +5387,8 @@
       }
     },
     {
-      "start": 1684.81,
-      "end": 1686.01,
+      "start": 1684.787,
+      "end": 1686.953,
       "kind": "speech",
       "text": {
         "cs": "kanál, ukazovalo to šum.",
@@ -5980,8 +5396,8 @@
       }
     },
     {
-      "start": 1687.263,
-      "end": 1689.582,
+      "start": 1686.953,
+      "end": 1690.004,
       "kind": "speech",
       "text": {
         "cs": "Takže podle odhadů jedno\nprocento toho šumu,",
@@ -5989,8 +5405,8 @@
       }
     },
     {
-      "start": 1690.263,
-      "end": 1692.523,
+      "start": 1690.004,
+      "end": 1692.893,
       "kind": "speech",
       "text": {
         "cs": "těch náhodných\nčerných a bílých teček,",
@@ -5998,7 +5414,7 @@
       }
     },
     {
-      "start": 1693.12,
+      "start": 1692.893,
       "end": 1694.16,
       "kind": "speech",
       "text": {
@@ -6008,7 +5424,7 @@
     },
     {
       "start": 1694.16,
-      "end": 1695.92,
+      "end": 1697.43,
       "kind": "speech",
       "text": {
         "cs": "reliktního záření.",
@@ -6016,8 +5432,8 @@
       }
     },
     {
-      "start": 1697.74,
-      "end": 1699.26,
+      "start": 1697.43,
+      "end": 1699.334,
       "kind": "speech",
       "text": {
         "cs": "Takže obrazovka, kterou",
@@ -6025,7 +5441,7 @@
       }
     },
     {
-      "start": 1699.38,
+      "start": 1699.334,
       "end": 1701.26,
       "kind": "speech",
       "text": {
@@ -6035,7 +5451,7 @@
     },
     {
       "start": 1701.26,
-      "end": 1703.56,
+      "end": 1703.672,
       "kind": "speech",
       "text": {
         "cs": "Přitom to byl nejzajímavější",
@@ -6043,8 +5459,8 @@
       }
     },
     {
-      "start": 1703.74,
-      "end": 1704.48,
+      "start": 1703.672,
+      "end": 1705.473,
       "kind": "speech",
       "text": {
         "cs": "program v televizi.",
@@ -6052,8 +5468,8 @@
       }
     },
     {
-      "start": 1705.783,
-      "end": 1709.803,
+      "start": 1705.473,
+      "end": 1709.851,
       "kind": "speech",
       "text": {
         "cs": "Ano. Když se někteří fyzici\nnudili, tak si jen přepínali,",
@@ -6061,7 +5477,7 @@
       }
     },
     {
-      "start": 1709.88,
+      "start": 1709.851,
       "end": 1711.38,
       "kind": "speech",
       "text": {
@@ -6071,43 +5487,25 @@
     },
     {
       "start": 1711.38,
-      "end": 1712.38,
-      "kind": "speech",
-      "text": {
-        "cs": "[Nesrozumitelné.]",
-        "sk": "[Nezrozumiteľné.]"
-      }
-    },
-    {
-      "start": 1712.42,
       "end": 1713.231,
       "kind": "speech",
       "text": {
-        "cs": "K tomu si pustili",
-        "sk": "K tomu si pustili"
+        "cs": "[Nesrozumitelné.] K tomu\nsi pustili",
+        "sk": "[Nezrozumiteľné.] K tomu\nsi pustili"
       }
     },
     {
       "start": 1713.231,
-      "end": 1715.203,
+      "end": 1718.592,
       "kind": "speech",
       "text": {
-        "cs": "soundtrack z Interstellaru,\naby mapovali vesmír.",
-        "sk": "soundtrack z Interstellaru.\nMapovať vesmír."
+        "cs": "soundtrack z Interstellaru,\naby mapovali vesmír. No, asi.",
+        "sk": "soundtrack z Interstellaru.\nMapovať vesmír. No, asi."
       }
     },
     {
-      "start": 1716.542,
-      "end": 1717.682,
-      "kind": "speech",
-      "text": {
-        "cs": "No, asi.",
-        "sk": "No, asi."
-      }
-    },
-    {
-      "start": 1718.902,
-      "end": 1722.222,
+      "start": 1718.592,
+      "end": 1722.259,
       "kind": "speech",
       "text": {
         "cs": "Z toho mi pořád zůstává\nrozum stát. Prostě světlo,",
@@ -6115,26 +5513,17 @@
       }
     },
     {
-      "start": 1722.282,
-      "end": 1723.543,
-      "kind": "speech",
-      "text": {
-        "cs": "které 14 miliard…",
-        "sk": "ktoré 14 miliárd…"
-      }
-    },
-    {
-      "start": 1724.58,
+      "start": 1722.259,
       "end": 1726.02,
       "kind": "speech",
       "text": {
-        "cs": "bloudí vesmírem,",
-        "sk": "blúdi vesmírom"
+        "cs": "které 14 miliard…\nbloudí vesmírem,",
+        "sk": "ktoré 14 miliárd…\nblúdi vesmírom"
       }
     },
     {
       "start": 1726.02,
-      "end": 1729.04,
+      "end": 1729.066,
       "kind": "speech",
       "text": {
         "cs": "část se ho pak\nzachytí a vyvolá ti",
@@ -6142,8 +5531,8 @@
       }
     },
     {
-      "start": 1729.082,
-      "end": 1731.422,
+      "start": 1729.066,
+      "end": 1732.39,
       "kind": "speech",
       "text": {
         "cs": "šum na obrazovce.\nTo je, já nevím, úplně…",
@@ -6151,26 +5540,17 @@
       }
     },
     {
-      "start": 1732.7,
-      "end": 1733.56,
+      "start": 1732.39,
+      "end": 1737.042,
       "kind": "speech",
       "text": {
-        "cs": "To je, to je,",
-        "sk": "To je, to je,"
+        "cs": "To je, to je, z toho zůstává\nrozum stát. To je neskutečné.",
+        "sk": "To je, to je, sa z toho rozum\nzastavuje. To je neskutočné."
       }
     },
     {
-      "start": 1734.583,
-      "end": 1736.883,
-      "kind": "speech",
-      "text": {
-        "cs": "z toho zůstává rozum\nstát. To je neskutečné.",
-        "sk": "sa z toho rozum zastavuje.\nTo je neskutočné."
-      }
-    },
-    {
-      "start": 1737.14,
-      "end": 1739.843,
+      "start": 1737.042,
+      "end": 1739.672,
       "kind": "speech",
       "text": {
         "cs": "Samko, chceš k tomu\nještě něco dodat?",
@@ -6178,8 +5558,8 @@
       }
     },
     {
-      "start": 1739.863,
-      "end": 1740.543,
+      "start": 1739.672,
+      "end": 1740.802,
       "kind": "speech",
       "text": {
         "cs": "Ne, to je všechno.",
@@ -6187,7 +5567,7 @@
       }
     },
     {
-      "start": 1740.96,
+      "start": 1740.802,
       "end": 1742.46,
       "kind": "speech",
       "text": {
@@ -6197,7 +5577,7 @@
     },
     {
       "start": 1742.46,
-      "end": 1744.18,
+      "end": 1744.527,
       "kind": "speech",
       "text": {
         "cs": "Moc ti děkuju.",
@@ -6205,8 +5585,8 @@
       }
     },
     {
-      "start": 1744.74,
-      "end": 1747.58,
+      "start": 1744.527,
+      "end": 1747.791,
       "kind": "speech",
       "text": {
         "cs": "Je super, že jsi to\ntakhle uzavřel.",
@@ -6214,7 +5594,7 @@
       }
     },
     {
-      "start": 1747.92,
+      "start": 1747.791,
       "end": 1748.96,
       "kind": "speech",
       "text": {
@@ -6224,7 +5604,7 @@
     },
     {
       "start": 1748.96,
-      "end": 1751.12,
+      "end": 1752.432,
       "kind": "speech",
       "text": {
         "cs": "že jsme si dnes zase\nmohli popovídat.",
@@ -6232,8 +5612,8 @@
       }
     },
     {
-      "start": 1752.742,
-      "end": 1753.922,
+      "start": 1752.432,
+      "end": 1755.05,
       "kind": "speech",
       "text": {
         "cs": "Děkuju za rozhovor.",
@@ -6241,8 +5621,8 @@
       }
     },
     {
-      "start": 1755.36,
-      "end": 1759.26,
+      "start": 1755.05,
+      "end": 1759.347,
       "kind": "speech",
       "text": {
         "cs": "[Nesrozumitelné.] A já\nděkuju našim posluchačům,",
@@ -6250,26 +5630,17 @@
       }
     },
     {
-      "start": 1759.4,
-      "end": 1760.38,
-      "kind": "speech",
-      "text": {
-        "cs": "že nás posloucháte.",
-        "sk": "že nás počúvate."
-      }
-    },
-    {
-      "start": 1760.68,
+      "start": 1759.347,
       "end": 1763.7,
       "kind": "speech",
       "text": {
-        "cs": "Prosím, podpořte nás nebo",
-        "sk": "Prosím, podporte\nnás alebo počúvajte"
+        "cs": "že nás posloucháte.\nProsím, podpořte nás nebo",
+        "sk": "že nás počúvate. Prosím,\npodporte nás alebo počúvajte"
       }
     },
     {
       "start": 1763.7,
-      "end": 1766.06,
+      "end": 1766.24,
       "kind": "speech",
       "text": {
         "cs": "nás dál poslouchejte\nna Spotify,",
@@ -6277,8 +5648,8 @@
       }
     },
     {
-      "start": 1766.4,
-      "end": 1767.32,
+      "start": 1766.24,
+      "end": 1767.37,
       "kind": "speech",
       "text": {
         "cs": "na Apple Podcastech,",
@@ -6286,7 +5657,7 @@
       }
     },
     {
-      "start": 1767.4,
+      "start": 1767.37,
       "end": 1770.2,
       "kind": "speech",
       "text": {
@@ -6305,25 +5676,16 @@
     },
     {
       "start": 1774.7,
-      "end": 1775.38,
+      "end": 1778.969,
       "kind": "speech",
       "text": {
-        "cs": "třeba Podbean.",
-        "sk": "ako Podbean."
+        "cs": "třeba Podbean. Naše\nstránka je vedator.space.",
+        "sk": "ako Podbean. Naša\nstránka je vedator.space."
       }
     },
     {
-      "start": 1776.291,
-      "end": 1778.591,
-      "kind": "speech",
-      "text": {
-        "cs": "Naše stránka\nje vedator.space.",
-        "sk": "Naša stránka\nje vedator.space."
-      }
-    },
-    {
-      "start": 1779.2,
-      "end": 1780.88,
+      "start": 1778.969,
+      "end": 1781.035,
       "kind": "speech",
       "text": {
         "cs": "Najdete nás na Facebooku",
@@ -6331,8 +5693,8 @@
       }
     },
     {
-      "start": 1781.13,
-      "end": 1783.87,
+      "start": 1781.035,
+      "end": 1784.039,
       "kind": "speech",
       "text": {
         "cs": "jako vedator.sk a těšíme\nse na vás příště.",
@@ -6340,7 +5702,7 @@
       }
     },
     {
-      "start": 1784.143,
+      "start": 1784.039,
       "end": 1785.223,
       "kind": "speech",
       "text": {
