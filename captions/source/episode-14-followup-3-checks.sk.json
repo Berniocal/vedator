@@ -1,0 +1,1883 @@
+{
+  "episode": 14,
+  "model": "large-v3",
+  "vadFilter": false,
+  "conditionOnPreviousText": false,
+  "audioSha256": "c0e7b5352c5bfc24c56a4b7fb0e636f7dc5777c691e9902f18527d19de20e078",
+  "complete": true,
+  "plannedWindowCount": 10,
+  "passages": [
+    {
+      "start": 10.0,
+      "end": 20.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 11.04,
+          "end": 12.5,
+          "text": "Dobre, 3-4",
+          "words": [
+            {
+              "start": 11.04,
+              "end": 11.76,
+              "text": "Dobre,",
+              "confidence": 0.8312
+            },
+            {
+              "start": 11.76,
+              "end": 12.22,
+              "text": "3",
+              "confidence": 0.949
+            },
+            {
+              "start": 12.22,
+              "end": 12.5,
+              "text": "-4",
+              "confidence": 0.7544
+            }
+          ]
+        },
+        {
+          "start": 13.8,
+          "end": 15.24,
+          "text": "Od rekombinácie",
+          "words": [
+            {
+              "start": 13.8,
+              "end": 14.52,
+              "text": "Od",
+              "confidence": 0.1146
+            },
+            {
+              "start": 14.52,
+              "end": 15.24,
+              "text": "rekombinácie",
+              "confidence": 0.9984
+            }
+          ]
+        },
+        {
+          "start": 15.24,
+          "end": 16.66,
+          "text": "cez relikty až po",
+          "words": [
+            {
+              "start": 15.24,
+              "end": 15.68,
+              "text": "cez",
+              "confidence": 0.9577
+            },
+            {
+              "start": 15.68,
+              "end": 16.26,
+              "text": "relikty",
+              "confidence": 0.9985
+            },
+            {
+              "start": 16.26,
+              "end": 16.54,
+              "text": "až",
+              "confidence": 0.999
+            },
+            {
+              "start": 16.54,
+              "end": 16.66,
+              "text": "po",
+              "confidence": 0.9998
+            }
+          ]
+        },
+        {
+          "start": 16.66,
+          "end": 18.58,
+          "text": "radiáciu. Veda nás obklopuje",
+          "words": [
+            {
+              "start": 16.66,
+              "end": 17.4,
+              "text": "radiáciu.",
+              "confidence": 0.985
+            },
+            {
+              "start": 17.5,
+              "end": 17.86,
+              "text": "Veda",
+              "confidence": 0.9964
+            },
+            {
+              "start": 17.86,
+              "end": 18.08,
+              "text": "nás",
+              "confidence": 0.9998
+            },
+            {
+              "start": 18.08,
+              "end": 18.58,
+              "text": "obklopuje",
+              "confidence": 0.9894
+            }
+          ]
+        },
+        {
+          "start": 18.58,
+          "end": 19.46,
+          "text": "na každom krogu.",
+          "words": [
+            {
+              "start": 18.58,
+              "end": 18.74,
+              "text": "na",
+              "confidence": 0.9998
+            },
+            {
+              "start": 18.74,
+              "end": 19.1,
+              "text": "každom",
+              "confidence": 0.9607
+            },
+            {
+              "start": 19.1,
+              "end": 19.46,
+              "text": "krogu.",
+              "confidence": 0.7918
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 14.0,
+      "end": 30.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 14.0,
+          "end": 19.44,
+          "text": "Od rekombinácie cez relikty až po radiáciu, veda nás obklopuje na každom krogu.",
+          "words": [
+            {
+              "start": 14.0,
+              "end": 14.48,
+              "text": "Od",
+              "confidence": 0.9722
+            },
+            {
+              "start": 14.48,
+              "end": 15.24,
+              "text": "rekombinácie",
+              "confidence": 0.999
+            },
+            {
+              "start": 15.24,
+              "end": 15.68,
+              "text": "cez",
+              "confidence": 0.8675
+            },
+            {
+              "start": 15.68,
+              "end": 16.28,
+              "text": "relikty",
+              "confidence": 0.9986
+            },
+            {
+              "start": 16.28,
+              "end": 16.54,
+              "text": "až",
+              "confidence": 0.9995
+            },
+            {
+              "start": 16.54,
+              "end": 16.66,
+              "text": "po",
+              "confidence": 0.9999
+            },
+            {
+              "start": 16.66,
+              "end": 17.4,
+              "text": "radiáciu,",
+              "confidence": 0.9924
+            },
+            {
+              "start": 17.5,
+              "end": 17.82,
+              "text": "veda",
+              "confidence": 0.9873
+            },
+            {
+              "start": 17.82,
+              "end": 18.1,
+              "text": "nás",
+              "confidence": 0.9998
+            },
+            {
+              "start": 18.1,
+              "end": 18.62,
+              "text": "obklopuje",
+              "confidence": 0.9902
+            },
+            {
+              "start": 18.62,
+              "end": 18.74,
+              "text": "na",
+              "confidence": 1.0
+            },
+            {
+              "start": 18.74,
+              "end": 19.1,
+              "text": "každom",
+              "confidence": 0.9869
+            },
+            {
+              "start": 19.1,
+              "end": 19.44,
+              "text": "krogu.",
+              "confidence": 0.915
+            }
+          ]
+        },
+        {
+          "start": 19.52,
+          "end": 24.66,
+          "text": "Vítajte pri Vedatorskom podkaste, v ktorom budeme diskutovať o vede a prírode okolo nás.",
+          "words": [
+            {
+              "start": 19.52,
+              "end": 20.1,
+              "text": "Vítajte",
+              "confidence": 0.9876
+            },
+            {
+              "start": 20.1,
+              "end": 20.32,
+              "text": "pri",
+              "confidence": 0.9998
+            },
+            {
+              "start": 20.32,
+              "end": 21.0,
+              "text": "Vedatorskom",
+              "confidence": 0.8163
+            },
+            {
+              "start": 21.0,
+              "end": 21.46,
+              "text": "podkaste,",
+              "confidence": 0.8931
+            },
+            {
+              "start": 21.58,
+              "end": 21.74,
+              "text": "v",
+              "confidence": 0.9759
+            },
+            {
+              "start": 21.74,
+              "end": 22.04,
+              "text": "ktorom",
+              "confidence": 0.9999
+            },
+            {
+              "start": 22.04,
+              "end": 22.36,
+              "text": "budeme",
+              "confidence": 0.9997
+            },
+            {
+              "start": 22.36,
+              "end": 23.02,
+              "text": "diskutovať",
+              "confidence": 0.9991
+            },
+            {
+              "start": 23.02,
+              "end": 23.12,
+              "text": "o",
+              "confidence": 1.0
+            },
+            {
+              "start": 23.12,
+              "end": 23.42,
+              "text": "vede",
+              "confidence": 0.9986
+            },
+            {
+              "start": 23.42,
+              "end": 23.56,
+              "text": "a",
+              "confidence": 0.9999
+            },
+            {
+              "start": 23.56,
+              "end": 24.12,
+              "text": "prírode",
+              "confidence": 0.997
+            },
+            {
+              "start": 24.12,
+              "end": 24.42,
+              "text": "okolo",
+              "confidence": 0.9992
+            },
+            {
+              "start": 24.42,
+              "end": 24.66,
+              "text": "nás.",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "start": 24.74,
+          "end": 25.8,
+          "text": "Moje meno je Jozef.",
+          "words": [
+            {
+              "start": 24.74,
+              "end": 25.04,
+              "text": "Moje",
+              "confidence": 0.9987
+            },
+            {
+              "start": 25.04,
+              "end": 25.24,
+              "text": "meno",
+              "confidence": 0.9362
+            },
+            {
+              "start": 25.24,
+              "end": 25.4,
+              "text": "je",
+              "confidence": 0.9998
+            },
+            {
+              "start": 25.4,
+              "end": 25.8,
+              "text": "Jozef.",
+              "confidence": 0.9973
+            }
+          ]
+        },
+        {
+          "start": 25.8,
+          "end": 26.64,
+          "text": "A ja som Samuel.",
+          "words": [
+            {
+              "start": 25.8,
+              "end": 26.04,
+              "text": "A",
+              "confidence": 0.48
+            },
+            {
+              "start": 26.04,
+              "end": 26.12,
+              "text": "ja",
+              "confidence": 0.9883
+            },
+            {
+              "start": 26.12,
+              "end": 26.26,
+              "text": "som",
+              "confidence": 0.9995
+            },
+            {
+              "start": 26.26,
+              "end": 26.64,
+              "text": "Samuel.",
+              "confidence": 0.9986
+            }
+          ]
+        },
+        {
+          "start": 27.94,
+          "end": 29.98,
+          "text": "Ahoj Samuel, dneska máme takú zájmu.",
+          "words": [
+            {
+              "start": 27.94,
+              "end": 28.54,
+              "text": "Ahoj",
+              "confidence": 0.996
+            },
+            {
+              "start": 28.54,
+              "end": 28.8,
+              "text": "Samuel,",
+              "confidence": 0.9955
+            },
+            {
+              "start": 28.98,
+              "end": 29.3,
+              "text": "dneska",
+              "confidence": 0.8363
+            },
+            {
+              "start": 29.3,
+              "end": 29.54,
+              "text": "máme",
+              "confidence": 1.0
+            },
+            {
+              "start": 29.54,
+              "end": 29.8,
+              "text": "takú",
+              "confidence": 0.9999
+            },
+            {
+              "start": 29.8,
+              "end": 29.98,
+              "text": "zájmu.",
+              "confidence": 0.6234
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 26.0,
+      "end": 40.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 26.0,
+          "end": 26.66,
+          "text": "Ja som Samuel.",
+          "words": [
+            {
+              "start": 26.0,
+              "end": 26.1,
+              "text": "Ja",
+              "confidence": 0.9205
+            },
+            {
+              "start": 26.1,
+              "end": 26.28,
+              "text": "som",
+              "confidence": 0.9997
+            },
+            {
+              "start": 26.28,
+              "end": 26.66,
+              "text": "Samuel.",
+              "confidence": 0.9951
+            }
+          ]
+        },
+        {
+          "start": 28.36,
+          "end": 37.7,
+          "text": "Ahoj Samuel, dneska máme takú zaujímavú tému, CMB, Cosmic Microwave Background.",
+          "words": [
+            {
+              "start": 28.18,
+              "end": 28.54,
+              "text": "Ahoj",
+              "confidence": 0.9954
+            },
+            {
+              "start": 28.54,
+              "end": 28.78,
+              "text": "Samuel,",
+              "confidence": 0.9582
+            },
+            {
+              "start": 28.96,
+              "end": 29.3,
+              "text": "dneska",
+              "confidence": 0.9018
+            },
+            {
+              "start": 29.3,
+              "end": 29.52,
+              "text": "máme",
+              "confidence": 0.9999
+            },
+            {
+              "start": 29.52,
+              "end": 29.78,
+              "text": "takú",
+              "confidence": 0.9998
+            },
+            {
+              "start": 29.78,
+              "end": 30.38,
+              "text": "zaujímavú",
+              "confidence": 0.998
+            },
+            {
+              "start": 30.38,
+              "end": 30.84,
+              "text": "tému,",
+              "confidence": 0.9985
+            },
+            {
+              "start": 30.84,
+              "end": 32.08,
+              "text": "CMB,",
+              "confidence": 0.9537
+            },
+            {
+              "start": 32.22,
+              "end": 33.44,
+              "text": "Cosmic",
+              "confidence": 0.905
+            },
+            {
+              "start": 33.44,
+              "end": 35.7,
+              "text": "Microwave",
+              "confidence": 0.8404
+            },
+            {
+              "start": 35.7,
+              "end": 37.7,
+              "text": "Background.",
+              "confidence": 0.0736
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 436.0,
+      "end": 446.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 436.0,
+          "end": 444.36,
+          "text": "Čiže Penzias a Wilson zavlali, oni povedali, že OK, tak dostali ste nás, predbehli ste nás a dostali Penzias a Wilson za to neskôr Nobelovú cenu.",
+          "words": [
+            {
+              "start": 436.0,
+              "end": 436.28,
+              "text": "Čiže",
+              "confidence": 0.9617
+            },
+            {
+              "start": 436.28,
+              "end": 436.74,
+              "text": "Penzias",
+              "confidence": 0.7057
+            },
+            {
+              "start": 436.74,
+              "end": 436.76,
+              "text": "a",
+              "confidence": 0.9963
+            },
+            {
+              "start": 436.76,
+              "end": 436.98,
+              "text": "Wilson",
+              "confidence": 0.9979
+            },
+            {
+              "start": 436.98,
+              "end": 437.5,
+              "text": "zavlali,",
+              "confidence": 0.9395
+            },
+            {
+              "start": 437.54,
+              "end": 437.64,
+              "text": "oni",
+              "confidence": 0.9763
+            },
+            {
+              "start": 437.64,
+              "end": 438.12,
+              "text": "povedali,",
+              "confidence": 0.9998
+            },
+            {
+              "start": 438.16,
+              "end": 438.26,
+              "text": "že",
+              "confidence": 0.999
+            },
+            {
+              "start": 438.26,
+              "end": 438.62,
+              "text": "OK,",
+              "confidence": 0.8443
+            },
+            {
+              "start": 438.82,
+              "end": 439.0,
+              "text": "tak",
+              "confidence": 0.9916
+            },
+            {
+              "start": 439.0,
+              "end": 439.7,
+              "text": "dostali",
+              "confidence": 0.9995
+            },
+            {
+              "start": 439.7,
+              "end": 439.84,
+              "text": "ste",
+              "confidence": 0.9999
+            },
+            {
+              "start": 439.84,
+              "end": 440.12,
+              "text": "nás,",
+              "confidence": 1.0
+            },
+            {
+              "start": 440.12,
+              "end": 440.52,
+              "text": "predbehli",
+              "confidence": 0.9935
+            },
+            {
+              "start": 440.52,
+              "end": 440.7,
+              "text": "ste",
+              "confidence": 1.0
+            },
+            {
+              "start": 440.7,
+              "end": 441.06,
+              "text": "nás",
+              "confidence": 1.0
+            },
+            {
+              "start": 441.06,
+              "end": 441.58,
+              "text": "a",
+              "confidence": 0.9379
+            },
+            {
+              "start": 441.58,
+              "end": 442.08,
+              "text": "dostali",
+              "confidence": 0.999
+            },
+            {
+              "start": 442.08,
+              "end": 442.68,
+              "text": "Penzias",
+              "confidence": 0.9973
+            },
+            {
+              "start": 442.68,
+              "end": 442.7,
+              "text": "a",
+              "confidence": 0.9998
+            },
+            {
+              "start": 442.7,
+              "end": 442.96,
+              "text": "Wilson",
+              "confidence": 1.0
+            },
+            {
+              "start": 442.96,
+              "end": 443.2,
+              "text": "za",
+              "confidence": 0.9944
+            },
+            {
+              "start": 443.2,
+              "end": 443.28,
+              "text": "to",
+              "confidence": 0.8018
+            },
+            {
+              "start": 443.28,
+              "end": 443.62,
+              "text": "neskôr",
+              "confidence": 0.9775
+            },
+            {
+              "start": 443.62,
+              "end": 444.06,
+              "text": "Nobelovú",
+              "confidence": 0.9121
+            },
+            {
+              "start": 444.06,
+              "end": 444.36,
+              "text": "cenu.",
+              "confidence": 0.9998
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1082.0,
+      "end": 1096.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1082.0,
+          "end": 1083.76,
+          "text": "mám proste taký malý rozdiel. Ten rozdiel je na",
+          "words": [
+            {
+              "start": 1082.0,
+              "end": 1082.08,
+              "text": "mám",
+              "confidence": 0.2694
+            },
+            {
+              "start": 1082.08,
+              "end": 1082.28,
+              "text": "proste",
+              "confidence": 0.9664
+            },
+            {
+              "start": 1082.28,
+              "end": 1082.52,
+              "text": "taký",
+              "confidence": 0.9965
+            },
+            {
+              "start": 1082.52,
+              "end": 1082.78,
+              "text": "malý",
+              "confidence": 0.9997
+            },
+            {
+              "start": 1082.78,
+              "end": 1083.04,
+              "text": "rozdiel.",
+              "confidence": 0.9985
+            },
+            {
+              "start": 1083.1,
+              "end": 1083.18,
+              "text": "Ten",
+              "confidence": 0.9865
+            },
+            {
+              "start": 1083.18,
+              "end": 1083.54,
+              "text": "rozdiel",
+              "confidence": 0.9994
+            },
+            {
+              "start": 1083.54,
+              "end": 1083.6,
+              "text": "je",
+              "confidence": 0.9988
+            },
+            {
+              "start": 1083.6,
+              "end": 1083.76,
+              "text": "na",
+              "confidence": 0.9995
+            }
+          ]
+        },
+        {
+          "start": 1083.76,
+          "end": 1085.84,
+          "text": "čtvrtom desetinnom mieste, že je trošku",
+          "words": [
+            {
+              "start": 1083.76,
+              "end": 1084.24,
+              "text": "čtvrtom",
+              "confidence": 0.8831
+            },
+            {
+              "start": 1084.24,
+              "end": 1084.72,
+              "text": "desetinnom",
+              "confidence": 0.7944
+            },
+            {
+              "start": 1084.72,
+              "end": 1085.04,
+              "text": "mieste,",
+              "confidence": 0.9984
+            },
+            {
+              "start": 1085.04,
+              "end": 1085.2,
+              "text": "že",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1085.2,
+              "end": 1085.3,
+              "text": "je",
+              "confidence": 1.0
+            },
+            {
+              "start": 1085.3,
+              "end": 1085.84,
+              "text": "trošku",
+              "confidence": 0.9996
+            }
+          ]
+        },
+        {
+          "start": 1086.54,
+          "end": 1087.58,
+          "text": "kratšia, alebo...",
+          "words": [
+            {
+              "start": 1086.54,
+              "end": 1087.06,
+              "text": "kratšia,",
+              "confidence": 0.9472
+            },
+            {
+              "start": 1087.06,
+              "end": 1087.58,
+              "text": "alebo...",
+              "confidence": 0.8468
+            }
+          ]
+        },
+        {
+          "start": 1087.58,
+          "end": 1090.02,
+          "text": "Ale je tam viditeľný ten rozdiel.",
+          "words": [
+            {
+              "start": 1087.58,
+              "end": 1087.84,
+              "text": "Ale",
+              "confidence": 0.7499
+            },
+            {
+              "start": 1087.84,
+              "end": 1088.7,
+              "text": "je",
+              "confidence": 0.9992
+            },
+            {
+              "start": 1088.7,
+              "end": 1088.88,
+              "text": "tam",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1088.88,
+              "end": 1089.44,
+              "text": "viditeľný",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1089.44,
+              "end": 1089.58,
+              "text": "ten",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1089.58,
+              "end": 1090.02,
+              "text": "rozdiel.",
+              "confidence": 0.9999
+            }
+          ]
+        },
+        {
+          "start": 1090.1,
+          "end": 1091.76,
+          "text": "Áno. Teda, alebo",
+          "words": [
+            {
+              "start": 1090.1,
+              "end": 1090.62,
+              "text": "Áno.",
+              "confidence": 0.9757
+            },
+            {
+              "start": 1090.88,
+              "end": 1091.4,
+              "text": "Teda,",
+              "confidence": 0.799
+            },
+            {
+              "start": 1091.4,
+              "end": 1091.76,
+              "text": "alebo",
+              "confidence": 0.9999
+            }
+          ]
+        },
+        {
+          "start": 1091.76,
+          "end": 1093.46,
+          "text": "merateľný skoro. Áno, áno. Čiže",
+          "words": [
+            {
+              "start": 1091.76,
+              "end": 1092.36,
+              "text": "merateľný",
+              "confidence": 0.9421
+            },
+            {
+              "start": 1092.36,
+              "end": 1092.68,
+              "text": "skoro.",
+              "confidence": 0.63
+            },
+            {
+              "start": 1092.68,
+              "end": 1092.84,
+              "text": "Áno,",
+              "confidence": 0.9555
+            },
+            {
+              "start": 1092.86,
+              "end": 1092.92,
+              "text": "áno.",
+              "confidence": 0.9616
+            },
+            {
+              "start": 1092.98,
+              "end": 1093.46,
+              "text": "Čiže",
+              "confidence": 0.9973
+            }
+          ]
+        },
+        {
+          "start": 1093.46,
+          "end": 1095.9,
+          "text": "zo všetkých smerov prichádza reliktové žiary.",
+          "words": [
+            {
+              "start": 1093.46,
+              "end": 1094.26,
+              "text": "zo",
+              "confidence": 0.9768
+            },
+            {
+              "start": 1094.26,
+              "end": 1094.6,
+              "text": "všetkých",
+              "confidence": 0.9994
+            },
+            {
+              "start": 1094.6,
+              "end": 1094.88,
+              "text": "smerov",
+              "confidence": 0.9105
+            },
+            {
+              "start": 1094.88,
+              "end": 1095.28,
+              "text": "prichádza",
+              "confidence": 0.9975
+            },
+            {
+              "start": 1095.28,
+              "end": 1095.68,
+              "text": "reliktové",
+              "confidence": 0.9772
+            },
+            {
+              "start": 1095.68,
+              "end": 1095.9,
+              "text": "žiary.",
+              "confidence": 0.6781
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1138.0,
+      "end": 1154.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1138.0,
+          "end": 1140.66,
+          "text": "ako bolo rozložený vesmír tesne po veľkom tresku.",
+          "words": [
+            {
+              "start": 1138.0,
+              "end": 1138.06,
+              "text": "ako",
+              "confidence": 0.9573
+            },
+            {
+              "start": 1138.06,
+              "end": 1138.32,
+              "text": "bolo",
+              "confidence": 0.9967
+            },
+            {
+              "start": 1138.32,
+              "end": 1139.04,
+              "text": "rozložený",
+              "confidence": 0.9918
+            },
+            {
+              "start": 1139.04,
+              "end": 1139.5,
+              "text": "vesmír",
+              "confidence": 0.9894
+            },
+            {
+              "start": 1139.5,
+              "end": 1139.8,
+              "text": "tesne",
+              "confidence": 0.9465
+            },
+            {
+              "start": 1139.8,
+              "end": 1139.9,
+              "text": "po",
+              "confidence": 0.9987
+            },
+            {
+              "start": 1139.9,
+              "end": 1140.2,
+              "text": "veľkom",
+              "confidence": 0.9743
+            },
+            {
+              "start": 1140.2,
+              "end": 1140.66,
+              "text": "tresku.",
+              "confidence": 0.9582
+            }
+          ]
+        },
+        {
+          "start": 1140.74,
+          "end": 1143.06,
+          "text": "Ďaka tomu, že dokázali zmerať tieto,",
+          "words": [
+            {
+              "start": 1140.74,
+              "end": 1141.32,
+              "text": "Ďaka",
+              "confidence": 0.7801
+            },
+            {
+              "start": 1141.32,
+              "end": 1141.64,
+              "text": "tomu,",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1141.64,
+              "end": 1141.8,
+              "text": "že",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1141.8,
+              "end": 1142.42,
+              "text": "dokázali",
+              "confidence": 0.9987
+            },
+            {
+              "start": 1142.42,
+              "end": 1142.82,
+              "text": "zmerať",
+              "confidence": 0.9898
+            },
+            {
+              "start": 1142.82,
+              "end": 1143.06,
+              "text": "tieto,",
+              "confidence": 0.9954
+            }
+          ]
+        },
+        {
+          "start": 1143.06,
+          "end": 1146.48,
+          "text": "hovorí sa tomu, že anizotropie reliktového žiarenia.",
+          "words": [
+            {
+              "start": 1143.06,
+              "end": 1143.34,
+              "text": "hovorí",
+              "confidence": 0.9959
+            },
+            {
+              "start": 1143.34,
+              "end": 1143.42,
+              "text": "sa",
+              "confidence": 0.9992
+            },
+            {
+              "start": 1143.42,
+              "end": 1143.74,
+              "text": "tomu,",
+              "confidence": 0.9993
+            },
+            {
+              "start": 1143.74,
+              "end": 1143.9,
+              "text": "že",
+              "confidence": 0.9967
+            },
+            {
+              "start": 1143.9,
+              "end": 1145.38,
+              "text": "anizotropie",
+              "confidence": 0.9302
+            },
+            {
+              "start": 1145.38,
+              "end": 1146.0,
+              "text": "reliktového",
+              "confidence": 0.9889
+            },
+            {
+              "start": 1146.0,
+              "end": 1146.48,
+              "text": "žiarenia.",
+              "confidence": 0.9582
+            }
+          ]
+        },
+        {
+          "start": 1147.04,
+          "end": 1149.78,
+          "text": "Anizotropia znamená, že z rôznych smerov trošku iné.",
+          "words": [
+            {
+              "start": 1147.04,
+              "end": 1147.68,
+              "text": "Anizotropia",
+              "confidence": 0.9968
+            },
+            {
+              "start": 1147.68,
+              "end": 1148.04,
+              "text": "znamená,",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1148.04,
+              "end": 1148.16,
+              "text": "že",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1148.16,
+              "end": 1148.42,
+              "text": "z",
+              "confidence": 0.9956
+            },
+            {
+              "start": 1148.42,
+              "end": 1148.78,
+              "text": "rôznych",
+              "confidence": 0.9997
+            },
+            {
+              "start": 1148.78,
+              "end": 1149.14,
+              "text": "smerov",
+              "confidence": 0.9932
+            },
+            {
+              "start": 1149.14,
+              "end": 1149.5,
+              "text": "trošku",
+              "confidence": 0.9926
+            },
+            {
+              "start": 1149.5,
+              "end": 1149.78,
+              "text": "iné.",
+              "confidence": 0.9861
+            }
+          ]
+        },
+        {
+          "start": 1151.68,
+          "end": 1152.32,
+          "text": "Nerovnosti.",
+          "words": [
+            {
+              "start": 1151.68,
+              "end": 1152.32,
+              "text": "Nerovnosti.",
+              "confidence": 0.9812
+            }
+          ]
+        },
+        {
+          "start": 1152.32,
+          "end": 1153.04,
+          "text": "Nerovnosti, presne.",
+          "words": [
+            {
+              "start": 1152.32,
+              "end": 1152.66,
+              "text": "Nerovnosti,",
+              "confidence": 0.989
+            },
+            {
+              "start": 1152.66,
+              "end": 1153.04,
+              "text": "presne.",
+              "confidence": 0.9991
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1535.0,
+      "end": 1547.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1535.0,
+          "end": 1536.58,
+          "text": "nasledovník ešte ani nie je",
+          "words": [
+            {
+              "start": 1535.0,
+              "end": 1535.92,
+              "text": "nasledovník",
+              "confidence": 0.9214
+            },
+            {
+              "start": 1535.92,
+              "end": 1536.08,
+              "text": "ešte",
+              "confidence": 0.9973
+            },
+            {
+              "start": 1536.08,
+              "end": 1536.24,
+              "text": "ani",
+              "confidence": 0.9972
+            },
+            {
+              "start": 1536.24,
+              "end": 1536.48,
+              "text": "nie",
+              "confidence": 0.984
+            },
+            {
+              "start": 1536.48,
+              "end": 1536.58,
+              "text": "je",
+              "confidence": 0.9693
+            }
+          ]
+        },
+        {
+          "start": 1536.58,
+          "end": 1537.68,
+          "text": "DAKO naplanovaný.",
+          "words": [
+            {
+              "start": 1536.58,
+              "end": 1536.82,
+              "text": "DAKO",
+              "confidence": 0.6409
+            },
+            {
+              "start": 1536.82,
+              "end": 1537.68,
+              "text": "naplanovaný.",
+              "confidence": 0.8996
+            }
+          ]
+        },
+        {
+          "start": 1537.9,
+          "end": 1540.98,
+          "text": "To sú projekty, ktoré stojá",
+          "words": [
+            {
+              "start": 1537.9,
+              "end": 1538.5,
+              "text": "To",
+              "confidence": 0.9477
+            },
+            {
+              "start": 1538.5,
+              "end": 1538.62,
+              "text": "sú",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1538.62,
+              "end": 1539.14,
+              "text": "projekty,",
+              "confidence": 0.9997
+            },
+            {
+              "start": 1539.18,
+              "end": 1540.58,
+              "text": "ktoré",
+              "confidence": 0.9992
+            },
+            {
+              "start": 1540.58,
+              "end": 1540.98,
+              "text": "stojá",
+              "confidence": 0.8668
+            }
+          ]
+        },
+        {
+          "start": 1540.98,
+          "end": 1542.92,
+          "text": "100 milióny eur",
+          "words": [
+            {
+              "start": 1540.98,
+              "end": 1541.64,
+              "text": "100",
+              "confidence": 0.8179
+            },
+            {
+              "start": 1541.64,
+              "end": 1542.46,
+              "text": "milióny",
+              "confidence": 0.9828
+            },
+            {
+              "start": 1542.46,
+              "end": 1542.92,
+              "text": "eur",
+              "confidence": 0.9986
+            }
+          ]
+        },
+        {
+          "start": 1544.26,
+          "end": 1545.38,
+          "text": "a DAKO",
+          "words": [
+            {
+              "start": 1544.26,
+              "end": 1544.86,
+              "text": "a",
+              "confidence": 0.6788
+            },
+            {
+              "start": 1544.86,
+              "end": 1545.38,
+              "text": "DAKO",
+              "confidence": 0.9978
+            }
+          ]
+        },
+        {
+          "start": 1545.38,
+          "end": 1546.48,
+          "text": "v podstate na to, aby...",
+          "words": [
+            {
+              "start": 1545.38,
+              "end": 1545.68,
+              "text": "v",
+              "confidence": 0.9101
+            },
+            {
+              "start": 1545.68,
+              "end": 1546.0,
+              "text": "podstate",
+              "confidence": 0.9992
+            },
+            {
+              "start": 1546.0,
+              "end": 1546.12,
+              "text": "na",
+              "confidence": 0.7962
+            },
+            {
+              "start": 1546.12,
+              "end": 1546.28,
+              "text": "to,",
+              "confidence": 0.9778
+            },
+            {
+              "start": 1546.3,
+              "end": 1546.48,
+              "text": "aby...",
+              "confidence": 0.9319
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1707.0,
+      "end": 1718.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1707.0,
+          "end": 1709.8,
+          "text": "Vlastne nejakí fyzici, keď sa nudili, tak si len prepínali,",
+          "words": [
+            {
+              "start": 1707.0,
+              "end": 1707.14,
+              "text": "Vlastne",
+              "confidence": 0.6198
+            },
+            {
+              "start": 1707.14,
+              "end": 1707.44,
+              "text": "nejakí",
+              "confidence": 0.9902
+            },
+            {
+              "start": 1707.44,
+              "end": 1707.84,
+              "text": "fyzici,",
+              "confidence": 0.9889
+            },
+            {
+              "start": 1707.88,
+              "end": 1708.04,
+              "text": "keď",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1708.04,
+              "end": 1708.1,
+              "text": "sa",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1708.1,
+              "end": 1708.46,
+              "text": "nudili,",
+              "confidence": 0.9847
+            },
+            {
+              "start": 1708.52,
+              "end": 1708.64,
+              "text": "tak",
+              "confidence": 0.9926
+            },
+            {
+              "start": 1708.64,
+              "end": 1708.8,
+              "text": "si",
+              "confidence": 0.9983
+            },
+            {
+              "start": 1708.8,
+              "end": 1709.12,
+              "text": "len",
+              "confidence": 0.9569
+            },
+            {
+              "start": 1709.12,
+              "end": 1709.8,
+              "text": "prepínali,",
+              "confidence": 0.9571
+            }
+          ]
+        },
+        {
+          "start": 1712.44,
+          "end": 1715.16,
+          "text": "skúšali mapovať vesmír.",
+          "words": [
+            {
+              "start": 1712.44,
+              "end": 1712.9,
+              "text": "skúšali",
+              "confidence": 0.9331
+            },
+            {
+              "start": 1712.9,
+              "end": 1713.36,
+              "text": "mapovať",
+              "confidence": 0.9152
+            },
+            {
+              "start": 1713.36,
+              "end": 1715.16,
+              "text": "vesmír.",
+              "confidence": 0.7985
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1725.0,
+      "end": 1738.0,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1725.0,
+          "end": 1725.98,
+          "text": "ľudí vesmírom",
+          "words": [
+            {
+              "start": 1725.0,
+              "end": 1725.18,
+              "text": "ľudí",
+              "confidence": 0.6394
+            },
+            {
+              "start": 1725.18,
+              "end": 1725.98,
+              "text": "vesmírom",
+              "confidence": 0.9949
+            }
+          ]
+        },
+        {
+          "start": 1725.98,
+          "end": 1728.38,
+          "text": "a potom časť z neho sa zachytí a proste",
+          "words": [
+            {
+              "start": 1725.98,
+              "end": 1726.6,
+              "text": "a",
+              "confidence": 0.9122
+            },
+            {
+              "start": 1726.6,
+              "end": 1726.9,
+              "text": "potom",
+              "confidence": 0.9995
+            },
+            {
+              "start": 1726.9,
+              "end": 1727.16,
+              "text": "časť",
+              "confidence": 0.9644
+            },
+            {
+              "start": 1727.16,
+              "end": 1727.2,
+              "text": "z",
+              "confidence": 0.9766
+            },
+            {
+              "start": 1727.2,
+              "end": 1727.28,
+              "text": "neho",
+              "confidence": 0.842
+            },
+            {
+              "start": 1727.28,
+              "end": 1727.4,
+              "text": "sa",
+              "confidence": 0.9999
+            },
+            {
+              "start": 1727.4,
+              "end": 1727.92,
+              "text": "zachytí",
+              "confidence": 0.9994
+            },
+            {
+              "start": 1727.92,
+              "end": 1728.04,
+              "text": "a",
+              "confidence": 0.9998
+            },
+            {
+              "start": 1728.04,
+              "end": 1728.38,
+              "text": "proste",
+              "confidence": 0.992
+            }
+          ]
+        },
+        {
+          "start": 1728.38,
+          "end": 1729.84,
+          "text": "ti si vyvolá šum na obrazovke.",
+          "words": [
+            {
+              "start": 1728.38,
+              "end": 1728.46,
+              "text": "ti",
+              "confidence": 0.9945
+            },
+            {
+              "start": 1728.46,
+              "end": 1728.6,
+              "text": "si",
+              "confidence": 0.9298
+            },
+            {
+              "start": 1728.6,
+              "end": 1728.98,
+              "text": "vyvolá",
+              "confidence": 0.853
+            },
+            {
+              "start": 1728.98,
+              "end": 1729.24,
+              "text": "šum",
+              "confidence": 0.9842
+            },
+            {
+              "start": 1729.24,
+              "end": 1729.38,
+              "text": "na",
+              "confidence": 0.9876
+            },
+            {
+              "start": 1729.38,
+              "end": 1729.84,
+              "text": "obrazovke.",
+              "confidence": 0.913
+            }
+          ]
+        },
+        {
+          "start": 1730.16,
+          "end": 1731.12,
+          "text": "To je úplne...",
+          "words": [
+            {
+              "start": 1730.16,
+              "end": 1730.68,
+              "text": "To",
+              "confidence": 0.8797
+            },
+            {
+              "start": 1730.68,
+              "end": 1730.68,
+              "text": "je",
+              "confidence": 0.9449
+            },
+            {
+              "start": 1730.68,
+              "end": 1731.12,
+              "text": "úplne...",
+              "confidence": 0.7541
+            }
+          ]
+        },
+        {
+          "start": 1731.12,
+          "end": 1731.84,
+          "text": "To je...",
+          "words": [
+            {
+              "start": 1731.12,
+              "end": 1731.76,
+              "text": "To",
+              "confidence": 0.8292
+            },
+            {
+              "start": 1731.76,
+              "end": 1731.84,
+              "text": "je...",
+              "confidence": 0.9821
+            }
+          ]
+        },
+        {
+          "start": 1734.04,
+          "end": 1736.08,
+          "text": "sa s tom rozum zastavuje.",
+          "words": [
+            {
+              "start": 1734.04,
+              "end": 1734.56,
+              "text": "sa",
+              "confidence": 0.0841
+            },
+            {
+              "start": 1734.56,
+              "end": 1734.74,
+              "text": "s",
+              "confidence": 0.7534
+            },
+            {
+              "start": 1734.74,
+              "end": 1735.0,
+              "text": "tom",
+              "confidence": 0.8416
+            },
+            {
+              "start": 1735.0,
+              "end": 1735.54,
+              "text": "rozum",
+              "confidence": 0.7814
+            },
+            {
+              "start": 1735.54,
+              "end": 1736.08,
+              "text": "zastavuje.",
+              "confidence": 0.9795
+            }
+          ]
+        },
+        {
+          "start": 1736.1,
+          "end": 1737.98,
+          "text": "To je neskutočné. Samko, máš ešte...",
+          "words": [
+            {
+              "start": 1736.1,
+              "end": 1736.2,
+              "text": "To",
+              "confidence": 0.9964
+            },
+            {
+              "start": 1736.2,
+              "end": 1736.28,
+              "text": "je",
+              "confidence": 1.0
+            },
+            {
+              "start": 1736.28,
+              "end": 1736.84,
+              "text": "neskutočné.",
+              "confidence": 0.9077
+            },
+            {
+              "start": 1737.04,
+              "end": 1737.56,
+              "text": "Samko,",
+              "confidence": 0.9376
+            },
+            {
+              "start": 1737.58,
+              "end": 1737.88,
+              "text": "máš",
+              "confidence": 0.9513
+            },
+            {
+              "start": 1737.88,
+              "end": 1737.98,
+              "text": "ešte...",
+              "confidence": 0.9323
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 1780.0,
+      "end": 1795.5526875,
+      "reason": "explicit-original-audio-review",
+      "segments": [
+        {
+          "start": 1780.0,
+          "end": 1781.7,
+          "text": "nás na Facebooku Vedator.sk",
+          "words": [
+            {
+              "start": 1780.0,
+              "end": 1780.1,
+              "text": "nás",
+              "confidence": 0.5895
+            },
+            {
+              "start": 1780.1,
+              "end": 1780.22,
+              "text": "na",
+              "confidence": 0.9992
+            },
+            {
+              "start": 1780.22,
+              "end": 1780.84,
+              "text": "Facebooku",
+              "confidence": 0.963
+            },
+            {
+              "start": 1780.84,
+              "end": 1781.44,
+              "text": "Vedator",
+              "confidence": 0.6867
+            },
+            {
+              "start": 1781.44,
+              "end": 1781.7,
+              "text": ".sk",
+              "confidence": 0.7554
+            }
+          ]
+        },
+        {
+          "start": 1781.7,
+          "end": 1783.84,
+          "text": "a tešíme sa na vás na budúce.",
+          "words": [
+            {
+              "start": 1781.7,
+              "end": 1782.3,
+              "text": "a",
+              "confidence": 0.9855
+            },
+            {
+              "start": 1782.3,
+              "end": 1782.86,
+              "text": "tešíme",
+              "confidence": 0.9863
+            },
+            {
+              "start": 1782.86,
+              "end": 1782.98,
+              "text": "sa",
+              "confidence": 1.0
+            },
+            {
+              "start": 1782.98,
+              "end": 1783.16,
+              "text": "na",
+              "confidence": 0.9993
+            },
+            {
+              "start": 1783.16,
+              "end": 1783.36,
+              "text": "vás",
+              "confidence": 0.9844
+            },
+            {
+              "start": 1783.36,
+              "end": 1783.42,
+              "text": "na",
+              "confidence": 0.8294
+            },
+            {
+              "start": 1783.42,
+              "end": 1783.84,
+              "text": "budúce.",
+              "confidence": 0.9006
+            }
+          ]
+        },
+        {
+          "start": 1784.14,
+          "end": 1785.1,
+          "text": "Dovidenia. Majte sa.",
+          "words": [
+            {
+              "start": 1784.14,
+              "end": 1784.58,
+              "text": "Dovidenia.",
+              "confidence": 0.9968
+            },
+            {
+              "start": 1784.58,
+              "end": 1784.94,
+              "text": "Majte",
+              "confidence": 0.9942
+            },
+            {
+              "start": 1784.94,
+              "end": 1785.1,
+              "text": "sa.",
+              "confidence": 0.9996
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
