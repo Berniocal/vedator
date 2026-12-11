@@ -411,6 +411,35 @@ for(const episode of episodes){
   seenEpisodeNumbers.add(episode.number);
   seenEpisodeGuids.add(episode.id);
 }
+// Episode mentions are curated from speech, not inferred from similar titles.
+if(exists('episode-references.json')){
+  const doc=JSON.parse(read('episode-references.json'));
+  if(doc.version!==1||!Array.isArray(doc.references))throw new Error('Invalid episode references index');
+  const byGuid=new Map(episodes.map(e=>[e.id,e])), cueFiles=new Map(), slots=new Map();
+  const normalized=value=>String(value??'').replace(/\s+/g,' ').trim();
+  for(const entry of doc.references){
+    const from=byGuid.get(entry.fromGuid), to=byGuid.get(entry.toGuid);
+    const invalid=message=>{throw new Error('Episode reference '+(from?.number??entry.fromGuid)+' → '+(to?.number??entry.toGuid)+': '+message)};
+    if(!from||!to||from===to||!(Date.parse(to.date)<Date.parse(from.date)))invalid('target is not a distinct, already released episode');
+    if(!Number.isFinite(entry.at)||entry.at<0||!normalized(entry.evidence))invalid('missing speaking time or evidence');
+    if(!['cs','sk'].every(lang=>typeof entry.topic?.[lang]==='string'&&normalized(entry.topic[lang])&&entry.topic[lang].length<=120))invalid('neither language may lack a topic label');
+    const key=from.number+':'+entry.at, slot=slots.get(key)||new Set();
+    if(slot.has(to.number))invalid('duplicate reference at the same time');
+    slot.add(to.number);slots.set(key,slot);
+    if(entry.phrase){
+      if(!from.captionFile)invalid('inline wording requires the registered caption file');
+      if(!cueFiles.has(from.id))cueFiles.set(from.id,JSON.parse(read(from.captionFile)).cues);
+      const cue=cueFiles.get(from.id).find(c=>Math.abs(c.start-entry.at)<.00001);
+      if(!cue)invalid('caption start not found');
+      for(const lang of ['cs','sk']){
+        const phrase=entry.phrase[lang], line=normalized(cue.text?.[lang]);
+        if(typeof phrase!=='string'||normalized(phrase)!==phrase||!phrase||line.split(phrase).length!==2)invalid('caption wording must match exactly once in '+lang);
+      }
+    }
+    (from.references??=[]).push({episode:to.number,at:entry.at,topic:entry.topic,...(entry.phrase?{phrase:entry.phrase}:{})});
+  }
+  for(const episode of episodes)episode.references?.sort((a,b)=>a.at-b.at||a.episode-b.episode);
+}
 let indexSummaries={};
 try{
   const indexSource=exists('legacy-source-index.html')?'legacy-source-index.html':'index.html';
