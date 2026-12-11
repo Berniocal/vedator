@@ -1,0 +1,77 @@
+{
+  "episode": 14,
+  "status": "specific-recovered-speech-reviewed-in-working-copy-awaiting-semantic-cues-and-real-CTC-alignment",
+  "publicationApproved": false,
+  "sourceTranscriptUnchanged": true,
+  "recoveries": [
+    {
+      "sourceGroups": [
+        101,
+        102
+      ],
+      "insertBeforeSourceWord": 1038,
+      "text": {
+        "sk": "predbehli ste nás. A dostali Penzias a Wilson za",
+        "cs": "předběhli jste nás. A Penzias a Wilson za to dostali"
+      },
+      "independentWordWindow": [
+        440.12,
+        443.2
+      ],
+      "evidence": [
+        "episode-14-extra-checks.sk.json:passages[3]",
+        "episode-14-followup-2-checks.sk.json:passages[6]",
+        "episode-14-neutral-ctc-checks.sk.json:435–449"
+      ],
+      "reason": "Repeated independent noVAD V3 and unforced CTC agree on real omitted phrase; Czech sentence order reconnects101/102. Source1038to remains attributed. Actual final timing must be recomputed."
+    },
+    {
+      "sourceGroups": [
+        262,
+        263
+      ],
+      "insertBeforeSourceWord": 2742,
+      "text": {
+        "sk": "hovorí sa tomu, že anizotropie reliktového žiarenia.",
+        "cs": "říká se tomu anizotropie reliktního záření."
+      },
+      "independentWordWindow": [
+        1143.08,
+        1146.48
+      ],
+      "evidence": [
+        "episode-14-extra-checks.sk.json:passages[12]",
+        "episode-14-followup-2-checks.sk.json:passages[17]",
+        "episode-14-neutral-ctc-checks.sk.json:1135–1155"
+      ],
+      "reason": "Both independent ASR windows and neutral CTC confirm the omitted definition. Following primaryword2742opiať is corrected to Anizotropia with its original index retained, not counted as a second recovered word."
+    },
+    {
+      "sourceGroups": [
+        316,
+        317
+      ],
+      "insertBeforeSourceWord": 3311,
+      "text": {
+        "sk": "gravitácie,",
+        "cs": "gravitace,"
+      },
+      "independentWordWindow": [
+        1367.9,
+        1369.34
+      ],
+      "evidence": [
+        "episode-14-extra-checks.sk.json:passages[16]",
+        "episode-14-followup-2-checks.sk.json:passages[21]",
+        "episode-14-neutral-ctc-checks.sk.json:1367–1381"
+      ],
+      "reason": "Preserve actual mistaken word and immediate galaxie self-correction. Do not repair history by dropping gravitácie. Window is broad source gap, not claimed final aligned bounds."
+    }
+  ],
+  "pendingRecoveries": [
+    "Ale je tam viditeľný ten rozdiel before source251: resolve exact overlap and surrounding measurable phrase with pass3/4.",
+    "Amount stámilióny versus overlapping Ani naplánovaný at1540: wait pass3/4.",
+    "Hubble nadsluhovať and late reactions/possible second mapovať: wait short independent windows.",
+    "Do not insert1793Dakujem: music-only window has no corresponding neutral phones."
+  ]
+}

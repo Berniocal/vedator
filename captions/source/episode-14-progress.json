@@ -4,7 +4,7 @@
   "guid": "vedatorskypodcast.podbean.com/20f653df-3288-5a8b-9c18-0e6addb8e0fa",
   "audio": "https://audio.podigee-cdn.net/2595265-m-d435abb746112faca0faf1c2b09f9515.mp3?source=feed",
   "baseMainSha": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
-  "status": "authenticated-official-source-preparing-complete-ASR-not-release-ready",
+  "status": "full-source-frozen-whole-text-bilingual-working-copy-independent-omission-review-not-release-ready",
   "registered": false,
   "deployed": false,
   "editorialReviewComplete": false,
@@ -45,11 +45,40 @@
     ]
   },
   "nextSteps": [
-    "Complete and freeze full faster-whisper large-v3-turbo Slovak transcript with word times from authenticated current RSS MP3. Do not reuse the damaged old SRT or rerun an already frozen full source.",
-    "Read every Slovak source group and produce own complete Czech translation in short semantic pairs. Independently recheck suspect text and omissions using large-v3 without VAD.",
-    "Run actual Slovak CTC character alignment; inspect every low score, all gaps, distributed anchors and endpoints. Maintain all source-word lineage and exact matching JSON/SRT.",
-    "Verify official full YouTube identity and separate timeline; disclose any unavailable direct audio comparison.",
-    "Measure actual all-cue CZ/SK MP3/video/reader at360/390px and100/130% font. Review individual balance/orphan cases and screenshots. Register only after full exact-hash text/acoustic/mobile approval.",
-    "Migrate only episode14 catalog enclosure to the verified current RSS URL, add exact frame seek index, preserve all other episodes and foreign changes. Require exact-head relevant CI, expected-SHA merge, Pages success and actual live JSON/SRT/cache hashes. Do not start15 in this run."
+    "Read actual followup3/4 and four neutral CTC comparison outputs; resolve remaining specific lexical/overlap issues in continuation-notes.md. Preserve source/ASR files and avoid recomputing the full4308-word source.",
+    "Update both whole texts, restore only evidenced omitted speech with explicit source-position lineage, retain speaker corrections/amount mismatches and resolve or briefly mark genuinely unintelligible fragments.",
+    "Create short semantic bilingual segmentation and canonical editorial TSV with exact-hash whole-text review; do not treat the405ASR working groups as final captions. Generate editedJSON only after actual full review.",
+    "Run real Slovak comodoro CTC alignment and inspect all low/near-low paths, overlaps, gaps, endpoints, anchors and interjections. Generate JSON/SRT with identical text and boundaries.",
+    "Run actual CI-browser360/390px100/130% all-cue CZ/SK MP3/video/reader layout; review and repair individual cases and screenshots. Do not waive fixed orphans.",
+    "After exact-hash acoustic/mobile approval, register only14, migrate only14enclosure to current verifiedRSS MP3, add exact seek index, required QA/cache changes and preserve FridayPR359/foreign main changes.",
+    "Require successful relevant exact-head CI before expectedSHA merge, Pages success and actual liveJSON/bothSRT/cachehash verification. Do not start15 in this run."
+  ],
+  "fullPrimaryAsrComplete": true,
+  "sourceGroups": 405,
+  "sourceWords": 4308,
+  "sourceTranscriptSha256": "d8032b350503c38f00e024be38a31dcfc0d82f36bf058db3e6dde34577d03053",
+  "sourceGroupsRead": [
+    1,
+    405
+  ],
+  "ownCzechWorkingTranslationGroups": 405,
+  "finalCaptionCount": null,
+  "independentEvidence": {
+    "initialLargeV3Windows": 27,
+    "pass1LargeV3Windows": 6,
+    "pass2LargeV3Windows": 29,
+    "neutralCtcWindows": 36,
+    "pass3": "requested10windows, inspect actual output before marking complete",
+    "pass4": "requested13focusedwindows, inspect actual output before marking complete",
+    "neutralAlternatives": "four explicit target comparisons requested; not automatically selected"
+  },
+  "workingCopy": "captions/source/episode-14-editorial-work/bilingual-working-pairs.json",
+  "continuationNotes": "captions/source/episode-14-editorial-work/continuation-notes.md",
+  "reproductionCommand": "python tools/prepare-episode14-working-pairs.py",
+  "currentQualityObstacles": [
+    "Several reduced words and overlapping repairs still produce conflicting ASR results; focused pass3/4 and neutral character comparisons requested. No context-only guessed words may be approved.",
+    "Primary source omits real speech: predbehli phrase, anizotropie definition, gravitacie/galaxie self-correction. Specific actual evidence has been read and recorded; final semantic segmentation and real new CTC boundaries still required.",
+    "ASR-only Dakujem over outro music is unsupported by unforced CTC; it is not inserted into the working copy.",
+    "Final acoustic gap/low-score review, all-cue mobile layout, registration, exact-head releaseCI and live deployment verification have not yet been performed."
   ]
 }

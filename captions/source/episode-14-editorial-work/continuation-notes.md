@@ -34,8 +34,8 @@ Specific independent work requested
 
 Pass2 (run48706025355) checks29 full-context suspect passages. Pass3
 (run48706671081) checks10 shorter overlapping windows, including omissions and
-music-sensitive opening/tail. Additional unforced CTC (run48707095031) preserves
-six old windows and adds30 requested windows. Read actual versioned outputs when
+music-sensitive opening/tail. Additional unforced CTC (run48707095031) succeeded:36 windows, all texts read,
+with exact-hash findings in neutral-evidence-review.json. Read ASR outputs when
 completed; do not infer completion from queued/running Actions.
 
 Important issues to resolve before final semantic segmentation
