@@ -192,19 +192,17 @@
       links.push('<li>'+(inline&&topic?esc(topic)+' · ':'')+episodeReferenceLink(record,title)+'</li>');
     }
     if(!links.length)return '';
-    return '<section class="episode-references-v2 episode-references-'+kind+'-v2"><strong>'+esc(episodeReferenceLabel())+'</strong><ul>'+links.join('')+'</ul></section>';
+    return '<section class="episode-references-v2 episode-references-'+kind+'-v2"><strong>'+esc(inline?text('Zmíněno v této kapitole','Spomínané v tejto kapitole'):episodeReferenceLabel())+'</strong><ul>'+links.join('')+'</ul></section>';
   }
   function episodeSummaryHtml(episode){
-    const items=episodeSummaryItems(episode.number), refs=episode.references||[];if(!items.length&&!refs.length)return'';
-    const assigned=new Map(),outside=[];
-    for(const record of refs){
-      // A reference before the first chapter belongs in the summary's own list.
-      const chapter=record.phrase?items.findLast(item=>(parseTime(item.time)||item.seconds)<=record.at):null;
-      if(!chapter){outside.push(record);continue}
-      const list=assigned.get(chapter)||[];list.push(record);assigned.set(chapter,list);
+    const items=episodeSummaryItems(episode.number);if(!items.length)return'';
+    const assigned=new Map();
+    for(const record of episode.references||[]){
+      if(!Number.isInteger(record.chapterAt))continue;
+      const list=assigned.get(record.chapterAt)||[];list.push(record);assigned.set(record.chapterAt,list);
     }
-    const label=!items.length?text('Odkazy','Odkazy'):items.length===1?text('1 kapitola','1 kapitola'):items.length+' '+text('kapitol','kapitol');
-    return '<details class="episode-summary-v2"><summary><span>'+esc(text('Shrnutí dílu','Zhrnutie dielu'))+'</span><small>'+esc(label)+'</small></summary><div class="episode-summary-body-v2">'+items.map(item=>'<section class="episode-chapter-v2"><div class="episode-chapter-head-v2"><button type="button" class="play episode-chapter-play-v2" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(item.ref)+'">▶ '+esc(item.time||fmtTime(item.seconds))+'</button><strong>'+summaryMathHtml(item.title)+'</strong></div>'+(item.points?.length?'<ul>'+item.points.map(point=>'<li>'+summaryMathHtml(point)+'</li>').join('')+'</ul>':'')+episodeReferencesHtml(assigned.get(item),'summary')+'</section>').join('')+episodeReferencesHtml(outside,'summary')+'</div></details>';
+    const label=items.length===1?text('1 kapitola','1 kapitola'):items.length+' '+text('kapitol','kapitol');
+    return '<details class="episode-summary-v2"><summary><span>'+esc(text('Shrnutí dílu','Zhrnutie dielu'))+'</span><small>'+esc(label)+'</small></summary><div class="episode-summary-body-v2">'+items.map(item=>'<section class="episode-chapter-v2"><div class="episode-chapter-head-v2"><button type="button" class="play episode-chapter-play-v2" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(item.ref)+'">▶ '+esc(item.time||fmtTime(item.seconds))+'</button><strong>'+summaryMathHtml(item.title)+'</strong></div>'+(item.points?.length?'<ul>'+item.points.map(point=>'<li>'+summaryMathHtml(point)+'</li>').join('')+'</ul>':'')+episodeReferencesHtml(assigned.get(item.time?parseTime(item.time):item.seconds),'summary')+'</section>').join('')+'</div></details>';
   }
   function seriesProgressInfo(series){
     const episodes=(series?.episodes||[]).map(number=>episodeByNumber(number)).filter(Boolean),total=episodes.length;

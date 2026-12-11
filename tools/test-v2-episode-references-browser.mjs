@@ -143,6 +143,25 @@ try{
       // Click through an actual line laid out by the paginated reader.
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
+      if(width===360){
+        for(const [n,cases] of [[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]]){
+          await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
+          await ready(page);
+          const episodeCard=cardNumber(n);
+          await page.waitForSelector(episodeCard+' .episode-summary-v2',{visible:true});
+          const observed=await page.$eval(episodeCard+' .episode-summary-body-v2',body=>({
+            outside:[...body.querySelectorAll('a[data-episode-reference]')].filter(a=>!a.closest('.episode-chapter-v2')).length,
+            inside:[...body.querySelectorAll('.episode-chapter-v2 a[data-episode-reference]')].map(a=>[
+              Number(a.dataset.episodeReference),a.closest('.episode-chapter-v2').querySelector('.episode-chapter-play-v2').textContent.trim().split(/\s+/).at(-1)
+            ])
+          }));
+          assert.equal(observed.outside,0,`Episode ${n} has a detached summary link`);
+          for(const [target,time] of cases){
+            const normalized=s=>s.split(':').reduce((sum,v)=>sum*60+Number(v),0);
+            assert(observed.inside.some(([number,shown])=>number===target&&normalized(shown)===normalized(time)),`Episode ${n}, link to ${target} is not in chapter ${time}: ${JSON.stringify(observed.inside)}`);
+          }
+        }
+      }
       results.push({width,lang,readMore:true,summary:true,inline:true,listeningReader:true,bookReader:true,realMp3:Boolean(audio)});
     }finally{await page.close()}
   }
