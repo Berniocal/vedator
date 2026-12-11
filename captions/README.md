@@ -173,3 +173,9 @@ Díl 13 nyní zobrazuje 926 bloků z 958 akustických časových kotev (32 přir
 ### Pauza slouží k dočtení (aktuální pravidlo, 11. 12. 2026)
 
 Oproti předchozí verzi se mezera nedělí napůl. Po přirozeném seskupení zůstává každý titulek zobrazený přes celou následující pauzu až do skutečného řečového začátku dalšího titulku. Další text se neukazuje předem a mezi dvěma titulky nezůstává prázdné místo. Řečové hranice se uchovávají v auditní stopě; neřečový úvod a konec zůstávají beze změny. U dílu 13 jsme přirozeně spojili ještě jedno krátké pokračování, které se vejde na dva řádky při zvětšeném mobilním písmu. Díl 13 nyní zobrazuje 925 bloků, díl 14 nadále 698. Slova ani jejich pořadí se nemění.
+
+## Epizoda 15 – Túlavé vlny
+
+Celý slovenský přepis má 3298 zdrojových slov v 670 segmentech. Česká i slovenská znění prošla společnou redakcí. Časová kotva vychází z původní podcastové MP3. Zvuk byl prověřen znakem CTC ve 158 základních oknech, dále na výsledných titulcích a při 16 nezávislých kontrolách problematických míst. U několika nejistých úseků jsou výslovné značky nesrozumitelné řeči. Přímá akustická shoda YouTube videa s MP3 se netvrdí.
+
+K poslechu je 435 bloků obou jazyků. Dva řádky se používají jen u souvisejících slov; vnitřní pauza slouží výhradně k dočtení předchozího titulku, další se ukáže až s řečí. Časová kotva je oddělená od zobrazovaných intervalů a obě SRT se shodují s JSON. Původní MP3 má přesný index s 1 352 body; přehrávač i čtečka byly zkontrolovány pro češtinu a slovenštinu na 360/390px se zvětšením, včetně přetáčení reálné MP3.
