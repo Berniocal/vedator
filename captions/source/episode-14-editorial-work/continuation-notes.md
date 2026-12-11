@@ -19,7 +19,7 @@ Evidence already computed
 - Full primary faster-whisper large-v3-turbo, word timestamps, Slovak, CPUint8,
   beam5, VAD500ms,405 groups/4308 words. Frozen transcript SHA256:
   d8032b350503c38f00e024be38a31dcfc0d82f36bf058db3e6dde34577d03053.
-- Independent large-v3 noVAD initial27 windows in episode-14-extra-checks.sk.json.
+- Independent large-v3 noVAD initial28 windows in episode-14-extra-checks.sk.json.
 - Independent large-v3 noVAD pass1, six explicit windows, complete.
 - Unforced Slovak CTC initial6 windows: opening, intro, distributed anchors, tail.
 - Current RSS MP3 authenticated C0e7… and exact1719-anchor seek index. The official
@@ -32,9 +32,10 @@ Evidence already computed
 
 Specific independent work requested
 
-Pass2 (run48706025355) checks29 full-context suspect passages. Pass3
-(run48706671081) checks10 shorter overlapping windows, including omissions and
-music-sensitive opening/tail. Additional unforced CTC (run48707095031) succeeded:36 windows, all texts read,
+All requested independent work is complete and read: initial28 +pass1six +pass2
+29(run48706025355) +pass3ten(run48706671081) +pass4thirteen(run48707905470)
+=86 actual large-v3 noVAD windows. Read independent-asr-review.json for specific
+accept/reject decisions. No need to rerun these completed checks. Additional unforced CTC (run48707095031) succeeded:36 windows, all texts read,
 with exact-hash findings in neutral-evidence-review.json. Read ASR outputs when
 completed; do not infer completion from queued/running Actions.
 
@@ -123,3 +124,11 @@ Next publication gates
 Friday PR359/new367 and unrelated PR328 remain untouched. Existing1–13 and
 361–366 are not rewritten. Main/index/app UI are unchanged. Keep PR360 draft until
 all publication gates pass; a working-copy commit is not a completed episode.
+
+Latest checkpoint: independent-asr-review.json and neutral-evidence-review.json
+contain actual results, including four explicit CTC comparisons. Working labels
+replace unsupported pristroj/skrine/nabehli/tma guesses in groups54/68/75/123.
+Confirmed recovery now includes the cost stamiliony in353 and measurable-difference
+reply in251, plus earlier three recoveries. Final cue segmentation, precise
+word attribution of overlap/labels, actual whole-episode cue CTC alignment and
+mobile browser review are still unperformed. No final caption count is known.

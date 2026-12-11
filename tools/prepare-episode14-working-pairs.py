@@ -43,7 +43,7 @@ def main():
          'note':'Working windows are immutable ASR provenance, not final subtitle timing. Provisional lexical readings must be resolved. Retain every original source word index; independently recovered speech must have explicit separate evidence and real alignment.',
          'groups':rows}
     (W/'bilingual-working-pairs.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
-    status=read(W/'review-status.json');status.update({'draftFiles':files,'pendingIndependentPasses':[2,3],
+    status=read(W/'review-status.json');status.update({'draftFiles':files,'pendingIndependentPasses':[i for i in (2,3,4) if not (S/f'episode-14-followup-{i}-checks.sk.json').exists() or not read(S/f'episode-14-followup-{i}-checks.sk.json').get('complete')],
            'SlovakWorkingCorrections':len(corrections),'originalWordCoverage':[0,cursor]})
     (W/'review-status.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:out[k] for k in ('episode','sourceGroupCount','sourceWordCount','publicationApproved')}))

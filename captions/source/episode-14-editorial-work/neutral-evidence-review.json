@@ -4,7 +4,7 @@
   "model": "comodoro/wav2vec2-xls-r-300m-sk-cv8",
   "audioSha256": "c0e7b5352c5bfc24c56a4b7fb0e636f7dc5777c691e9902f18527d19de20e078",
   "evidenceFile": "captions/source/episode-14-neutral-ctc-checks.sk.json",
-  "evidenceSha256": "ba1f043d5c987657eddc53adeba69b924bb00d9b0358688bb14a7b3d46045e58",
+  "evidenceSha256": "f61938f97d35b97d2746d1b218e37c2df9bb8a22815379dd8d6623007e06842c",
   "actualWindowsRead": [
     [
       0,
@@ -246,5 +246,36 @@
       "alsoEvidence": "episode-14-followup-1-checks.sk.json:passages[5]"
     }
   ],
-  "pending": "Read actual independent large-v3 passes2/3, close lexical decisions, restore confirmed omissions with provenance, then final semantic bilingual segmentation and real CTC cue alignment. Neutral acoustic window review alone is not final subtitle timing or complete editorial approval."
+  "pending": "Read actual independent large-v3 passes2/3, close lexical decisions, restore confirmed omissions with provenance, then final semantic bilingual segmentation and real CTC cue alignment. Neutral acoustic window review alone is not final subtitle timing or complete editorial approval.",
+  "actualForcedComparisonsRead": 4,
+  "comparisonFindings": [
+    {
+      "window": [
+        237.8,
+        243.2
+      ],
+      "finding": "Both noun hypotheses have many near-zero inner characters. Pristroj has r0,o.0038,j.001 and displaced following words; pristav also lacks reliable istav. Neither is acoustically approved by aggregate score. Wait focused V3 or mark only the noun unintelligible; do not guess pristroj from context."
+    },
+    {
+      "window": [
+        292.5,
+        295.4
+      ],
+      "finding": "Skrine versus skryde differs at a strong d frame295.219 while both r/n havezero confidence; near-tied aggregate .5648/.5658 is not a decision. Window may clip the word end; use focused290–299 ASR and full neutral window."
+    },
+    {
+      "window": [
+        326.8,
+        331.5
+      ],
+      "finding": "nabili target has real i.9999 while nabehli e/h bothzero; do not silently insert conjectured nabehli in Slovak or nabehli/nabehli meaning in Czech. Resolve focused324–334 or explicitly mark only the uncertain verb."
+    },
+    {
+      "window": [
+        1539,
+        1543.8
+      ],
+      "finding": "sta syllable at1541.832 has a1.0 versus o0.0; following milion phones m/i/l/i/o/n are high confidence. This supports sta-miliony, hundreds-of-millions, not a standardized later sto miliard. Confirm overlapping aside in focused ASR before final segmentation."
+    }
+  ]
 }

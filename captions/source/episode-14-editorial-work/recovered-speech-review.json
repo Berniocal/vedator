@@ -66,12 +66,54 @@
         "episode-14-neutral-ctc-checks.sk.json:1367–1381"
       ],
       "reason": "Preserve actual mistaken word and immediate galaxie self-correction. Do not repair history by dropping gravitácie. Window is broad source gap, not claimed final aligned bounds."
+    },
+    {
+      "sourceGroups": [
+        250,
+        252
+      ],
+      "insertBeforeSourceWord": 2600,
+      "text": {
+        "sk": "Ale je tam viditeľný ten rozdiel.",
+        "cs": "Ale je tam viditelný ten rozdíl."
+      },
+      "independentWordWindow": [
+        1087.53,
+        1090.01
+      ],
+      "evidence": [
+        "episode-14-extra-checks.sk.json:passages[11]",
+        "episode-14-followup-2-checks.sk.json:passages[16]",
+        "episode-14-followup-3-checks.sk.json:passages[4]",
+        "episode-14-followup-4-checks.sk.json:passages[6]",
+        "episode-14-neutral-ctc-checks.sk.json:1068–1097"
+      ],
+      "reason": "Four independent ASR contexts and neutral characters agree; restore after originalalebo source2599 before source2600Ano. Original2599ASR time is shifted from actual phrase; recompute whole cluster by real CTC. The following self-correction is meratelny skor, translated spis meritelny."
+    },
+    {
+      "sourceGroups": [
+        352,
+        353
+      ],
+      "insertBeforeSourceWord": 3738,
+      "text": {
+        "sk": "Stámilióny",
+        "cs": "Stamiliony"
+      },
+      "evidence": [
+        "episode-14-extra-checks.sk.json:passages[20]",
+        "episode-14-followup-2-checks.sk.json:passages[24]",
+        "episode-14-followup-3-checks.sk.json:passages[6]",
+        "episode-14-followup-4-checks.sk.json:passages[9]",
+        "episode-14-neutral-ctc-checks.sk.json:1533–1548 and comparison1539–1543.8"
+      ],
+      "reason": "Actual neutrala1.0 versus o0.0 supports hundreds-of-millions; preserve later independent sto miliard unchanged. Frozen aside Ani naplanovany/source3736–3737 is retained alongside restored amount beforeeur/source3738. Final joint overlap timing and display need individual review; no serial source-time inference."
     }
   ],
   "pendingRecoveries": [
-    "Ale je tam viditeľný ten rozdiel before source251: resolve exact overlap and surrounding measurable phrase with pass3/4.",
-    "Amount stámilióny versus overlapping Ani naplánovaný at1540: wait pass3/4.",
-    "Hubble nadsluhovať and late reactions/possible second mapovať: wait short independent windows.",
-    "Do not insert1793Dakujem: music-only window has no corresponding neutral phones."
+    "Cost and Ani naplánovaný now retained together in working text; final source352–353 joint overlapping-utterance path and semantic layout remain required.",
+    "Hubble nadsluhovať remains unconfirmed: broadV3 suggests it, focusedV3 omits it, neutral overlap is reduced. Inspect real bounded phonemes before inserting any word.",
+    "Late1730reaction has clear To je uplne...To je... plus reduced voiced continuation; preserve marked uncertainty without inventing parada from initial hallucination.",
+    "Possible second mapovať is not corroborated by full-window pass3; check bounded CTC instead of blindly duplicating the word."
   ]
 }
