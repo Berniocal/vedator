@@ -39,7 +39,15 @@ accept/reject decisions. No need to rerun these completed checks. Additional unf
 with exact-hash findings in neutral-evidence-review.json. Read ASR outputs when
 completed; do not infer completion from queued/running Actions.
 
-Important issues to resolve before final semantic segmentation
+Historical investigation notes
+
+All requested ASR/CTC computations below are now complete. Their current
+accept/reject decisions are in independent-asr-review.json and
+neutral-evidence-review.json. References to waiting for a pass in the historical
+notes are superseded by those records; do not rerun completed checks. The final
+segmentation/alignment/mobile gates remain open.
+
+Important source passages for final semantic segmentation
 
 - Groups1–8: count-in begins near11.6s, no speech atzero. Original English CMB
   phrase and question/answer must remain complete; Czech draft translates its
