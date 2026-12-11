@@ -158,6 +158,6 @@ Všech 958 bloků v obou jazycích prošlo skutečným DOM měřením MP3, videa
 
 ## Epizoda 14 – Vesmírny šum
 
-České a slovenské titulky mají 703 společných časových bloků. Výchozí slovenský přepis i překlad prošly redakcí. Časování vychází z původní podcastové MP3; kontrola zahrnula 192 akustických oken, 68 podrobných kontrol hranic a 20 nezávislých rozpoznání sporných míst. Pět krátkých nesrozumitelných míst je označeno přímo v titulcích. JSON a oba SRT sdílejí text i hranice. Stávající snímkový index přehrávače byl ověřen vůči původní MP3.
+České a slovenské titulky mají 703 společných časových bloků. Výchozí slovenský přepis i překlad prošly redakcí. Časování vychází z původní podcastové MP3; kontrola zahrnula 192 akustických oken, 68 podrobných kontrol hranic a 20 nezávislých rozpoznání sporných míst. Pět krátkých nesrozumitelných míst je označeno přímo v titulcích. JSON a oba SRT sdílejí text i hranice. Přesný snímkový index obsahuje 1 719 kotev pro původní MP3.
 
 Přehrávač a čtečka byly zkontrolovány pro oba jazyky na šířkách 360 a 390 px, s běžným i zvětšeným písmem; proběhlo dvanáct testů přetáčení skutečné MP3. U oficiálního videa je ověřena jeho totožnost a zapojení titulků v přehrávači, nikoli přímá akustická shoda jeho stopy s MP3.
