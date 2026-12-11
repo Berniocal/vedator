@@ -14,6 +14,8 @@ on:
       - 'tools/test-v2-playback-identity.mjs'
       - 'tools/test-v2-youtube-player.mjs'
       - 'episode-videos.json'
+      - 'episode-references.json'
+      - 'tools/test-v2-episode-references-browser.mjs'
       - 'captions/**'
       - 'tools/test-v2-mathjax-*.mjs'
       - 'series.json'
@@ -105,6 +107,7 @@ jobs:
           run_checked node tools/test-v2-mobile-browser.mjs
           run_checked node tools/test-v2-mobile-browser-playlist.mjs
           run_checked node tools/test-v2-real-readmore-browser.mjs
+          run_checked node tools/test-v2-episode-references-browser.mjs
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
