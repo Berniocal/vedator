@@ -16,14 +16,23 @@
   "limitations": [
     "Draft preserves source-group fragments temporarily; final semantic segmentation must reconnect fragments without losing words.",
     "Suspected ASR errors have provisional Czech readings, not approved assertions. All requested independent passages must be resolved against actual audio evidence before final review.",
-    "Recovered speech absent from primary source, especially full closing, must be independently attributed and inserted with evidence; do not silently omit.",
+    "Independent ASR-only extra phrases are hypotheses, not confirmed speech: e.g. Dakujem at1793s is absent from unforced CTC tail and may be an outro-music hallucination. Resolve with overlapping windows before inserting.",
     "No independent human listening or direct YouTube audio comparison performed."
   ],
   "pendingIndependentPass": 2,
   "draftFiles": {
-    "czech-116-227.tsv": "8457e27f5e8f8e026c00266ce44be9311dd65ba3e29451962e043a0c930ca815",
-    "czech-316-405.tsv": "c938b6dd222e82503352f5383fcc7a4c2be07d0c83d59444f5508f14c0b1cfd3",
-    "czech-228-315.tsv": "6937d7acebce385d3fd647090f0f23135a24863c8942df73b6f4f455eb5c6e6f",
-    "czech-001-115.tsv": "bdad9bd9d0077d0816638fa19d1321853274d78f0c06e8f0f4d18c695a342c75"
-  }
+    "czech-001-115.tsv": "bdad9bd9d0077d0816638fa19d1321853274d78f0c06e8f0f4d18c695a342c75",
+    "czech-116-227.tsv": "208fe79f9fdab34eef2bf1f9214e151dd8c96c29cc0db11f1690cc2b136e3102",
+    "czech-228-315.tsv": "62c5b89531ca947465ed1f52ad273f7b3443214139e16293d8b8ea6721a05eaf",
+    "czech-316-405.tsv": "c938b6dd222e82503352f5383fcc7a4c2be07d0c83d59444f5508f14c0b1cfd3"
+  },
+  "pendingIndependentPasses": [
+    2,
+    3
+  ],
+  "SlovakWorkingCorrections": 140,
+  "originalWordCoverage": [
+    0,
+    4308
+  ]
 }
