@@ -12,7 +12,7 @@ const numbers=[13];
 const workingDraft=process.env.VEDATOR_LAYOUT_WORKING_DRAFT==='1';
 const unregisteredFinal=process.env.VEDATOR_LAYOUT_UNREGISTERED_FINAL==='1';
 const layoutReviewPath='captions/source/episode-13-layout-overrides.json';
-const inherentWraps=fs.existsSync(layoutReviewPath)?JSON.parse(fs.readFileSync(layoutReviewPath,'utf8')).inherentNaturalWraps||[]:[];
+const originalInherentWraps=fs.existsSync(layoutReviewPath)?JSON.parse(fs.readFileSync(layoutReviewPath,'utf8')).inherentNaturalWraps||[]:[];
 function workingWrap(text){
  if(text.length<=48)return text;
  const choices=[...text.matchAll(/ /g)].map(m=>m.index).filter(i=>i<=48&&text.length-i-1<=48&&!/(?:^| )[aikosuvz]$/i.test(text.slice(0,i))&&text.slice(0,i).split(' ').length>1&&text.slice(i+1).split(' ').length>1);
@@ -21,6 +21,9 @@ function workingWrap(text){
  return text.slice(0,choices[0])+'\n'+text.slice(choices[0]+1);
 }
 const captions=Object.fromEntries(numbers.map(n=>[n,workingDraft?{version:1,episode:n,guid:source.episodes.find(e=>e.number===n).id,youtubeId:source.episodes.find(e=>e.number===n).youtubeId,cues:JSON.parse(fs.readFileSync('captions/source/episode-'+n+'-manual-bilingual-draft.json','utf8')).cues.map(c=>({start:c.sourceStart,end:c.sourceEnd,text:Object.fromEntries(Object.entries(c.text).map(([lang,text])=>[lang,workingWrap(text)]))}))}:JSON.parse(fs.readFileSync('captions/episode-'+n+'.json','utf8'))]));
+const sourceEnds=captions[13].presentation?.sourceEnds;
+const inherentWraps=Array.isArray(sourceEnds)?sourceEnds.flatMap((hi,i)=>
+  hi-(sourceEnds[i-1]??0)===1?originalInherentWraps.filter(c=>c.cue===hi).map(c=>({...c,cue:i+1})):[]):originalInherentWraps;
 const reviewedSegments=process.env.VEDATOR_LAYOUT_REVIEWED_SEGMENTS==='1'?JSON.parse(fs.readFileSync('captions/source/episode-13-segmentation-review.json','utf8')):null;
 if(reviewedSegments)assert(workingDraft,'Text-only reviewed-segment preview requires the explicit working fixture');
 const layoutCues=reviewedSegments?reviewedSegments.groups.flatMap(g=>g.parts.map(text=>({text}))):captions[13].cues;
