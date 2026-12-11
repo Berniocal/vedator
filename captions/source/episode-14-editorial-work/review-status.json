@@ -1,0 +1,29 @@
+{
+  "episode": 14,
+  "status": "complete-own-Czech-working-translation-all405-source-groups-NOT-final-reviewed-subtitles",
+  "sourceTranscriptSha256": "d8032b350503c38f00e024be38a31dcfc0d82f36bf058db3e6dde34577d03053",
+  "sourceGroupsRead": [
+    1,
+    405
+  ],
+  "sourceWords": 4308,
+  "allSourceGroupsHaveOwnCzechDraft": true,
+  "completeSlovakEditorialReview": false,
+  "completeCzechEditorialReview": false,
+  "publicationApproved": false,
+  "acousticAlignmentPerformed": false,
+  "mobileLayoutVerified": false,
+  "limitations": [
+    "Draft preserves source-group fragments temporarily; final semantic segmentation must reconnect fragments without losing words.",
+    "Suspected ASR errors have provisional Czech readings, not approved assertions. All requested independent passages must be resolved against actual audio evidence before final review.",
+    "Recovered speech absent from primary source, especially full closing, must be independently attributed and inserted with evidence; do not silently omit.",
+    "No independent human listening or direct YouTube audio comparison performed."
+  ],
+  "pendingIndependentPass": 2,
+  "draftFiles": {
+    "czech-116-227.tsv": "8457e27f5e8f8e026c00266ce44be9311dd65ba3e29451962e043a0c930ca815",
+    "czech-316-405.tsv": "c938b6dd222e82503352f5383fcc7a4c2be07d0c83d59444f5508f14c0b1cfd3",
+    "czech-228-315.tsv": "6937d7acebce385d3fd647090f0f23135a24863c8942df73b6f4f455eb5c6e6f",
+    "czech-001-115.tsv": "bdad9bd9d0077d0816638fa19d1321853274d78f0c06e8f0f4d18c695a342c75"
+  }
+}
