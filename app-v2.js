@@ -1353,11 +1353,12 @@
     for(let i=1;i<result.length;i++)result[i].start=Math.max(result[i].start,result[i-1].end);
     languages[lang]=result;return result;
   }
-  function readerCaptionAt(cues,lang,time){
+  function readerCaptionWindowAt(cues,lang,time){
     const windows=readerCues(cues,lang);let lo=0,hi=windows.length;
     while(lo<hi){const mid=(lo+hi)>>>1;if(windows[mid].start<=time)lo=mid+1;else hi=mid}
     const cue=windows[lo-1];return cue&&time<cue.end?cue:null;
   }
+  function readerCaptionAt(cues,lang,time){return readerCaptionWindowAt(cues,lang,time)?.value||''}
   function layoutCaptionReader(){
     const node=$('#player-caption-reader-text-v2');if(!captionReaderActive||!node)return;
     if(captionBookMode){renderCaptionBook();return}
@@ -1687,7 +1688,7 @@
     if(captionReaderActive){
       if(captionBookMode){if(playbackIsPlaying())pausePlayback();renderCaptionBook()}
       else {
-        const window=readerCaptionAt(cues,lang,time);
+        const window=readerCaptionWindowAt(cues,lang,time);
         updateCaptionReader(window?.value||'',captionReferenceMarks(window?.sourceCue,lang));
       }
     }
