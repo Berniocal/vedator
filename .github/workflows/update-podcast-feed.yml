@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update-podcast-feed.yml'
+      - 'tools/refresh-podcast-catalog.py'
+      - 'tools/test-refresh-podcast-catalog.py'
       - 'series.json'
       - 'episode-*-summary.js'
       - 'episode-*-summary-data-*.js'
@@ -38,69 +40,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stáhnout RSS a vytvořit episodes.json
+      - name: Stáhnout RSS a přidat nové epizody bez přepsání zvuku archivu
         run: |
-          python - <<'PY'
-          import json
-          import re
-          import urllib.request
-          import xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
-
-          FEED = 'https://feed.podbean.com/vedatorskypodcast/feed.xml'
-          req = urllib.request.Request(FEED, headers={'User-Agent': 'Mozilla/5.0 VedatorCatalog/1.0'})
-          with urllib.request.urlopen(req, timeout=60) as response:
-              xml_data = response.read()
-
-          root = ET.fromstring(xml_data)
-          episodes = []
-          for i, item in enumerate(root.findall('.//item')):
-              def text(name):
-                  node = item.find(name)
-                  return (node.text or '').strip() if node is not None else ''
-
-              title = text('title') or 'Bez názvu'
-              description = text('description')
-              link = text('link')
-              date = text('pubDate')
-              enclosure_node = item.find('enclosure')
-              enclosure = enclosure_node.attrib.get('url', '') if enclosure_node is not None else ''
-              guid = text('guid')
-              # Běžné názvy jsou „Vedátorský podcast 350 …“, ale některé díly
-              # (např. 351) používají „Epizóda 351 …“. Oba tvary musí dostat
-              # skutečné číslo, jinak se k epizodě nepřipojí shrnutí/FAQ data.
-              match = re.search(r'(?:podcast|epiz[oó]da)\s*(\d+)\b', title, re.I)
-              episodes.append({
-                  'title': title,
-                  'description': description,
-                  'date': date,
-                  'link': link or enclosure,
-                  'enclosure': enclosure,
-                  'number': int(match.group(1)) if match else 0,
-                  'id': guid or link or enclosure or f'{title}-{i}'
-              })
-
-          if len(episodes) < 20:
-              raise SystemExit(f'RSS obsahuje jen {len(episodes)} epizod, soubor nepřepisuji.')
-
-          # Regresní pojistka: nejnovější standardně číslované díly nesmějí
-          # skončit s number=0, protože by se jejich obsah v aplikaci osiřel.
-          broken = [e['title'] for e in episodes[:30]
-                    if re.search(r'(?:podcast|epiz[oó]da)\s*\d+\b', e['title'], re.I)
-                    and not e['number']]
-          if broken:
-              raise SystemExit(f'Nepodařilo se načíst číslo epizody: {broken}')
-
-          payload = {
-              'updatedAt': datetime.now(timezone.utc).isoformat(),
-              'source': FEED,
-              'count': len(episodes),
-              'episodes': episodes
-          }
-          with open('episodes.json', 'w', encoding='utf-8') as f:
-              json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
-          print(f'Uloženo {len(episodes)} epizod.')
-          PY
+          python tools/test-refresh-podcast-catalog.py
+          python tools/refresh-podcast-catalog.py
 
       - name: Přestavět V2 datový balík
         run: |

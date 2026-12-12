@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import puppeteer from 'puppeteer-core';
+
+const data=JSON.parse(fs.readFileSync('content-v2.json','utf8')), source=Number(process.env.VEDATOR_REFERENCE_TEST_EPISODE||15);
+const target19=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||12);
+const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963},
+  19:target19===18?{target:18,at:217.202}:{target:12,at:55.602}};
+assert(fixtures[source],`No episode reference fixture for ${source}`);
+const {target,at}=fixtures[source];
+const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
+const cue=track.cues.find(x=>x.start===at);
+const fixture=data.episodes.find(e=>e.number===source);
+const verified=fixture.references.find(x=>x.episode===target&&x.at===cue.start);
+assert(verified?.phrase?.cs&&verified.phrase.sk);
+const e19=data.episodes.find(e=>e.number===19);
+assert(e19?.references?.some(x=>x.episode===12&&Boolean(x.phrase)===Boolean(e19.captionFile)),
+  'Episode 19 retains the earlier link and uses literal phrases when captions are available');
+
+const realFile=process.env.VEDATOR_REFERENCE_TEST_AUDIO;
+const audio=realFile?fs.readFileSync(realFile):null;
+const errors=[];
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4'};
+const base=()=>`http://127.0.0.1:${server.address().port}`;
+const server=http.createServer((req,res)=>{
+  const name=new URL(req.url,'http://127.0.0.1').pathname;
+  if(name==='/sw.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end('');return}
+  if(name==='/content-v2.json'&&audio){
+    res.writeHead(200,{'Content-Type':'application/json'});
+    res.end(JSON.stringify({...data,episodes:data.episodes.map(e=>e.number===source?{...e,enclosure:base()+'/reference-audio.mp3'}:e)}));return;
+  }
+  if(name==='/reference-audio.mp3'&&audio){
+    const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+    const start=range?Number(range[1]):0,end=range&&range[2]?Math.min(audio.length-1,Number(range[2])):audio.length-1;
+    if(start>end){res.writeHead(416);res.end();return}
+    res.writeHead(range?206:200,{'Content-Type':'audio/mpeg','Content-Length':end-start+1,'Accept-Ranges':'bytes',...(range?{'Content-Range':`bytes ${start}-${end}/${audio.length}`}:{})});
+    res.end(req.method==='HEAD'?undefined:audio.subarray(start,end+1));return;
+  }
+  const file=path.resolve(process.cwd(),'.'+(name==='/'?'/index.html':name));
+  if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return}
+  let bytes=fs.readFileSync(file);
+  if(name==='/app-v2.js'){
+    const marker='  function syncYoutubeCaptions(){';
+    const src=bytes.toString();
+    assert(src.includes(marker));
+    let patched=src.replace(marker,`  window.__referenceTest={
+      open:(number,start)=>openPlayback(episodeByNumber(number),{start,autoplay:false}),
+      current:()=>state.current?.episode?.number,
+      sync:syncYoutubeCaptions
+    };\n`+marker);
+    if(!audio)patched=patched.replace("  function playbackClock(){", "  function playbackClock(){\n    if(Number.isFinite(window.__referenceClock))return {time:window.__referenceClock,duration:1424};");
+    bytes=Buffer.from(patched);
+  }
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+  res.end(bytes);
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const executablePath=[process.env.CHROME_PATH,'/usr/bin/google-chrome','/usr/bin/chromium'].find(p=>p&&fs.existsSync(p));
+assert(executablePath);
+const browser=await puppeteer.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
+const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.vedatorV2Ready==='1');
+const active=async(page,n,stage)=>{
+  try{await page.waitForFunction(number=>window.__referenceTest.current()===number&&location.hash==='#episode='+number,{timeout:8500},n)}
+  catch(error){throw new Error(stage+': '+JSON.stringify(await page.evaluate(()=>({hash:location.hash,current:window.__referenceTest?.current(),click:window.__lastReferenceClick}))),{cause:error})}
+};
+const cardNumber=n=>`#episodes-v2 .episode-card-v2[data-episode="${n}"]`;
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const link=`a[data-episode-reference="${target}"]`;
+const inline='#player-caption-text-v2',reader='#player-caption-reader-text-v2';
+const results=[];
+try{
+  for(const [width,lang] of [[360,'cs'],[390,'sk'],[1240,'cs']]){
+    const page=await browser.newPage(),mobile=width<500;
+    await page.setViewport({width,height:mobile?830:900,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
+    await page.setRequestInterception(true);
+    page.on('request',req=>req.url().startsWith(base())||req.url().startsWith('blob:')||req.url().startsWith('data:')?req.continue():req.abort());
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.evaluateOnNewDocument(()=>document.addEventListener('click',e=>{window.__lastReferenceClick={selector:e.target.className,text:e.target.textContent?.slice(0,100),number:e.target.dataset?.episodeReference,x:e.clientX,y:e.clientY}},true));
+    try{
+      const primary=async selector=>{
+        await page.$eval(selector,el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        await new Promise(resolve=>setTimeout(resolve,130));
+        if(mobile)await page.tap(selector);else await page.click(selector);
+      };
+      await page.goto(base()+`/#episode=${source}`,{waitUntil:'domcontentloaded'});
+      await ready(page);
+      await page.$eval(`button[data-lang="${lang==='cs'?'cz':'sk'}"]`,el=>el.click());
+      const card=cardNumber(source);
+      await page.waitForSelector(card+' .episode-more-v2',{visible:true});
+      assert.equal(await page.$(card+' .episode-references-description-v2'),null,'Read more links should not be visible when collapsed');
+      await primary(card+' .episode-more-v2');
+      const list=card+' .episode-references-description-v2';
+      await page.waitForSelector(list+' '+link,{visible:true});
+      assert.equal(await page.$$eval(list+' '+link,links=>links.length),1,'Unique destination in the Read more list');
+      assert.match(await page.$eval(list,el=>el.textContent),lang==='cs'?/Díly zmiňované/:/Diely spomínané/);
+      await primary(list+' '+link);
+      await active(page,target,'read-more');
+      await page.goto(base()+`/?surface=summary#episode=${source}`,{waitUntil:'domcontentloaded'});await ready(page);
+      await primary(card+' .episode-summary-v2 > summary');
+      await page.waitForSelector(card+' .episode-references-summary-v2 '+link,{visible:true});
+      await primary(card+' .episode-references-summary-v2 '+link);
+      await active(page,target,'summary');
+
+      const showCue=async()=>{
+        await page.evaluate(async({n,t,real})=>{
+          window.__referenceClock=real?undefined:t;
+          await window.__referenceTest.open(n,t);
+          if(real){
+            const audio=document.getElementById('audio-v2');
+            if(audio.readyState<1)await new Promise(resolve=>audio.addEventListener('loadedmetadata',resolve,{once:true}));
+            audio.currentTime=t;
+            if(audio.seeking)await new Promise(resolve=>audio.addEventListener('seeked',resolve,{once:true}));
+          }
+          window.__referenceTest.sync();
+        },{n:source,t:cue.start+.3,real:Boolean(audio)});
+        await page.waitForSelector(inline+' '+link,{visible:true,timeout:14000});
+      };
+      await showCue();
+      const spoken=await page.$eval(inline,el=>({text:el.textContent,phrase:el.querySelector('a').textContent,style:getComputedStyle(el.querySelector('a')).textDecorationLine}));
+      assert.equal(spoken.text,cue.text[lang],'The subtitle string and line break must remain exactly the same');
+      assert.equal(norm(spoken.phrase),verified.phrase[lang]);
+      assert.match(spoken.style,/underline/);
+      await primary(inline+' '+link);
+      await active(page,target,'inline');
+
+      await showCue();
+      await primary('#player-caption-reader-button-v2');
+      await page.waitForSelector(reader+' '+link,{visible:true});
+      assert.equal(norm(await page.$eval(reader,el=>el.textContent)),norm(cue.text[lang]));
+      await primary(reader+' '+link);
+      await active(page,target,'reading');
+      await page.waitForFunction(()=>document.getElementById('player-caption-reader-overlay-v2').hidden);
+      await showCue();
+      await primary('#player-caption-reader-button-v2');
+      await page.waitForSelector(reader+' '+link,{visible:true});
+      // The centre text is a real link in this fixture; tap a blank part of
+      // the overlay to reveal the reader's existing controls.
+      if(mobile)await page.touchscreen.tap(22,160);else await page.mouse.click(22,160);
+      await page.waitForSelector('#caption-reader-mode-v2',{visible:true,timeout:8500});
+      await page.$eval('#caption-reader-mode-v2',button=>button.click());
+      await page.waitForSelector('.caption-book-line-v2',{visible:true,timeout:8500});
+      if(!await page.$('.caption-book-line-v2 '+link)){
+        // A cue can cross the natural page break, depending on font and viewport.
+        await page.$eval('#caption-reader-forward-v2',button=>button.click());
+      }
+      try{await page.waitForSelector('.caption-book-line-v2 '+link,{visible:true,timeout:5000})}
+      catch(error){throw new Error('Book '+width+' '+lang+' '+JSON.stringify(await page.$eval(reader,el=>({text:el.textContent?.slice(0,250),anchors:el.querySelectorAll('a').length,page:document.getElementById('caption-book-progress-v2').textContent})))+' '+errors.join('; '),{cause:error})}
+      // Click through an actual line laid out by the paginated reader.
+      await primary('.caption-book-line-v2 '+link);
+      await active(page,target,'book');
+      if(width===360){
+        for(const [n,cases] of (source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+          await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
+          await ready(page);
+          const episodeCard=cardNumber(n);
+          await page.waitForSelector(episodeCard+' .episode-summary-v2',{visible:true});
+          const observed=await page.$eval(episodeCard+' .episode-summary-body-v2',body=>({
+            outside:[...body.querySelectorAll('a[data-episode-reference]')].filter(a=>!a.closest('.episode-chapter-v2')).length,
+            inside:[...body.querySelectorAll('.episode-chapter-v2 a[data-episode-reference]')].map(a=>[
+              Number(a.dataset.episodeReference),a.closest('.episode-chapter-v2').querySelector('.episode-chapter-play-v2').textContent.trim().split(/\s+/).at(-1)
+            ])
+          }));
+          assert.equal(observed.outside,0,`Episode ${n} has a detached summary link`);
+          for(const [target,time] of cases){
+            const normalized=s=>s.split(':').reduce((sum,v)=>sum*60+Number(v),0);
+            assert(observed.inside.some(([number,shown])=>number===target&&normalized(shown)===normalized(time)),`Episode ${n}, link to ${target} is not in chapter ${time}: ${JSON.stringify(observed.inside)}`);
+          }
+        }
+      }
+      results.push({width,lang,readMore:true,summary:true,inline:true,listeningReader:true,bookReader:true,realMp3:Boolean(audio)});
+    }finally{await page.close()}
+  }
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({ok:true,source,target,results},null,2));
+}finally{await browser.close();await new Promise(r=>server.close(r))}

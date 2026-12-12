@@ -56,7 +56,22 @@ def main():
     if absent:
         print(json.dumps({"ok": False, "missing": absent}, ensure_ascii=False, indent=2))
         return 1
-    final = load(CAP / f"episode-{N}.json")
+    active_path = CAP / f"episode-{N}.json"
+    active = load(active_path)
+    presentation = active.get("presentation")
+    if presentation:
+        from validate_caption_midpoints import validate_display
+        try:
+            validate_display(ROOT, N)
+            other = CAP / "episode-14.json"
+            if other.is_file() and load(other).get("presentation"):
+                validate_display(ROOT, 14)
+        except (ValueError, KeyError, AssertionError, OSError) as exc:
+            issues.append(f"Invalid presentation: {exc}")
+        anchor_path = CAP / "source" / f"episode-{N}-presentation-anchor.json"
+        final = load(anchor_path)
+    else:
+        anchor_path, final = active_path, active
     edited = load(CAP / f"episode-{N}.edited.json")
     draft = load(CAP / "source" / f"episode-{N}-draft.sk.json")
     alignment = load(CAP / "source" / f"episode-{N}-alignment.json")
@@ -95,7 +110,7 @@ def main():
     gap_path=CAP/"source"/"episode-13-gap-ctc-checks.sk.json"
     check(gap_path.is_file(), "Missing actual unforced gap probes")
     gaps=load(gap_path) if gap_path.is_file() else {}
-    caption_hash=hashlib.sha256((CAP/f"episode-{N}.json").read_bytes()).hexdigest()
+    caption_hash=hashlib.sha256(anchor_path.read_bytes()).hexdigest()
     gap_hash=hashlib.sha256(gap_path.read_bytes()).hexdigest() if gap_path.is_file() else None
     check(gaps.get("audioSha256")==sha and gaps.get("captionSha256")==caption_hash and gaps.get("forcedTranscript") is False, "Gap probes refer to different caption/audio bytes or a forced transcript")
     expected_gaps=[(0,round(cues[0]["start"],3),"pre-roll")]
@@ -220,7 +235,8 @@ def main():
     if fast:
         warnings.append(f"{len(fast)} cue/language variants across {len({i for i,language in fast})} cues exceed 25 characters per second")
 
-    for language in ("cs", "sk"):
+    # The current exported SRTs are checked against the presentation above.
+    for language in (() if presentation else ("cs", "sk")):
         srt = parse_srt(CAP / f"episode-{N}.{language}.srt")
         check(len(srt) == len(cues), f"{language} SRT cue count mismatch")
         for i, (cue, row) in enumerate(zip(cues, srt), 1):

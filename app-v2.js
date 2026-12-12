@@ -175,10 +175,34 @@
   function summaryMathHtml(value,renderText=esc){
     return String(value||'').split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g).map((part,index)=>index%2?'<span class="math-tex-v2">'+esc(part)+'</span>':renderText(part)).join('');
   }
+  const episodeReferenceSelector='a[data-episode-reference]';
+  const episodeReferenceLabel=()=>text('Díly zmiňované v epizodě','Diely spomínané v epizóde');
+  function episodeReferenceLink(record,label){
+    const target=episodeByNumber(record.episode);if(!target)return '';
+    const title=episodeCopy(target).title;
+    return '<a class="episode-reference-v2" data-episode-reference="'+target.number+'" href="#episode='+target.number+'" title="'+esc(title)+'" aria-label="'+esc(label===title?title:label+' → '+title)+'">'+esc(label)+'</a>';
+  }
+  function episodeReferencesHtml(records,kind){
+    if(!records?.length)return '';
+    const links=[],seen=new Set(),inline=kind==='summary',lang=contentLang();
+    for(const record of records){
+      const target=episodeByNumber(record.episode);if(!target||seen.has(target.number))continue;
+      seen.add(target.number);
+      const title=episodeCopy(target).title,topic=record.topic?.[lang]||'';
+      links.push('<li>'+(inline&&topic?esc(topic)+' · ':'')+episodeReferenceLink(record,title)+'</li>');
+    }
+    if(!links.length)return '';
+    return '<section class="episode-references-v2 episode-references-'+kind+'-v2"><strong>'+esc(inline?text('Zmíněno v této kapitole','Spomínané v tejto kapitole'):episodeReferenceLabel())+'</strong><ul>'+links.join('')+'</ul></section>';
+  }
   function episodeSummaryHtml(episode){
     const items=episodeSummaryItems(episode.number);if(!items.length)return'';
+    const assigned=new Map();
+    for(const record of episode.references||[]){
+      if(!Number.isInteger(record.chapterAt))continue;
+      const list=assigned.get(record.chapterAt)||[];list.push(record);assigned.set(record.chapterAt,list);
+    }
     const label=items.length===1?text('1 kapitola','1 kapitola'):items.length+' '+text('kapitol','kapitol');
-    return '<details class="episode-summary-v2"><summary><span>'+esc(text('Shrnutí dílu','Zhrnutie dielu'))+'</span><small>'+esc(label)+'</small></summary><div class="episode-summary-body-v2">'+items.map(item=>'<section class="episode-chapter-v2"><div class="episode-chapter-head-v2"><button type="button" class="play episode-chapter-play-v2" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(item.ref)+'">▶ '+esc(item.time||fmtTime(item.seconds))+'</button><strong>'+summaryMathHtml(item.title)+'</strong></div>'+(item.points?.length?'<ul>'+item.points.map(point=>'<li>'+summaryMathHtml(point)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'</div></details>';
+    return '<details class="episode-summary-v2"><summary><span>'+esc(text('Shrnutí dílu','Zhrnutie dielu'))+'</span><small>'+esc(label)+'</small></summary><div class="episode-summary-body-v2">'+items.map(item=>'<section class="episode-chapter-v2"><div class="episode-chapter-head-v2"><button type="button" class="play episode-chapter-play-v2" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(item.ref)+'">▶ '+esc(item.time||fmtTime(item.seconds))+'</button><strong>'+summaryMathHtml(item.title)+'</strong></div>'+(item.points?.length?'<ul>'+item.points.map(point=>'<li>'+summaryMathHtml(point)+'</li>').join('')+'</ul>':'')+episodeReferencesHtml(assigned.get(item.time?parseTime(item.time):item.seconds),'summary')+'</section>').join('')+'</div></details>';
   }
   function seriesProgressInfo(series){
     const episodes=(series?.episodes||[]).map(number=>episodeByNumber(number)).filter(Boolean),total=episodes.length;
@@ -1107,17 +1131,50 @@
     });
   }
   let captionReaderActive=false,captionReaderTimer=null,captionReaderWasFullscreen=false;
-  let captionReaderControlsVisible=false,captionReaderHistory=false,captionReaderValue='';
+  let captionReaderControlsVisible=false,captionReaderHistory=false,captionReaderValue='',captionReaderReferenceMarks=[],captionReaderReferenceKey='';
   const CAPTION_READER_SIZE_KEY='vedator-caption-listening-size-v1';
   let captionReaderScale=Math.min(2,Math.max(.6,Number(readJson(CAPTION_READER_SIZE_KEY,1))||1));
   const CAPTION_BOOKMARKS_KEY='vedator-caption-bookmarks-v1',CAPTION_BOOK_SIZE_KEY='vedator-caption-book-size-v1';
   let captionBookMode=false,captionBook=null,captionBookScale=Math.min(1.5,Math.max(.75,Number(readJson(CAPTION_BOOK_SIZE_KEY,1))||1));
   let captionGesture=null,captionHoldTimer=null,captionTapTimer=null,captionLastTap=null,captionSuppressClickUntil=0,captionFeedbackTimer=null;
   const captionBookLanguage=()=>sk()?'sk':'cs';
+  const captionSpace=value=>String(value||'').replace(/\s+/g,' ').trim();
+  function captionReferenceMarks(cue,lang,value=captionSpace(cue?.text?.[lang])){
+    if(!cue||!value)return [];
+    const marks=[];
+    for(const record of state.current?.episode?.references||[]){
+      const phrase=record.phrase?.[lang];
+      if(!phrase||Math.abs(cue.start-record.at)>.00001||!episodeByNumber(record.episode))continue;
+      // Match the exact words without removing any line breaks from the displayed cue.
+      const escaped=phrase.split(' ').map(part=>part.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
+      const match=new RegExp(escaped,'u').exec(value);
+      if(match)marks.push({from:match.index,to:match.index+match[0].length,record});
+    }
+    return marks.sort((a,b)=>a.from-b.from);
+  }
+  function appendReferencedCaption(node,value,marks,from=0,to=value.length){
+    let pos=from;
+    for(const mark of marks){
+      const a=Math.max(mark.from,from),b=Math.min(mark.to,to);
+      if(a>=b||a<pos)continue;
+      const title=episodeCopy(episodeByNumber(mark.record.episode)).title;
+      if(a>pos)node.append(document.createTextNode(value.slice(pos,a)));
+      const anchor=document.createElement('a');
+      anchor.className='episode-reference-v2 caption-reference-v2';
+      anchor.dataset.episodeReference=String(mark.record.episode);anchor.href='#episode='+mark.record.episode;
+      anchor.textContent=value.slice(a,b);anchor.title=title;anchor.setAttribute('aria-label',captionSpace(anchor.textContent)+' → '+title);
+      node.append(anchor);pos=b;
+    }
+    if(pos<to)node.append(document.createTextNode(value.slice(pos,to)));
+  }
   function captionBookDocument(cues,lang){
-    let value='';const ranges=[];
-    for(const cue of cues){const start=value.length;value+=cue.text[lang].replace(/\s+/g,' ').trim()+' ';ranges.push({start,end:value.length,time:cue.start})}
-    return {value,ranges};
+    let value='';const ranges=[],marks=[];
+    for(const cue of cues){
+      const start=value.length,normalized=captionSpace(cue.text[lang]);
+      for(const mark of captionReferenceMarks(cue,lang,normalized))marks.push({...mark,from:mark.from+start,to:mark.to+start});
+      value+=normalized+' ';ranges.push({start,end:value.length,time:cue.start});
+    }
+    return {value,ranges,marks};
   }
   // Page ranges address the original normalized text, including across cue and
   // sentence boundaries. No word is dropped when the font or orientation changes.
@@ -1197,7 +1254,7 @@
     if(node.dataset.bookPage!==renderKey){
       node.replaceChildren();
       for(const line of page.lines){
-        const span=document.createElement('span');span.className='caption-book-line-v2';span.textContent=captionBook.value.slice(line.from,line.to);node.append(span);
+        const span=document.createElement('span');span.className='caption-book-line-v2';appendReferencedCaption(span,captionBook.value,captionBook.marks,line.from,line.to);node.append(span);
         if(line.next>line.to)node.append(document.createTextNode(captionBook.value.slice(line.to,line.next)));
       }
       node.dataset.bookPage=renderKey;node.lang=lang;saveCaptionBookPlace();
@@ -1287,18 +1344,19 @@
       if(nextStart-end<=.8&&nextStart-cue.end<=2.5)end=nextStart;
       const previousEnd=i?cues[i-1].end:0;
       const start=Math.max(previousEnd,cue.start-Math.min(.35,Math.max(0,minimum-(end-cue.start))));
-      return {start,end,value};
+      return {start,end,value,sourceCue:cue};
     });
     // Earlier windows may use some of the same silence. Give that silence to the
     // previous caption first; seeking always produces the same nonoverlapping cue.
     for(let i=1;i<result.length;i++)result[i].start=Math.max(result[i].start,result[i-1].end);
     languages[lang]=result;return result;
   }
-  function readerCaptionAt(cues,lang,time){
+  function readerCaptionWindowAt(cues,lang,time){
     const windows=readerCues(cues,lang);let lo=0,hi=windows.length;
     while(lo<hi){const mid=(lo+hi)>>>1;if(windows[mid].start<=time)lo=mid+1;else hi=mid}
-    const cue=windows[lo-1];return cue&&time<cue.end?cue.value:'';
+    const cue=windows[lo-1];return cue&&time<cue.end?cue:null;
   }
+  function readerCaptionAt(cues,lang,time){return readerCaptionWindowAt(cues,lang,time)?.value||''}
   function layoutCaptionReader(){
     const node=$('#player-caption-reader-text-v2');if(!captionReaderActive||!node)return;
     if(captionBookMode){renderCaptionBook();return}
@@ -1306,7 +1364,7 @@
     node.style.fontSize='';node.replaceChildren();if(!words.length)return;
     const style=getComputedStyle(node),base=parseFloat(style.fontSize)||Math.max(26,Math.min(56,(window.innerWidth||390)*.06));
     const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
-    if(!context){node.textContent=words.join(' ');return}
+    if(!context){appendReferencedCaption(node,words.join(' '),captionReaderReferenceMarks);return}
     context.font=style.font;
     const measure=value=>context.measureText(value).width;
     const width=node.clientWidth||node.parentElement.clientWidth-44;
@@ -1338,9 +1396,12 @@
       }
     }
     node.style.fontSize=size+'px';
+    let offset=0;
     for(let i=0;i<lines.length;i++){
       if(i)node.append(document.createTextNode('\n'));
-      const line=document.createElement('span');line.className='caption-reader-line-v2';line.textContent=lines[i];node.append(line);
+      const line=document.createElement('span');line.className='caption-reader-line-v2';
+      appendReferencedCaption(line,value,captionReaderReferenceMarks,offset,offset+lines[i].length);node.append(line);
+      offset+=lines[i].length+1;
     }
   }
   function syncCaptionReaderControls(){
@@ -1511,10 +1572,13 @@
   document.addEventListener('pointerdown',retryCaptionWake,{capture:true,passive:true});
   document.addEventListener('keydown',retryCaptionWake,{capture:true});
   document.addEventListener('fullscreenchange',()=>{moveCaptionWakeVideo();refreshCaptionWake()});
-  function updateCaptionReader(value){
+  function updateCaptionReader(value,marks=[]){
     if(!captionReaderActive)return;
     if(captionBookMode){if(activeCaptionSession()?.captions)renderCaptionBook();else{const node=$('#player-caption-reader-text-v2');delete node.dataset.bookPage;node.textContent=value}syncCaptionReaderControls();return}
-    if(captionReaderValue!==value){captionReaderValue=value;layoutCaptionReader()}
+    const key=marks.map(mark=>[mark.from,mark.to,mark.record.episode].join(':')).join(',');
+    if(captionReaderValue!==value||captionReaderReferenceKey!==key){
+      captionReaderReferenceMarks=marks;captionReaderReferenceKey=key;captionReaderValue=value;layoutCaptionReader();
+    }
     syncCaptionReaderControls();
   }
   function exitCaptionReader(fromHistory=false,resumeHold=true){
@@ -1583,8 +1647,16 @@
       return;
     }
     const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value};
-    const setCaptionText=(value,reader=true)=>{
-      setText(target,value);
+    const setCaptionText=(value,reader=true,marks=[])=>{
+      const key=marks.map(mark=>[mark.from,mark.to,mark.record.episode].join(':')).join(',');
+      if(target.textContent!==value||target.dataset.referenceKey!==key){
+        if(marks.length){
+          const line=document.createElement('span');
+          appendReferencedCaption(line,value,marks);
+          target.replaceChildren(line);
+        }else target.textContent=value;
+        target.dataset.referenceKey=key;
+      }
       if(target!==display)setText(display,'');
       if(videoDisplay&&target!==videoDisplay)setText(videoDisplay,'');
       if(reader)updateCaptionReader(value);
@@ -1609,11 +1681,14 @@
     const cues=session.captions.cues,lang=captionBookLanguage();
     let lo=0,hi=cues.length;
     while(lo<hi){const mid=(lo+hi)>>>1;if(cues[mid].start<=time)lo=mid+1;else hi=mid}
-    const cue=cues[lo-1];
-    setCaptionText(cue&&time<cue.end?cue.text[lang]:'',false);
+    const cue=cues[lo-1],visible=cue&&time<cue.end?cue:null,value=visible?.text?.[lang]||'';
+    setCaptionText(value,false,captionReferenceMarks(visible,lang,value));
     if(captionReaderActive){
       if(captionBookMode){if(playbackIsPlaying())pausePlayback();renderCaptionBook()}
-      else updateCaptionReader(readerCaptionAt(cues,lang,time));
+      else {
+        const window=readerCaptionWindowAt(cues,lang,time);
+        updateCaptionReader(window?.value||'',captionReferenceMarks(window?.sourceCue,lang));
+      }
     }
     target.lang=lang;
     const readerText=$('#player-caption-reader-text-v2');if(readerText)readerText.lang=lang;
@@ -2103,6 +2178,20 @@
   }
 
   function bind(){
+    document.addEventListener('click',event=>{
+      const link=event.target.closest?.(episodeReferenceSelector);
+      if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      const episode=episodeByNumber(Number(link.dataset.episodeReference));
+      if(!episode)return;
+      event.preventDefault();event.stopPropagation();
+      const fromReader=Boolean(history.state?.vedatorCaptionReader);
+      if(captionReaderActive)exitCaptionReader(true,false);
+      const url='#episode='+episode.number;
+      if(fromReader)history.replaceState(null,'',url);
+      else if(location.hash!==url)history.pushState(null,'',url);
+      openPlayback(episode,{start:0,itemRef:epRef(episode.number)});
+      void processDeepLink();
+    },true);
     $$('.tab-v2').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
     $$('.language-v2 button[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
     $('#search-v2').addEventListener('input',event=>{if(state.view==='ask'){askUi.draft=event.target.value;if(!askUi.draft)submitAsk();return}state.query=event.target.value;filterActive()});
@@ -3134,7 +3223,7 @@
   $('#player-caption-reader-button-v2')?.addEventListener('click',enterCaptionReader);
   const captionReaderOverlay=$('#player-caption-reader-overlay-v2');
   captionReaderOverlay?.addEventListener('pointerdown',event=>{
-    if(event.target.closest?.('#caption-reader-controls-v2'))return;
+    if(event.target.closest?.('#caption-reader-controls-v2,'+episodeReferenceSelector))return;
     if(event.isPrimary===false||event.button>0){clearCaptionReaderGesture(true);captionSuppressClickUntil=Date.now()+600;return}
     captionGesture={id:event.pointerId,x:event.clientX,y:event.clientY,at:Date.now(),moved:false,held:false};
     const rect=captionReaderOverlay.getBoundingClientRect(),part=rect.width?(event.clientX-rect.left)/rect.width:.5;
@@ -3186,7 +3275,7 @@
     if(event.key==='Escape'){event.preventDefault();exitCaptionReader();return}
     if(event.key==='Tab'){
       setCaptionReaderControls(true);
-      const controls=[...captionReaderOverlay.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled);
+      const controls=[...captionReaderOverlay.querySelectorAll('button,'+episodeReferenceSelector)].filter(b=>!b.hidden&&!b.disabled);
       if(event.shiftKey&&(event.target===controls[0]||event.target===captionReaderOverlay)){event.preventDefault();controls.at(-1)?.focus()}
       else if(!event.shiftKey&&(event.target===controls.at(-1)||event.target===captionReaderOverlay)){event.preventDefault();controls[0]?.focus()}
       return;
@@ -5129,7 +5218,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     return '<article class="card searchable episode-card-v2 '+(open?'episode-open-v2':'')+'" data-episode="'+(Number(episode.number)||0)+'" data-search="'+esc(allEpisodeSearch(episode))+'">'+
       '<div class="meta">'+episodeDisplayLabel(episode)+' • '+esc(fmtDate(episode.date))+'</div><h2>'+mobileHighlightHtml(copy.title,terms)+'</h2>'+              
       '<div class="listen-status '+(status?.kind||'')+'">'+(status?esc(status.label):'')+'</div>'+episodeProgressHtml(episode.number)+
-      '<div class="desc-v2 episode-description-v2">'+shownHtml+'</div>'+episodeTagHtml(episode)+
+      '<div class="desc-v2 episode-description-v2">'+shownHtml+(open?episodeReferencesHtml(episode.references,'description'):'')+'</div>'+episodeTagHtml(episode)+
       '<div class="episode-summary-slot-v2">'+episodeSummaryHtml(episode)+'</div>'+ 
       '<div class="actions"><button type="button" class="play" data-episode="'+(Number(episode.number)||0)+'" data-seconds="">'+esc(playLabel(episode.number))+'</button>'+ 
       '<button type="button" class="secondary episode-more-v2" data-episode="'+(Number(episode.number)||0)+'" aria-expanded="'+String(open)+'">'+(open?text('Číst méně','Čítať menej'):text('Číst více','Čítať viac'))+'</button>'+shareButton('episode',String(episode.number))+'</div></article>';
@@ -5138,7 +5227,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   (function installRealReadMoreStyles(){
     if(document.querySelector('style[data-v2-real-readmore]'))return;
     const style=document.createElement('style');style.dataset.v2RealReadmore='1';
-    style.textContent='.episode-card-v2.episode-open-v2 .desc-v2{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;max-height:none!important}.episode-card-v2.episode-open-v2 .episode-description-v2 p{margin:.8em 0}.episode-card-v2.episode-open-v2 .episode-description-v2 p:first-child{margin-top:0}.episode-card-v2.episode-open-v2 .episode-description-v2 a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}.episode-card-v2.episode-open-v2 .episode-description-v2 ul,.episode-card-v2.episode-open-v2 .episode-description-v2 ol{padding-left:1.35em}';
+    style.textContent='.episode-reference-v2{color:var(--accent);text-decoration:underline;text-underline-offset:.16em}.episode-references-v2{margin:.75rem 0;padding-top:.45rem;border-top:1px solid var(--line);font-size:.875rem;line-height:1.55}.episode-references-v2 ul{padding-left:1.35em;margin:.2rem 0}.episode-references-summary-v2{border:0;padding:0;margin:.45rem 0}.caption-reference-v2{color:#b6d6ff;text-decoration:underline;text-underline-offset:.13em;pointer-events:auto}.episode-card-v2.episode-open-v2 .desc-v2{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;max-height:none!important}.episode-card-v2.episode-open-v2 .episode-description-v2 p{margin:.8em 0}.episode-card-v2.episode-open-v2 .episode-description-v2 p:first-child{margin-top:0}.episode-card-v2.episode-open-v2 .episode-description-v2 a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}.episode-card-v2.episode-open-v2 .episode-description-v2 ul,.episode-card-v2.episode-open-v2 .episode-description-v2 ol{padding-left:1.35em}';
     document.head.appendChild(style);
   })();
 

@@ -75,6 +75,18 @@ jobs:
           JS
       - name: Verify checked-in seek indexes
         run: git diff --exit-code -- audio-seek-index.json
+      - name: Check both episode 17 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-17.json') != '' }}
+        run: python3 tools/validate-episode17-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-17.mp3" --registered
+      - name: Check both episode 18 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-18.json') != '' }}
+        run: python3 tools/validate-episode18-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-18.mp3" --registered
+      - name: Check both episode 19 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-19.json') != '' }}
+        run: python3 tools/validate-episode19-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-19.mp3" --registered
+      - name: Check both episode 20 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-20.json') != '' }}
+        run: python3 tools/validate-episode20-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-20.mp3" --registered
       - name: Verify actual MP3 captions, reader, video and wake lifecycle
         run: VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-caption-clock-browser.mjs
       - name: Verify production offline cache

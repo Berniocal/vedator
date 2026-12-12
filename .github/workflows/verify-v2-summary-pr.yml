@@ -14,6 +14,8 @@ on:
       - 'tools/test-v2-playback-identity.mjs'
       - 'tools/test-v2-youtube-player.mjs'
       - 'episode-videos.json'
+      - 'episode-references.json'
+      - 'tools/test-v2-episode-references-browser.mjs'
       - 'captions/**'
       - 'tools/test-v2-mathjax-*.mjs'
       - 'series.json'
@@ -57,6 +59,7 @@ jobs:
           node-version: '24'
       - name: Verify V2 build and tests
         run: |
+          python3 tools/test-refresh-podcast-catalog.py
           node --check app-v2.js
           node --check tools/verify-live-production.mjs
           node tools/test-live-production-verifier.mjs
@@ -105,6 +108,14 @@ jobs:
           run_checked node tools/test-v2-mobile-browser.mjs
           run_checked node tools/test-v2-mobile-browser-playlist.mjs
           run_checked node tools/test-v2-real-readmore-browser.mjs
+          run_checked node tools/test-v2-episode-references-browser.mjs
+          if test -f captions/episode-18.json; then
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=18 node tools/test-v2-episode-references-browser.mjs
+          fi
+          if test -f captions/episode-19.json; then
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=19 node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=19 VEDATOR_REFERENCE_TEST_TARGET=18 node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |

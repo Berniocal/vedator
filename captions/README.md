@@ -155,3 +155,56 @@ Slovenský znakový CTC model `comodoro/wav2vec2-xls-r-300m-sk-cv8` zarovnal red
 U 91 rychlých bloků (139 jazykových variant) audit otevřeně uvádí přes 25 znaků/s; řeč se kvůli vzhledu nevynechává a časy se neprodlužují přes další promluvu. Identita celého oficiálního videa `IQO-zk6Uo_c` je doložená; přímé akustické srovnání YouTube s MP3 nebylo dostupné. Samostatná časová vazba videa zůstává zachována, shoda střihu ani jednotný posun se nepředstírají. Neproběhl nezávislý lidský poslech celé nahrávky ani fyzický test telefonu.
 
 Všech 958 bloků v obou jazycích prošlo skutečným DOM měřením MP3, videa a čtečky při 360/390 px a písmu 100/130 % v Chromium 153 i Chrome 158. Rozdíl prostředí odhalil další zalomení; konkrétní vazby byly opraveny a kontrola zopakována, bez oslabení validatoru. Výsledný audit nehlásí přetečení ani osiřelé řádky způsobené pevným zlomem. Dvanáct finálních snímků CZ/SK všech tří ploch pro bloky 728/729 bylo vizuálně zkontrolováno. Čtečka normalizuje bílé znaky a při větším písmu může přirozeně oddělit dlouhé slovo na vlastní řádek; nejde o tvrzení, že každý její řádek obsahuje více slov. Zbývající nevyváženosti mají 37 konkrétních redakčních rozhodnutí v `episode-13-mobile-balance-review.json`; žádná výjimka pro přetečení nebo pevný zlom nebyla přidána. Vybraná zalomení, přesné hashe a výsledky jsou v `episode-13-layout-overrides.json`, `episode-13-prereg-validation.json` a `episode-13-prereg-layout.json`. Registrace vyžaduje shodu těchto důkazů; vydání dále úspěšné CI přesného head SHA, bezpečný merge a kontrolu skutečných produkčních JSON/SRT a verzované offline cache.
+
+## Epizoda 14 – Vesmírny šum
+
+České a slovenské titulky mají 632 společných časových bloků. Výchozí slovenský přepis i překlad prošly redakcí. Časování vychází z původní podcastové MP3; kontrola zahrnula 192 akustických oken, 68 podrobných kontrol hranic a 20 nezávislých rozpoznání sporných míst. Pět krátkých nesrozumitelných míst je označeno přímo v titulcích. JSON a oba SRT sdílejí text i hranice. Přesný snímkový index obsahuje 1 719 kotev pro původní MP3.
+
+Přehrávač a čtečka byly zkontrolovány pro oba jazyky na šířkách 360 a 390 px, s běžným i zvětšeným písmem; proběhlo dvanáct testů přetáčení skutečné MP3. U oficiálního videa je ověřena jeho totožnost a zapojení titulků v přehrávači, nikoli přímá akustická shoda jeho stopy s MP3.
+
+Při první úpravě dílu 14 měla čitelnost přednost před doslovným střídáním titulků při každé krátké pauze. Krátké kusy jedné věty spojujeme do přirozených bloků, běžně na dvou řádcích; nevynucujeme jeden řádek. Čas mezi promluvami se využije k dočtení snímku a případně k nástupu dalšího. U dílu 14 nejsou mezi prvním a posledním titulkem žádné prázdné snímky; nejkratší titulek má 1,04 s a prostřední délka je 2,73 s. Nemění se slova ani pořadí řeči. Dlouhý neřečový úvod a závěr nejsou vyplněny domyšleným textem. Při dalším dílu kontroluj skutečný čas na přečtení a zalomení na mobilu, ne pouze shodu časů s hranicemi slov.
+
+### Oprava časování a dvojřádků u dílů 13 a 14 (11. 12. 2026) – před úpravou dočtení
+
+Dvojřádek není povinný. Spojují se nejvýše dva přirozeně navazující titulky; samostatná věta nebo krátká odpověď může zůstat sama. Základní hranice sloučeného titulku je začátek prvního a konec druhého, vždy z ověřených řečových časů. Až potom se vezme přesný střed každé vnitřní mezery mezi hotovými bloky: předchozí blok končí ve stejném okamžiku, ve kterém další začíná. Je-li střed mezi dvěma milisekundami, zaokrouhlí se nahoru do stejné milisekundy pro oba titulky. Mezera se tak nedělí nerovnoměrně a nepoužívá se žádný plošný posun od zvuku. Neřečový úvod a závěr zůstávají bez titulků.
+
+Díl 13 nyní zobrazuje 926 bloků z 958 akustických časových kotev (32 přirozených spojení), díl 14 zobrazuje 698 bloků ze 703 kotev (5 spojení; mnoho kotev už samo mělo dva řádky). Zbytečné dřívější spojování čtrnáctky, které některé další fráze ukazovalo až několik sekund dopředu, tím bylo odstraněno. Pořadí i znění v obou jazycích zůstalo po normalizaci bílých znaků stejné. Výchozí řečové hranice jsou uložené odděleně v souborech `episode-13-presentation-anchor.json` a `episode-14-presentation-anchor.json`. Kontrola `tools/validate_caption_midpoints.py 13 14` z nich nezávisle přepočte všechny hranice a zkontroluje oba SRT. Shoda zvuku byla hodnocena podle původních MP3; nepředpokládá se žádný neověřený posun YouTube.
+
+### Pauza slouží k dočtení (aktuální pravidlo, 11. 12. 2026)
+
+Oproti předchozí verzi se mezera nedělí napůl. Po přirozeném seskupení zůstává každý titulek zobrazený přes celou následující pauzu až do skutečného řečového začátku dalšího titulku. Další text se neukazuje předem a mezi dvěma titulky nezůstává prázdné místo. Řečové hranice se uchovávají v auditní stopě; neřečový úvod a konec zůstávají beze změny. U dílu 13 jsme přirozeně spojili ještě jedno krátké pokračování, které se vejde na dva řádky při zvětšeném mobilním písmu. Díl 13 nyní zobrazuje 925 bloků, díl 14 nadále 698. Slova ani jejich pořadí se nemění.
+
+## Epizoda 15 – Túlavé vlny
+
+Celý slovenský přepis má 3298 zdrojových slov v 670 segmentech. Česká i slovenská znění prošla společnou redakcí. Časová kotva vychází z původní podcastové MP3. Zvuk byl prověřen znakem CTC ve 158 základních oknech, dále na výsledných titulcích a při 16 nezávislých kontrolách problematických míst. U několika nejistých úseků jsou výslovné značky nesrozumitelné řeči. Přímá akustická shoda YouTube videa s MP3 se netvrdí.
+
+K poslechu je 435 bloků obou jazyků. Dva řádky se používají jen u souvisejících slov; vnitřní pauza slouží výhradně k dočtení předchozího titulku, další se ukáže až s řečí. Časová kotva je oddělená od zobrazovaných intervalů a obě SRT se shodují s JSON. Původní MP3 má přesný index s 1 352 body; přehrávač i čtečka byly zkontrolovány pro češtinu a slovenštinu na 360/390px se zvětšením, včetně přetáčení reálné MP3.
+
+## Epizoda 16 – Gravitačný prak
+
+Obě jazykové verze po společné redakci; 654 zdrojových řečových úseků, 545 zobrazených titulků. Porovnání osmi oken původní MP3 s aktuálním RSS potvrzuje stejnou časovou osu. Slovenskou časovou kotvu prošlo 159 skupin akustického zarovnání; problematická místa, čísla a úvod a konec ověřily nezávislé zvukové kontroly v 34 oknech. Shoda zvuku s YouTube nebyla akusticky ověřena.
+
+Celá vnitřní pauza patří předchozímu titulku. Přirozené jednořádky a dvojřádky prošly kontrolou při šířkách 360 a 390 px a s větším písmem. Obě SRT se shodují s JSON; přetáčení 12 potvrzených pozic původní MP3 a čtečka prošly. Přesný seek index obsahuje 1 424 bodů.
+
+
+## Díl 17: FAQ dobré otázky
+
+Titulky mají 943 odpovídajících českých a slovenských bloků se stejnými hranicemi. Zdroj je původní podcastový MP3. Jeho identitu hlídá SHA-256 a přesný index obsahuje 2 701 snímkových kotev. Vnitřní pauza patří předchozímu titulku; následující titulek nezačíná s předstihem kvůli delší pauze. Úvod před řečí ani hudba po poslední větě se nevyplňují textem.
+
+Oba jazyky prošly úplnou textovou redakcí. Nejisté části byly kontrolovány na výřezech z původního MP3 nezávislým modelem large-v3. Akustické hranice jsou odvozené slovenským modelem CTC; několik krátkých nerozpoznatelných útržků zůstává označených. Soubor s redakčním podkladem uchovává návaznost na 6 277 původně rozpoznaných slov, původ hlasových doplnění a rozdíl mezi řečovými a zobrazovanými hranicemi. Nejde o úplný nezávislý lidský poslech ani o přímé akustické ověření proti YouTube. Identita oficiálního videa je ověřena samostatně.
+
+Ve skutečné nahrávce se nepodařilo doložit konkrétní odkaz na jiný dřívější díl. Odkazy na otázku položenou v témže FAQ, články a možné budoucí díly proto nejsou přidané mezi epizody. Strukturální test ověřuje shodu JSON a obou SRT, intervaly, zdroj, přesné pozice MP3 a návaznost celého přepisu.
+
+## Díl 18: Newtonova karanténa
+České a slovenské titulky vycházejí z původního podcastového MP3, nikoli z automatického posunu vůči YouTube. Úplná dvojjazyčná redakce pokrývá 760 pracovních segmentů a 4 702 zdrojových tokenů. Nezávislé akustické ověření doplnilo chybějící úvod a souvislou pasáž v části o derivaci. Nejasné části se nedoplňují domněnkami. Titulky v pauzách zůstávají na obrazovce do skutečného nástupu další řeči.
+
+Soubor `episode-18.edited.json` uchovává zdrojovou návaznost, akustické hranice a doložené výjimky. Oba SRT a běhové JSON mají stejná slova i časy; původní RSS MP3 má 1 931 přesných kotev pro seek. Ověřená zmínka o 12. dílu je přímo v titulku, čtečce, v úvodní kapitole 02:04 a v „Číst více“. Zmínka o budoucím dílu s Einsteinem odkaz nedostala. Validátor `tools/validate-episode18-captions.py` vyžaduje stejnou vazbu, časy, zdroj i znění všech formátů.
+
+## Díl 19: Základy modelovania epidémie
+České a slovenské titulky (800 bloků) jsou načasované podle původního podcastového MP3, nikoliv podle odhadovaného posunu od YouTube. Při pauze zůstává předchozí text až do nástupu další řeči. Redakce pokrývá 1 038 segmentů a 6 074 zdrojových tokenů, včetně samostatně doloženého doplnění mluveného přechodu okolo 02:00.
+
+Původní odkaz na 12. díl v kapitole 00:52 má teď přesnou klikací frázi. Zmínka o rozhovoru o Newtonovi a diferenciálních rovnicích patří do kapitoly 02:46 a míří na 18. díl, který byl zveřejněn dříve. Oba prokliky fungují v titulcích, čtečce, shrnutí i Číst více. Doplňková kontrola vyžaduje shodu obou SRT, přesného 2 367bodového snímkového MP3 indexu, skutečných úseků a příslušných kapitol.
+
+## Díl 20: Veľkonočné tradície
+České a slovenské titulky (638 bloků) jsou časované proti originálnímu podcastovému MP3. Titulek v přirozené pauze zůstává až do začátku následující řeči. Redakce pokrývá 961 pracovních segmentů a 4 887 zdrojových tokenů. Samostatně byl doložen a obnoven úvodní přechod o vzdáleném nahrávání a článku, který chyběl v prvním ASR. Obě SRT odpovídají běhovému JSON; přesný seek index má 2 191 snímkových kotev.
+Audit neprokázal konkrétní odkaz na už dříve vydaný díl podcastu. Zmínky o tematických článcích, samostatné přednášce a možných budoucích dílech se nezaměňují za epizodové odkazy.
