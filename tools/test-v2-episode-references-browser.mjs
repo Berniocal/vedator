@@ -40,6 +40,14 @@ if(source===26){
   assert.equal(refs[0].phrase.sk,'Zvuky vesmírne');
   fixtures[26]={target:22,at:refs[0].at};
 }
+if(source===27){
+  const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||25), ordinal=Number(process.env.VEDATOR_REFERENCE_TEST_MENTION||0);
+  const links=data.episodes.find(e=>e.number===27).references;
+  assert.deepEqual(links.map(r=>[r.episode,r.chapterAt]),[[25,74],[12,405]]);
+  const matched=links.filter(r=>r.episode===target&&r.phrase?.cs&&r.phrase?.sk);
+  assert(matched[ordinal]);
+  fixtures[27]={target,at:matched[ordinal].at};
+}
 assert(fixtures[source],`No episode reference fixture for ${source}`);
 const {target,at}=fixtures[source];
 const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
@@ -183,7 +191,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===27?[[27,[[25,"01:14"],[12,"06:45"]]]]:source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);
