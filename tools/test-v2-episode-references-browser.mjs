@@ -5,7 +5,9 @@ import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const data=JSON.parse(fs.readFileSync('content-v2.json','utf8')), source=Number(process.env.VEDATOR_REFERENCE_TEST_EPISODE||15);
-const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963}};
+const target19=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||12);
+const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963},
+  19:target19===18?{target:18,at:217.202}:{target:12,at:55.602}};
 assert(fixtures[source],`No episode reference fixture for ${source}`);
 const {target,at}=fixtures[source];
 const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
@@ -13,7 +15,9 @@ const cue=track.cues.find(x=>x.start===at);
 const fixture=data.episodes.find(e=>e.number===source);
 const verified=fixture.references.find(x=>x.episode===target&&x.at===cue.start);
 assert(verified?.phrase?.cs&&verified.phrase.sk);
-assert(data.episodes.find(e=>e.number===19)?.references?.some(x=>x.episode===12&&!x.phrase),'Old transcript-only links remain available without importing it as captions');
+const e19=data.episodes.find(e=>e.number===19);
+assert(e19?.references?.some(x=>x.episode===12&&Boolean(x.phrase)===Boolean(e19.captionFile)),
+  'Episode 19 retains the earlier link and uses literal phrases when captions are available');
 
 const realFile=process.env.VEDATOR_REFERENCE_TEST_AUDIO;
 const audio=realFile?fs.readFileSync(realFile):null;
@@ -147,7 +151,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);

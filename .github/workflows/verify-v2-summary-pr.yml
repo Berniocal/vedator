@@ -111,6 +111,10 @@ jobs:
           if test -f captions/episode-18.json; then
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=18 node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-19.json; then
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=19 node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=19 VEDATOR_REFERENCE_TEST_TARGET=18 node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |

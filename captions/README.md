@@ -199,3 +199,8 @@ Ve skutečné nahrávce se nepodařilo doložit konkrétní odkaz na jiný dří
 České a slovenské titulky vycházejí z původního podcastového MP3, nikoli z automatického posunu vůči YouTube. Úplná dvojjazyčná redakce pokrývá 760 pracovních segmentů a 4 702 zdrojových tokenů. Nezávislé akustické ověření doplnilo chybějící úvod a souvislou pasáž v části o derivaci. Nejasné části se nedoplňují domněnkami. Titulky v pauzách zůstávají na obrazovce do skutečného nástupu další řeči.
 
 Soubor `episode-18.edited.json` uchovává zdrojovou návaznost, akustické hranice a doložené výjimky. Oba SRT a běhové JSON mají stejná slova i časy; původní RSS MP3 má 1 931 přesných kotev pro seek. Ověřená zmínka o 12. dílu je přímo v titulku, čtečce, v úvodní kapitole 02:04 a v „Číst více“. Zmínka o budoucím dílu s Einsteinem odkaz nedostala. Validátor `tools/validate-episode18-captions.py` vyžaduje stejnou vazbu, časy, zdroj i znění všech formátů.
+
+## Díl 19: Základy modelovania epidémie
+České a slovenské titulky (800 bloků) jsou načasované podle původního podcastového MP3, nikoliv podle odhadovaného posunu od YouTube. Při pauze zůstává předchozí text až do nástupu další řeči. Redakce pokrývá 1 038 segmentů a 6 074 zdrojových tokenů, včetně samostatně doloženého doplnění mluveného přechodu okolo 02:00.
+
+Původní odkaz na 12. díl v kapitole 00:52 má teď přesnou klikací frázi. Zmínka o rozhovoru o Newtonovi a diferenciálních rovnicích patří do kapitoly 02:46 a míří na 18. díl, který byl zveřejněn dříve. Oba prokliky fungují v titulcích, čtečce, shrnutí i Číst více. Doplňková kontrola vyžaduje shodu obou SRT, přesného 2 367bodového snímkového MP3 indexu, skutečných úseků a příslušných kapitol.
