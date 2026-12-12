@@ -131,6 +131,12 @@ jobs:
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=23 VEDATOR_REFERENCE_TEST_TARGET=10 node tools/test-v2-episode-references-browser.mjs
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=23 VEDATOR_REFERENCE_TEST_TARGET=10 VEDATOR_REFERENCE_TEST_MENTION=1 node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-25.json; then
+            episode25_audio="$RUNNER_TEMP/vedator-episode-25-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/k2staf/vp_ep25_imovie.mp3' -o "$episode25_audio"
+            printf '%s  %s\n' '7fe4752202cb278a591f294ad47e163c4fb722fe7cd41e37e916f88b9422e176' "$episode25_audio" | sha256sum --check
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=25 VEDATOR_REFERENCE_TEST_AUDIO="$episode25_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |

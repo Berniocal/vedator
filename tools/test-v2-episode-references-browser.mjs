@@ -24,6 +24,14 @@ if(source===23){
   assert(refs[ordinal]);
   fixtures[23]={target,at:refs[ordinal].at};
 }
+if(source===25){
+  const refs=data.episodes.find(e=>e.number===25).references;
+  assert.equal(refs.length,1);
+  assert.equal(refs[0].episode,13);
+  assert.equal(refs[0].chapterAt,1118);
+  assert(refs[0].phrase?.cs&&refs[0].phrase?.sk);
+  fixtures[25]={target:13,at:refs[0].at};
+}
 assert(fixtures[source],`No episode reference fixture for ${source}`);
 const {target,at}=fixtures[source];
 const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
@@ -167,7 +175,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);
