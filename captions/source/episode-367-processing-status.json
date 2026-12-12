@@ -1,0 +1,74 @@
+{
+  "episode": 367,
+  "title": "Vedátorský podcast 367 – Kvantové šnúrky",
+  "description": "Ako dokáže počúvanie podcastu inšpirovať človeka ku štúdiu fyziky? Ako v skutočnosti prebieha riešenie zložitejších rovníc vo fyzike? Čo je to Bootstrap metóda a ako pomáha pri moderných výpočtoch? O tom všetkom diskutujú Jozef a Samuel s hostkou Katarínou Magdolenovou.\n\nPodcast vzniká v spolupráci so SME. \n\nBonusové epizódy a extra obsah k podcastom nájdete na\nhttps://herohero.co/vedator\n\nVesmírna kolíska\nhttps://www.martinus.sk/4102087-vesmirna-koliska/kniha\n\nHľadanie mimozemského života (prednáška)\nhttps://vedator.space/product/hladanie-mimozemskeho-zivota-listok-pridany-termin/\n\nOtázky nám môžete nahrávať tu\nhttps://www.speakpipe.com/vedator\n\nPodcastové hrnčeky a ponožky nájdete na stránke\nhttps://vedator.space/vedastore/\n\nVšetko ostatné nájdete tu\nhttps://linktr.ee/vedatorsk\n\nVedátorský newsletter\nhttp://eepurl.com/gIm1y5\n\n\n",
+  "date": "Thu, 10 Dec 2026 10:11:17 +0000",
+  "link": "https://vedatorskypodcast.podigee.io/411-vedatorsky-podcast-367-kvantove-snurky",
+  "guid": "ad70f394d02418208e3ba3abca1656ac",
+  "audio": "https://audio.podigee-cdn.net/2675388-m-59ca03e96dc72a60d0ad9dfb9230ba3a.mp3?source=feed",
+  "status": "catalog-ready-editorial-pending",
+  "sourceFeed": "https://vedatorskypodcast.podigee.io/feed/mp3",
+  "checkedAt": "2026-12-12",
+  "officialArticle": "https://vedator.space/vedatorsky-podcast-367-kvantove-snurky/",
+  "videoVerification": "Official Vedátor SK Atom feed confirms video ID, channel and episode title; MP3 vs YouTube acoustic clock not compared.",
+  "sourceRepositorySHA": "2384a90510eb56919b887069998a2cc26ff941bc",
+  "sourceSrt": null,
+  "sourceSrtSha256": null,
+  "fullRead": false,
+  "summaryItemsCs": null,
+  "summaryItemsSk": null,
+  "format": "pending-entire-transcript-review",
+  "newPromises": null,
+  "newIdeas": null,
+  "attachedMentions": null,
+  "olderFulfilled": null,
+  "ownCaptionCountCs": null,
+  "ownCaptionCountSk": null,
+  "published": false,
+  "blockers": [
+    {
+      "type": "youtube-access",
+      "status": "LOGIN_REQUIRED",
+      "reason": "Přihlaste se a potvrďte, že nejste robot",
+      "captionTracks": 0,
+      "responseCaptured": "ytInitialPlayerResponse from public watch page; no authentication bypass or alternate client after refusal"
+    },
+    {
+      "type": "catalog-build",
+      "run": "https://github.com/Berniocal/vedator/actions/runs/48632721836",
+      "reason": "Webb episode 142 must play its own audio",
+      "commit": "skipped",
+      "deploy": "skipped",
+      "resolution": "Add the verified new RSS episode while preserving all registered archive GUIDs, audio URLs and dates. Local V2 regression checks pass."
+    }
+  ],
+  "seriesReview": "Pending review of full native audio transcript; not inferred from title or description.",
+  "nextAction": "Complete the full native Slovak MP3 transcript and Czech/Slovak editorial and acoustic review. Verify genuine prior-episode mentions and place them in the matching chapter, captions, reader and links list. Do not mark the editorial work finished before deployment.",
+  "priorEpisode366": {
+    "complete": true,
+    "merge": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
+    "releasePR": 358,
+    "supersededPR": 355,
+    "cueCountCs": 591,
+    "cueCountSk": 591,
+    "summaryChaptersCs": 15,
+    "summaryChaptersSk": 15,
+    "themes": [
+      "Biologie",
+      "Člověk a zdraví",
+      "Mozek a mysl"
+    ],
+    "excludedSeries": [
+      "Ženy ve vědě"
+    ],
+    "verifiedDeploy": "https://github.com/Berniocal/vedator/actions/runs/47537275440",
+    "newVerification": "verify-live-production and verify-caption-production 366 succeeded 2026-12-11"
+  },
+  "officialYoutubeChannel": "UCMryZl6xsxq4s54FvTgdtbA",
+  "youtubeId": "8Ft39pkGcjE",
+  "sourceAudioSha256": "f87736115474ad83fda48d5a556bc6795ecf5fd301a19513f24850595e33db3a",
+  "sourceAudioBytes": 44936770,
+  "sourceAudioDuration": 3176.881633,
+  "earlierEpisodeReferences": null,
+  "catalogEntryVerified": true
+}

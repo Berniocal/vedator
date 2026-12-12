@@ -59,6 +59,7 @@ jobs:
           node-version: '24'
       - name: Verify V2 build and tests
         run: |
+          python3 tools/test-refresh-podcast-catalog.py
           node --check app-v2.js
           node --check tools/verify-live-production.mjs
           node tools/test-live-production-verifier.mjs

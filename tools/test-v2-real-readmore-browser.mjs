@@ -16,11 +16,12 @@ await page.setViewport({width:390,height:844,deviceScaleFactor:1,isMobile:true,h
 await page.setRequestInterception(true);
 page.on('request',request=>request.url().startsWith('http://127.0.0.1:4181/')?request.continue():request.abort());
 try{
-  await page.goto('http://127.0.0.1:4181/v2.html',{waitUntil:'domcontentloaded',timeout:15000});
+  // A deep link loads the fixture even after new episodes push it beyond the first page.
+  await page.goto('http://127.0.0.1:4181/v2.html#episode=347',{waitUntil:'domcontentloaded',timeout:15000});
   await page.evaluate(()=>{localStorage.setItem('vedator-ui-language-v1','cz');localStorage.setItem('vedator-ui-theme-v1','dark')});
   await page.reload({waitUntil:'domcontentloaded',timeout:15000});
   await page.waitForFunction(()=>document.documentElement.dataset.vedatorV2Ready==='1',{timeout:15000});
-  await new Promise(resolve=>setTimeout(resolve,180));
+  await page.waitForSelector('#episodes-v2 .episode-card-v2[data-episode="347"]',{timeout:15000});
 
   const before=await page.evaluate(()=>{const card=document.querySelector('#episodes-v2 .episode-card-v2[data-episode="347"]'),desc=card?.querySelector('.desc-v2');return{found:Boolean(card),text:desc?.innerText||'',html:desc?.innerHTML||'',button:card?.querySelector('.episode-more-v2')?.textContent||'',search:card?.dataset.search||'',height:desc?.scrollHeight||0}});
   assert(before.found,'Episode 347 card not found');
