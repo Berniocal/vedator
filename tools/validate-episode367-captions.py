@@ -57,7 +57,14 @@ if args.registered:
  assert v['guid']==d['guid'] and v['youtubeId']==d['youtubeId'] and v['captionFile']=='captions/episode-367.json'
  e=next(x for x in read('content-v2.json')['episodes'] if x['id']==d['guid'])
  assert e['captionFile']==v['captionFile'] and e['enclosure']==s['audio']
- assert not e.get('references'), "No specific prior episode was confirmed."
+ # The later editorial pass verified the earlier announcement in #352.
+ # The unnamed Monte Carlo callback remains unresolved and unlinked.
+ refs=e.get('references',[])
+ assert [(x['episode'],x['chapterAt'],x['at']) for x in refs]==[(352,449,465.033)]
+ expected_phrase={'cs':'Už jsem o tom mluvil.','sk':'Aj som o tom hovoril.'}
+ assert refs[0]['phrase']==expected_phrase
+ cue=next(c for c in a if c['start']==refs[0]['at'])
+ assert all(' '.join(cue['text'][k].split()).count(expected_phrase[k])==1 for k in ('cs','sk'))
  assert not edit['review']['editorialAndClock']['earlierEpisodeMentions']
  assert [x['at'] for x in edit['review']['editorialAndClock']['unresolvedEarlierEpisodeMentions']]==[1459.06]
 print(json.dumps({'episode':367,'cues':len(a),'sourceWords':words,'clockOverlapsUpTo250ms':over,
