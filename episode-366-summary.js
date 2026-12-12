@@ -1,6 +1,15 @@
 const DATA={
   "cs": [
     {
+      "time": "03:08",
+      "seconds": 188,
+      "title": "Které díly dřív natočili s Dominikou Fričovou?",
+      "points": [
+        "Po přivítání na festivalu v Senici hostka připomíná dvě předchozí epizody o vajíčkách a spermiích.",
+        "Moderátoři potvrzují, že šlo o dvojici dílů. Poté přecházejí k hormonům."
+      ]
+    },
+    {
       "time": "03:49",
       "seconds": 229,
       "title": "Jak hormony přenášejí zprávy mezi orgány?",
@@ -152,6 +161,15 @@ const DATA={
     }
   ],
   "sk": [
+    {
+      "time": "03:08",
+      "seconds": 188,
+      "title": "Ktoré diely už natočili s Dominikou Fričovou?",
+      "points": [
+        "Po privítaní na festivale v Senici hostka pripomína dve predchádzajúce epizódy o vajíčkach a spermiách.",
+        "Moderátori potvrdzujú, že išlo o dvojicu dielov. Potom prechádzajú k hormónom."
+      ]
+    },
     {
       "time": "03:49",
       "seconds": 229,

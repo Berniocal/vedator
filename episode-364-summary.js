@@ -133,11 +133,11 @@ const DATA={
     {
       "time": "29:51",
       "seconds": 1791,
-      "title": "Co je invariant a proč se hrnek přirovnává ke koblize?",
+      "title": "Co je invariant a jak ho Witten využil v teorii uzlů?",
       "points": [
         "Invariant je vlastnost, která se při dovolených změnách nemění.",
         "Příkladem je celkový počet lidí při rozdělení do aut nebo zachovaná energie procesu.",
-        "Hrnek s uchem lze názorně přetvarovat na prstenec; při hladkém tvarování zůstává otvor."
+        "Hrnek s uchem lze názorně přetvarovat na prstenec; při hladkém tvarování zůstává otvor. Witten pak některé uzlové invarianty vyjádřil pomocí Feynmanových integrálů."
       ]
     },
     {
@@ -345,11 +345,11 @@ const DATA={
     {
       "time": "29:51",
       "seconds": 1791,
-      "title": "Čo je invariant a prečo sa hrnček prirovnáva ku koblihe?",
+      "title": "Čo je invariant a ako ho Witten využil v teórii uzlov?",
       "points": [
         "Invariant je vlastnosť, ktorá sa pri dovolených zmenách nemení.",
         "Príkladom je celkový počet ľudí pri rozdelení do áut alebo zachovaná energia procesu.",
-        "Hrnček s uškom možno názorne pretvarovať na prstenec; pri hladkom tvarovaní zostáva otvor."
+        "Hrnček s uškom možno názorne pretvarovať na prstenec; pri hladkom tvarovaní zostáva otvor. Witten potom niektoré uzlové invarianty vyjadril pomocou Feynmanových integrálov."
       ]
     },
     {

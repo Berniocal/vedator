@@ -33,6 +33,11 @@ const episode366=byGuid.get('vedatorskypodcast.podbean.com/a25cb62b-46e2-3925-90
 assert.equal(episode366?.number,366,'Testosterón must keep its regular episode identity');
 assert.equal(episode366.youtubeId,'duPHf5o86Mw','Episode 366 uses the official full YouTube video');
 assert.match(episode366.i18n?.cs?.description??'',/^Jak fungují hormony/,'Episode 366 contains the Czech lead');
-for(const lang of ['cs','sk'])assert.equal(data.nonquestions.episodes[366]?.[lang]?.length,15,'Episode 366 contains all verified chapters');
+for(const lang of ['cs','sk']){
+  const chapters=data.nonquestions.episodes[366]?.[lang];
+  assert.equal(chapters?.length,16,'Episode 366 retains the 15 verified chapters and adds the opening reference chapter');
+  assert.equal(chapters[0]?.seconds,188,'The two references in the opening of episode 366 retain their own chapter');
+  assert.equal(chapters[1]?.seconds,229,'The original first chapter about hormones keeps its time');
+}
 for(const row of audit.unmatched){assert(byGuid.has(row.guid));assert(row.reason)}
 console.log(`Video catalog OK: ${mappings.length} episode mappings, ${audit.addedCount} added, original caption bindings unchanged, ${audit.unmatched.length} unavailable/unmatched.`);
