@@ -96,6 +96,9 @@ jobs:
       - name: Check both episode 23 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-23.json') != '' }}
         run: python3 tools/validate-episode23-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-23.mp3" --registered
+      - name: Check both episode 24 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-24.json') != '' }}
+        run: python3 tools/validate-episode24-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-24.mp3" --registered
       - name: Check both episode 367 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-367.json') != '' }}
         run: python3 tools/validate-episode367-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-367.mp3" --registered
