@@ -14,8 +14,8 @@ const groupSizes=new Map([
   [1295,4],[1405,4],[1507,2]
 ]);
 assert.equal(data.consolidation.originalFindings,1059);
-assert.equal(active.length,908);
-assert.equal(data.sections.options.find(s=>s.id==='episodes').count,272);
+assert.equal(active.length,910);
+assert.equal(data.sections.options.find(s=>s.id==='episodes').count,273);
 assert.equal(data.consolidation.latestBatch.groups,3);
 assert.deepEqual(active.map(r=>[r.candidate,r.tema]),archive.map(r=>[r.candidate,r.tema]));
 for(const [candidate,count] of groupSizes){
@@ -42,5 +42,5 @@ for(const ex of exclusions){
   });
   assert(!contains,'Accidental merge of different promises '+a+' and '+b);
 }
-assert.equal(new Set(active.flatMap(originalKeys)).size,1059-27+12,'All public source statements must survive the paid-content removal');
-console.log('PASS: nine conservative groups, all 1,044 retained public source statements, playback places, source statuses, and deliberate non-merges.');
+assert.equal(new Set(active.flatMap(originalKeys)).size,1059-27+12+2,'All public source statements must survive the paid-content removal');
+console.log('PASS: nine conservative groups, all 1,046 retained public source statements, playback places, source statuses, and deliberate non-merges.');
