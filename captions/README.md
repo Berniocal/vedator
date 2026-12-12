@@ -204,3 +204,7 @@ Soubor `episode-18.edited.json` uchovává zdrojovou návaznost, akustické hran
 České a slovenské titulky (800 bloků) jsou načasované podle původního podcastového MP3, nikoliv podle odhadovaného posunu od YouTube. Při pauze zůstává předchozí text až do nástupu další řeči. Redakce pokrývá 1 038 segmentů a 6 074 zdrojových tokenů, včetně samostatně doloženého doplnění mluveného přechodu okolo 02:00.
 
 Původní odkaz na 12. díl v kapitole 00:52 má teď přesnou klikací frázi. Zmínka o rozhovoru o Newtonovi a diferenciálních rovnicích patří do kapitoly 02:46 a míří na 18. díl, který byl zveřejněn dříve. Oba prokliky fungují v titulcích, čtečce, shrnutí i Číst více. Doplňková kontrola vyžaduje shodu obou SRT, přesného 2 367bodového snímkového MP3 indexu, skutečných úseků a příslušných kapitol.
+
+## Díl 20: Veľkonočné tradície
+České a slovenské titulky (638 bloků) jsou časované proti originálnímu podcastovému MP3. Titulek v přirozené pauze zůstává až do začátku následující řeči. Redakce pokrývá 961 pracovních segmentů a 4 887 zdrojových tokenů. Samostatně byl doložen a obnoven úvodní přechod o vzdáleném nahrávání a článku, který chyběl v prvním ASR. Obě SRT odpovídají běhovému JSON; přesný seek index má 2 191 snímkových kotev.
+Audit neprokázal konkrétní odkaz na už dříve vydaný díl podcastu. Zmínky o tematických článcích, samostatné přednášce a možných budoucích dílech se nezaměňují za epizodové odkazy.
