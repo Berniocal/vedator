@@ -1,0 +1,3483 @@
+1
+00:00:11,502 --> 00:00:14,582
+Od náchylných cez infikovaných
+až po vyliečených.
+
+2
+00:00:14,582 --> 00:00:16,782
+Veda nás obklopuje na každom kroku.
+
+3
+00:00:16,782 --> 00:00:18,742
+Vítajte pri Vedátorskom podcaste,
+
+4
+00:00:18,742 --> 00:00:22,223
+v ktorom budeme diskutovať
+o vede a prírode okolo nás.
+
+5
+00:00:22,223 --> 00:00:23,582
+Moje meno je Jozef.
+
+6
+00:00:23,582 --> 00:00:24,723
+– A ja som Samuel.
+
+7
+00:00:24,723 --> 00:00:27,973
+– Ahoj, Samuel. Ako sa máš?
+
+8
+00:00:27,973 --> 00:00:29,573
+– Dobre, dobre.
+
+9
+00:00:29,573 --> 00:00:32,153
+Druhý podcast, ktorý nahrávame v karanténe,
+
+10
+00:00:32,153 --> 00:00:35,153
+čo pre nás zatiaľ
+nepredstavuje taký veľký problém.
+
+11
+00:00:35,153 --> 00:00:36,773
+Až na také technické nedostatky,
+
+12
+00:00:36,773 --> 00:00:38,513
+ktoré nám snáď poslucháči odpustia.
+
+13
+00:00:38,513 --> 00:00:40,533
+Ale ináč, karanténa na Liptove,
+
+14
+00:00:40,533 --> 00:00:43,733
+nemôžem sa úplne sťažovať.
+
+15
+00:00:43,733 --> 00:00:46,093
+– Áno, niekto sa má.
+
+16
+00:00:46,093 --> 00:00:48,393
+Dobre, Samko, dneska o čom sa budeme rozprávať?
+
+17
+00:00:48,393 --> 00:00:50,613
+Čo je témou dnešného podcastu?
+
+18
+00:00:50,613 --> 00:00:51,623
+– No, témou dnešného…
+
+19
+00:00:51,623 --> 00:00:53,803
+…podcastu je vlastne, ideme si splatiť
+
+20
+00:00:53,803 --> 00:00:55,602
+taký dlh, ktorý sme si vytvorili
+
+21
+00:00:55,602 --> 00:00:59,922
+v epizóde o epidémiách.
+
+22
+00:00:59,922 --> 00:01:03,433
+A ten podcast sa volal Epidémie verzus ľudstvo.
+
+23
+00:01:03,433 --> 00:01:05,413
+A my sme tam len tak
+trošku otvorili takú tému,
+
+24
+00:01:05,413 --> 00:01:08,873
+že matematické modely epidémie.
+
+25
+00:01:08,873 --> 00:01:10,213
+Povedali sme, že existujú,
+
+26
+00:01:10,213 --> 00:01:11,573
+ale že sa do toho nebudeme púšťať,
+
+27
+00:01:11,573 --> 00:01:14,873
+lebo je to trošku obšírna téma.
+
+28
+00:01:14,873 --> 00:01:16,853
+A ja si myslím, že teraz
+je to veľmi aktuálne,
+
+29
+00:01:16,853 --> 00:01:20,593
+tak by sme sa k tomu mohli konečne vrátiť.
+
+30
+00:01:20,593 --> 00:01:25,893
+– Určite poslucháči sú na
+svojich sedadlách v napätí,
+
+31
+00:01:25,893 --> 00:01:27,113
+kedy sa k tomu vrátime.
+
+32
+00:01:27,113 --> 00:01:33,053
+Takže určite budú radi, že si
+pripravil túto tému pre nás.
+
+33
+00:01:33,053 --> 00:01:37,213
+Dobre, asi začneme.
+Skočme do toho ako vždy.
+
+34
+00:01:37,213 --> 00:01:40,282
+Ako sa modeluje epidémia
+a čo je základný model?
+
+35
+00:01:40,282 --> 00:01:45,222
+– No, tak tých spôsobov, ako sa
+modeluje epidémia, je viacero.
+
+36
+00:01:45,222 --> 00:01:48,462
+Budeme sa vlastne baviť
+o takom základnom z nich,
+
+37
+00:01:48,462 --> 00:01:51,183
+lebo keď o tom niekde vidíš
+diskutovať odborníkov,
+
+38
+00:01:51,183 --> 00:01:56,022
+tak väčšinou spomínajú
+len tento jeden model,
+
+39
+00:01:56,022 --> 00:01:58,763
+prípadne také jeho variácie.
+
+40
+00:01:58,763 --> 00:02:00,123
+Ešte skôr, než sa do toho…
+
+41
+00:02:00,123 --> 00:02:01,742
+…pustíme, tak poviem takú vec:
+
+42
+00:02:01,742 --> 00:02:04,883
+Vždy, keď matematici alebo
+fyzici niečo modelujú,
+
+43
+00:02:04,883 --> 00:02:08,542
+Základným krokom je,
+že sa snažíš osekať
+
+44
+00:02:08,542 --> 00:02:13,022
+všetky možné detaily,
+ktoré nie sú dôležité,
+
+45
+00:02:13,022 --> 00:02:16,942
+až na konci vznikne taký
+osekaný, jednoduchý model.
+
+46
+00:02:16,942 --> 00:02:20,502
+Ten potom vieš vyriešiť
+pomocou metódy pero a papier,
+
+47
+00:02:20,502 --> 00:02:22,002
+alebo ho vieš naprogramovať,
+
+48
+00:02:22,002 --> 00:02:24,882
+aby ho vyriešil za teba počítač.
+
+49
+00:02:24,882 --> 00:02:26,042
+Čiže úlohou matematikov je
+
+50
+00:02:26,042 --> 00:02:28,502
+proste zo začiatku
+osekať to na úplne…
+
+51
+00:02:28,502 --> 00:02:30,642
+úplne nutné minimum,
+
+52
+00:02:30,642 --> 00:02:34,302
+aby sa tá vec vôbec dala nazvať modelom.
+
+53
+00:02:34,302 --> 00:02:36,362
+A potom do toho späťne
+zase pridávajú vlastnosti,
+
+54
+00:02:36,362 --> 00:02:38,842
+aby sa to viac priblížilo k realite.
+
+55
+00:02:38,842 --> 00:02:41,382
+A takto bol vytvorený aj
+ten epidemiologický model,
+
+56
+00:02:41,382 --> 00:02:46,782
+ktorý sa používa a volá sa SIR.
+
+57
+00:02:46,782 --> 00:02:48,602
+– SIR s mäkkým i?
+
+58
+00:02:48,602 --> 00:02:51,002
+– SIR.
+
+59
+00:02:51,002 --> 00:02:52,862
+Pochádza tá skratka…
+
+60
+00:02:52,862 --> 00:02:55,402
+Vlastne je to anglický opis toho modelu.
+
+61
+00:02:55,402 --> 00:02:59,402
+S je ako susceptible, čiže náchylný.
+
+62
+00:02:59,402 --> 00:03:02,702
+I-čko je infectious, čiže nákazlivý,
+
+63
+00:03:02,702 --> 00:03:06,452
+a R-ko je recovered, čiže zotavený.
+
+64
+00:03:06,452 --> 00:03:07,912
+Čiže on vlastne modeluje populáciu
+
+65
+00:03:07,912 --> 00:03:10,132
+ako rozdelenú do troch skupín.
+
+66
+00:03:10,132 --> 00:03:13,052
+Zdraví ľudia, ktorí sa môžu nakaziť.
+
+67
+00:03:13,052 --> 00:03:18,652
+Chorí ľudia, ktorí sú nakazení
+a zároveň sú nákazliví,
+
+68
+00:03:18,652 --> 00:03:20,712
+čiže ju šíria ďalej.
+
+69
+00:03:20,712 --> 00:03:22,672
+A recovered sú ľudia, ktorí sú zotavení,
+
+70
+00:03:22,672 --> 00:03:25,532
+čiže už idú z kola von, v úvodzovkách,
+
+71
+00:03:25,532 --> 00:03:28,622
+z kola tohto modelu.
+
+72
+00:03:28,622 --> 00:03:33,042
+V podstate veľmi jednoduchý model, ktorý…
+
+73
+00:03:33,042 --> 00:03:35,782
+Neviem, či to bude budúci
+podcast alebo predošlý.
+
+74
+00:03:35,782 --> 00:03:37,202
+V tomto momente sme sa ešte nerozhodli.
+
+75
+00:03:37,202 --> 00:03:41,002
+Ale rozprávali sme sa o Newtonovi
+a diferenciálnych rovniciach.
+
+76
+00:03:41,002 --> 00:03:42,982
+A vlastne tento model je zadefinovaný
+
+77
+00:03:42,982 --> 00:03:45,642
+pomocou troch veľmi krátkych
+diferenciálnych rovníc,
+
+78
+00:03:45,642 --> 00:03:49,803
+ktoré nám hovoria, ako sa
+tieto veci menia v čase.
+
+79
+00:03:49,803 --> 00:03:53,523
+Vyzerá to úplne jednoducho.
+Napríklad sa pozrieš,
+
+80
+00:03:53,523 --> 00:03:55,523
+koľko máš jeden deň zdravých ľudí,
+
+81
+00:03:55,523 --> 00:03:58,822
+a na ďalší deň z nich odpočítaš
+tých, ktorí sa nakazili.
+
+82
+00:03:58,822 --> 00:04:00,012
+V podstate úplne, že takto…
+
+83
+00:04:00,012 --> 00:04:03,912
+jednoduché veci. Počet
+nakazených ľudí závisí od toho,
+
+84
+00:04:03,912 --> 00:04:07,333
+koľko máš zdravých,
+ktorí sa môžu nakaziť,
+
+85
+00:04:07,333 --> 00:04:10,653
+koľko máš nakazených, ktorí
+tú chorobu šíria ďalej,
+
+86
+00:04:10,653 --> 00:04:15,532
+a aká veľmi je tá choroba
+chytľavá, teda nákazlivá.
+
+87
+00:04:15,532 --> 00:04:18,793
+Čiže to je vlastne súčin
+týchto troch parametrov.
+
+88
+00:04:18,793 --> 00:04:20,392
+Keď na začiatku nemáš nakazeného nikoho,
+
+89
+00:04:20,392 --> 00:04:21,413
+tak to rastie pomaly.
+
+90
+00:04:21,413 --> 00:04:24,913
+Ale ako rastie pomer nakazených ľudí,
+
+91
+00:04:24,913 --> 00:04:27,933
+tak počet tých, čo sa za
+deň nakazia, bude stúpať.
+
+92
+00:04:27,933 --> 00:04:30,072
+To je niečo, čo teraz
+vidíme všade vo svete.
+
+93
+00:04:30,072 --> 00:04:34,113
+Zo začiatku nám to rastie veľmi pomalinky.
+
+94
+00:04:34,113 --> 00:04:36,173
+Jeden nakazený, dvaja, štyria.
+
+95
+00:04:36,173 --> 00:04:37,613
+A potom to veľmi rýchlo prerastie
+
+96
+00:04:37,613 --> 00:04:39,632
+do desiatok, stoviek, tisícov.
+
+97
+00:04:39,632 --> 00:04:43,233
+Lebo nám rastie počet nakazených,
+
+98
+00:04:43,233 --> 00:04:44,613
+tisíckrát viac nakazených ľudí
+
+99
+00:04:44,613 --> 00:04:48,772
+nakazí tisíckrát viac ľudí ako jeden.
+
+100
+00:04:48,772 --> 00:04:50,713
+– Áno, samozrejme. Už len to,
+
+101
+00:04:50,713 --> 00:04:54,733
+že je ťažšie pre jedného
+človeka nakaziť tisíc ľudí,
+
+102
+00:04:54,733 --> 00:04:58,502
+a ľahšie pre tisíc ľudí nakaziť pár tisícok.
+
+103
+00:04:58,502 --> 00:05:00,762
+A tento model zadefinovali,
+
+104
+00:05:00,762 --> 00:05:03,542
+teda túto sadu troch diferenciálnych rovníc…
+
+105
+00:05:03,542 --> 00:05:06,282
+Anderson Gray McKendrick a Kermack…
+
+106
+00:05:06,282 --> 00:05:10,363
+Teória Kermacka
+a McKendricka.
+
+107
+00:05:10,363 --> 00:05:12,363
+McKendrick bol druhý z nich.
+
+108
+00:05:12,363 --> 00:05:14,942
+A potom na to nadviazala kopa ďalších ľudí
+
+109
+00:05:14,942 --> 00:05:17,163
+a snažili sa…
+
+110
+00:05:17,163 --> 00:05:19,642
+Ten model, tak ako sme ho
+písali, nie je veľmi reálny,
+
+111
+00:05:19,642 --> 00:05:23,262
+lebo v podstate berie
+populáciu ako húf ľudí,
+
+112
+00:05:23,262 --> 00:05:24,843
+ktorí žijú pokope.
+
+113
+00:05:24,843 --> 00:05:26,262
+A keď sa nakazí niekto v Košiciach,
+
+114
+00:05:26,262 --> 00:05:28,983
+ako keby automaticky mohol
+nakaziť niekoho v Bratislave.
+
+115
+00:05:28,983 --> 00:05:32,243
+Vieš, že ten model neberie do úvahy…
+
+116
+00:05:32,243 --> 00:05:33,922
+– Neberie sa tam vzdialenosť.
+
+117
+00:05:33,922 --> 00:05:36,402
+– Presne. Neberie do
+úvahy nič, proste berie
+
+118
+00:05:36,402 --> 00:05:40,062
+jednu populáciu, ktorá sa
+nachádza v jednom bode.
+
+119
+00:05:40,062 --> 00:05:41,542
+Veľmi zjednodušené, ale…
+
+120
+00:05:41,542 --> 00:05:45,682
+– Skôr ako keby také
+stádo, keď som videl tie…
+
+121
+00:05:45,682 --> 00:05:48,822
+– Hej, to je úplne najlepšie
+slovo, ktoré sa na to dá použiť.
+
+122
+00:05:48,822 --> 00:05:50,462
+Hej. Jedno stádo.
+
+123
+00:05:50,462 --> 00:05:52,542
+A tým nechcem nikoho uraziť,
+
+124
+00:05:52,542 --> 00:05:56,822
+ale v podstate tam tí
+ľudia žijú vedľa seba.
+
+125
+00:05:56,822 --> 00:05:59,623
+– Áno, a každý s každým prichádza do kontaktu…
+
+126
+00:05:59,623 --> 00:06:02,723
+v tomto prvom, najhrubšom priblížení.
+
+127
+00:06:02,723 --> 00:06:05,683
+Ale aj v tomto najhrubšom priblížení
+
+128
+00:06:05,683 --> 00:06:08,243
+tá rovnica vlastne opisuje veci, ktoré vidíme.
+
+129
+00:06:08,243 --> 00:06:13,082
+Zo začiatku taký prudký exponenciálny nábeh,
+
+130
+00:06:13,082 --> 00:06:16,882
+že to rastie strašne, strašne divoko.
+
+131
+00:06:16,882 --> 00:06:21,142
+A druhý krok, ktorý sme zatiaľ
+pravdepodobne nevideli,
+
+132
+00:06:21,142 --> 00:06:22,493
+je, že…
+
+133
+00:06:22,493 --> 00:06:25,012
+keď začnú dochádzať zdraví ľudia,
+
+134
+00:06:25,012 --> 00:06:26,592
+exponenciálny rast sa začne spomaľovať.
+
+135
+00:06:26,592 --> 00:06:28,812
+Lebo už choroba nemá na koho preskakovať.
+
+136
+00:06:28,812 --> 00:06:33,012
+Postupom času sa potom začínajú hromadiť…
+
+137
+00:06:33,012 --> 00:06:35,993
+…uzdravení ľudia, lebo tá
+choroba trvala niekoľko dní.
+
+138
+00:06:35,993 --> 00:06:39,233
+Celkový počet infikovaných je
+chvíľu také plató, rovinka,
+
+139
+00:06:39,233 --> 00:06:41,053
+a potom začne klesať.
+
+140
+00:06:41,053 --> 00:06:44,292
+A neskôr je väčšina
+ľudí buď už vyliečená,
+
+141
+00:06:44,292 --> 00:06:46,012
+alebo ani nebola nakazená.
+
+142
+00:06:46,012 --> 00:06:50,442
+Mali šťastie a obišlo ich to.
+
+143
+00:06:50,442 --> 00:06:54,343
+– Pri takomto modeli je dôležitá tá infekčnosť,
+
+144
+00:06:54,343 --> 00:06:55,243
+alebo tu sa neberie?
+
+145
+00:06:55,243 --> 00:06:58,882
+– Presne, tá infekčnosť je
+ten parameter, čo som hovoril.
+
+146
+00:06:58,882 --> 00:07:01,403
+Koľko ľudí sa za daný deň nakazí,
+
+147
+00:07:01,403 --> 00:07:03,843
+je pomer infekčnosti, počtu nakazených
+
+148
+00:07:03,843 --> 00:07:05,903
+a počtu zdravých ľudí,
+ktorí sú k dispozícii.
+
+149
+00:07:05,903 --> 00:07:09,403
+Alebo tých susceptibilných.
+
+150
+00:07:09,403 --> 00:07:11,243
+– Jasné. Ťažko sa…
+
+151
+00:07:11,243 --> 00:07:14,923
+– Hej, hej. Ťažké slovo,
+ale nemáme na to slovo.
+
+152
+00:07:14,923 --> 00:07:16,463
+Vieš čo, susceptibilných…
+
+153
+00:07:16,463 --> 00:07:18,583
+Susceptibilita je slovenské slovo.
+
+154
+00:07:18,583 --> 00:07:21,322
+– Aj permeabilita, to si pamätám
+ešte z prednášok fyziky.
+
+155
+00:07:21,322 --> 00:07:23,583
+To boli také krkolamy.
+
+156
+00:07:23,583 --> 00:07:24,023
+– Vážne?
+
+157
+00:07:24,023 --> 00:07:27,483
+Aha, okej.
+
+158
+00:07:27,483 --> 00:07:28,963
+Ale to je cudzojazyčné, akože…
+
+159
+00:07:28,963 --> 00:07:31,743
+Ale hej, akože už sa
+to asi tak prenieslo.
+
+160
+00:07:31,743 --> 00:07:34,382
+Dneska som sa takto potrápil
+so slovom špecificita.
+
+161
+00:07:34,382 --> 00:07:38,343
+– Špecificita, áno, to viem, že existuje.
+
+162
+00:07:38,343 --> 00:07:40,463
+Tiež som si to najprv musel vygoogliť
+
+163
+00:07:40,463 --> 00:07:44,192
+a pozrieť v slovníku, že
+naozaj také niečo máme.
+
+164
+00:07:44,192 --> 00:07:47,772
+Dobre, aby sme sa vrátili k téme.
+
+165
+00:07:47,772 --> 00:07:50,812
+Tento model, si hovoril, má nejaké chyby.
+
+166
+00:07:50,812 --> 00:07:52,032
+Ako sa dá vylepšiť?
+
+167
+00:07:52,032 --> 00:07:54,933
+Si hovoril, že oni boli asi matematici,
+
+168
+00:07:54,933 --> 00:07:59,012
+títo páni, čo zostrojili ten model.
+
+169
+00:07:59,012 --> 00:08:00,252
+Spravili aj nejaký…
+
+170
+00:08:00,252 --> 00:08:03,373
+…lepší model, alebo sa
+to vždy musí robiť ad hoc
+
+171
+00:08:03,373 --> 00:08:06,532
+podľa určitého prípadu a tak ďalej?
+
+172
+00:08:06,532 --> 00:08:08,873
+– Áno, ale v podstate sú to len
+
+173
+00:08:08,873 --> 00:08:10,832
+také jednoduché rozšírenia tohto modelu.
+
+174
+00:08:10,832 --> 00:08:15,032
+Vieš tam pomerne jednoducho
+pomeniť diferenciálne rovnice.
+
+175
+00:08:15,032 --> 00:08:19,402
+Pridáš tam člen, ktorý zodpovedá niečomu inému.
+
+176
+00:08:19,402 --> 00:08:22,502
+Napríklad niekedy sa stáva,
+
+177
+00:08:22,502 --> 00:08:26,642
+že sa deti narodia a majú
+imunitu zdedenú od matky.
+
+178
+00:08:26,642 --> 00:08:28,022
+Nemôžu sa nakaziť hneď,
+
+179
+00:08:28,022 --> 00:08:31,182
+môžu sa nakaziť až v nejakom roku života.
+
+180
+00:08:31,182 --> 00:08:32,623
+Do rovníc teda vieš vložiť,
+
+181
+00:08:32,623 --> 00:08:36,543
+že časť populácie nie je vôbec nákazlivá
+
+182
+00:08:36,543 --> 00:08:38,962
+až do istého momentu, do istého veku.
+
+183
+00:08:38,962 --> 00:08:40,023
+Vieš tam vložiť…
+
+184
+00:08:40,023 --> 00:08:42,503
+– A vieš vlastne vylúčiť určitú časť populácie.
+
+185
+00:08:42,503 --> 00:08:45,043
+– Áno. Potom sa ten model volá MSIR,
+
+186
+00:08:45,043 --> 00:08:48,803
+lebo M-ko je maternally derived immunity.
+
+187
+00:08:48,803 --> 00:08:51,942
+Takže imunita od matky.
+
+188
+00:08:51,942 --> 00:08:54,082
+– Aha, takto. Takže vlastne
+si ho vieš upravovať
+
+189
+00:08:54,082 --> 00:08:56,812
+podľa rôznych parametrov.
+
+190
+00:08:56,812 --> 00:08:59,513
+– Druhá možnosť je, že
+do modelu vieš zahrnúť,
+
+191
+00:08:59,513 --> 00:09:04,072
+že pri niektorých chorobách,
+keď je niekto nakazený,
+
+192
+00:09:04,072 --> 00:09:06,793
+nevyzdravie, ale stane sa
+len prenášačom choroby.
+
+193
+00:09:06,793 --> 00:09:09,433
+Len taký carrier.
+
+194
+00:09:09,433 --> 00:09:14,493
+Bola týfusová epidémia,
+myslím si, že v Amerike,
+
+195
+00:09:14,493 --> 00:09:17,312
+kde bola niekto, kto sa volal Týfusová Mary.
+
+196
+00:09:17,312 --> 00:09:20,713
+Bola to žena, ktorá nejavila známky týfusu,
+
+197
+00:09:20,713 --> 00:09:22,233
+ale šírila ho ďalej.
+
+198
+00:09:22,233 --> 00:09:24,332
+Ona robila kuchárku.
+
+199
+00:09:24,332 --> 00:09:25,433
+Varila pre nejakú rodinu
+
+200
+00:09:25,433 --> 00:09:27,192
+a zrazu boli všetci v tej rodine nakazení.
+
+201
+00:09:27,192 --> 00:09:29,383
+A išla s tým niekam ďalej.
+
+202
+00:09:29,383 --> 00:09:31,603
+Takže do tohto modelu vieš zahrnúť aj…
+
+203
+00:09:31,603 --> 00:09:34,943
+– Jej, áno, ona takto
+niekoľko rodín nakazila, lebo…
+
+204
+00:09:34,943 --> 00:09:37,403
+Áno, áno, to som čítal.
+
+205
+00:09:37,403 --> 00:09:39,143
+Keď jej prikázali karanténu,
+
+206
+00:09:39,143 --> 00:09:40,603
+tak si dokonca zmenila meno,
+
+207
+00:09:40,603 --> 00:09:42,823
+presťahovala sa do iného
+mesta a tam to šírila,
+
+208
+00:09:42,823 --> 00:09:44,433
+akože úplne, že proste…
+
+209
+00:09:44,433 --> 00:09:48,113
+– Áno, áno, presne toto som čítal.
+
+210
+00:09:48,113 --> 00:09:52,133
+Ako si povedal Týfusová Mary, nič
+mi to nehovorilo. Ale o tej rodine…
+
+211
+00:09:52,133 --> 00:09:54,873
+Čiže toto vieš tiež
+vložiť do tohto modelu.
+
+212
+00:09:54,873 --> 00:09:57,173
+Nie všetci sa vyliečia,
+
+213
+00:09:57,173 --> 00:10:01,053
+niektorí zostanú len šíriteľmi.
+
+214
+00:10:01,053 --> 00:10:03,713
+– Sú šíritelia, ale nemajú napríklad príznaky.
+
+215
+00:10:03,713 --> 00:10:08,033
+– Áno, presne. Ďalšiu vec
+vložíš do modelu celkom ľahko.
+
+216
+00:10:08,033 --> 00:10:10,053
+Len pridáš ďalšiu rovnicu.
+
+217
+00:10:10,053 --> 00:10:12,312
+Niekedy sa stane, že ľudia,
+ktorí sú už nakazení,
+
+218
+00:10:12,312 --> 00:10:15,133
+nie sú ešte infekční.
+
+219
+00:10:15,133 --> 00:10:16,913
+Medzi tým, že si nakazený,
+a tým, že to šíriš,
+
+220
+00:10:16,913 --> 00:10:18,572
+môže byť veľký rozostup. Napríklad niekoľko dní.
+
+221
+00:10:18,572 --> 00:10:21,312
+Ale už tú chorobu nedostaneš
+znova, lebo už si ju dostal.
+
+222
+00:10:21,312 --> 00:10:26,092
+Takže si len, v úvodzovkách,
+na čakačke, kým to vypukne.
+
+223
+00:10:26,092 --> 00:10:29,592
+– To je ako s chrípkou. Už
+ju máš, ešte o tom nevieš,
+
+224
+00:10:29,592 --> 00:10:32,913
+ale príznaky sa ti
+prejavia o dva dni.
+
+225
+00:10:32,913 --> 00:10:36,232
+– Áno, a nie si ešte infekčný.
+
+226
+00:10:36,232 --> 00:10:38,752
+Vtedy sa to volá SEIR model.
+
+227
+00:10:38,752 --> 00:10:41,232
+Vloží sa tam ešte
+E-čko ako exposed.
+
+228
+00:10:41,232 --> 00:10:45,053
+Teda už si bol nakazený,
+
+229
+00:10:45,053 --> 00:10:47,872
+bol si exponovaný tej chorobe,
+
+230
+00:10:47,872 --> 00:10:51,460
+ale ešte vlastne nemôžeš nikoho nakaziť.
+
+231
+00:10:51,460 --> 00:10:53,873
+Alebo nemal by si nakaziť nikoho.
+
+232
+00:10:53,873 --> 00:10:58,673
+A nie pri každej chorobe platí,
+že ju nemôžeš dostať dvakrát.
+
+233
+00:10:58,673 --> 00:11:01,233
+Pri niektorých hej, lebo
+imunitný systém si pamätá.
+
+234
+00:11:01,233 --> 00:11:04,053
+Keď znova príde do
+kontaktu s tým patogénom,
+
+235
+00:11:04,053 --> 00:11:06,253
+hneď vie, ako sa proti nemu brániť.
+
+236
+00:11:06,253 --> 00:11:07,633
+Ale neplatí to pri všetkých chorobách.
+
+237
+00:11:07,633 --> 00:11:09,793
+Pri niektorých sa stane, že vyzdravieš
+
+238
+00:11:09,793 --> 00:11:13,293
+a o chvíľu to môžeš dostať znova.
+
+239
+00:11:13,293 --> 00:11:14,513
+Napríklad chrípku.
+
+240
+00:11:14,513 --> 00:11:17,333
+Tú môžeš dostať už po takých troch mesiacoch.
+
+241
+00:11:17,333 --> 00:11:20,433
+To by sa tiež dalo do toho
+zahrnúť, len sa to potom volá…
+
+242
+00:11:20,433 --> 00:11:22,373
+– Aj takéto krátke časové…
+
+243
+00:11:22,373 --> 00:11:26,053
+– Volá sa to SEIS model.
+
+244
+00:11:26,053 --> 00:11:28,253
+Si S ako náchylný.
+
+245
+00:11:28,253 --> 00:11:31,593
+Potom exposed, akože
+si chytil tú chorobu.
+
+246
+00:11:31,593 --> 00:11:33,433
+Potom si infekčný a neskôr zasa náchylný,
+
+247
+00:11:33,433 --> 00:11:37,232
+namiesto toho, že by si bol
+recovered a už máš pokoj.
+
+248
+00:11:37,232 --> 00:11:40,893
+– Áno. Takže zo SIR-u sa stane [nejasné].
+
+249
+00:11:40,893 --> 00:11:42,232
+– Čiže sme už pridali niekoľko písmen:
+
+250
+00:11:42,232 --> 00:11:45,572
+M-ko, S-ko, E-čko,
+I-čko, R-ko, S-ko.
+
+251
+00:11:45,572 --> 00:11:47,673
+Všetky tieto veci teraz vieš kombinovať
+
+252
+00:11:47,673 --> 00:11:49,753
+a skladať rôzne situácie.
+
+253
+00:11:49,753 --> 00:11:52,592
+Čo keď tá choroba má taký
+časový odklad, taký delay,
+
+254
+00:11:52,592 --> 00:11:54,033
+a môžu vznikať nosiči
+
+255
+00:11:54,033 --> 00:11:56,293
+a zároveň môže existovať imunita od matky?
+
+256
+00:11:56,293 --> 00:11:59,413
+Vieš to nakombinovať veľkým počtom spôsobov.
+
+257
+00:11:59,413 --> 00:12:00,053
+Takže vďaka…
+
+258
+00:12:00,053 --> 00:12:02,893
+…dátam o tej chorobe vieš namodelovať systém
+
+259
+00:12:02,893 --> 00:12:05,553
+čo najbližšie k tej chorobe.
+
+260
+00:12:05,553 --> 00:12:10,273
+Zatiaľ, ako sme hovorili, sú
+to veľmi jednoduché modely,
+
+261
+00:12:10,273 --> 00:12:13,753
+v tom zmysle, ako si povedal: stádo.
+
+262
+00:12:13,753 --> 00:12:15,133
+Celá populácia je jedno stádo,
+
+263
+00:12:15,133 --> 00:12:17,993
+kde každý môže nakaziť každého.
+
+264
+00:12:17,993 --> 00:12:22,202
+Neberie to do úvahy priestorové rozloženie.
+
+265
+00:12:22,202 --> 00:12:25,003
+To, čo sa teraz používa pri koronavíruse,
+
+266
+00:12:25,003 --> 00:12:27,822
+je tá najzákladnejšia verzia modelu SIR.
+
+267
+00:12:27,822 --> 00:12:33,883
+Čiže… ako sme to prečítali?
+
+268
+00:12:33,883 --> 00:12:38,903
+Náchylný, infikovaný a vyliečený.
+
+269
+00:12:38,903 --> 00:12:41,803
+Ale je to obohatené o to,
+
+270
+00:12:41,803 --> 00:12:44,082
+že sa to nachádza v priestore.
+
+271
+00:12:44,082 --> 00:12:46,362
+Napríklad zoberú Slovensko
+
+272
+00:12:46,362 --> 00:12:49,462
+a nakrájajú ho na také malé chlieviky.
+
+273
+00:12:49,462 --> 00:12:51,602
+Neviem, aký veľký je
+chlievik v tej simulácii.
+
+274
+00:12:51,602 --> 00:12:53,183
+Či to malo desať krát desať kilometrov
+
+275
+00:12:53,183 --> 00:12:55,883
+alebo dvestopäťdesiat krát dvestopäťdesiat.
+
+276
+00:12:55,883 --> 00:12:58,102
+Ale každý ten chlievik berú ako…
+
+277
+00:12:58,102 --> 00:13:01,763
+že je buď nakazený, alebo nenakazený.
+
+278
+00:13:01,763 --> 00:13:04,362
+Každý chlievik tvorí vlastnú malú populáciu
+
+279
+00:13:04,362 --> 00:13:07,222
+a tie populácie sa medzi sebou môžu miešať.
+
+280
+00:13:07,222 --> 00:13:10,563
+Slovensko teda rozdelia
+na kopu malých dielikov.
+
+281
+00:13:10,563 --> 00:13:13,363
+Každý dielik sa správa podľa tohto modelu,
+
+282
+00:13:13,363 --> 00:13:15,043
+čiže prechádza svojimi štádiami.
+
+283
+00:13:15,043 --> 00:13:19,223
+Navyše sa dá medzi chlievikmi pohybovať.
+
+284
+00:13:19,223 --> 00:13:23,352
+Ide teda o mobilitu obyvateľstva.
+Napríklad niekto ide…
+
+285
+00:13:23,352 --> 00:13:26,852
+– Taký chlievik môže byť napríklad Veľký Krtíš,
+
+286
+00:13:26,852 --> 00:13:29,893
+časť Bratislavy alebo
+Pezinok a tak ďalej.
+
+287
+00:13:29,893 --> 00:13:32,393
+Ľudia sa tam medzi sebou môžu nakaziť,
+
+288
+00:13:32,393 --> 00:13:36,673
+nejako tam pôsobí ten model,
+
+289
+00:13:36,673 --> 00:13:40,283
+a potom sa ešte môžu medzi sebou…
+
+290
+00:13:40,283 --> 00:13:42,463
+– Čiže v podstate si každý deň spočítaš:
+
+291
+00:13:42,463 --> 00:13:44,603
+mám toľko nakazených a toľko zdravých,
+
+292
+00:13:44,603 --> 00:13:47,503
+toľko ľudí si tu nakazíme sami medzi sebou.
+
+293
+00:13:47,503 --> 00:13:50,163
+A potom dopočítaš, že toľko ľudí prešlo
+
+294
+00:13:50,163 --> 00:13:52,442
+z Rače do Petržalky.
+
+295
+00:13:52,442 --> 00:13:54,623
+Toľko zdravých sa
+presunulo a toľko chorých.
+
+296
+00:13:54,623 --> 00:13:55,923
+Ako sa to tam mieša.
+
+297
+00:13:55,923 --> 00:13:59,843
+To je veľmi dôležité, lebo
+nákazy väčšinou nevznikajú
+
+298
+00:13:59,843 --> 00:14:00,123
+všade…
+
+299
+00:14:00,123 --> 00:14:04,623
+…rovnako. Vzniká v najhustejšie
+osídlených oblastiach.
+
+300
+00:14:04,623 --> 00:14:07,163
+Napríklad v Bratislave,
+lebo sa tam veľa cestuje
+
+301
+00:14:07,163 --> 00:14:08,963
+a je tam veľa ľudí.
+
+302
+00:14:08,963 --> 00:14:12,463
+Keď pridáš mobilitu,
+tá nákazu šíri ďalej.
+
+303
+00:14:12,463 --> 00:14:15,403
+Čo je úplne logické.
+
+304
+00:14:15,403 --> 00:14:20,343
+V prvej verzii modelu, ktorý
+bol vypracovaný pre Slovensko,
+
+305
+00:14:20,343 --> 00:14:22,233
+v podstate zobrali dáta…
+
+306
+00:14:22,233 --> 00:14:24,273
+…myslím, že z takého finančného inštitútu.
+
+307
+00:14:24,273 --> 00:14:27,393
+Dáta o tom, ako veľmi sú
+mobilní ľudia na Slovensku.
+
+308
+00:14:27,393 --> 00:14:30,193
+Koľko ľudí napríklad dochádza
+do práce do Bratislavy.
+
+309
+00:14:30,193 --> 00:14:33,533
+Koľko študentov chodí na víkendy domov.
+
+310
+00:14:33,533 --> 00:14:36,660
+– Nebolo by výborné zobrať dáta od operátorov?
+
+311
+00:14:36,660 --> 00:14:38,400
+– No, to je vlastne to, čo
+sa teraz riešilo vo veľkom,
+
+312
+00:14:38,400 --> 00:14:43,163
+aby operátori dodali tieto informácie.
+
+313
+00:14:43,163 --> 00:14:45,903
+Samozrejme, chcú pri jednotlivom človeku vedieť,
+
+314
+00:14:45,903 --> 00:14:47,283
+s kým prišiel do kontaktu.
+
+315
+00:14:47,283 --> 00:14:50,463
+Ale zároveň, áno, zobrať
+od operátorov dáta o tom,
+
+316
+00:14:50,463 --> 00:14:53,143
+ako veľmi sa ľudia hýbu.
+
+317
+00:14:53,143 --> 00:14:54,923
+– Viem si predstaviť,
+že to by bolo najlepšie
+
+318
+00:14:54,923 --> 00:14:57,533
+na zistenie pohybu ľudí.
+
+319
+00:14:57,533 --> 00:15:01,853
+Viem, že pred pár rokmi alebo
+mesiacmi bola štatistika,
+
+320
+00:15:01,853 --> 00:15:06,153
+koľko ľudí sa nachádza v Bratislave cez týždeň.
+
+321
+00:15:06,153 --> 00:15:09,673
+A vďaka dátam od operátorov bolo to číslo
+
+322
+00:15:09,673 --> 00:15:12,322
+úplne iné než oficiálne štatistiky.
+
+323
+00:15:12,322 --> 00:15:14,603
+– No, presne.
+
+324
+00:15:14,603 --> 00:15:16,423
+Sú tam ľudia, ktorí sú vynechaní v štatistikách.
+
+325
+00:15:16,423 --> 00:15:20,363
+Pomocou SIM kariet vieš
+zistiť, ako sa hýbu.
+
+326
+00:15:20,363 --> 00:15:24,363
+V prvom kroku sa teda na Slovensku používa toto:
+
+327
+00:15:24,363 --> 00:15:25,562
+rozdelia Slovensko na časti.
+
+328
+00:15:25,562 --> 00:15:28,582
+Každá sa správa podľa jednoduchého zákona,
+
+329
+00:15:28,582 --> 00:15:30,803
+ale pridá sa ešte to premiešavanie
+vplyvom mobility.
+
+330
+00:15:30,803 --> 00:15:33,423
+Oni dali tri predikcie.
+
+331
+00:15:33,423 --> 00:15:36,303
+Brali, že je mobilita
+taká ako v bežné dni.
+
+332
+00:15:36,303 --> 00:15:38,503
+A potom tú mieru pohybu znížili.
+
+333
+00:15:38,503 --> 00:15:42,263
+Že keď sa polovica
+ľudí nebude hýbať tak
+
+334
+00:15:42,263 --> 00:15:45,723
+ako za bežných podmienok,
+napríklad nepôjde domov na víkend,
+
+335
+00:15:45,723 --> 00:15:47,043
+o koľko sa zníži prenos.
+
+336
+00:15:47,043 --> 00:15:48,343
+To boli tie tri modely:
+
+337
+00:15:48,343 --> 00:15:55,243
+pri bežnej mobilite,
+trochu okresanej a výrazne okresanej.
+
+338
+00:15:55,243 --> 00:15:59,523
+– Áno. Dobre, je tento model, ktorý…
+
+339
+00:15:59,523 --> 00:16:04,803
+…ktorý máme, náhodný, alebo nie?
+
+340
+00:16:04,803 --> 00:16:07,043
+– Keď sa ten model formuluje
+tak, ako som to sformuloval,
+
+341
+00:16:07,043 --> 00:16:09,123
+vieš doň vložiť náhodnosť v tom zmysle,
+
+342
+00:16:09,123 --> 00:16:14,063
+že sa náhodne vygeneruje, kde epidémia vznikne
+
+343
+00:16:14,063 --> 00:16:16,312
+a kde sa začne šíriť.
+
+344
+00:16:16,312 --> 00:16:20,293
+Je dôležité vedieť to
+dopredu, kým choroba vypukne.
+
+345
+00:16:20,293 --> 00:16:22,973
+Potrebuješ plánovať, ale nevieš, kde vypukne,
+
+346
+00:16:22,973 --> 00:16:25,733
+takže si to vieš nasimulovať.
+Vieš tam vložiť náhodnosť.
+
+347
+00:16:25,733 --> 00:16:28,933
+Na Slovensku sa ale pravdepodobne vychádzalo
+
+348
+00:16:28,933 --> 00:16:35,153
+zo skutočných dát, ktoré neboli náhodné.
+
+349
+00:16:35,153 --> 00:16:37,393
+Sú dve možnosti, ako do toho náhodnosť vrátiť.
+
+350
+00:16:37,393 --> 00:16:38,553
+Náhodnosť je v niečom dobrá,
+
+351
+00:16:38,553 --> 00:16:40,972
+lebo tam nevieš zahrnúť všetko.
+
+352
+00:16:40,972 --> 00:16:44,273
+Potrebuješ vedieť, ako sa
+rôzne nepredvídateľné veci
+
+353
+00:16:44,273 --> 00:16:49,413
+dokopy vysčítajú, aký bude ich účinok.
+
+354
+00:16:49,413 --> 00:16:54,072
+Jedna možnosť je simulovať
+
+355
+00:16:54,072 --> 00:16:57,493
+náhodnú nákazlivosť v každom chlieviku.
+
+356
+00:16:57,493 --> 00:17:01,873
+Povieš napríklad, že vo Veľkom
+Krtíši je nákazlivosť malá,
+
+357
+00:17:01,873 --> 00:17:05,513
+lebo sú tam zodpovední
+ľudia, dodržiavajú karanténu.
+
+358
+00:17:05,513 --> 00:17:09,013
+A v Bratislave sú nezodpovední,
+
+359
+00:17:09,013 --> 00:17:12,332
+reprodukčné číslo
+epidémie je tam väčšie.
+
+360
+00:17:12,332 --> 00:17:15,572
+Že pri každom chlieviku si to upravíš
+
+361
+00:17:15,572 --> 00:17:22,713
+na nejaké zvláštnosti,
+odchýlky v tom systéme.
+
+362
+00:17:22,713 --> 00:17:25,372
+Nebudeš brať, že každý človek
+nakazí dva a pol ďalšieho,
+
+363
+00:17:25,372 --> 00:17:26,812
+ale budeš to generovať.
+
+364
+00:17:26,812 --> 00:17:29,692
+Niekde to dá, že dnes je
+to jeden, ďalší deň traja.
+
+365
+00:17:29,692 --> 00:17:33,852
+Tak tam vložíš tú náhodnosť,
+aby to bolo živšie
+
+366
+00:17:33,852 --> 00:17:37,160
+a lepšie to reprezentovalo,
+čo sa naozaj deje.
+
+367
+00:17:37,160 --> 00:17:40,193
+Výsledok je potom samozrejme náhodný,
+
+368
+00:17:40,193 --> 00:17:45,112
+ale zopakuješ simulácie napríklad stokrát.
+
+369
+00:17:45,112 --> 00:17:47,652
+Vidíš, že je to síce náhodné,
+
+370
+00:17:47,652 --> 00:17:49,673
+ale veľmi často výsledok dopadne takto.
+
+371
+00:17:49,673 --> 00:17:53,013
+Tak povieme, že toto
+očakávame, lebo sa veľmi často
+
+372
+00:17:53,013 --> 00:17:57,152
+rôzne náhodné vplyvy vysčítajú
+práve na takýto výsledok.
+
+373
+00:17:57,152 --> 00:17:59,993
+– Veď predpokladám, že tú
+analýzu nerobili iba raz a z…
+
+374
+00:17:59,993 --> 00:18:04,572
+…toho, ale bolo to niekoľko desiatok, možno
+aj stoviek simulácií.
+
+375
+00:18:04,572 --> 00:18:08,973
+A toto je nejaký medián
+alebo stred z tých dát,
+
+376
+00:18:08,973 --> 00:18:16,072
+ktoré vymodelovali šírenie covidu-19.
+
+377
+00:18:16,072 --> 00:18:18,733
+– Presne tak. Nedali len jeden graf.
+
+378
+00:18:18,733 --> 00:18:21,192
+Dali viac grafov nakreslených
+cez seba, také čiarky.
+
+379
+00:18:21,192 --> 00:18:23,812
+Myslím, že je to presne
+toto: spustili to veľakrát.
+
+380
+00:18:23,812 --> 00:18:25,773
+Vždy tam bola náhodnosť,
+
+381
+00:18:25,773 --> 00:18:33,013
+ale vo výsledku to dávalo
+prakticky tú istú krivku nákazy.
+
+382
+00:18:33,013 --> 00:18:34,192
+Čísla sa možno menili,
+
+383
+00:18:34,192 --> 00:18:37,812
+ale to, ako krivka rástla a klesala,
+
+384
+00:18:37,812 --> 00:18:42,572
+bolo asi rovnaké alebo veľmi podobné
+
+385
+00:18:42,572 --> 00:18:45,572
+v každom alebo vo väčšine prípadov.
+
+386
+00:18:45,572 --> 00:18:49,213
+A v podstate, myslím, že na Oxforde,
+
+387
+00:18:49,213 --> 00:18:50,493
+dúfam, že som sa teraz nesekol,
+
+388
+00:18:50,493 --> 00:18:54,773
+profesor Ferguson vypracoval
+model, ktorý je plne náhodný.
+
+389
+00:18:54,773 --> 00:18:59,793
+On tú situáciu modeluje oveľa lepšie,
+
+390
+00:18:59,793 --> 00:19:01,043
+ako skupinu ľudí, ktorí sa…
+
+391
+00:19:01,043 --> 00:19:04,023
+…náhodne stretávajú. Majú
+vytvorené nejaké siete.
+
+392
+00:19:04,023 --> 00:19:06,963
+Náhodne medzi nimi dochádza ku kontaktu.
+
+393
+00:19:06,963 --> 00:19:12,783
+Šíri sa tá choroba a model je plne stochastický.
+
+394
+00:19:12,783 --> 00:19:16,602
+Oveľa lepšie doň vieš
+zahrnúť rôzne opatrenia, že…
+
+395
+00:19:16,602 --> 00:19:17,883
+– Stochastický je pojem,
+
+396
+00:19:17,883 --> 00:19:21,562
+ktorý sa využíva pri náhodných procesoch.
+
+397
+00:19:21,562 --> 00:19:24,543
+Teda deterministický je nenáhodný,
+
+398
+00:19:24,543 --> 00:19:26,023
+je presne určený tými…
+
+399
+00:19:26,023 --> 00:19:29,562
+– Áno, áno. A v protiklade
+k tomu je stochastický model.
+
+400
+00:19:29,562 --> 00:19:31,423
+Už ani neviem, prečo
+sa to v škole tak volá.
+
+401
+00:19:31,423 --> 00:19:33,443
+Budem si to musieť rýchlo vygoogliť.
+
+402
+00:19:33,443 --> 00:19:36,813
+Proste stochastický akože náhodný.
+
+403
+00:19:36,813 --> 00:19:38,893
+– Áno, okej, ďakujem.
+
+404
+00:19:38,893 --> 00:19:40,313
+– To som…
+
+405
+00:19:40,313 --> 00:19:41,933
+– Nebol si istý.
+
+406
+00:19:41,933 --> 00:19:46,093
+Profesor Ferguson teda robí plne
+stochastický, náhodný model.
+
+407
+00:19:46,093 --> 00:19:47,913
+– Áno. Vyzerá byť veľmi dobrý,
+
+408
+00:19:47,913 --> 00:19:52,153
+lebo doň vieš veľmi
+dobre zahrnúť… A on tiež…
+
+409
+00:19:52,153 --> 00:19:56,093
+– Robí model aj na nejaké
+rozdelenie tých chlievikov?
+
+410
+00:19:56,093 --> 00:19:58,793
+Alebo to robí globálne,
+aby sa tam potom…
+
+411
+00:19:58,793 --> 00:20:00,192
+– Myslím si, že to robí globálnejšie.
+
+412
+00:20:00,192 --> 00:20:02,473
+A vieš tam veľmi dobre zahrnúť ďalšie veci.
+
+413
+00:20:02,473 --> 00:20:05,253
+Keď napríklad povieme,
+že hneď, ako je niekto
+
+414
+00:20:05,253 --> 00:20:08,192
+identifikovaný ako nakazený,
+dáme ho do karantény.
+
+415
+00:20:08,192 --> 00:20:10,432
+Vieš k tomu pristupovať individuálne.
+
+416
+00:20:10,432 --> 00:20:14,712
+Vieš pridať karanténu,
+
+417
+00:20:14,712 --> 00:20:18,013
+možno obmedzenie pohybu, takéto veci.
+
+418
+00:20:18,013 --> 00:20:22,120
+– Áno, ešte detailnejšie
+než v slovenskom modeli.
+
+419
+00:20:22,120 --> 00:20:24,243
+Aha. Mimochodom, rýchlo som si vygooglil,
+
+420
+00:20:24,243 --> 00:20:28,182
+čo znamená stochastický. Je
+to z gréckeho slova stokhos,
+
+421
+00:20:28,182 --> 00:20:30,942
+čo znamená guess, čiže hádaj.
+
+422
+00:20:30,942 --> 00:20:32,202
+Hádanie.
+
+423
+00:20:32,202 --> 00:20:34,962
+– Aha. Wow.
+
+424
+00:20:34,962 --> 00:20:40,763
+Etymologické okienko
+vo Vedátorskom podcaste. Zadarmo.
+
+425
+00:20:40,763 --> 00:20:43,433
+– Áno, áno.
+
+426
+00:20:43,433 --> 00:20:48,673
+– Dobre. Povedali sme si,
+či je ten model náhodný.
+
+427
+00:20:48,673 --> 00:20:52,013
+Predpokladám, že má určité nedostatky.
+
+428
+00:20:52,013 --> 00:20:53,312
+Alebo mi už nejaké vychádzajú
+
+429
+00:20:53,312 --> 00:20:56,993
+z toho, čo si teraz povedal.
+
+430
+00:20:56,993 --> 00:20:59,713
+Čo sú podľa teba jeho najväčšie nedostatky?
+
+431
+00:20:59,713 --> 00:21:01,860
+Toho modelu, ktorý sme použili pri výpočte.
+
+432
+00:21:01,860 --> 00:21:05,353
+– Ako pri všetkých matematických modeloch,
+
+433
+00:21:05,353 --> 00:21:09,133
+ktoré sa snažia priblížiť
+realitu, je to hrubé priblíženie,
+
+434
+00:21:09,133 --> 00:21:11,213
+aby sa s tým vôbec dalo počítať.
+
+435
+00:21:11,213 --> 00:21:13,333
+Nemôžeš zobrať päť miliárd ľudí
+
+436
+00:21:13,333 --> 00:21:16,633
+a simulovať ich správanie,
+lebo je to príliš zložité.
+
+437
+00:21:16,633 --> 00:21:19,393
+Takže to je ešte v poriadku,
+to by až tak nevadilo.
+
+438
+00:21:19,393 --> 00:21:23,122
+Aj keď je zahrnutý pohyb obyvateľstva.
+
+439
+00:21:23,122 --> 00:21:24,882
+Dva hlavné nedostatky,
+
+440
+00:21:24,882 --> 00:21:29,562
+o ktorých autori samozrejme vedia, sú takéto:
+
+441
+00:21:29,562 --> 00:21:35,783
+po prvé, nevieme, koľko
+vlastne máme nakazených dnes.
+
+442
+00:21:35,783 --> 00:21:39,283
+Na Slovensku sa momentálne
+urobilo len pár tisíc testov.
+
+443
+00:21:39,283 --> 00:21:40,463
+Máme tu päť miliónov ľudí.
+
+444
+00:21:40,463 --> 00:21:42,372
+To znamená, že jeden z tisíca bol testovaný.
+
+445
+00:21:42,372 --> 00:21:47,753
+Máme síce dvesto známych prípadov
+dnes, keď to nahrávame,
+
+446
+00:21:47,753 --> 00:21:51,993
+ale reálne ich pokojne
+môže byť napríklad tisíc.
+
+447
+00:21:51,993 --> 00:21:55,753
+Model si žiada, aby si doň
+dal skutočné vstupné dáta.
+
+448
+00:21:55,753 --> 00:21:59,312
+Nielen tých, o ktorých vieš,
+ale aj tých, o ktorých nevieš.
+
+449
+00:21:59,312 --> 00:22:00,113
+Takže to, čo spravili…
+
+450
+00:22:00,113 --> 00:22:01,953
+…oni, je, že to pri spustení modelu prenásobili
+
+451
+00:22:01,953 --> 00:22:04,253
+faktorom, myslím, že šesť.
+
+452
+00:22:04,253 --> 00:22:07,753
+– Aha.
+
+453
+00:22:07,753 --> 00:22:08,793
+– Toto sa v podstate…
+
+454
+00:22:08,793 --> 00:22:11,152
+– Aby vykryli ten nedostatok testov.
+
+455
+00:22:11,152 --> 00:22:15,312
+– Vieme sa už pozrieť
+napríklad na dáta z Číny.
+
+456
+00:22:15,312 --> 00:22:17,372
+Koľko tam bolo skutočne nakazených,
+
+457
+00:22:17,372 --> 00:22:19,753
+keď si mysleli, že ich majú tisíc?
+
+458
+00:22:19,753 --> 00:22:24,112
+Vieš potom zhruba opraviť
+počet známych nakazených,
+
+459
+00:22:24,112 --> 00:22:26,332
+aby si dostal reálny odhad.
+
+460
+00:22:26,332 --> 00:22:28,753
+Ale číslo sa mení podľa štádia
+
+461
+00:22:28,753 --> 00:22:31,352
+a podľa toho, ako veľmi meriaš.
+
+462
+00:22:31,352 --> 00:22:33,152
+Je to trochu strieľanie od pása,
+
+463
+00:22:33,152 --> 00:22:36,873
+ale tisíc je lepší odhad ako dvesto.
+
+464
+00:22:36,873 --> 00:22:40,853
+– Jasné, lebo keď je identifikovaných dvesto,
+
+465
+00:22:40,853 --> 00:22:42,733
+pri takej nákazlivosti
+ich nemôže byť len dvesto.
+
+466
+00:22:42,733 --> 00:22:45,533
+To by bolo obrovské prekvapenie.
+
+467
+00:22:45,533 --> 00:22:48,833
+Myslím, že Juhokórejčania to spravili výborne.
+
+468
+00:22:48,833 --> 00:22:51,773
+Testovali všetkých,
+spravili veľmi veľa testov.
+
+469
+00:22:51,773 --> 00:22:54,553
+Takisto Island a rôzne iné krajiny.
+
+470
+00:22:54,553 --> 00:22:55,683
+– Neviem, či všetkých, ale veľa ľudí.
+
+471
+00:22:55,683 --> 00:22:58,083
+– Síce vystrelili tie…
+
+472
+00:22:58,083 --> 00:22:59,463
+Nie všetkých v krajine,
+
+473
+00:22:59,463 --> 00:23:01,463
+ale spravili veľmi veľa testov.
+
+474
+00:23:01,463 --> 00:23:06,823
+Myslím, že sedemtisíc na stotisíc obyvateľov,
+
+475
+00:23:06,823 --> 00:23:10,203
+alebo tak, ak si správne spomínam.
+
+476
+00:23:10,203 --> 00:23:15,023
+Nóri či Islanďania spravili dokonca
+dvadsaťtisíc na stotisíc obyvateľov.
+
+477
+00:23:15,023 --> 00:23:19,443
+– Na milión, ale hej. Najlepší
+na svete sú dnes Islanďania.
+
+478
+00:23:19,443 --> 00:23:20,362
+– Na milión, áno.
+
+479
+00:23:20,362 --> 00:23:23,982
+Tak správne. A bolo to výborné preto,
+
+480
+00:23:23,982 --> 00:23:29,502
+že im síce počet nakazených
+vystrelil veľmi vysoko,
+
+481
+00:23:29,502 --> 00:23:32,582
+ale dokázali identifikovať veľmi veľa nakazených
+
+482
+00:23:32,582 --> 00:23:36,982
+hneď na začiatku. A hneď
+ich poslať do karantény.
+
+483
+00:23:36,982 --> 00:23:41,742
+Poslať do karantény, prijať rôzne opatrenia,
+
+484
+00:23:41,742 --> 00:23:47,562
+aby sa to ďalej nešírilo.
+
+485
+00:23:47,562 --> 00:23:49,082
+– Spartanské riešenia.
+
+486
+00:23:49,082 --> 00:23:51,600
+Spartanská doba prináša spartanské riešenia.
+
+487
+00:23:51,600 --> 00:23:53,943
+– [nejasné]
+
+488
+00:23:53,943 --> 00:23:56,683
+– No. Ale Island je iná…
+
+489
+00:23:56,683 --> 00:23:59,872
+Asi je ľahšie robiť tam
+tie testy, keďže je tam…
+
+490
+00:23:59,872 --> 00:24:03,233
+…tristotisíc obyvateľov. Ale tiež úžasné.
+
+491
+00:24:03,233 --> 00:24:06,332
+– Jasné, ale urobili
+viac testov ako my.
+
+492
+00:24:06,332 --> 00:24:10,013
+A majú menej laboratórií, menej
+univerzít, menej všetkého,
+
+493
+00:24:10,013 --> 00:24:10,872
+kto je schopný sa…
+
+494
+00:24:10,872 --> 00:24:16,293
+– Určite, ja im ten úspech neberiem, len…
+
+495
+00:24:16,293 --> 00:24:20,683
+Je to naozaj obdivuhodné.
+
+496
+00:24:20,683 --> 00:24:22,063
+Nie, nie, je to obdivuhodné.
+
+497
+00:24:22,063 --> 00:24:24,203
+A vďaka nim vieme, že zhruba polovica ľudí
+
+498
+00:24:24,203 --> 00:24:25,543
+nemá absolútne žiadne symptómy.
+
+499
+00:24:25,543 --> 00:24:28,383
+Niekoho odmerali
+a zrazu: „Ja mám koronu?
+
+500
+00:24:28,383 --> 00:24:31,723
+Veď som nič necítil.“
+
+501
+00:24:31,723 --> 00:24:32,183
+– Áno, áno.
+
+502
+00:24:32,183 --> 00:24:36,003
+– Toto isté sa dialo v Južnej
+Kórei, Singapure aj na Taiwane.
+
+503
+00:24:36,003 --> 00:24:39,563
+Túto polovicu zatiaľ vôbec nemáme ako odchytiť.
+
+504
+00:24:39,563 --> 00:24:42,463
+Musíš splniť prísne kritériá,
+aby ťa otestovali, aspoň dnes.
+
+505
+00:24:42,463 --> 00:24:46,233
+Možno sa to zmení, kým vyjde podcast.
+
+506
+00:24:46,233 --> 00:24:49,273
+Prvé, čo im v modeli
+chýba, je teda vedieť,
+
+507
+00:24:49,273 --> 00:24:51,033
+koľko ľudí je reálne nakazených.
+
+508
+00:24:51,033 --> 00:24:54,993
+Je to počiatočný bod,
+z ktorého sa má model vyvíjať.
+
+509
+00:24:54,993 --> 00:24:58,933
+Ťažko pôjdeš ďalej, keď
+nevieš, z čoho vychádzaš.
+
+510
+00:24:58,933 --> 00:25:02,733
+Takže v tomto je neistota.
+
+511
+00:25:02,733 --> 00:25:06,253
+Druhý problém je, že nevieme,
+ako rýchlo sa epidémia šíri.
+
+512
+00:25:06,253 --> 00:25:12,692
+Aká je nákazlivosť koronavírusu, alebo
+reprodukčné číslo?
+
+513
+00:25:12,692 --> 00:25:14,293
+Sú odhady.
+
+514
+00:25:14,293 --> 00:25:17,832
+Odhad je zhruba 2,5. Znamená
+to, že jeden nakazený človek
+
+515
+00:25:17,832 --> 00:25:21,653
+nakazí v priemere dva a pol ďalšieho človeka.
+
+516
+00:25:21,653 --> 00:25:25,973
+Ale toto číslo sa líši od štátu k štátu.
+
+517
+00:25:25,973 --> 00:25:28,533
+Závisí od toho, aké prísne opatrenia urobíš,
+
+518
+00:25:28,533 --> 00:25:31,173
+ako ich ľudia dodržiavajú
+
+519
+00:25:31,173 --> 00:25:33,463
+a aká je hustota osídlenia.
+
+520
+00:25:33,463 --> 00:25:40,043
+Dokonca sú náznaky, že to závisí
+od teploty a vlhkosti vzduchu.
+
+521
+00:25:40,043 --> 00:25:43,382
+Mení sa, ako dlho vírus
+prežije vo voľnom prostredí.
+
+522
+00:25:43,382 --> 00:25:47,122
+Ako dlho sa prenáša napríklad cez kľučky,
+
+523
+00:25:47,122 --> 00:25:52,743
+a neviem, v uzavretom či otvorenom prostredí.
+
+524
+00:25:52,743 --> 00:25:55,162
+To číslo veľmi lieta.
+
+525
+00:25:55,162 --> 00:25:58,983
+A berie sa taký odhad, že bude
+niekde medzi dvoma a štyrmi.
+
+526
+00:25:58,983 --> 00:26:00,112
+A oni zobrali…
+
+527
+00:26:00,112 --> 00:26:03,312
+…štyri. Nech je proste,
+že ak sa máme seknúť,
+
+528
+00:26:03,312 --> 00:26:08,632
+tak urobme radšej horší a pesimistickejší odhad.
+
+529
+00:26:08,632 --> 00:26:13,892
+Ale pri exponenciálnych javoch,
+ako je šírenie epidémie,
+
+530
+00:26:13,892 --> 00:26:18,572
+nahradiť dvojku štvorkou
+spôsobí úplne brutálny rozdiel.
+
+531
+00:26:18,572 --> 00:26:19,812
+Šialený.
+
+532
+00:26:19,812 --> 00:26:23,312
+– Jasné. Takže ich výsledok môže
+byť extrémne nadhodnotený,
+
+533
+00:26:23,312 --> 00:26:27,493
+keď zobrali veľmi bezpečné číslo.
+
+534
+00:26:27,493 --> 00:26:29,453
+– Samozrejme, budú to spresňovať.
+
+535
+00:26:29,453 --> 00:26:31,673
+To, čo urobili, bol prvý výsledok.
+
+536
+00:26:31,673 --> 00:26:36,893
+Ako teraz meriame, koľko ľudí
+sa nakazilo a ako sa to vyvíja,
+
+537
+00:26:36,893 --> 00:26:39,413
+budeme mať čoraz presnejšie odhady.
+
+538
+00:26:39,413 --> 00:26:41,713
+Takže budú môcť výrazne spresniť model
+
+539
+00:26:41,713 --> 00:26:44,452
+a predpovedať, čo sa bude diať.
+
+540
+00:26:44,452 --> 00:26:46,872
+Momentálne ten model mešká dva dni.
+
+541
+00:26:46,872 --> 00:26:50,572
+Pýtal som sa ľudí,
+ktorí na tom pracujú.
+
+542
+00:26:50,572 --> 00:26:53,672
+Vraj sa tam niečo ešte dorábalo,
+
+543
+00:26:53,672 --> 00:26:55,773
+ale simulácie bežia nanovo.
+
+544
+00:26:55,773 --> 00:26:58,112
+Trochu to mešká,
+ale nie je to tak,
+
+545
+00:26:58,112 --> 00:27:00,352
+že urobili jednu predpoveď a idú na dovolenku.
+
+546
+00:27:00,352 --> 00:27:03,072
+Aj tak tam nemajú ako odletieť.
+
+547
+00:27:03,072 --> 00:27:05,152
+Čakajú na čoraz presnejšie dáta
+
+548
+00:27:05,152 --> 00:27:07,092
+a pridávajú do modelu ďalšie aspekty,
+
+549
+00:27:07,092 --> 00:27:10,273
+aby sme mali lepšie predpovede.
+
+550
+00:27:10,273 --> 00:27:14,072
+– Aha. Takže vďaka testovaniu
+a odhaľovaniu nových prípadov
+
+551
+00:27:14,072 --> 00:27:15,993
+a tak ďalej môžu ten model spresňovať.
+
+552
+00:27:15,993 --> 00:27:19,062
+– Presne tak.
+
+553
+00:27:19,062 --> 00:27:22,443
+– Keď si s nimi bol takto
+v kontakte, tak to využijem.
+
+554
+00:27:22,443 --> 00:27:26,023
+Hovorili aj o Fergusonovom modeli?
+
+555
+00:27:26,023 --> 00:27:27,663
+Chcú ho nejako zapracovať,
+
+556
+00:27:27,663 --> 00:27:30,533
+alebo skôr budú pracovať na svojom?
+
+557
+00:27:30,533 --> 00:27:33,613
+– Bavil som sa s chalanom, ktorý to rozbieha.
+
+558
+00:27:33,613 --> 00:27:36,153
+Dával dokopy skupinu ľudí,
+
+559
+00:27:36,153 --> 00:27:39,973
+ktorí mali model previesť na slovenské pomery.
+
+560
+00:27:39,973 --> 00:27:41,933
+A teraz som videl, že spisoval výsledky,
+
+561
+00:27:41,933 --> 00:27:46,653
+takže z toho niečo bude.
+
+562
+00:27:46,653 --> 00:27:48,473
+V čase [nejasné] podcastu
+to už bude verejné.
+
+563
+00:27:48,473 --> 00:27:52,293
+Teraz som videl, že to spisuje,
+takže sa niečo dozvieme.
+
+564
+00:27:52,293 --> 00:27:55,973
+Modely treba brať s rezervou,
+lebo na Slovensku chýbajú dáta.
+
+565
+00:27:55,973 --> 00:27:59,173
+Nevieme, ako rýchlo sa to šíri
+ani koľko ľudí to má, takže…
+
+566
+00:27:59,173 --> 00:28:00,493
+– Jasné, len ma zaujímalo…
+
+567
+00:28:00,493 --> 00:28:02,892
+…či pracujú aj s týmto modelom, alebo nie.
+
+568
+00:28:02,892 --> 00:28:05,812
+– Teraz som sledoval
+prácu dvoch, troch slovenských matematikov.
+
+569
+00:28:05,812 --> 00:28:07,892
+Dvoch matematikov a jednej matematičky.
+
+570
+00:28:07,892 --> 00:28:12,453
+Skúmajú, ako sa správajú známe
+dáta, počty známych testov.
+
+571
+00:28:12,453 --> 00:28:18,852
+Snažia sa zahrnúť rôzne
+druhy neistoty a nepresnosti,
+
+572
+00:28:18,852 --> 00:28:24,043
+aby odhadli našu chybu, našu nevedomosť.
+
+573
+00:28:24,043 --> 00:28:28,243
+Všetci hovoria, že na Slovensku
+to zatiaľ vyzerá lepšie ako inde.
+
+574
+00:28:28,243 --> 00:28:30,062
+Nenastúpili sme na exponenciálny trend,
+
+575
+00:28:30,062 --> 00:28:33,882
+ale prešli na niečo, čo sa
+volá power law, mocninový rad.
+
+576
+00:28:33,882 --> 00:28:35,523
+Nerastie to ako exponenciálna funkcia,
+
+577
+00:28:35,523 --> 00:28:38,963
+ale ako nejaká mocnina. To
+je výrazne pomalší trend.
+
+578
+00:28:38,963 --> 00:28:43,062
+Mohol by to byť prejav sociálnej izolácie.
+
+579
+00:28:43,062 --> 00:28:46,822
+Rozbili sme to na
+veľmi malé chlieviky, jednotlivé domácnosti.
+
+580
+00:28:46,822 --> 00:28:52,863
+Takže prestali platiť tie epidemické rovnice.
+
+581
+00:28:52,863 --> 00:28:58,203
+– Tak áno. Zo štátov,
+kde to začalo naozaj exponenciálne rásť,
+
+582
+00:28:58,203 --> 00:29:03,883
+sme boli prví, čo zaviedli
+veľmi prísne opatrenia.
+
+583
+00:29:03,883 --> 00:29:09,563
+Hlavne deti sú už doma
+druhý alebo tretí týždeň.
+
+584
+00:29:09,563 --> 00:29:12,183
+Takže podľa mňa aj to určite pomohlo.
+
+585
+00:29:12,183 --> 00:29:16,843
+– Myslím si, že väčšina rodičov
+to vie na hodinu presne.
+
+586
+00:29:16,843 --> 00:29:19,412
+– Áno, áno.
+
+587
+00:29:19,412 --> 00:29:22,973
+Dobre, máme tu tie nedostatky.
+
+588
+00:29:22,973 --> 00:29:26,852
+A teraz v televízii, v článkoch,
+
+589
+00:29:26,852 --> 00:29:29,812
+myslím, že si o tom dokonca robil nejaké storky:
+
+590
+00:29:29,812 --> 00:29:32,233
+superšíritelia. Kto to je?
+
+591
+00:29:32,233 --> 00:29:36,372
+A ako vplývajú na tieto modely?
+
+592
+00:29:36,372 --> 00:29:38,533
+Na SIR a Fergusonov model,
+
+593
+00:29:38,533 --> 00:29:40,783
+aj ten model, čo používajú naši vedci.
+
+594
+00:29:40,783 --> 00:29:43,043
+– Som rád, že máš pocit,
+že to počúvaš odvšadiaľ.
+
+595
+00:29:43,043 --> 00:29:46,383
+Lebo mám pocit, že povedomie
+o tom pojme šírim hlavne ja.
+
+596
+00:29:46,383 --> 00:29:47,983
+Je to podľa mňa strašne dôležitý pojem.
+
+597
+00:29:47,983 --> 00:29:51,343
+Aj ja som sa to od niekoho dozvedel len nedávno.
+
+598
+00:29:51,343 --> 00:29:57,063
+– Nehovorím, že je to všade
+alebo v hlavných správach.
+
+599
+00:29:57,063 --> 00:29:59,983
+Ale počul som to už párkrát spomínané…
+
+600
+00:29:59,983 --> 00:30:02,083
+…ale skôr je to v úzadí. Máš pravdu.
+
+601
+00:30:02,083 --> 00:30:04,363
+Nie je to prvá správa.
+
+602
+00:30:04,363 --> 00:30:09,883
+Možno si to pamätám preto,
+že si mi hovoril o lekárovi,
+
+603
+00:30:09,883 --> 00:30:12,403
+ktorý bol superšíriteľom pri SARS.
+
+604
+00:30:12,403 --> 00:30:15,493
+Alebo MERS, jedno z toho, teraz si nespomínam.
+
+605
+00:30:15,493 --> 00:30:19,072
+– Dobre si spomínaš,
+bolo to pri SARS-e.
+
+606
+00:30:19,072 --> 00:30:21,993
+Hovorili sme o reprodukčnom čísle choroby,
+
+607
+00:30:21,993 --> 00:30:24,872
+že jeden nakazený nakazí
+dva a pol ďalších.
+
+608
+00:30:24,872 --> 00:30:27,653
+Ale to číslo je len priemer.
+
+609
+00:30:27,653 --> 00:30:30,592
+V skutočnosti pri chorobách
+platí, že väčšina ľudí
+
+610
+00:30:30,592 --> 00:30:35,453
+nakazí veľmi málo ľudí, nula až jedného.
+
+611
+00:30:35,453 --> 00:30:40,143
+A zopár ľudí nakazí desať ďalších.
+
+612
+00:30:40,143 --> 00:30:44,363
+Napríklad pri MERS,
+čo je Middle [nejasné] Respiratory Syndrome,
+
+613
+00:30:44,363 --> 00:30:48,803
+ide o epidémiu predchodcu koronavírusu,
+
+614
+00:30:48,803 --> 00:30:51,643
+ktorý sa šíril na Blízkom východe.
+
+615
+00:30:51,643 --> 00:30:58,723
+Myslím, že asi päť percent
+ľudí nakazilo viac ako ôsmich.
+
+616
+00:30:58,723 --> 00:31:01,623
+A tri štvrtiny ľudí
+nakazili nula až jedného,
+
+617
+00:31:01,623 --> 00:31:04,123
+teda menej ako jedného človeka.
+
+618
+00:31:04,123 --> 00:31:08,203
+Úplne malá, privilegovaná
+skupinka teda ťahá epidémiu
+
+619
+00:31:08,203 --> 00:31:10,523
+a udržiava ju pri živote.
+
+620
+00:31:10,523 --> 00:31:15,003
+Keď si to pri MERS-e spočítaš,
+epidémia by nemala existovať.
+
+621
+00:31:15,003 --> 00:31:20,763
+Šíri sa tak pomaly, že bez
+superšíriteľov by vymrela.
+
+622
+00:31:20,763 --> 00:31:23,423
+Ale proste pravidelne…
+
+623
+00:31:23,423 --> 00:31:26,683
+Keby tých päť percent
+superšíriteľov neexistovalo,
+
+624
+00:31:26,683 --> 00:31:27,263
+MERS by nebola.
+
+625
+00:31:27,263 --> 00:31:31,342
+MERS by neexistoval,
+a napriek tomu ho tu máme.
+
+626
+00:31:31,342 --> 00:31:35,983
+Koľko? Zhruba desať rokov.
+
+627
+00:31:35,983 --> 00:31:38,842
+Bežná epidémia sa správa exponenciálne.
+
+628
+00:31:38,842 --> 00:31:41,543
+Vystrelí, potom sa dostane pod kontrolu
+
+629
+00:31:41,543 --> 00:31:44,362
+a následne veľmi rýchlo klesne.
+
+630
+00:31:44,362 --> 00:31:49,062
+MERS sa správa úplne inak. Ide
+po takých zvláštnych skokoch.
+
+631
+00:31:49,062 --> 00:31:51,683
+Takmer nič sa nedeje
+a potom príde obrovský skok.
+
+632
+00:31:51,683 --> 00:31:56,563
+Lebo napríklad kórejský obchodný zástupca
+
+633
+00:31:56,563 --> 00:31:58,883
+bol na Blízkom východe,
+potom išiel do nemocnice
+
+634
+00:31:58,883 --> 00:31:59,843
+v nejakom…
+
+635
+00:31:59,843 --> 00:32:02,743
+…kórejskom meste. Tam nakazil štrnásť ľudí,
+
+636
+00:32:02,743 --> 00:32:04,143
+jeden z nich nakazil ďalších päťdesiat.
+
+637
+00:32:04,143 --> 00:32:07,803
+Vieš, až jeden človek proste vytvorí
+
+638
+00:32:07,803 --> 00:32:11,303
+také malé lokálne centrum epidémie.
+
+639
+00:32:11,303 --> 00:32:12,843
+Potom sa zasa dlho nič nedeje
+
+640
+00:32:12,843 --> 00:32:18,182
+a potom o pár rokov zas taký boom.
+
+641
+00:32:18,182 --> 00:32:22,922
+Dobre si povedal, že taký
+superšíriteľ bol aj pri SARS-e.
+
+642
+00:32:22,922 --> 00:32:27,783
+Bol to doktor, ktorý ošetroval
+ľudí nakazených SARS-om.
+
+643
+00:32:27,783 --> 00:32:31,963
+Odišiel na svadbu, aj
+keď už mal príznaky.
+
+644
+00:32:31,963 --> 00:32:32,913
+– Hej.
+
+645
+00:32:32,913 --> 00:32:37,793
+– Býval v medzinárodnom
+hoteli, kde ocapkal gombíky…
+
+646
+00:32:37,793 --> 00:32:40,513
+– Vo výťahu, presne.
+
+647
+00:32:40,513 --> 00:32:42,593
+– A všetci, no nie všetci, ale mnohí,
+
+648
+00:32:42,593 --> 00:32:46,733
+ktorí tým výťahom išli
+zrejme na to isté poschodie,
+
+649
+00:32:46,733 --> 00:32:51,933
+si chorobu potom so sebou
+odniesli na medzinárodné lety.
+
+650
+00:32:51,933 --> 00:32:53,953
+Nakazili ľudí v Kanade,
+
+651
+00:32:53,953 --> 00:32:57,263
+na Taiwane a neviem kde všade ešte.
+
+652
+00:32:57,263 --> 00:33:01,102
+Spomínali sme Týfusovú Mary,
+tiež príklad superšíriteľa.
+
+653
+00:33:01,102 --> 00:33:03,582
+Ona bola ten zákerný carrier.
+
+654
+00:33:03,582 --> 00:33:09,153
+Vôbec nemala symptómy
+choroby, len ju šírila ďalej.
+
+655
+00:33:09,153 --> 00:33:14,453
+Aj koronavírus už má také
+svoje… Ako sa to povie?
+
+656
+00:33:14,453 --> 00:33:17,973
+Nie hviezdy, ale antihviezdy.
+
+657
+00:33:17,973 --> 00:33:20,613
+– Áno. Neslávnych ľudí.
+
+658
+00:33:20,613 --> 00:33:22,443
+– Presne.
+
+659
+00:33:22,443 --> 00:33:25,503
+Taká šesťdesiatdvaročná pani v Kórei,
+
+660
+00:33:25,503 --> 00:33:28,703
+ktorá chodila na bohoslužby, mala symptómy.
+
+661
+00:33:28,703 --> 00:33:32,023
+– Hej, tá kresťanská
+sekta v Kórei, že?
+
+662
+00:33:32,023 --> 00:33:34,862
+– Áno. Mala symptómy, ale
+povedala, že nebola v zahraničí,
+
+663
+00:33:34,862 --> 00:33:38,822
+tak sa nepôjde otestovať,
+že to je proste niečo iné.
+
+664
+00:33:38,822 --> 00:33:42,602
+Ona nakazila päťdesiat, podľa
+odhadov možno až sto ľudí.
+
+665
+00:33:42,602 --> 00:33:46,862
+Oni nakazili päťsto ďalších
+a tí dvetisícpäťsto ďalších.
+
+666
+00:33:46,862 --> 00:33:48,060
+Čiže ona sama má na pleciach…
+
+667
+00:33:48,060 --> 00:33:51,433
+– A bol tam ešte problém,
+že tá sekta sa stretávala
+
+668
+00:33:51,433 --> 00:33:53,853
+na väčších bohoslužbách.
+
+669
+00:33:53,853 --> 00:33:57,213
+Aj to prispelo k tomu, že
+sa to šírilo strašne rýchlo.
+
+670
+00:33:57,213 --> 00:34:00,313
+– Áno, ale, ak si správne spomínam…
+
+671
+00:34:00,313 --> 00:34:01,413
+…spomínam…
+
+672
+00:34:01,413 --> 00:34:03,353
+– Áno, určite, bol to prvotný…
+
+673
+00:34:03,353 --> 00:34:07,453
+Ale ani to nepomohlo, že na
+omšu chodilo deväťtisíc ľudí.
+
+674
+00:34:07,453 --> 00:34:09,082
+– No jasné.
+
+675
+00:34:09,082 --> 00:34:14,622
+A v podstate Južná Kórea je
+vzorná v tom, že veľa testujú.
+
+676
+00:34:14,622 --> 00:34:16,942
+Sledujú, kto s kým prichádza do kontaktu.
+
+677
+00:34:16,942 --> 00:34:18,922
+Keď hneď zistia jedného nakazeného,
+
+678
+00:34:18,922 --> 00:34:23,402
+izolujú aj tých ďalších, ktorí
+mohli byť nakazení, a otestujú ich.
+
+679
+00:34:23,402 --> 00:34:25,362
+Táto pani im ušla.
+
+680
+00:34:25,362 --> 00:34:27,702
+Označuje sa ako pacientka číslo štrnásť,
+
+681
+00:34:27,702 --> 00:34:30,762
+lebo bola pravdepodobne štrnásta nakazená.
+
+682
+00:34:30,762 --> 00:34:35,722
+Nedokázali ju tak odsledovať
+a ona chorobu šírila ďalej.
+
+683
+00:34:35,722 --> 00:34:38,902
+Je v tom aj zaujímavá matematika.
+
+684
+00:34:38,902 --> 00:34:44,422
+Keď robíš matematické
+simulácie šírenia pandémie,
+
+685
+00:34:44,422 --> 00:34:48,523
+každému takému chlieviku, Novým Zámkom,
+
+686
+00:34:48,523 --> 00:34:52,802
+Petržalke, neviem čomu, prisudzuješ
+reprodukčný faktor.
+
+687
+00:34:52,802 --> 00:34:55,762
+Nákazlivosť choroby teda priradíš náhodne.
+
+688
+00:34:55,762 --> 00:34:59,642
+Keď napríklad vieme, že
+priemer je dva a pol,
+
+689
+00:34:59,642 --> 00:35:04,372
+ľuďom dávaš povedzme
+hodnoty od nuly po štyri.
+
+690
+00:35:04,372 --> 00:35:06,792
+Ale nie rovnomerne.
+
+691
+00:35:06,792 --> 00:35:09,132
+Jednotka a štvorka nemajú
+rovnakú pravdepodobnosť.
+
+692
+00:35:09,132 --> 00:35:11,852
+Urobíš tam
+váhy podľa rozdielnych pravdepodobností.
+
+693
+00:35:11,852 --> 00:35:14,772
+Najpravdepodobnejšie sú hodnoty okolo nuly
+
+694
+00:35:14,772 --> 00:35:18,032
+a o trochu menej ich je okolo štvorky.
+
+695
+00:35:18,032 --> 00:35:20,713
+– Jasné, nie všetci sú superšíritelia.
+
+696
+00:35:20,713 --> 00:35:23,512
+– Štvorka ešte nie je superšíriteľ,
+
+697
+00:35:23,512 --> 00:35:26,312
+je to len horší bežný šíriteľ.
+
+698
+00:35:26,312 --> 00:35:31,092
+– Alebo nemajú až taký veľký rozsah.
+
+699
+00:35:31,092 --> 00:35:34,213
+Ako sme sa bavili pri
+MERS-e, koľko si hovoril?
+
+700
+00:35:34,213 --> 00:35:39,572
+Dve tretiny ľudí boli
+od nuly pod jedného.
+
+701
+00:35:39,572 --> 00:35:44,372
+Čiže rozdelenie pravdepodobnosti nákazlivosti
+je nerovnomerné.
+
+702
+00:35:44,372 --> 00:35:47,572
+Niektorí viac, niektorí menej.
+
+703
+00:35:47,572 --> 00:35:50,392
+– Keby si si urobil graf, veľmi rýchlo klesá.
+
+704
+00:35:50,392 --> 00:35:54,092
+Najviac ľudí nenakazí nikoho,
+potom dvoch, troch, štyroch.
+
+705
+00:35:54,092 --> 00:35:55,852
+Potom je tam prakticky nič
+
+706
+00:35:55,852 --> 00:35:58,252
+a zrazu to vyskočí niekde pri desiatke.
+
+707
+00:35:58,252 --> 00:35:59,912
+Že to sú zrazu tí…
+
+708
+00:35:59,912 --> 00:36:01,952
+…superšíritelia?
+
+709
+00:36:01,952 --> 00:36:07,072
+– V štatistike sa hovorí,
+že toto rozdelenie má silný
+
+710
+00:36:07,072 --> 00:36:12,352
+alebo ťažký chvost. Niekedy
+sa hovorí heavy tail.
+
+711
+00:36:12,352 --> 00:36:16,312
+– Čo to vlastne ťahá.
+
+712
+00:36:16,312 --> 00:36:19,912
+– Pri SARS-e platilo
+niečo, čo majú absolventi
+
+713
+00:36:19,912 --> 00:36:24,432
+fakulty manažmentu asi
+niekde na chrbte vytetované.
+
+714
+00:36:24,432 --> 00:36:28,562
+Paretovo pravidlo. A to hovorí, že…
+
+715
+00:36:28,562 --> 00:36:31,302
+Dvadsať percent výsledku…
+
+716
+00:36:31,302 --> 00:36:34,842
+Osemdesiat percent výsledku
+spôsobí dvadsať percent úsilia.
+
+717
+00:36:34,842 --> 00:36:40,043
+Alebo teda niečo také, že…
+
+718
+00:36:40,043 --> 00:36:45,322
+– Áno. Osemdesiat percent práce
+spravíš za dvadsať percent času.
+
+719
+00:36:45,322 --> 00:36:48,062
+– Dá sa to napasovať na
+hocičo. Osemdesiat percent
+
+720
+00:36:48,062 --> 00:36:51,072
+vieš napasovať na sedemdesiat aj
+šesťdesiatpäť, keď prižmúriš oči.
+
+721
+00:36:51,072 --> 00:36:57,572
+Ale SARS sa správal takmer
+presne podľa tohto pravidla.
+
+722
+00:36:57,572 --> 00:37:04,432
+Osemdesiat percent infekcií malo
+na starosti dvadsať percent ľudí.
+
+723
+00:37:04,432 --> 00:37:09,173
+– Čiže superšíritelia
+sú ten chvost ľudí.
+
+724
+00:37:09,173 --> 00:37:10,773
+– Áno, ten chvost, chvost.
+
+725
+00:37:10,773 --> 00:37:13,572
+Ale aj tí, čo nakazili troch, štyroch.
+
+726
+00:37:13,572 --> 00:37:17,052
+A väčšina nenakazila
+nikoho, ale čo tam po tom,
+
+727
+00:37:17,052 --> 00:37:20,452
+keď dvadsať percent nakazilo
+aj za všetkých ostatných.
+
+728
+00:37:20,452 --> 00:37:22,202
+– Jasné.
+
+729
+00:37:22,202 --> 00:37:27,622
+Máme z výsledkov a dát, ktoré teraz máme,
+
+730
+00:37:27,622 --> 00:37:33,523
+niečo, že by sa korona,
+COVID-19, správala podobne?
+
+731
+00:37:33,523 --> 00:37:37,642
+Alebo je ešte príliš skoro
+hovoriť o takých výsledkoch?
+
+732
+00:37:37,642 --> 00:37:41,963
+– Nie je úplne skoro, ale
+nevidel som to ešte spracované.
+
+733
+00:37:41,963 --> 00:37:44,622
+Už sa lepšie spracúvajú čínske dáta,
+
+734
+00:37:44,622 --> 00:37:48,262
+aj keď sa ukazuje, že ich buď veľa nezverejnili,
+
+735
+00:37:48,262 --> 00:37:50,463
+alebo ani sami nevedeli.
+
+736
+00:37:50,463 --> 00:37:54,242
+Ukazuje sa, že keď začali zatvárať školy,
+
+737
+00:37:54,242 --> 00:37:56,382
+poznali len dvadsať percent prípadov.
+
+738
+00:37:56,382 --> 00:38:00,153
+V skutočnosti bola situácia
+oveľa horšia, než sa myslelo.
+
+739
+00:38:00,153 --> 00:38:02,512
+Teraz neviem, či nevedeli, alebo len nepovedali,
+
+740
+00:38:02,512 --> 00:38:05,073
+aby si neurobili zlý obraz.
+
+741
+00:38:05,073 --> 00:38:07,293
+Až teraz sa začínajú
+lepšie pozerať na čísla
+
+742
+00:38:07,293 --> 00:38:10,193
+a dozvieme sa viac, koľko je superšíriteľov.
+
+743
+00:38:10,193 --> 00:38:16,693
+Už okrem tej pani z kórejského kostola poznáme
+
+744
+00:38:16,693 --> 00:38:18,392
+prípad newyorského právnika,
+
+745
+00:38:18,392 --> 00:38:21,032
+ktorý v komunite nakazil
+ďalších asi dvadsať ľudí.
+
+746
+00:38:21,032 --> 00:38:26,892
+Asi je to ako pri SARS-e,
+superšíritelia sú prítomní.
+
+747
+00:38:26,892 --> 00:38:29,692
+U nás to napríklad znamená
+dávať veľký pozor na to,
+
+748
+00:38:29,692 --> 00:38:30,752
+aby boli zdraví doktori.
+
+749
+00:38:30,752 --> 00:38:36,412
+Prichádzajú do kontaktu
+s najväčším počtom chorých,
+
+750
+00:38:36,412 --> 00:38:39,512
+aj s takými, čo o tom nevedia.
+
+751
+00:38:39,512 --> 00:38:42,492
+Zároveň stretávajú ľudí s oslabeným zdravím,
+
+752
+00:38:42,492 --> 00:38:45,802
+ktorých môžu nakaziť.
+
+753
+00:38:45,802 --> 00:38:51,182
+Môžu nakaziť aj ďalší zdravotnícky personál,
+
+754
+00:38:51,182 --> 00:38:55,503
+ktorý je veľmi dôležitý.
+Ľudí z prvej línie.
+
+755
+00:38:55,503 --> 00:38:59,842
+Doktorov, možno farmaceutov, ošetrovateľov,
+
+756
+00:38:59,842 --> 00:39:01,943
+sestričky, ľudí zo sanitiek.
+
+757
+00:39:01,943 --> 00:39:05,023
+Tí by mali byť najviac testovaní,
+
+758
+00:39:05,023 --> 00:39:09,582
+aby sa z nich nechcene nestali superšíritelia.
+
+759
+00:39:09,582 --> 00:39:12,883
+– Jasné, a na tie [nejasné] skupiny osôb.
+
+760
+00:39:12,883 --> 00:39:16,043
+– V druhej vlne potom pokojne aj predavačky
+
+761
+00:39:16,043 --> 00:39:18,702
+alebo ľudia na pošte.
+
+762
+00:39:18,702 --> 00:39:20,883
+Hocikto, kto prichádza do
+kontaktu s množstvom ľudí.
+
+763
+00:39:20,883 --> 00:39:24,642
+Ja som za posledné dva týždne
+prišiel do kontaktu s piatimi.
+
+764
+00:39:24,642 --> 00:39:28,972
+Aj keby som bol infekčný,
+viac ako piatich nenakazím.
+
+765
+00:39:28,972 --> 00:39:32,332
+Ale keď v obchode príde do
+kontaktu s dvesto ľuďmi,
+
+766
+00:39:32,332 --> 00:39:34,952
+je oveľa väčšia možnosť, že
+bude šíriť chorobu ďalej.
+
+767
+00:39:34,952 --> 00:39:37,832
+Preto by mal mať prednosť pri testovaní.
+
+768
+00:39:37,832 --> 00:39:40,233
+– Aj keby nakazil dvadsať z dvesto,
+
+769
+00:39:40,233 --> 00:39:41,952
+už sa stáva superšíriteľom.
+
+770
+00:39:41,952 --> 00:39:47,392
+– Hej, presne. Moje infekčné
+schopnosti by bledli závisťou.
+
+771
+00:39:47,392 --> 00:39:49,173
+Ďakujem Bohu.
+
+772
+00:39:49,173 --> 00:39:50,132
+– Wow.
+
+773
+00:39:50,132 --> 00:39:51,392
+Veľmi zaujímavá téma.
+
+774
+00:39:51,392 --> 00:39:55,852
+Myslím, že by sme sa o tom
+mohli rozprávať ešte hodiny.
+
+775
+00:39:55,852 --> 00:39:59,912
+A myslím, že by to zaujímalo aj…
+
+776
+00:39:59,912 --> 00:40:03,672
+…ľudí. Ale asi by sme už mohli…
+
+777
+00:40:03,672 --> 00:40:06,592
+– Ale kto by to potom strihal?
+
+778
+00:40:06,592 --> 00:40:07,952
+– Asi by sme už mohli končiť.
+
+779
+00:40:07,952 --> 00:40:10,472
+Samko, chceš k tomu ešte niečo povedať?
+
+780
+00:40:10,472 --> 00:40:14,772
+– Ani nie. Ale dbajte na to, aby
+sa z vás nestali superšíritelia.
+
+781
+00:40:14,772 --> 00:40:17,213
+Alebo si vás nájdeme.
+
+782
+00:40:17,213 --> 00:40:19,332
+– Super je byť super, ale nie šíriteľom.
+
+783
+00:40:19,332 --> 00:40:21,553
+– To je až na tričko.
+
+784
+00:40:21,553 --> 00:40:22,452
+– To je až na tričko.
+
+785
+00:40:22,452 --> 00:40:27,153
+Nové vedátorské tričko, koronavírusové.
+
+786
+00:40:27,153 --> 00:40:29,733
+– Dobre. Veľmi pekne
+ďakujem za dnešný rozhovor
+
+787
+00:40:29,733 --> 00:40:32,653
+k tejto fascinujúcej téme.
+
+788
+00:40:32,653 --> 00:40:35,693
+– Ja ďakujem za rozhovor tiež.
+
+789
+00:40:35,693 --> 00:40:39,293
+– A našim poslucháčom ďakujem,
+že ste si nás [nejasné],
+
+790
+00:40:39,293 --> 00:40:42,972
+že nás počúvate. Nájdete
+nás na našej stránke…
+
+791
+00:40:42,972 --> 00:40:46,592
+…vedator.space, na všetkých
+podcastových platformách,
+
+792
+00:40:46,592 --> 00:40:50,952
+ako Spotify, Apple Podcasty,
+Google Podcasty a tak ďalej.
+
+793
+00:40:50,952 --> 00:40:52,472
+Sme radi, že nás počúvate.
+
+794
+00:40:52,472 --> 00:40:55,832
+Ak zvážite, že nás chcete podporiť,
+
+795
+00:40:55,832 --> 00:40:58,572
+môžete nás podporiť cez Patreon.
+
+796
+00:40:58,572 --> 00:41:00,472
+Pekný deň vám prajem, dopočutia.
+
+797
+00:41:00,472 --> 00:41:02,552
+Majte sa pekne.
+
+798
+00:41:02,552 --> 00:41:06,840
+– Majte sa.
+
+799
+00:41:06,840 --> 00:41:08,080
+Moje ruky.
+
+800
+00:41:08,080 --> 00:41:10,490
+Dúfam, že nahrávaš ešte,
+to bude dobré na záver.
+
