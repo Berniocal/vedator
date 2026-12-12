@@ -21,6 +21,19 @@ Automatický workflow `.github/workflows/update-podcast-feed.yml` denně stáhne
 
 Teprve potom se mají commitnout `episodes.json` a `content-v2.json`.
 
+### Redakční kontrola před dokončením nového dílu
+
+Samotné přidání z RSS není hotový díl. Ověř celý veřejný přepis a identitu nahrávky, oba jazyky popisu, kapitol a titulků, formát FAQ podle obsahu, relevantní série, oficiální video a skutečné odkazy na starší díly. Odkaz patří přímo do kapitoly, kde zazněl; nejasný cíl nehádej.
+
+Pro každý nový veřejný díl samostatně zaznamenej do **Slibů**:
+
+1. Nové závazné sliby doložené doslovným výrokem a časem v originálním MP3.
+2. Nezávazné nápady. Vtip, podmíněnou úvahu ani placený bonus nepočítej jako závazek.
+3. Doložená splnění dřívějších příslibů. Projdi relevantní otevřené položky i ze starších epizod. Oprav stav existující karty, zachovej její identitu a připoj číslo a čas původního výroku i dokladu splnění. Pouhé opakování, tematická podobnost nebo avízo nejsou důkaz.
+
+Jestli je veřejný slíbený odkaz už v oficiálním popisu stejného dílu, eviduj jej jednou jako nový a hned splněný slib. Popis videa a popis RSS jsou dva různé zdroje, nezaměňuj je. Nulový výsledek zapiš až po kontrole, nedostupný podklad jako neověřený. Před závěrečným označením dílu za kompletní zkontroluj zveřejněné Sliby a v hlášení vypiš, které starší položky se skutečně splnily.
+
+
 ## Popisek epizody a Číst více
 
 U epizody jsou záměrně dvě různé podoby popisu a nesmí se znovu sloučit do jedné:

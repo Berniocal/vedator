@@ -6,24 +6,24 @@
   "link": "https://vedatorskypodcast.podigee.io/411-vedatorsky-podcast-367-kvantove-snurky",
   "guid": "ad70f394d02418208e3ba3abca1656ac",
   "audio": "https://audio.podigee-cdn.net/2675388-m-59ca03e96dc72a60d0ad9dfb9230ba3a.mp3?source=feed",
-  "status": "catalog-ready-editorial-pending",
+  "status": "catalog-and-summary-live-native-caption-and-promises-reviewed",
   "sourceFeed": "https://vedatorskypodcast.podigee.io/feed/mp3",
   "checkedAt": "2026-12-12",
   "officialArticle": "https://vedator.space/vedatorsky-podcast-367-kvantove-snurky/",
   "videoVerification": "Official Vedátor SK Atom feed confirms video ID, channel and episode title; MP3 vs YouTube acoustic clock not compared.",
   "sourceRepositorySHA": "2384a90510eb56919b887069998a2cc26ff941bc",
-  "sourceSrt": null,
-  "sourceSrtSha256": null,
-  "fullRead": false,
-  "summaryItemsCs": null,
-  "summaryItemsSk": null,
-  "format": "pending-entire-transcript-review",
-  "newPromises": null,
-  "newIdeas": null,
-  "attachedMentions": null,
-  "olderFulfilled": null,
-  "ownCaptionCountCs": null,
-  "ownCaptionCountSk": null,
+  "sourceSrt": "captions/episode-367.sk.srt",
+  "sourceSrtSha256": "49fa5ce515315e5afd1244af667b69790f190b10924cb4245ace75403f58ab9f",
+  "fullRead": true,
+  "summaryItemsCs": 21,
+  "summaryItemsSk": 21,
+  "format": "normal-interview",
+  "newPromises": 1,
+  "newIdeas": 1,
+  "attachedMentions": 0,
+  "olderFulfilled": 1,
+  "ownCaptionCountCs": 746,
+  "ownCaptionCountSk": 746,
   "published": false,
   "blockers": [
     {
@@ -43,7 +43,7 @@
     }
   ],
   "seriesReview": "Pending review of full native audio transcript; not inferred from title or description.",
-  "nextAction": "Complete the full native Slovak MP3 transcript and Czech/Slovak editorial and acoustic review. Verify genuine prior-episode mentions and place them in the matching chapter, captions, reader and links list. Do not mark the editorial work finished before deployment.",
+  "nextAction": "Udržet evidenci Slibů i odkazů u každého dalšího veřejného dílu; nejasný cíl zmínky z 24:19 nehádat.",
   "priorEpisode366": {
     "complete": true,
     "merge": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
@@ -69,6 +69,15 @@
   "sourceAudioSha256": "f87736115474ad83fda48d5a556bc6795ecf5fd301a19513f24850595e33db3a",
   "sourceAudioBytes": 44936770,
   "sourceAudioDuration": 3176.881633,
-  "earlierEpisodeReferences": null,
-  "catalogEntryVerified": true
+  "earlierEpisodeReferences": {
+    "verified": 0,
+    "unresolved": [
+      {
+        "seconds": 1459.06,
+        "topic": "Náhodné výpočty a simulace"
+      }
+    ]
+  },
+  "catalogEntryVerified": true,
+  "sourceSrtOrigin": "Original publisher MP3; not a YouTube transcript."
 }

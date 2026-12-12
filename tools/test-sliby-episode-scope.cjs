@@ -11,11 +11,11 @@ const audit=JSON.parse(fs.readFileSync('sliby/episode-scope-review.json','utf8')
 const key=r=>JSON.stringify([r.candidate,r.tema]);
 const checked=new Set(audit.entries.map(key));
 assert.equal(checked.size,53);
-assert.equal(data.findings.length,908);
+assert.equal(data.findings.length,910);
 assert.deepEqual(data.findings.map(key),data.archive.findings.map(key),'Archive retains exact historical rows');
 for(const list of [data.findings,data.archive.findings]){
- assert.equal(list.filter(r=>r.section==='episodes').length,272);
- assert.equal(list.filter(r=>r.section==='other').length,636);
+ assert.equal(list.filter(r=>r.section==='episodes').length,273);
+ assert.equal(list.filter(r=>r.section==='other').length,637);
  for(const entry of audit.entries){
   const matches=list.filter(r=>key(r)===key(entry));
   assert.equal(matches.length,1,'Reviewed record must be unique: '+key(entry));
@@ -23,12 +23,12 @@ for(const list of [data.findings,data.archive.findings]){
   assert.equal(matches[0].sectionReason,entry.why,'Reason traceability preserved');
  }
 }
-assert.deepEqual(data.sections.options.map(x=>x.count),[272,636]);
-assert.deepEqual(data.archive.sections.options.map(x=>x.count),[272,636], 'Reset archive section totals must match');
-assert.equal(data.sections.review.reviewedFindings,908);
+assert.deepEqual(data.sections.options.map(x=>x.count),[273,637]);
+assert.deepEqual(data.archive.sections.options.map(x=>x.count),[273,637], 'Reset archive section totals must match');
+assert.equal(data.sections.review.reviewedFindings,910);
 assert.equal(data.sections.scopeCorrection.movedFromEpisodes,53);
 for(const field of ['kategorie','stav']){
  const counts=field==='kategorie'?data.classification.categoryCounts:data.classification.statusCounts;
  for(const [value,total] of Object.entries(counts))assert.equal(data.findings.filter(r=>r[field]===value).length,total);
 }
-console.log('PASS: all 53 exact review keys in Ostatni, 272 episode rows, 636 other rows, all 908 records and stable categories/statuses.');
+console.log('PASS: all 53 exact review keys in Ostatni, 273 episode rows, 637 other rows, all 910 records and stable categories/statuses.');
