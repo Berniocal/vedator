@@ -21,6 +21,33 @@ function decodeEntities(value){
 function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function escapeAttr(value){return escapeHtml(value)}
 
+
+function httpUrl(value){
+  if(!/^https?:\/\//i.test(value)||/[\u0000-\u0020\u007f<>"'\\]/.test(value))return '';
+  try{const parsed=new URL(value);return parsed.hostname&&!parsed.username&&!parsed.password?value:''}catch{return ''}
+}
+function descriptionAnchor(href,label=href){
+  return `<a href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+function formatPlainFeedDescription(value){
+  // Podigee may return bare text with blank lines and plain URLs instead of
+  // the existing Podbean paragraph/anchor markup. Escape the original text.
+  const content=decodeEntities(value).replace(/\r\n?/g,'\n').trim();
+  const toLine=line=>{
+    const links=/https?:\/\/[^\s<>"']+/gi;
+    let last=0,result='';
+    for(const match of line.matchAll(links)){
+      const raw=match[0];let candidate=raw.replace(/[.,;:!?]+$/,'');
+      while(candidate.endsWith(')')&&candidate.split(')').length>candidate.split('(').length)candidate=candidate.slice(0,-1);
+      const href=httpUrl(candidate);
+      result+=escapeHtml(line.slice(last,match.index))+(href?descriptionAnchor(href)+escapeHtml(raw.slice(href.length)):escapeHtml(raw));
+      last=match.index+raw.length;
+    }
+    return result+escapeHtml(line.slice(last));
+  };
+  return content.split(/\n[^\S\n]*\n+/).map(paragraph=>`<p>${paragraph.split('\n').map(line=>toLine(line.trim())).join('<br>')}</p>`).join('\n');
+}
+
 const ALLOWED_TAGS=new Set(['p','br','a','ul','ol','li','strong','b','em','i','blockquote','h2','h3','h4']);
 function sanitizeRichHtml(value){
   return String(value||'')
@@ -130,6 +157,22 @@ const sourceEpisodes=Array.isArray(feed)?feed:(feed.episodes||[]);
 const rawById=new Map(sourceEpisodes.map(episode=>[String(episode.id||''),episode]).filter(([id])=>id));
 const rawByNumber=new Map(sourceEpisodes.filter(episode=>Number(episode.number)>0).map(episode=>[Number(episode.number),episode]));
 const data=JSON.parse(read('content-v2.json'));
+const descriptionLinksDocument=JSON.parse(read('episode-description-links.json'));
+if(descriptionLinksDocument.version!==1||!Array.isArray(descriptionLinksDocument.links))throw new Error('Invalid official description links');
+const officialDescriptionLinks=new Map();
+for(const link of descriptionLinksDocument.links){
+  if(!rawById.has(link.guid)||!httpUrl(link.url)||!httpUrl(link.source)||!(link.title?.cs&&link.title?.sk))throw new Error('Invalid official description link: '+link.guid);
+  const list=officialDescriptionLinks.get(link.guid)||[];
+  if(list.some(x=>x.url===link.url))throw new Error('Duplicate official description link: '+link.url);
+  list.push(link);officialDescriptionLinks.set(link.guid,list);
+}
+function addOfficialDescriptionLinks(html,id,language){
+  const entries=(officialDescriptionLinks.get(id)||[]).filter(link=>!html.includes(`href="${escapeAttr(link.url)}"`));
+  if(!entries.length)return html;
+  const additions=entries.map(link=>`<p>${descriptionAnchor(link.url,link.title[language])}</p>`).join('\n');
+  const afterLead=html.indexOf('</p>');
+  return afterLead>=0?html.slice(0,afterLead+4)+'\n'+additions+html.slice(afterLead+4):html+'\n'+additions;
+}
 const audit=JSON.parse(read('sliby/index.html').match(/id="audit-data">([\s\S]*?)<\/script>/)[1]);
 const manualScope={};
 vm.runInNewContext(read('sliby/admin-status.js'),manualScope);
@@ -139,12 +182,16 @@ let aiLinkEpisodeCount=0,aiLinkCount=0;
 let fullDescriptionCount=0,richDescriptionCount=0,translatedFullDescriptionCount=0,translatedRichDescriptionCount=0;
 for(const episode of data.episodes||[]){
   const raw=rawById.get(String(episode.id||''))||rawByNumber.get(Number(episode.number)||0);if(!raw)continue;
-  const rich=sanitizeRichHtml(raw.description);const full=richHtmlToText(rich);if(!full)continue;
+  const original=String(raw.description||'');
+  const isPlainWithLinks=!/<[a-z][^>]*>/i.test(original)&&/https?:\/\//i.test(original);
+  const sourceRich=isPlainWithLinks?formatPlainFeedDescription(original):sanitizeRichHtml(original);
+  const rich=addOfficialDescriptionLinks(sourceRich,episode.id,'sk');
+  const full=richHtmlToText(rich);if(!full)continue;
   episode.fullDescription=full;episode.fullDescriptionHtml=rich;fullDescriptionCount++;if(rich)richDescriptionCount++;
   if(episode.i18n?.sk){episode.i18n.sk.fullDescription=full;episode.i18n.sk.fullDescriptionHtml=rich}
   if(episode.i18n?.cs){
     const lead=String(episode.i18n.cs.description||'').trim()||translatePlain(String(episode.description||''));
-    const translatedRich=sanitizeRichHtml(translateRichHtml(rich,lead,episode.i18n?.sk?.description));
+    const translatedRich=addOfficialDescriptionLinks(sanitizeRichHtml(translateRichHtml(sourceRich,lead,episode.i18n?.sk?.description)),episode.id,'cs');
     const translated=richHtmlToText(translatedRich)||translatePlain(full)||full;
     episode.i18n.cs.fullDescription=translated;
     episode.i18n.cs.fullDescriptionHtml=translatedRich||rich;

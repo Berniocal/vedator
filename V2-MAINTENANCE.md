@@ -44,6 +44,8 @@ U epizody jsou záměrně dvě různé podoby popisu a nesmí se znovu sloučit 
 
 `tools/augment-v2-full-descriptions.mjs` musí plný HTML popis vytvářet z původního `episodes.json`. U české varianty zachová strukturu HTML a odkazy, ale použije existující překlady prvního odstavce a promo textů ze `episode-translations-*.js`.
 
+Pokud RSS pošle prostý text (například Podigee), build jej převede na odstavce a z HTTP(S) adres vytvoří klikací odkazy. CZ úvod nahrazuje SK úvod, nepřidává ho podruhé. Doložený veřejný odkaz z oficiálního popisku videa, který v RSS chybí, lze doplnit z `episode-description-links.json` s odkazem na původní zdroj. Není to odkaz na jiný díl: ty zůstávají v `episode-references.json` s konkrétní kapitolou a doloženou vazbou.
+
 **Nikdy nepoužívej `fullDescription` ani `fullDescriptionHtml` pro vyhledávání.** Vyhledávání epizod má stejně jako stará verze končit před větou `Podcast vzniká ... spolupráci ... SME`; sponzorské texty a odkazy za ní nesmějí ovlivnit výsledky.
 
 Při změně `Číst více` vždy ověř díl 347 v reálném browser testu `tools/test-v2-real-readmore-browser.mjs`: po rozbalení musí být vidět SME a promo odstavce, odkazy Herohero/Martinus musí být klikací, po sbalení musí zmizet a `herohero` nesmí být v search indexu.
