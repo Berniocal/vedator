@@ -151,6 +151,15 @@ const DATA={
       ]
     },
     {
+      "time": "48:11",
+      "seconds": 2891,
+      "title": "Proč se Fermi dostal do Los Alamos?",
+      "points": [
+        "Moderátoři připomínají, že Fermi přešel na jaře 1943 do Oppenheimerova týmu.",
+        "Pozadí projektu Manhattan už rozebírali v dílech o Feynmanovi a Oppenheimerovi."
+      ]
+    },
+    {
       "time": "48:37",
       "seconds": 2917,
       "title": "Jak vznikla otázka známá jako Fermiho paradox?",
@@ -360,6 +369,15 @@ const DATA={
         "Výskum pokračoval rozsiahlejšími zariadeniami a zapojením do projektu Manhattan.",
         "Xenón vznikajúci v reaktore pohlcuje neutróny a môže tlmiť reakciu; po jeho rozpade sa podmienky menia.",
         "Moderátori pripisujú rozpoznanie tohto mechanizmu Fermimu a Johnovi Wheelerovi."
+      ]
+    },
+    {
+      "time": "48:11",
+      "seconds": 2891,
+      "title": "Prečo sa Fermi dostal do Los Alamos?",
+      "points": [
+        "Moderátori pripomínajú, že Fermi na jar 1943 prešiel do Oppenheimerovho tímu.",
+        "Pozadie projektu Manhattan už rozoberali v dieloch o Feynmanovi a Oppenheimerovi."
       ]
     },
     {
