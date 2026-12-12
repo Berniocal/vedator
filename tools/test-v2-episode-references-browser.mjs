@@ -4,9 +4,12 @@ import http from 'node:http';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
-const data=JSON.parse(fs.readFileSync('content-v2.json','utf8')), source=15,target=6;
-const track=JSON.parse(fs.readFileSync('captions/episode-15.json','utf8'));
-const cue=track.cues.find(x=>x.start===1183.212);
+const data=JSON.parse(fs.readFileSync('content-v2.json','utf8')), source=Number(process.env.VEDATOR_REFERENCE_TEST_EPISODE||15);
+const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963}};
+assert(fixtures[source],`No episode reference fixture for ${source}`);
+const {target,at}=fixtures[source];
+const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
+const cue=track.cues.find(x=>x.start===at);
 const fixture=data.episodes.find(e=>e.number===source);
 const verified=fixture.references.find(x=>x.episode===target&&x.at===cue.start);
 assert(verified?.phrase?.cs&&verified.phrase.sk);
@@ -144,7 +147,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of [[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]]){
+        for(const [n,cases] of (source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);
@@ -166,5 +169,5 @@ try{
     }finally{await page.close()}
   }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({ok:true,results},null,2));
+  console.log(JSON.stringify({ok:true,source,target,results},null,2));
 }finally{await browser.close();await new Promise(r=>server.close(r))}
