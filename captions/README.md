@@ -208,3 +208,9 @@ Původní odkaz na 12. díl v kapitole 00:52 má teď přesnou klikací frázi. 
 ## Díl 20: Veľkonočné tradície
 České a slovenské titulky (638 bloků) jsou časované proti originálnímu podcastovému MP3. Titulek v přirozené pauze zůstává až do začátku následující řeči. Redakce pokrývá 961 pracovních segmentů a 4 887 zdrojových tokenů. Samostatně byl doložen a obnoven úvodní přechod o vzdáleném nahrávání a článku, který chyběl v prvním ASR. Obě SRT odpovídají běhovému JSON; přesný seek index má 2 191 snímkových kotev.
 Audit neprokázal konkrétní odkaz na už dříve vydaný díl podcastu. Zmínky o tematických článcích, samostatné přednášce a možných budoucích dílech se nezaměňují za epizodové odkazy.
+
+
+## Díl 21: Mapovanie morského dna
+České a slovenské titulky (443 bloků) pokrývají 1 137 pracovních segmentů a 3 783 zdrojových slov. Jsou akusticky zarovnané podle původního podcastového MP3, které přehrává Bernio, s přesným indexem 1 603 snímkových kotev. Řeč z nezávislého ověření doplnila chybějící úvod příkladu se sonarem u zvířat a dvě krátké reakce. Vnitřní pauza slouží k dočtení právě zobrazeného titulku. Obě SRT odpovídají výstupnímu JSON. Identitu oficiálního videa jsme ověřili, neproběhlo samostatné akustické porovnání videa s MP3.
+
+Úplná redakce neprokázala zmínku o konkrétním už vydaném dílu Vedátorského podcastu. Obecné odkazy na starší blog, vědecký článek a dokumentární filmy nejsou odkazy na další epizody.
