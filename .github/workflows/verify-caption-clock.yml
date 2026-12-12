@@ -87,6 +87,9 @@ jobs:
       - name: Check both episode 20 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-20.json') != '' }}
         run: python3 tools/validate-episode20-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-20.mp3" --registered
+      - name: Check both episode 21 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-21.json') != '' }}
+        run: python3 tools/validate-episode21-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-21.mp3" --registered
       - name: Verify actual MP3 captions, reader, video and wake lifecycle
         run: VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-caption-clock-browser.mjs
       - name: Verify production offline cache
