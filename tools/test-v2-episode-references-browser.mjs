@@ -24,6 +24,14 @@ if(source===23){
   assert(refs[ordinal]);
   fixtures[23]={target,at:refs[ordinal].at};
 }
+if(source===25){
+  const refs=data.episodes.find(e=>e.number===25).references;
+  assert.equal(refs.length,1);
+  assert.equal(refs[0].episode,13);
+  assert.equal(refs[0].chapterAt,1118);
+  assert(refs[0].phrase?.cs&&refs[0].phrase?.sk);
+  fixtures[25]={target:13,at:refs[0].at};
+}
 assert(fixtures[source],`No episode reference fixture for ${source}`);
 const {target,at}=fixtures[source];
 const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
