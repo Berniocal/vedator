@@ -17,6 +17,13 @@ if(source===22){
   assert(refs[ordinal]&&refs.every(r=>r.chapterAt===expectedChapter));
   fixtures[22]={target,at:refs[ordinal].at};
 }
+if(source===23){
+  const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||17), ordinal=Number(process.env.VEDATOR_REFERENCE_TEST_MENTION||0);
+  const refs=data.episodes.find(e=>e.number===23).references.filter(r=>r.episode===target&&r.phrase);
+  assert.deepEqual(refs.map(r=>r.chapterAt),target===17?[298]:[366,612]);
+  assert(refs[ordinal]);
+  fixtures[23]={target,at:refs[ordinal].at};
+}
 assert(fixtures[source],`No episode reference fixture for ${source}`);
 const {target,at}=fixtures[source];
 const track=JSON.parse(fs.readFileSync(`captions/episode-${source}.json`,'utf8'));
@@ -160,7 +167,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);
@@ -172,6 +179,7 @@ try{
             ])
           }));
           assert.equal(observed.outside,0,`Episode ${n} has a detached summary link`);
+          if(n===23)assert.equal(observed.inside.length,cases.length,'Each verified mention is linked in its own chapter');
           for(const [target,time] of cases){
             const normalized=s=>s.split(':').reduce((sum,v)=>sum*60+Number(v),0);
             assert(observed.inside.some(([number,shown])=>number===target&&normalized(shown)===normalized(time)),`Episode ${n}, link to ${target} is not in chapter ${time}: ${JSON.stringify(observed.inside)}`);
