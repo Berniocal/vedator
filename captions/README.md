@@ -185,3 +185,12 @@ K poslechu je 435 bloků obou jazyků. Dva řádky se používají jen u souvise
 Obě jazykové verze po společné redakci; 654 zdrojových řečových úseků, 545 zobrazených titulků. Porovnání osmi oken původní MP3 s aktuálním RSS potvrzuje stejnou časovou osu. Slovenskou časovou kotvu prošlo 159 skupin akustického zarovnání; problematická místa, čísla a úvod a konec ověřily nezávislé zvukové kontroly v 34 oknech. Shoda zvuku s YouTube nebyla akusticky ověřena.
 
 Celá vnitřní pauza patří předchozímu titulku. Přirozené jednořádky a dvojřádky prošly kontrolou při šířkách 360 a 390 px a s větším písmem. Obě SRT se shodují s JSON; přetáčení 12 potvrzených pozic původní MP3 a čtečka prošly. Přesný seek index obsahuje 1 424 bodů.
+
+
+## Díl 17: FAQ dobré otázky
+
+Titulky mají 943 odpovídajících českých a slovenských bloků se stejnými hranicemi. Zdroj je původní podcastový MP3. Jeho identitu hlídá SHA-256 a přesný index obsahuje 2 701 snímkových kotev. Vnitřní pauza patří předchozímu titulku; následující titulek nezačíná s předstihem kvůli delší pauze. Úvod před řečí ani hudba po poslední větě se nevyplňují textem.
+
+Oba jazyky prošly úplnou textovou redakcí. Nejisté části byly kontrolovány na výřezech z původního MP3 nezávislým modelem large-v3. Akustické hranice jsou odvozené slovenským modelem CTC; několik krátkých nerozpoznatelných útržků zůstává označených. Soubor s redakčním podkladem uchovává návaznost na 6 277 původně rozpoznaných slov, původ hlasových doplnění a rozdíl mezi řečovými a zobrazovanými hranicemi. Nejde o úplný nezávislý lidský poslech ani o přímé akustické ověření proti YouTube. Identita oficiálního videa je ověřena samostatně.
+
+Ve skutečné nahrávce se nepodařilo doložit konkrétní odkaz na jiný dřívější díl. Odkazy na otázku položenou v témže FAQ, články a možné budoucí díly proto nejsou přidané mezi epizody. Strukturální test ověřuje shodu JSON a obou SRT, intervaly, zdroj, přesné pozice MP3 a návaznost celého přepisu.
