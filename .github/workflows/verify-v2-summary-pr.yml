@@ -220,6 +220,15 @@ jobs:
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=37 VEDATOR_REFERENCE_TEST_TARGET=18 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode37_audio" node tools/test-v2-episode-references-browser.mjs
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=37 VEDATOR_REFERENCE_TEST_TARGET=32 VEDATOR_REFERENCE_TEST_MENTION=1 VEDATOR_REFERENCE_TEST_AUDIO="$episode37_audio" node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-40.json; then
+            episode40_audio="$RUNNER_TEMP/vedator-episode-40-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/iwckuk/EP40_FINAL.mp3' -o "$episode40_audio"
+            printf '%s  %s\n' 'acde0b36cd5890e9e7c2d0de6f229841d0eeaa1e4a03fb18b7347a3ccb7c8b9b' "$episode40_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode40-captions.py --audio "$episode40_audio" --registered
+            for target in 36 28 25; do
+              run_checked env VEDATOR_REFERENCE_TEST_EPISODE=40 VEDATOR_REFERENCE_TEST_TARGET="$target" VEDATOR_REFERENCE_TEST_AUDIO="$episode40_audio" node tools/test-v2-episode-references-browser.mjs
+            done
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
