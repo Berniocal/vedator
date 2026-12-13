@@ -258,3 +258,11 @@ Sedm skutečných zmínek o dílech 13, 27 a 32 je v příslušných kapitolách
 Všech 960 párů používá časovou osu původního MP3, při pauze zůstává předchozí titulek. Souhlasí časování i obě jazykové stopy SRT. Přesný posun v přehrávači používá 3 484 původních MP3 kotev. Titulky byly zkontrolovány při 360 a 390 px v obou jazycích, při běžné i zvětšené velikosti, v MP3, videu i čtečce. Přehrávač prošel vzdáleným přetočením, změnou rychlosti a pozastavením v původním zvuku. YouTube je ověřený řízeným browserovým testem, bez přímého zvukového porovnání.
 
 V epizodě zazněla zmínka o 18. dílu (Newtonova karanténa) a dvakrát o 32. dílu (hypotéza přenosu života z Marsu a dřívější oprava polohy Ceres). Odkazy směřují přímo z titulků, čtečky a příslušných kapitol. V popisku je každý cíl pouze jednou.
+
+## Díl 38 – Nejkrásnější experiment
+
+Obě jazykové stopy jsou redigované a zarovnané k originálnímu Podbean MP3 přehrávanému na Berniu (29 188 075 B, SHA-256 `e7a4e25e92f4e02c152c801ec868e676e07fe16383c739d18eef406d4a493f27`). Aktuální zrcadlo RSS nebylo zaměněno za původní časovou osu. Redakce pokrývá 4 067 slov v 15 zdrojových blocích, akustická kontrola 78 oken a snímkový index 1 628 kotev.
+
+542 českých a slovenských bloků používá stejné časy. Pauza se nechává na dočtení předchozího titulku, oba SRT odpovídají datům přehrávače. Ověřeno na šířkách 360 a 390 px i při zvětšeném písmu v MP3, videu a čtečce; ověřeno také skutečné vzdálené přetočení originálního MP3. Zvuk YouTube nebyl přímo porovnán.
+
+Po úplné kontrole nebyl doložen jednoznačný odkaz na jiný vydaný díl. Tematicky související zmínky o magnetech nebo Higgsově bosonu se proto nepropojují odhadem.
