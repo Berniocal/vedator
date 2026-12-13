@@ -143,6 +143,13 @@ jobs:
             printf '%s  %s\n' '792f4db24e1e214c544d2b2fc83449eef3bb1390c8d5c9ac3a8e6cc945b8727b' "$episode26_audio" | sha256sum --check
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=26 VEDATOR_REFERENCE_TEST_AUDIO="$episode26_audio" node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-27.json; then
+            episode27_audio="$RUNNER_TEMP/vedator-episode-27-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/bk48ii/podcast_ep27_FINAL_EXPORT.mp3' -o "$episode27_audio"
+            printf '%s  %s\n' 'cce393a08c31f7a227acafb7274d21147b0e67b9443652f7048a6fd4d89f1abd' "$episode27_audio" | sha256sum --check
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=27 VEDATOR_REFERENCE_TEST_TARGET=25 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode27_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=27 VEDATOR_REFERENCE_TEST_TARGET=12 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode27_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
