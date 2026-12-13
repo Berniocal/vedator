@@ -230,3 +230,9 @@ Výsledných **775 českých a slovenských titulků** používá stejné časy 
 Čtyři doložené zmínky o třech starších dílech (13, 27, 30) jsou v titulcích, čtečce, v seznamu pod Číst více a v příslušných kapitolách. Pro výklad fotosyntézy před kapitolou o kvašení přibyla samostatná krátká kapitola; všech 14 předchozích kapitol zůstává. Zmínky o festivalové přednášce, knize a článcích nejsou podcastové odkazy.
 
 `tools/validate-episode33-captions.py` kontroluje shodu původního MP3, registrace, akustických časů, textu i obou SRT, návaznost na zdrojová slova a přesná přiřazení odkazů. Ověřená je identita zveřejněného YouTube videa; jeho zvuk se přímo s podcastem neporovnával. Akustická kontrola modely ani kontrola v prohlížeči nenahrazují nezávislý lidský poslech celého dílu.
+
+## Díl 34 – Neutrína
+
+Česká i slovenská stopa obsahuje 792 úplných redigovaných dvojjazyčných bloků z původního podcastového MP3, které používá přehrávač. Jeden slovenský strojový přepis se slovními časy prošel úplnou redakcí a překladem do češtiny; nejasné pasáže byly porovnány samostatným rozpoznáním v původním zvuku. Obě stopy používají hranice slovenského akustického CTC zarovnání. Během vnitřních pauz zůstává předchozí titulek do začátku následující řeči, bez vyplňování hudebního úvodu a konce.
+
+Registrace zachovává původní RSS GUID, původní MP3, oficiální video a všech 19 dřívějších kapitol. MP3 má reprodukovatelný snímkový index; české a slovenské SRT mají totožné hranice i text jako aplikace. Odkazy vycházejí ze skutečných zmínek v původním MP3 a jsou ve správných kapitolách, pod Číst více, v titulku i ve čtečce. Nejde o nezávislý lidský poslech celého zvuku. Zvuk na YouTube nebyl přímo akusticky srovnán; ověřena je identita oficiálního videa.
