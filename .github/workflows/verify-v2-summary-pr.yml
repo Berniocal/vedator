@@ -229,6 +229,9 @@ jobs:
               run_checked env VEDATOR_REFERENCE_TEST_EPISODE=40 VEDATOR_REFERENCE_TEST_TARGET="$target" VEDATOR_REFERENCE_TEST_AUDIO="$episode40_audio" node tools/test-v2-episode-references-browser.mjs
             done
           fi
+          if test -f captions/episode-41.json; then
+            run_checked python3 tools/validate-episode41-captions.py --registered
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
