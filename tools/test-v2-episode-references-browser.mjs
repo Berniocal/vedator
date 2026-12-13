@@ -9,6 +9,14 @@ const target19=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||12);
 const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963},
   19:target19===18?{target:18,at:217.202}:{target:12,at:55.602},
   367:{target:352,at:465.033}};
+if(source===32){
+  const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||6), ordinal=Number(process.env.VEDATOR_REFERENCE_TEST_MENTION||0);
+  const known={6:[659,2163],21:[383],25:[41,80],27:[41,80,242,242,1953]};
+  const refs=data.episodes.find(e=>e.number===32).references.filter(r=>r.episode===target&&r.phrase);
+  assert.deepEqual(refs.map(r=>r.chapterAt),known[target]);
+  assert(refs[ordinal]);
+  fixtures[32]={target,at:refs[ordinal].at};
+}
 if(source===22){
   const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||6), ordinal=Number(process.env.VEDATOR_REFERENCE_TEST_MENTION||0);
   const refs=data.episodes.find(e=>e.number===22).references.filter(r=>r.episode===target&&r.phrase);
@@ -199,7 +207,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===28?[[28,[[11,"02:16"],[25,"02:16"],[27,"18:12"],[27,"20:00"],[13,"22:11"],[14,"27:38"],[22,"34:34"]]]]:source===27?[[27,[[25,"01:14"],[12,"06:45"]]]]:source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===32?[[32,[[25,"00:41"],[27,"00:41"],[25,"01:20"],[27,"01:20"],[27,"04:02"],[21,"06:23"],[6,"10:59"],[27,"32:33"],[6,"36:03"]]]]:source===28?[[28,[[11,"02:16"],[25,"02:16"],[27,"18:12"],[27,"20:00"],[13,"22:11"],[14,"27:38"],[22,"34:34"]]]]:source===27?[[27,[[25,"01:14"],[12,"06:45"]]]]:source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);

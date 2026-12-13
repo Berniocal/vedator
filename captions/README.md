@@ -214,3 +214,9 @@ Audit neprokázal konkrétní odkaz na už dříve vydaný díl podcastu. Zmínk
 České a slovenské titulky (443 bloků) pokrývají 1 137 pracovních segmentů a 3 783 zdrojových slov. Jsou akusticky zarovnané podle původního podcastového MP3, které přehrává Bernio, s přesným indexem 1 603 snímkových kotev. Řeč z nezávislého ověření doplnila chybějící úvod příkladu se sonarem u zvířat a dvě krátké reakce. Vnitřní pauza slouží k dočtení právě zobrazeného titulku. Obě SRT odpovídají výstupnímu JSON. Identitu oficiálního videa jsme ověřili, neproběhlo samostatné akustické porovnání videa s MP3.
 
 Úplná redakce neprokázala zmínku o konkrétním už vydaném dílu Vedátorského podcastu. Obecné odkazy na starší blog, vědecký článek a dokumentární filmy nejsou odkazy na další epizody.
+
+## Díl 32 – Hledání mimozemského života II: Život ve sluneční soustavě
+
+České a slovenské titulky (988 dvojjazyčných bloků) z redakce úplného přepisu originálního RSS MP3. Zvuk má SHA-256 `83f53d5085d583b5323d3a960f0999404fd8fa99c333b10d672acc2cc60ca3a4`, úplný seek index a CTC zarovnání na jeho čas. Oba jazyky používají stejné začátky; při pauze zůstává předchozí titulek. Oficiální video potvrzuje iframe původního článku Vedátora; zvuk YouTube nebyl přímo porovnán s MP3. Nejde o úplný nezávislý lidský poslech.
+
+Doložené odkazy mají přesnou původní frázi v českých i slovenských titulcích a čtečce, v dané kapitole shrnutí a v soupisu pod Číst více. Dříve registrované článkové vazby jsou zachovány. Doloženo 10 časovaných odkazů na 4 různé starší díly. Titulky původní výroky neaktualizují podle dnešních tvrzení; spekulace mluvčích zůstávají spekulacemi.
