@@ -146,15 +146,17 @@ try{
     const vt=captions[n].cues[5].start+.1;
     await page.evaluate(t=>{window.__yt.time=t;window.__captionTest.sync()},vt);
     check(await page.$eval('#player-video-caption-v2',e=>e.textContent)===captions[n].cues[5].text.cs,'YouTube Czech cue timing',{n});
-    if(n===1){
+    if(n===1||n===36){
       for(const width of [320,390]){
         await page.setViewport({width,height:844,isMobile:true,hasTouch:true});
         const row=await page.evaluate(()=>{
           const ids=['player-caption-toggle-v2','player-caption-reader-button-v2','player-video-fullscreen-v2'];
-          const rects=ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left,y:r.top,right:r.right,height:r.height}});
+          const rects=ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left,center:r.top+r.height/2,right:r.right,width:r.width,height:r.height}});
           return {rects,viewport:innerWidth};
         });
-        check(row.rects.every(r=>Math.abs(r.y-row.rects[0].y)<2&&r.x>=0&&r.right<=row.viewport+1),'Three subtitle/video buttons fit on one mobile row',{width,row});
+        // The icon has a deliberately taller touch target than the label buttons.
+        // On the same row their vertical centers, not their upper edges, align.
+        check(row.rects.every((r,i)=>Math.abs(r.center-row.rects[0].center)<1&&r.width>0&&r.height>0&&r.x>=0&&r.right<=row.viewport+1&&(!i||r.x>=row.rects[i-1].right-1)),'Three subtitle/video buttons fit on one mobile row',{n,width,row});
       }
     }
 
