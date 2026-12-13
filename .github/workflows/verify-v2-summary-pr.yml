@@ -26,6 +26,9 @@ on:
       - 'tools/augment-v2-extra-nonquestions.mjs'
       - 'tools/augment-v2-parity-content.mjs'
       - 'tools/build-production-sw.mjs'
+      - 'tools/build-start-catalog.mjs'
+      - 'tools/prepare-production-index.mjs'
+      - 'tools/test-v2-start-catalog-browser.mjs'
       - 'tools/test-production-pwa.mjs'
       - 'tools/test-content-v2.mjs'
       - 'tools/test-v2-faq-integrity.mjs'
@@ -173,5 +176,7 @@ jobs:
           node tools/build-production-sw.mjs
           node --check sw.js
           node tools/test-production-pwa.mjs
+      - name: Verify progressive episode list in prepared production PWA
+        run: node tools/test-v2-start-catalog-browser.mjs
       - name: Verify ask in prepared production PWA
         run: node tools/test-v2-ask-browser.mjs

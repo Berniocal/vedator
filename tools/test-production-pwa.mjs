@@ -37,6 +37,12 @@ if(!sw.includes("networkFirst(request,APP_CACHE,'./index.html',1600)"))fail('Nav
 if(!sw.includes("networkFirst(request,DATA_CACHE,DATA_URL,1600)"))fail('content-v2.json is not network-first');
 if(!sw.includes("networkFirst(request,APP_CACHE,'./app-v2.js',1600)"))fail('app-v2.js is not network-first');
 if(sw.match(/const APP_URLS=.*content-v2\.json/))fail('content-v2.json must not invalidate the whole app cache');
+const startUrl=html.match(/id="vedator-start-catalog"[^>]+href="([^"]+)"/)?.[1];
+assert.match(startUrl||'',/^\.\/content-v2-start\.json\?v=[0-9a-f]{12}$/);
+assert(sw.includes(`const START_URL=${JSON.stringify(startUrl)};`),'Startup catalog cache key differs from the HTML preload');
+assert(sw.includes("cacheFirst(request,APP_CACHE,START_URL)"),'Offline startup bundle is not served from the versioned app cache');
+assert.equal(JSON.parse(fs.readFileSync('content-v2-start.json','utf8')).episodes.length,20);
+
 
 if(app.includes('class="data-note"'))fail('Obsolete Data-tab notes are still present in production app');
 if(app.includes('V2 používá stejné formáty dat jako původní aplikace'))fail('Legacy Data-tab migration note is still present');
