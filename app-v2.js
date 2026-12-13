@@ -28,8 +28,18 @@
   const readJson=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}};
   const writeJson=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
   let youtubeEnabled=readJson(VIDEO_ENABLED_KEY,false)===true;
-  // Retain the on/off choice; caption language always follows the application.
+  // Existing on/off behavior stays unchanged for episodes without English.
   let captionPreference=readJson(CAPTION_LANGUAGE_KEY,'auto')==='off'?'off':'auto';
+  const CAPTION_EPISODE_TRACK_KEY='vedator-caption-extra-track-v1';
+  const restoredCaptionModes=readJson(CAPTION_EPISODE_TRACK_KEY,{});
+  const episodeCaptionModes=new Map(Object.entries(restoredCaptionModes||{}).filter(([,v])=>['off','en','auto'].includes(v)));
+  function captionMode(){
+    const episode=state.current?.episode;
+    if(episode?.captionEnglish!==true)return captionPreference;
+    const mode=episodeCaptionModes.get(episode.id)??captionPreference, data=activeCaptionSession()?.captions;
+    // A previous service worker can briefly return the old two-track asset.
+    return mode==='en'&&data&&data.languages!==3?'auto':mode;
+  }
   const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random().toString(36).slice(2);
   const initialLanguage=()=>{try{return localStorage.getItem(LANGUAGE_KEY)==='cz'?'cz':'sk'}catch{return'sk'}};
 
@@ -1103,7 +1113,7 @@
     if(!episode||!captionFile){audioCaptionSession=null;return null}
     if(!audioCaptionSession||audioCaptionSession.captionFile!==captionFile||audioCaptionSession.captionGuid!==episode.id){
       audioCaptionSession={
-        captionFile,captionGuid:episode.id,videoId:episodeYoutubeId(episode),
+        captionFile,captionGuid:episode.id,videoId:episodeYoutubeId(episode),captionEnglish:episode.captionEnglish===true,
         captions:null,captionLoadStarted:false,captionError:false
       };
     }
@@ -1112,14 +1122,15 @@
   function validateYoutubeCaptions(data,session){
     if(data?.version!==1||data.guid!==session.captionGuid||data.youtubeId!==session.videoId||!Array.isArray(data.cues)||!data.cues.length||data.cues.length>5000)throw new Error('Invalid caption identity');
     let end=0;
+    const languages=session.captionEnglish&&data.languages===3?['cs','sk','en']:['cs','sk'];
     for(const cue of data.cues){
-      if(!Number.isFinite(cue.start)||!Number.isFinite(cue.end)||cue.start<end||cue.end<=cue.start||!['cs','sk'].every(lang=>typeof cue.text?.[lang]==='string'&&cue.text[lang].trim()&&cue.text[lang].length<=240))throw new Error('Invalid caption cue');
+      if(!Number.isFinite(cue.start)||!Number.isFinite(cue.end)||cue.start<end||cue.end<=cue.start||!languages.every(lang=>typeof cue.text?.[lang]==='string'&&cue.text[lang].trim()&&cue.text[lang].length<=240))throw new Error('Invalid caption cue');
       end=cue.end;
     }
     return data;
   }
   function ensureYoutubeCaptions(session){
-    if(!session?.captionFile||captionPreference==='off'||session.captionLoadStarted)return;
+    if(!session?.captionFile||captionMode()==='off'||session.captionLoadStarted)return;
     session.captionLoadStarted=true;
     let pending=youtubeCaptionFiles.get(session.captionFile);
     if(!pending){
@@ -1145,7 +1156,7 @@
   const CAPTION_BOOKMARKS_KEY='vedator-caption-bookmarks-v1',CAPTION_BOOK_SIZE_KEY='vedator-caption-book-size-v1';
   let captionBookMode=false,captionBook=null,captionBookScale=Math.min(1.5,Math.max(.75,Number(readJson(CAPTION_BOOK_SIZE_KEY,1))||1));
   let captionGesture=null,captionHoldTimer=null,captionTapTimer=null,captionLastTap=null,captionSuppressClickUntil=0,captionFeedbackTimer=null;
-  const captionBookLanguage=()=>sk()?'sk':'cs';
+  const captionBookLanguage=()=>captionMode()==='en'?'en':sk()?'sk':'cs';
   const captionSpace=value=>String(value||'').replace(/\s+/g,' ').trim();
   function captionReferenceMarks(cue,lang,value=captionSpace(cue?.text?.[lang])){
     if(!cue||!value)return [];
@@ -1443,14 +1454,14 @@
   // Poll the exact same playback clock in both modes; never modify YouTube timing.
   let captionInlineTimer=null;
   function updateCaptionInlineTimer(available){
-    const shouldRun=available&&Boolean(state.current)&&captionPreference!=='off';
+    const shouldRun=available&&Boolean(state.current)&&captionMode()!=='off';
     if(!shouldRun){
       if(captionInlineTimer!==null){clearInterval(captionInlineTimer);captionInlineTimer=null}
       return;
     }
     if(captionInlineTimer!==null)return;
     captionInlineTimer=setInterval(()=>{
-      if(document.hidden||!state.current||captionReaderActive||youtubeActive()||captionPreference==='off')return;
+      if(document.hidden||!state.current||captionReaderActive||youtubeActive()||captionMode()==='off')return;
       syncYoutubeCaptions();
     },160);
   }
@@ -1481,7 +1492,7 @@
   let captionWakeVideo=null,captionWakeLastRetry=0,captionWakeTimer=null,captionWakeFrameAt=0;
   function captionsNeedAwakeScreen(){
     const shell=$('#player-v2');
-    return !document.hidden&&Boolean(state.current)&&captionPreference!=='off'&&
+    return !document.hidden&&Boolean(state.current)&&captionMode()!=='off'&&
       Boolean(episodeCaptionFile(state.current.episode))&&Boolean(shell)&&!shell.classList.contains('hidden')&&
       (captionReaderActive||!shell.classList.contains('player-collapsed-v2'));
   }
@@ -1607,7 +1618,7 @@
     $('#player-caption-reader-button-v2')?.focus({preventScroll:true});
   }
   function enterCaptionReader(){
-    if(captionReaderActive||captionPreference==='off'||!activeCaptionSession()?.captionFile)return;
+    if(captionReaderActive||captionMode()==='off'||!activeCaptionSession()?.captionFile)return;
     const overlay=$('#player-caption-reader-overlay-v2');if(!overlay)return;
     clearCaptionReaderGesture();captionSuppressClickUntil=0;
     captionReaderActive=true;captionReaderWasFullscreen=false;captionReaderValue='';captionBookMode=false;captionBook=null;
@@ -1636,16 +1647,32 @@
     refreshCaptionWake();
     const target=showVideo?videoDisplay:display;
     controls.classList.toggle('hidden',!available&&!showVideo);
-    box.classList.toggle('hidden',!available||showVideo||captionPreference==='off');
-    const toggle=$('#player-caption-toggle-v2'),readerButton=$('#player-caption-reader-button-v2');
+    box.classList.toggle('hidden',!available||showVideo||captionMode()==='off');
+    const toggle=$('#player-caption-toggle-v2'),track=$('#player-caption-track-v2'),readerButton=$('#player-caption-reader-button-v2');
+    const offersEnglish=available&&state.current?.episode?.captionEnglish===true;
+    if(track){
+      track.hidden=!offersEnglish;
+      if(offersEnglish){
+        const mode=captionMode(),label=text('Jazyk titulků','Jazyk titulkov');
+        const oldTracks=Boolean(session?.captions&&session.captions.languages!==3);
+        if(track.options[1].disabled!==oldTracks)track.options[1].disabled=oldTracks;
+        if(track.value!==mode)track.value=mode;
+        if(track.title!==label){
+          track.title=label;
+          track.setAttribute('aria-label',label);
+          track.options[0].textContent=text('Titulky: podle aplikace','Titulky: podľa aplikácie');
+          track.options[2].textContent='Titulky: vypnuté';
+        }
+      }
+    }
     if(toggle){
-      toggle.hidden=!available;
-      toggle.setAttribute('aria-pressed',String(captionPreference!=='off'));
+      toggle.hidden=!available||offersEnglish;
+      toggle.setAttribute('aria-pressed',String(captionMode()!=='off'));
       setCaptionToggleLabel(toggle);
     }
     if(readerButton){
       readerButton.hidden=!available;
-      readerButton.disabled=!available||captionPreference==='off';
+      readerButton.disabled=!available||captionMode()==='off';
       readerButton.textContent=text('▣ Čtečka','▣ Čítačka');
       readerButton.title=text('Titulky přes celou obrazovku; klepnutím zobrazíte ovládání','Titulky cez celú obrazovku; ťuknutím zobrazíte ovládanie');
     }
@@ -1669,7 +1696,7 @@
       if(videoDisplay&&target!==videoDisplay)setText(videoDisplay,'');
       if(reader)updateCaptionReader(value);
     };
-    const enabled=captionPreference!=='off';
+    const enabled=captionMode()!=='off';
     display.classList.toggle('hidden',!enabled||showVideo);
     videoDisplay?.classList.toggle('hidden',!enabled||!showVideo);
     note.classList.toggle('hidden',!enabled||showVideo);
@@ -1703,16 +1730,25 @@
   }
   function setCaptionToggleLabel(button){
     if(!button)return;
-    const on=captionPreference!=='off';
+    const on=captionMode()!=='off';
     button.textContent=on?text('✓ Titulky','✓ Titulky'):text('Titulky','Titulky');
     button.title=on?text('Vypnout titulky','Vypnúť titulky'):text('Zapnout titulky','Zapnúť titulky');
     button.setAttribute('aria-label',button.title);
   }
+  function setEpisodeCaptionMode(mode){
+    const episode=state.current?.episode;
+    if(episode?.captionEnglish!==true||!['auto','en','off'].includes(mode))return;
+    episodeCaptionModes.set(episode.id,mode);
+    writeJson(CAPTION_EPISODE_TRACK_KEY,Object.fromEntries(episodeCaptionModes));
+    const session=activeCaptionSession();
+    if(mode!=='off'&&session?.captionError){session.captionError=false;session.captionLoadStarted=false}
+    syncYoutubeCaptions();
+  }
   function toggleCaptions(){
-    if(!state.current||!episodeCaptionFile(state.current.episode))return;
+    if(!state.current||!episodeCaptionFile(state.current.episode)||state.current.episode.captionEnglish===true)return;
     captionPreference=captionPreference==='off'?'auto':'off';
     const session=activeCaptionSession();
-    if(captionPreference!=='off'&&session?.captionError){session.captionError=false;session.captionLoadStarted=false}
+    if(captionMode()!=='off'&&session?.captionError){session.captionError=false;session.captionLoadStarted=false}
     writeJson(CAPTION_LANGUAGE_KEY,captionPreference);
     syncYoutubeCaptions();
   }
@@ -1830,7 +1866,7 @@
     const videoId=episodeYoutubeId(episode),audio=playerNodes().audio;
     playbackSwitchingSource=true;audio.pause();audio.removeAttribute('src');audio.load();playbackSwitchingSource=false;
     const session={videoId,sequence,time:Math.max(0,Number(target)||0),duration:Number(state.progress[state.current.key]?.duration)||0,ready:false,wantPlay:Boolean(autoplay),player:null,pendingSeek:Math.max(0,Number(target)||0),seekDeadline:Infinity,ended:false};
-    session.captionFile=episodeCaptionFile(episode);session.captionGuid=episode.id;
+    session.captionFile=episodeCaptionFile(episode);session.captionGuid=episode.id;session.captionEnglish=episode.captionEnglish===true;
     youtubeSession=session;playbackAutoplayWanted=false;
     const alive=()=>youtubeSession===session&&playbackSequence===sequence;
     const panel=$('#player-video-panel-v2'),host=$('#player-video-host-v2'),frame=document.createElement('iframe');
@@ -3268,6 +3304,7 @@
   $('#player-video-fullscreen-v2')?.addEventListener('click',toggleVideoFullscreen);
   $('#player-video-fullscreen-close-v2')?.addEventListener('click',()=>exitVideoFullscreen());
   $('#player-caption-toggle-v2')?.addEventListener('click',toggleCaptions);
+  $('#player-caption-track-v2')?.addEventListener('change',event=>setEpisodeCaptionMode(event.target.value));
   $('#player-caption-reader-button-v2')?.addEventListener('click',enterCaptionReader);
   const captionReaderOverlay=$('#player-caption-reader-overlay-v2');
   captionReaderOverlay?.addEventListener('pointerdown',event=>{
