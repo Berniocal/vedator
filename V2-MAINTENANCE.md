@@ -4,9 +4,15 @@ Tento dokument je technický návod pro další úpravy V2. Cíl je nepřidávat
 
 ## Základní pravidlo
 
-Veřejná V2 za běhu načítá pouze `v2.html`, `app-v2.js` a jeden datový balík `content-v2.json`. Staré soubory typu `episode-XXX-summary.js`, `episode-translations-*.js`, `question-translations-*.js` a `nonquestions-data.js` jsou zdrojová data pro build; V2 je nesmí za běhu dynamicky připojovat jako další `<script>`.
+Kanonickým katalogem veřejné V2 je `content-v2.json`. Běžný úvodní seznam navíc používá menší, při nasazení odvozený `content-v2-start.json` s prvními 20 plnohodnotnými kartami; nejde o další ručně udržovanou kopii. Staré soubory typu `episode-XXX-summary.js`, `episode-translations-*.js`, `question-translations-*.js` a `nonquestions-data.js` jsou zdrojová data pro build; V2 je nesmí za běhu dynamicky připojovat jako další `<script>`.
 
 Po změně zdrojových dat se vždy znovu sestaví `content-v2.json` a musí projít všechny V2 testy.
+
+## Rychlé načítání
+
+Při dočtení archivu neměň již zobrazené karty, jejich rozbalení, zaměření ani pozici v seznamu. Další karty se přidávají po 20. Hledání a ovládání musí pracovat s úplnými výsledky, ne jen se zobrazenou dávkou.
+
+U Slibů je kanonickým zdrojem `sliby/index.html` s plným auditem. Produkční příprava nejprve aplikuje ověřené kategorie a ruční hodnocení. Vytvoří úplný lehčí index skutečných karet a hledání pro stejný iframe, samostatný plný podklad pro export a automatické výsledky pro administraci. První dávku a rozbalení neblokuje dodatečné stažení exportu. Ruční výsledky pro běžný přehled nesmějí přepsat zdroj automatického hodnocení v administraci. Při úpravě projevených údajů karty aktualizuj i projekci v `tools/prepare-production-sliby.cjs` a spouštěj `tools/test-sliby-progressive-browser.mjs` nad produkčně připravenou verzí.
 
 ## Nové epizody
 

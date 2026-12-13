@@ -30,6 +30,9 @@ on:
       - 'tools/prepare-production-index.mjs'
       - 'tools/test-v2-start-catalog-browser.mjs'
       - 'tools/test-production-pwa.mjs'
+      - 'tools/prepare-production-sliby.cjs'
+      - 'tools/test-sliby-progressive-browser.mjs'
+      - 'sliby/**'
       - 'tools/test-content-v2.mjs'
       - 'tools/test-v2-faq-integrity.mjs'
       - 'tools/test-v2-series-topics.mjs'
@@ -172,11 +175,19 @@ jobs:
           VEDATOR_TEST_DEPS="$RUNNER_TEMP/vedator-mathjax-test" node tools/test-v2-mathjax-browser.mjs
       - name: Verify production PWA preparation
         run: |
+          node tools/test-sliby-content-scope.cjs
+          node tools/test-sliby-github-admin.cjs
+          node tools/test-sliby-links.cjs
+          node tools/test-sliby-guests.cjs
+          node tools/patch-sliby-admin-runtime.cjs
+          node tools/prepare-production-sliby.cjs
           node tools/prepare-production-index.mjs
           node tools/build-production-sw.mjs
           node --check sw.js
           node tools/test-production-pwa.mjs
       - name: Verify progressive episode list in prepared production PWA
         run: node tools/test-v2-start-catalog-browser.mjs
+      - name: Verify progressive promises in the standalone and embedded views
+        run: node tools/test-sliby-progressive-browser.mjs
       - name: Verify ask in prepared production PWA
         run: node tools/test-v2-ask-browser.mjs
