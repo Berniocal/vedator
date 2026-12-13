@@ -220,3 +220,13 @@ Audit neprokázal konkrétní odkaz na už dříve vydaný díl podcastu. Zmínk
 České a slovenské titulky (988 dvojjazyčných bloků) z redakce úplného přepisu originálního RSS MP3. Zvuk má SHA-256 `83f53d5085d583b5323d3a960f0999404fd8fa99c333b10d672acc2cc60ca3a4`, úplný seek index a CTC zarovnání na jeho čas. Oba jazyky používají stejné začátky; při pauze zůstává předchozí titulek. Oficiální video potvrzuje iframe původního článku Vedátora; zvuk YouTube nebyl přímo porovnán s MP3. Nejde o úplný nezávislý lidský poslech.
 
 Doložené odkazy mají přesnou původní frázi v českých i slovenských titulcích a čtečce, v dané kapitole shrnutí a v soupisu pod Číst více. Dříve registrované článkové vazby jsou zachovány. Doloženo 10 časovaných odkazů na 4 různé starší díly. Titulky původní výroky neaktualizují podle dnešních tvrzení; spekulace mluvčích zůstávají spekulacemi.
+
+## Díl 33 – Fyzika piva
+
+Zdrojem je původní podcastový MP3 z RSS (2 082,415 s dekódovaného zvuku, SHA-256 `b186cbeeaf4445287603701c661d0b836bf80109ec0f88ff8d0c1ed18968b27b`). Nový slovenský přepis pomocí faster-whisper large-v3-turbo a časování po slovech pokrývá všech 18 pracovních bloků, 969 zdrojových segmentů a 5 295 slov. Slovenská redakce i český překlad prošly celý přepis; slabé pasáže se kontrolovaly nezávislým modelem large-v3 bez VAD. V závěru se tak obnovilo mimo jiné poděkování za podporu, které první rozpoznání vynechalo. Přeřeknutí a dobová tvrzení mluvčích se věcně nepřepisovala.
+
+Výsledných **775 českých a slovenských titulků** používá stejné časy z akustického zarovnání slovenským CTC modelem `comodoro/wav2vec2-xls-r-300m-sk-cv8`. Přesný MP3 index má 2 066 kotev; během řečových pauz zůstane vidět předchozí titulek až do skutečného začátku následujícího. Vnitřní mezery se nevyplňují předčasným titulkem a závěrečná hudba je bez titulků. Zalamování se ověřilo v Chromium na 360 a 390 px v obou jazycích, při normálním i větším písmu.
+
+Čtyři doložené zmínky o třech starších dílech (13, 27, 30) jsou v titulcích, čtečce, v seznamu pod Číst více a v příslušných kapitolách. Pro výklad fotosyntézy před kapitolou o kvašení přibyla samostatná krátká kapitola; všech 14 předchozích kapitol zůstává. Zmínky o festivalové přednášce, knize a článcích nejsou podcastové odkazy.
+
+`tools/validate-episode33-captions.py` kontroluje shodu původního MP3, registrace, akustických časů, textu i obou SRT, návaznost na zdrojová slova a přesná přiřazení odkazů. Ověřená je identita zveřejněného YouTube videa; jeho zvuk se přímo s podcastem neporovnával. Akustická kontrola modely ani kontrola v prohlížeči nenahrazují nezávislý lidský poslech celého dílu.
