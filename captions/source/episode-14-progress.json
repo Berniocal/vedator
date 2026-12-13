@@ -1,0 +1,86 @@
+{
+  "episode": 14,
+  "title": "Vedátorský podcast 14 – Vesmírny šum",
+  "guid": "vedatorskypodcast.podbean.com/20f653df-3288-5a8b-9c18-0e6addb8e0fa",
+  "audio": "https://audio.podigee-cdn.net/2595265-m-d435abb746112faca0faf1c2b09f9515.mp3?source=feed",
+  "baseMainSha": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
+  "status": "all-requested-independent-evidence-complete-working-bilingual-text-checkpoint-no-final-cues-or-deployment",
+  "registered": false,
+  "deployed": false,
+  "editorialReviewComplete": false,
+  "completeCzechEditorialReview": false,
+  "acousticAlignmentPerformed": false,
+  "mobileLayoutVerified": false,
+  "humanListeningVerified": false,
+  "youtubeAudioCompared": false,
+  "sourceIdentityFile": "captions/source/episode-14-source-identity.json",
+  "hostMigrationComparisonFile": "captions/source/episode-14-host-audio-comparison.json",
+  "selection": {
+    "liveRegisteredNumbered": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366
+    ],
+    "liveCatalogSha256": "bcd4799e5accffef28039045781d3b9c64c9b08f1596eaa34090bafa83763198",
+    "oldEpisode14BranchHasNoSourceASRorCaptions": true,
+    "openOtherWork": [
+      "PR359 episode367: do not touch",
+      "PR328 unrelated sliby: do not touch"
+    ]
+  },
+  "nextSteps": [
+    "Read saved independent-asr-review.json and neutral-evidence-review.json: all86 V3 passages and36 neutral CTC windows plus4 comparisons have been read. Do not rerun them; finish documented recovery/uncertainty placement and segmentation.",
+    "Update both whole texts, restore only evidenced omitted speech with explicit source-position lineage, retain speaker corrections/amount mismatches and resolve or briefly mark genuinely unintelligible fragments.",
+    "Create short semantic bilingual segmentation and canonical editorial TSV with exact-hash whole-text review; do not treat the405ASR working groups as final captions. Generate editedJSON only after actual full review.",
+    "Run real Slovak comodoro CTC alignment and inspect all low/near-low paths, overlaps, gaps, endpoints, anchors and interjections. Generate JSON/SRT with identical text and boundaries.",
+    "Run actual CI-browser360/390px100/130% all-cue CZ/SK MP3/video/reader layout; review and repair individual cases and screenshots. Do not waive fixed orphans.",
+    "After exact-hash acoustic/mobile approval, register only14, migrate only14enclosure to current verifiedRSS MP3, add exact seek index, required QA/cache changes and preserve FridayPR359/foreign main changes.",
+    "Require successful relevant exact-head CI before expectedSHA merge, Pages success and actual liveJSON/bothSRT/cachehash verification. Do not start15 in this run."
+  ],
+  "fullPrimaryAsrComplete": true,
+  "sourceGroups": 405,
+  "sourceWords": 4308,
+  "sourceTranscriptSha256": "d8032b350503c38f00e024be38a31dcfc0d82f36bf058db3e6dde34577d03053",
+  "sourceGroupsRead": [
+    1,
+    405
+  ],
+  "ownCzechWorkingTranslationGroups": 405,
+  "finalCaptionCount": null,
+  "independentEvidence": {
+    "initialLargeV3Windows": 28,
+    "pass1LargeV3Windows": 6,
+    "pass2LargeV3Windows": 29,
+    "pass3LargeV3Windows": 10,
+    "pass4LargeV3Windows": 13,
+    "totalActualLargeV3WindowsRead": 86,
+    "neutralCtcWindows": 36,
+    "actualNeutralComparisonsRead": 4,
+    "allRequestedComputeComplete": true
+  },
+  "workingCopy": "captions/source/episode-14-editorial-work/bilingual-working-pairs.json",
+  "continuationNotes": "captions/source/episode-14-editorial-work/continuation-notes.md",
+  "reproductionCommand": "python tools/prepare-episode14-working-pairs.py",
+  "currentQualityObstacles": [
+    "Focused independent checks have completed; specific acoustic/lexical conflicts remain documented. Context-only guessed pristroj/skrine/nabehli were removed in favour of brief working uncertainty labels. Final bounded character paths, placement of reduced overlap and full final text review are still required.",
+    "Primary omissions are now retained in working text with specific evidence: predbehli phrase, anizotropie definition, gravitacie/galaxie self-correction, measurable-difference reply and stamiliony. Final semantic segmentation, precise source-word placement of overlap and real new CTC cue boundaries remain required.",
+    "ASR-only Dakujem over outro music is unsupported by unforced CTC; it is not inserted into the working copy.",
+    "Final acoustic gap/low-score review, all-cue mobile layout, registration, exact-head releaseCI and live deployment verification have not yet been performed."
+  ]
+}

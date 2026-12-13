@@ -1,0 +1,139 @@
+{
+  "episode": 14,
+  "status": "all86-independent-large-v3-passages-read-not-final-cue-or-publication-approval",
+  "audioSha256": "c0e7b5352c5bfc24c56a4b7fb0e636f7dc5777c691e9902f18527d19de20e078",
+  "model": "large-v3",
+  "vadFilter": false,
+  "conditionOnPreviousText": false,
+  "evidence": [
+    {
+      "file": "episode-14-extra-checks.sk.json",
+      "windows": 28,
+      "sha256": "fa7a981e86dc99f6c8d26e2780f5735033a662910718e87f7652c289e19bbccf"
+    },
+    {
+      "file": "episode-14-followup-1-checks.sk.json",
+      "windows": 6,
+      "sha256": "15de96615987e708aa72c0b0ba3d74680b0e4ae5f085a2875769862c1a56b901"
+    },
+    {
+      "file": "episode-14-followup-2-checks.sk.json",
+      "windows": 29,
+      "sha256": "5c905e45c21aefef75a4d312cab8a1a131f53e51fc652e6a77713a61b4730293"
+    },
+    {
+      "file": "episode-14-followup-3-checks.sk.json",
+      "windows": 10,
+      "sha256": "97d67ba4563180b3d074ceb61b67fa6e32629cb428bd0bb26956bdfbf4745db2"
+    },
+    {
+      "file": "episode-14-followup-4-checks.sk.json",
+      "windows": 13,
+      "sha256": "792c65c701ca21a30c944dc5684548d0da10bee43c110199c6cb7cfc469723e2"
+    }
+  ],
+  "totalActualWindowsRead": 86,
+  "humanListeningVerified": false,
+  "publicationApproved": false,
+  "specificDecisions": [
+    {
+      "sourceGroups": [
+        1,
+        8
+      ],
+      "decision": "Short pass3 corroborates actual count-in and intro. Reject pass1long0–35 generic thank-you, not real replacement speech."
+    },
+    {
+      "sourceGroups": [
+        21,
+        21
+      ],
+      "decision": "Focused pass4 confirms presne vyjde tento podcast; keep primary albo/alebo connective rather than silently rewriting it. Both languages corrected."
+    },
+    {
+      "sourceGroups": [
+        54,
+        54
+      ],
+      "decision": "Remove conjectural Czech pristroj. Primary/threeV3 produce pristav, but neutral CTC lacks reliable inner noun phonemes for either interpretation. Brief noun-only uncertainty label in working copy; do not infer physical-object term."
+    },
+    {
+      "sourceGroups": [
+        68,
+        68
+      ],
+      "decision": "No independent established skrine: skryde/oskryde/dostklide conflict and neutral strongd. Remove context-only cupboard noun; brief word-only label."
+    },
+    {
+      "sourceGroups": [
+        75,
+        75
+      ],
+      "decision": "Repeated nabili plus neutrali.9999 and zeroe/h do not establish nabehli. Remove conjectural Czech nabehli; brief uncertain-verb label pending actual final bounded path."
+    },
+    {
+      "sourceGroups": [
+        84,
+        84
+      ],
+      "decision": "Independent ktosa volal ze Diki and neutraldiky identify Dicke; NASA verifies only spelling, no added biography."
+    },
+    {
+      "sourceGroups": [
+        123,
+        123
+      ],
+      "decision": "Reduced finalwordtak/ta/blata unresolved. Mark only it; do not invent the tempting biblical tma."
+    },
+    {
+      "sourceGroups": [
+        148,
+        149
+      ],
+      "decision": "Overlapping nuclei/atoms repair requires final bounded jointCTC. Do not invent missing atomy from expected science. Original source word IDs preserved."
+    },
+    {
+      "sourceGroups": [
+        219,
+        219
+      ],
+      "decision": "Independentmilimetr and neutralmilimeterná support milimetrova rather than primarymikrovlnna. Both languages corrected; oven-mesh historical assertion retained."
+    },
+    {
+      "sourceGroups": [
+        251,
+        251
+      ],
+      "decision": "Four contexts plus neutral agree Ale je tam viditelny ten rozdiel. Restore it after source2599alebo before source2600Ano, preserving subsequent meratelny skor self-correction."
+    },
+    {
+      "sourceGroups": [
+        352,
+        357
+      ],
+      "decision": "Actual stamiliony vowela1.0 versus sto-o0.0; multiple V3 contexts hear first millions amount. Preserve separate later sto miliard; overlapping Ani naplanovany needs real joint timing and explicit source placement."
+    },
+    {
+      "sourceGroups": [
+        373,
+        374
+      ],
+      "decision": "Pass4at1625–1637hallucinates only Dakujem despite complete primary, broadpass2 and unforcedCTC joke. Never erase real discussion with this generic hallucination."
+    },
+    {
+      "sourceGroups": [
+        394,
+        395
+      ],
+      "decision": "Broadpass2 and shortpass3/4 confirm To je uplne...To je... with reduced continuation. Initialparada unreliable; restore true restarts, mark only actual unresolved voiced speech after bounded CTC."
+    },
+    {
+      "sourceGroups": [
+        405,
+        405
+      ],
+      "decision": "Reject ASR-only Dakujem over1793music: fullCTCtail lastspeech1785.209, music-onlyCTC no corresponding phones, shortpass3 ends atMajte sa. No recovered thank-you inserted."
+    }
+  ],
+  "next": "Finish explicit uncertainty/recovery placement, semantic bilingual segmentation and complete final text reread; actual final Slovak CTC cue alignment, low/gap/boundary audit and mobile layout have not been performed."
+}

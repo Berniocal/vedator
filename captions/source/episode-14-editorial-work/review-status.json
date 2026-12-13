@@ -1,0 +1,37 @@
+{
+  "episode": 14,
+  "status": "complete-own-Czech-working-translation-all405-source-groups-NOT-final-reviewed-subtitles",
+  "sourceTranscriptSha256": "d8032b350503c38f00e024be38a31dcfc0d82f36bf058db3e6dde34577d03053",
+  "sourceGroupsRead": [
+    1,
+    405
+  ],
+  "sourceWords": 4308,
+  "allSourceGroupsHaveOwnCzechDraft": true,
+  "completeSlovakEditorialReview": false,
+  "completeCzechEditorialReview": false,
+  "publicationApproved": false,
+  "acousticAlignmentPerformed": false,
+  "mobileLayoutVerified": false,
+  "limitations": [
+    "Draft preserves source-group fragments temporarily; final semantic segmentation must reconnect fragments without losing words.",
+    "Suspected ASR errors have provisional Czech readings, not approved assertions. All requested independent passages must be resolved against actual audio evidence before final review.",
+    "Independent ASR-only extra phrases are hypotheses, not confirmed speech: e.g. Dakujem at1793s is absent from unforced CTC tail and may be an outro-music hallucination. Resolve with overlapping windows before inserting.",
+    "No independent human listening or direct YouTube audio comparison performed."
+  ],
+  "pendingIndependentPass": 2,
+  "draftFiles": {
+    "czech-001-115.tsv": "a0c2a1871cb9130b5ccc9b534794119ea0375ad3fe626080869ec4d4b1e55e18",
+    "czech-116-227.tsv": "b6f11c08e62f12a9f7b0fcf2512c033e5972f6cf32bbc109fd8e91d6ae950e19",
+    "czech-228-315.tsv": "9a53aaa0417c9899b62f7f8505451016f88bf223c402cde120bfa4eb0ec30684",
+    "czech-316-405.tsv": "40b06a0753d31255bdaacf80008654b16cb86c5af72931d937ecb824f9e0bc3f"
+  },
+  "pendingIndependentPasses": [],
+  "SlovakWorkingCorrections": 157,
+  "originalWordCoverage": [
+    0,
+    4308
+  ],
+  "allRequestedIndependentPassesCompleteAndRead": true,
+  "remaining": "Final recovered-speech attribution, semantic segmentation, full final bilingual reread, real final CTC cue alignment and mobile review remain unperformed."
+}
