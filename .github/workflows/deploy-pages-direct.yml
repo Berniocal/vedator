@@ -115,6 +115,7 @@ jobs:
           if test -f captions/episode-34.json; then node tools/verify-caption-production.mjs 34; fi
           if test -f captions/episode-35.json; then node tools/verify-caption-production.mjs 35; fi
           if test -f captions/episode-36.json; then node tools/verify-caption-production.mjs 36; fi
+          if test -f captions/episode-37.json; then node tools/verify-caption-production.mjs 37; fi
           if test -f captions/episode-33.json; then node tools/verify-caption-production.mjs 33; fi
           if test -f captions/episode-32.json; then node tools/verify-caption-production.mjs 32; fi
           if test -f captions/episode-367.json; then node tools/verify-caption-production.mjs 367; fi
