@@ -271,3 +271,9 @@ Po úplné kontrole nebyl doložen jednoznačný odkaz na jiný vydaný díl. Te
 928 českých a slovenských titulků vychází z redakce 7 415 slov z původního podcastového MP3, s přesným indexem 3 195 snímkových kotev. Slovenskou řeč jsme zarovnali proti původnímu zvuku; krátký anglický vstup má samostatně porovnanou časovou osu. Obě SRT používají stejné hranice jako JSON. Při pauze zůstává předchozí titulek do nástupu další řeči.
 
 Ověřené odkazy vedou na díly 36, 28 a 25. V titulcích a čtečce jsou u původních zmínek a ve shrnutí uvnitř příslušných kapitol. Akustické porovnání s videem na YouTube nebylo provedeno.
+
+## Díl 41 – Je vesmír hologram?
+
+722 českých a slovenských bloků vychází z redakce 5 763 slov a 152 akustických oken originálního Podbean MP3 přehrávaného na Berniu. Obě jazykové stopy mají stejnou časovou osu, přesný index MP3 má 2 567 kotev. Kde se v původním zvuku prokázala chybějící řeč, je obnovená včetně krátké anglické ukázky o kvantovém systému. Další titulek nezačíná během pauzy, ale až s další promluvou; oba SRT odpovídají výstupnímu JSON.
+
+Obě verze prošly kontrolou zalamování ve videu, v MP3 a ve čtečce při 360 a 390 px i se zvětšeným písmem. Audit nenašel jednoznačný odkaz na už vydaný díl. Obecné připomínky Bekensteina a Maxwella zůstávají bez odkazu. Identita oficiálního videa je ověřena, jeho zvuk nebyl přímo porovnán s MP3.

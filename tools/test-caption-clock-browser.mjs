@@ -94,12 +94,25 @@ try{
     await page.evaluate(()=>document.getElementById('player-play-v2').click());
     const candidates=c.cues.filter(q=>q.end-q.start>2.5);
     const times=[candidates[0],candidates[Math.floor(candidates.length/2)],candidates.at(-1)].map(q=>q.end-.15);
+    const episode41Samples=n===41?new Map([
+      [141.9,/Palpatinem/],
+      [889.5,/dáme pauzu/],
+      [1107.9,/nemá vlasy/],
+      [1789.6,/běžný kvantový systém/],
+      [1793.1,/určitý počet stavů/],
+      [2452.7,/působících částic/],
+      [2566,/čtvrt\s+milionu/],
+    ]):new Map();
+    times.push(...episode41Samples.keys());
     for(const t of times){
       await page.evaluate(t=>{const a=document.getElementById('audio-v2');a.currentTime=t},t);
       await page.waitForFunction(()=>!document.getElementById('audio-v2').seeking);
       const actual=await page.evaluate(()=>{window.__captionTest.sync();return {clock:window.__captionTest.clock().time,text:document.getElementById('player-caption-text-v2').textContent}});
       const expected=c.cues.find(q=>q.start<=actual.clock&&actual.clock<q.end)?.text.cs||'';
       check(actual.text===expected,'MP3 cue must use source time without blanket offset',{n,t,...actual,expected});
+      if(episode41Samples.has(t)){
+        check(Math.abs(actual.clock-t)<.12 && episode41Samples.get(t).test(actual.text),'Episode 41 original MP3 retains the restored dialogue, bounded pauses and audio insert',{n,t,...actual});
+      }
     }
     await page.evaluate(()=>window.__captionTest.reader());await wait(300);
     const reader=await page.evaluate(()=>({inline:document.getElementById('player-caption-text-v2').textContent,reader:document.getElementById('player-caption-reader-text-v2').textContent,videoParent:document.querySelector('.vedator-caption-wake-video')?.parentElement.id}));
