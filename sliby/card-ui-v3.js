@@ -37,6 +37,9 @@
   };
   installSettingsMenu();
 
+  const pageSize=globalThis.VedatorSlibyArchive?20:Infinity, cards=el('cards');
+  let observer=null, viewKey='', limit=pageSize;
+  const multiSelection=selector=>[...document.querySelectorAll(selector)].map(button=>button.dataset.statusGroup||button.dataset.episodeTopic);
   render=function renderSimplifiedPromiseCards(){
     const q=fold(el('q').value.trim()),st=el('status').value;
     const hitNode=(tag,text,cls)=>searchNode(tag,text,q,cls);
@@ -69,8 +72,11 @@
     el('shown').textContent='Zobrazeno '+rows.length+' z '+inSection.length+' různých slibů a nápadů · Počet zmínek: '+rows.reduce((sum,r)=>sum+promiseMentions(r).length,0)+(showDeleted?' · Smazané':'');
     document.querySelectorAll('.summary button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.status===st)));
 
-    const frag=document.createDocumentFragment();
-    for(const r of rows){
+    const key=JSON.stringify([q,st,showDeleted,[...selectedCategories].sort(),[...selectedSections].sort(),
+      el('vedator-sliby-order')?.value,multiSelection('#vedator-sliby-status-filters [aria-pressed="true"],#vedator-sliby-episode-topics [aria-pressed="true"]')]);
+    if(viewKey!==key){viewKey=key;limit=pageSize}
+    observer?.disconnect();observer=null;
+    const makeCard=r=>{
       const card=node('article',undefined,'finding compact');
       card.dataset.candidate=r.candidate;
       // The existing delete/restore focus handler expects source then main.
@@ -144,10 +150,36 @@
       }
       body.append(details);
       card.append(source,body);
-      frag.append(card);
+      return card;
+    };
+    if(!rows.length){
+      cards.replaceChildren(node('p','Těmto filtrům neodpovídá žádný záznam.','empty'));
+      return;
     }
-    if(!rows.length)frag.append(node('p','Těmto filtrům neodpovídá žádný záznam.','empty'));
-    el('cards').replaceChildren(frag);
+    let rendered=Math.min(limit,rows.length);
+    const batch=document.createDocumentFragment();
+    for(const r of rows.slice(0,rendered))batch.append(makeCard(r));
+    const more=node('button',undefined,'promise-more');
+    more.type='button';
+    const caption=()=>{more.textContent='Načíst dalších '+Math.min(pageSize,rows.length-rendered)+' · '+rendered+' / '+rows.length};
+    const append=()=>{
+      if(more.parentNode!==cards)return;
+      const end=Math.min(rendered+pageSize,rows.length),items=document.createDocumentFragment();
+      for(const r of rows.slice(rendered,end))items.append(makeCard(r));
+      cards.insertBefore(items,more);
+      rendered=end;limit=Math.max(limit,end);
+      if(rendered===rows.length){more.remove();observer?.disconnect();observer=null}
+      else caption();
+    };
+    if(rendered<rows.length){caption();more.addEventListener('click',append);batch.append(more)}
+    cards.replaceChildren(batch);
+    if(rendered<rows.length&&typeof IntersectionObserver==='function'){
+      observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))append();
+      },{rootMargin:'150px 0px'});
+      observer.observe(more);
+    }
   };
   render();
+  window.VedatorSlibyArchive?.preload();
 })();

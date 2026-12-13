@@ -46,6 +46,15 @@ jobs:
           node tools/test-v2-faq-integrity.mjs
           node tools/test-v2-series-topics.mjs
 
+      - name: Připojit administrační opravy a zrychlit načítání slibů
+        run: |
+          node tools/test-sliby-content-scope.cjs
+          node tools/test-sliby-github-admin.cjs
+          node tools/test-sliby-links.cjs
+          node tools/test-sliby-guests.cjs
+          node tools/patch-sliby-admin-runtime.cjs
+          node tools/prepare-production-sliby.cjs
+
       - name: Připravit produkční PWA
         run: |
           node tools/sync-ai-ask-engine.mjs
@@ -53,14 +62,6 @@ jobs:
           node tools/build-production-sw.mjs
           node --check sw.js
           node tools/test-production-pwa.mjs
-
-      - name: Připojit administrační opravy slibů
-        run: |
-          node tools/test-sliby-content-scope.cjs
-          node tools/test-sliby-github-admin.cjs
-          node tools/test-sliby-links.cjs
-          node tools/test-sliby-guests.cjs
-          node tools/patch-sliby-admin-runtime.cjs
 
       - name: Nahrát statické soubory
         id: upload

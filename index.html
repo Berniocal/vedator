@@ -1066,42 +1066,15 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
     // Child report owns the search algorithm (including duplicate and context rules).
   };
   const startSlibyOnce=()=>{
-    if(iframe.hasAttribute('src')||iframe.dataset.slibyDownload==='true')return;
+    if(iframe.hasAttribute('src'))return;
     const loader=document.getElementById('sliby-loading-v2');
-    const label=()=>document.documentElement.lang.toLowerCase().startsWith('sk')?'Načítavam sľuby':'Načítám sliby';
+    const label=document.documentElement.lang.toLowerCase().startsWith('sk')?'Načítavam sľuby':'Načítám sliby';
     if(loader)loader.hidden=false;
-    window.VedatorSetLoadingProgress?.('sliby-loading-v2',label(),0);
+    window.VedatorSetLoadingProgress?.('sliby-loading-v2',label,null);
     iframe.dataset.slibyReady='false';
-    iframe.dataset.slibyDownload='true';
-    // Stáhnout skutečný HTML report s nativním pokrokem v bytech.
-    // Pak použít stejnou URL pro iframe; HTTP cache brání opakovanému stahování.
-    // Report se nikdy nenahrazuje přechodným náhledem ani srcdoc.
-    const url=new URL(iframe.dataset.src,location.href);
-    url.searchParams.set('pwa_load',String(Date.now()));
-    let launched=false;
-    const launch=()=>{
-      if(launched)return;launched=true;
-      iframe.src=url.href;
-    };
-    try{
-      const xhr=new XMLHttpRequest();
-      xhr.open('GET',url.href,true);
-      xhr.responseType='blob';
-      xhr.onprogress=event=>{
-        window.VedatorSetLoadingProgress?.('sliby-loading-v2',label(),
-          event.lengthComputable&&event.total>0?Math.min(99,Math.floor(100*event.loaded/event.total)):null);
-      };
-      xhr.onload=()=>{
-        if(xhr.status>=200&&xhr.status<300)
-          window.VedatorSetLoadingProgress?.('sliby-loading-v2',label(),99);
-        else
-          window.VedatorSetLoadingProgress?.('sliby-loading-v2',label(),null);
-        launch();
-      };
-      xhr.onerror=()=>{window.VedatorSetLoadingProgress?.('sliby-loading-v2',label(),null);launch()};
-      xhr.onabort=launch;
-      xhr.send();
-    }catch(error){console.warn('Sliby progress unavailable',error);launch()}
+    // The small report starts directly. Its full export data transfers later
+    // inside the same iframe, without changing its URL or reloading it.
+    iframe.src=new URL(iframe.dataset.src,location.href).href;
   };
   const handleViewChange=()=>{
     if(!mainSearch)return;
@@ -1130,12 +1103,9 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
   },{capture:true}));
   mainSearch?.addEventListener('input',propagateSearch);
   window.addEventListener('vedatorviewchange',handleViewChange);
-  // Prepare Sliby in parallel with the ordinary Ask index, even if Episodes
-  // remains the active tab. The iframe loads only once and stays mounted.
-  window.addEventListener('vedator-v2-ready',()=>{
-    handleViewChange();
-    setTimeout(startSlibyOnce,150); // Let the initial visible tab paint first.
-  });
+  // Do not make Sliby compete with the episode list. A saved Sliby view
+  // opens normally; after its first visit the original iframe stays mounted.
+  window.addEventListener('vedator-v2-ready',handleViewChange);
   window.addEventListener('vedatorlanguagechange',updatePlaceholder);
   iframe.addEventListener('load',()=>{sync();propagateSearch()});
   // If the app reopens on Sliby, initialize its only request after the view is active.
