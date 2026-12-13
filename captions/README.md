@@ -250,3 +250,11 @@ Ověřené prokliky vedou na ISS v dílu 30 a na dvě zmínky o dílu 32, v kapi
 Výsledných 1 252 párů českých a slovenských titulků používá časovou osu originálního MP3. Slovenština byla akusticky zarovnaná ve 190 časových oknech, čeština používá odpovídající stejné hranice. Při pauze zůstává předchozí titulek až do nástupu další řeči. JSON a obě SRT používají stejné hranice i text. Přehrávač má pro tento soubor index 4 004 MP3 kotev. Titulky byly zkontrolovány v obou jazycích při 360 a 390 px i se zvětšeným písmem; při nativním MP3 přehrání prošly vzdálený přesun, změna rychlosti, pauza a čtečka.
 
 Sedm skutečných zmínek o dílech 13, 27 a 32 je v příslušných kapitolách, v titulcích a čtečce; pod Číst více je odkaz na každý cíl jednou. Úvodní rekapitulace má vlastní kapitolu a začátek kapitoly o biosignaturách je přesunut k její mluvené úvodní větě. Ověřen je původní podcastový MP3 a totožnost oficiálního videa. Přímé akustické porovnání zvuku s YouTube ani nezávislý úplný lidský poslech nebyly provedeny.
+
+## Díl 37 – Komety, asteroidy, meteoroidy a bolidy
+
+České a slovenské titulky vycházejí z originálního Podbean MP3 přehrávaného na Berniu (60 429 408 B, SHA-256 `419b7fdfa41496b36523d30e0f826b8c0a46651347209b0b32a98ab74456e8cb`). Časování se nevztahuje na novější zrcadlo RSS. Podklady pokrývají 8 522 slov v 30 zdrojových blocích a 170 původních akustických oknech.
+  
+Všech 960 párů používá časovou osu původního MP3, při pauze zůstává předchozí titulek. Souhlasí časování i obě jazykové stopy SRT. Přesný posun v přehrávači používá 3 484 původních MP3 kotev. Titulky byly zkontrolovány při 360 a 390 px v obou jazycích, při běžné i zvětšené velikosti, v MP3, videu i čtečce. Přehrávač prošel vzdáleným přetočením, změnou rychlosti a pozastavením v původním zvuku. YouTube je ověřený řízeným browserovým testem, bez přímého zvukového porovnání.
+
+V epizodě zazněla zmínka o 18. dílu (Newtonova karanténa) a dvakrát o 32. dílu (hypotéza přenosu života z Marsu a dřívější oprava polohy Ceres). Odkazy směřují přímo z titulků, čtečky a příslušných kapitol. V popisku je každý cíl pouze jednou.
