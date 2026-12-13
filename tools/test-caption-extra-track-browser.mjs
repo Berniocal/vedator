@@ -86,14 +86,37 @@ try{
   await page.evaluate(()=>window.__testSubtitles.exit());
   await page.evaluate(()=>window.__testSubtitles.toggleVideo());await waitText('player-video-caption-v2',phrase);
   assert.equal(await page.$eval('#player-video-caption-v2',n=>n.lang),'en');
-  const layout=await page.$eval('#player-media-controls-v2',n=>{
-    const rect=n.getBoundingClientRect();
-    const elements=[...n.children].filter(e=>e.getBoundingClientRect().width);
-    return {width:window.innerWidth,container:[rect.left,rect.right],children:elements.map(e=>{
-      const r=e.getBoundingClientRect();return [e.id,r.left,r.right,e.scrollWidth,e.clientWidth];
-    })};
-  });
-  assert(layout.width===360&&layout.children.length===3&&layout.children.every(([,l,r,scroll,w])=>l>=layout.container[0]-1&&r<=layout.container[1]+1&&scroll<=w+1),JSON.stringify(layout));
+  // Check against the viewport, not merely against the media-control container:
+  // the old single 1fr grid track let the entire player overflow on phones.
+  for(const [width,rootSize] of [[360,16],[320,16],[320,24],[390,20],[360,24],[768,16],[1240,16]]){
+    await page.setViewport({width,height:800,isMobile:true,hasTouch:true});
+    await page.evaluate(rootSize=>{document.documentElement.style.fontSize=`${rootSize}px`;},rootSize);
+    const layout=await page.evaluate(()=>{
+      const boxes={};
+      const check=[
+        '#player-v2','.player-inner','.player-controls','.player-seek-row',
+        '#player-video-panel-v2','#player-video-host-v2 iframe','#player-video-caption-v2','#player-media-controls-v2',
+        '#player-next-v2','#player-video-v2','#player-seek-v2','#player-duration-v2',
+        '#player-caption-track-v2','#player-caption-reader-button-v2','#player-video-fullscreen-v2'
+      ];
+      for(const selector of check){
+        const field=document.querySelector(selector);const r=field.getBoundingClientRect();
+        boxes[selector]=[r.left,r.right,r.width,field.scrollWidth,field.clientWidth];
+      }
+      return {viewport:document.documentElement.clientWidth,boxes};
+    });
+    assert.equal(layout.viewport,width);
+    for(const [selector,[left,right,actualWidth]] of Object.entries(layout.boxes)){
+      assert(actualWidth>0&&left>=-1&&right<=width+1,JSON.stringify({width,rootSize,selector,layout}));
+    }
+    assert(layout.boxes['#player-v2'][3]<=layout.boxes['#player-v2'][4]+1,JSON.stringify({width,rootSize,layout}));
+    for(const selector of ['#player-caption-track-v2','#player-caption-reader-button-v2','#player-video-fullscreen-v2']){
+      const [left,right]=layout.boxes[selector];const [rowLeft,rowRight]=layout.boxes['#player-media-controls-v2'];
+      assert(left>=rowLeft-1&&right<=rowRight+1,JSON.stringify({width,rootSize,selector,layout}));
+    }
+  }
+  await page.setViewport({width:360,height:800,isMobile:true,hasTouch:true});
+  await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
   await page.evaluate(()=>window.__testSubtitles.toggleVideo());
   await page.evaluate(()=>{window.__testSubtitles.clock=14.1;return window.__testSubtitles.open(14)});
   await waitText(inline,'Česká věta.');
@@ -111,5 +134,5 @@ try{
   await page.evaluate(()=>window.__testSubtitles.open(367));await waitText(inline,'Aj som o tom hovoril.');
   assert.equal(await page.$eval('#'+track,n=>n.options[1].disabled&&n.value==='auto'),true);
   assert.deepEqual(errors,[]);
-  console.log('English caption track: MP3, YouTube, reader, per-episode state, off and CS/SK defaults and stale-cache fallback OK at 360 px');
+  console.log('English caption track: MP3, YouTube, reader, per-episode state, off and CS/SK defaults and stale-cache fallback OK; player fits 320–1240 px with default and enlarged text');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
