@@ -41,6 +41,10 @@
     speed:1,blobUrls:new Map(),editor:null
   };
 
+  // A bootstrap exists only on a normal visit to the newest-first episodes view.
+  let startCatalog=null,startArchiveRequest=null,queuedArchiveView=null,queuedArchiveReference=null,queuedPlaylistItem=null;
+  let episodeBatch=null;
+
   const sk=()=>state.language==='sk';
   const text=(cz,skValue)=>sk()?skValue:cz;
   const contentLang=()=>sk()?'sk':'cs';
@@ -160,7 +164,9 @@
       return {type:'question',episode:Number(number),order:Number(item.order)||0,time:item.sourceTime||item.time||'',seconds:Number(item.seconds)||0,title:copy.title,points:copy.points,ref:qRef(item)};
     });
     if(questions.length)return questions;
-    return flattenNonQuestions(state.data).filter(item=>Number(item.episode)===Number(number)).map(item=>({type:'nonquestion',episode:Number(number),order:Number(item.order)||0,time:item.sourceTime||item.time||'',seconds:Number(item.seconds)||0,title:item.title,points:item.points||[],ref:''}));
+    const languages=state.data?.nonquestions?.episodes?.[String(number)];
+    const items=languages?.[contentLang()]||languages?.cs||languages?.sk||[];
+    return items.map((item,order)=>({...normalizeNonQuestion(item,number,order),type:'nonquestion',ref:''}));
   }
   function episodeProgress(number){
     const record=state.progress[episodeKey(number)]||{},duration=Number(record.duration)||0,current=Number(record.currentTime)||0;
@@ -177,8 +183,9 @@
   }
   const episodeReferenceSelector='a[data-episode-reference]';
   const episodeReferenceLabel=()=>text('Díly zmiňované v epizodě','Diely spomínané v epizóde');
+  function episodeReferenceTarget(number){return episodeByNumber(number)||startCatalog?.referenceTitles?.[String(number)]||null}
   function episodeReferenceLink(record,label){
-    const target=episodeByNumber(record.episode);if(!target)return '';
+    const target=episodeReferenceTarget(record.episode);if(!target)return '';
     const title=episodeCopy(target).title;
     return '<a class="episode-reference-v2" data-episode-reference="'+target.number+'" href="#episode='+target.number+'" title="'+esc(title)+'" aria-label="'+esc(label===title?title:label+' → '+title)+'">'+esc(label)+'</a>';
   }
@@ -186,7 +193,7 @@
     if(!records?.length)return '';
     const links=[],seen=new Set(),inline=kind==='summary',lang=contentLang();
     for(const record of records){
-      const target=episodeByNumber(record.episode);if(!target||seen.has(target.number))continue;
+      const target=episodeReferenceTarget(record.episode);if(!target||seen.has(target.number))continue;
       seen.add(target.number);
       const title=episodeCopy(target).title,topic=record.topic?.[lang]||'';
       links.push('<li>'+(inline&&topic?esc(topic)+' · ':'')+episodeReferenceLink(record,title)+'</li>');
@@ -374,7 +381,8 @@
   }
   function rerenderLanguage(){
     readyTabLists.clear(); // Backup import, data refresh and language changes require fresh card labels.
-    renderEpisodes();renderSeries();renderQuestions();renderNonQuestions();renderPlaylists();renderData();
+    renderEpisodes();
+    if(!startCatalog){renderSeries();renderQuestions();renderNonQuestions();renderPlaylists();renderData()}
     applyStaticUi();filterActive();syncPlayer();
   }
   function setLanguage(next){
@@ -429,7 +437,7 @@
   }
   function canStartContinuous(){
     const c=state.context;
-    return ContinuousAudio.supported()&&c&&['series','playlist','episodes','questions','nonquestions'].includes(c.type)&&c.index>=0&&c.index<c.items.length-1&&c.items.slice(c.index).every(item=>item.episode?.enclosure);
+    return !startCatalog&&ContinuousAudio.supported()&&c&&['series','playlist','episodes','questions','nonquestions'].includes(c.type)&&c.index>=0&&c.index<c.items.length-1&&c.items.slice(c.index).every(item=>item.episode?.enclosure);
   }
   function beginContinuousPlayback(target=0){
     const n=playerNodes(),context=state.context;
@@ -2137,6 +2145,7 @@
 
   function openPlaylistPicker(){
     if(!state.current)return;const ref=state.current.itemRef||epRef(state.current.episode.number),modal=$('#playlist-picker-v2');
+    if(startCatalog){queuedPlaylistItem=ref;requestArchiveForControl();return}
     modal.innerHTML=`<div class="modal-box" style="width:min(480px,100%)"><div class="modal-head"><strong>${text('Přidat do playlistu','Pridať do playlistu')}</strong><button type="button" class="icon-button picker-close">✕</button></div><div class="modal-body picker-list">${state.playlists.length?state.playlists.map(p=>`<label class="picker-row"><input type="checkbox" data-id="${esc(p.id)}" ${playlistRefs(p).includes(ref)?'checked':''}><span>${esc(p.name)}</span></label>`).join(''):`<div class="empty">${text('Zatím nemáte žádný playlist.','Zatiaľ nemáte žiadny playlist.')}</div>`}</div><div class="modal-foot"><button type="button" class="secondary-button picker-new">＋ ${text('Nový playlist','Nový playlist')}</button><button type="button" class="secondary-button picker-cancel">${text('Zrušit','Zrušiť')}</button><button type="button" class="primary-button picker-save">${text('Uložit','Uložiť')}</button></div></div>`;
     modal.dataset.ref=ref;modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');
   }
@@ -2177,20 +2186,27 @@
     try{await caches.delete(OFFLINE_CACHE)}catch{}state.language='sk';applyTheme(systemPreferredTheme(),false);loadUserData();rerenderLanguage();$('#status-v2').textContent=text('Veškerá data aplikace byla smazána.','Všetky dáta aplikácie boli zmazané.');
   }
 
+  function followEpisodeReference(number){
+    const episode=episodeByNumber(number);if(!episode)return;
+    const fromReader=Boolean(history.state?.vedatorCaptionReader);
+    if(captionReaderActive)exitCaptionReader(true,false);
+    const url='#episode='+episode.number;
+    if(fromReader)history.replaceState(null,'',url);
+    else if(location.hash!==url)history.pushState(null,'',url);
+    openPlayback(episode,{start:0,itemRef:epRef(episode.number)});
+    void processDeepLink();
+  }
+
   function bind(){
     document.addEventListener('click',event=>{
       const link=event.target.closest?.(episodeReferenceSelector);
       if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      const episode=episodeByNumber(Number(link.dataset.episodeReference));
-      if(!episode)return;
+      const number=Number(link.dataset.episodeReference);
+      const episode=episodeByNumber(number);
+      if(!episode&&!startCatalog)return;
       event.preventDefault();event.stopPropagation();
-      const fromReader=Boolean(history.state?.vedatorCaptionReader);
-      if(captionReaderActive)exitCaptionReader(true,false);
-      const url='#episode='+episode.number;
-      if(fromReader)history.replaceState(null,'',url);
-      else if(location.hash!==url)history.pushState(null,'',url);
-      openPlayback(episode,{start:0,itemRef:epRef(episode.number)});
-      void processDeepLink();
+      if(startCatalog&&!episode){queuedArchiveReference=number;requestArchiveForControl();return}
+      followEpisodeReference(number);
     },true);
     $$('.tab-v2').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
     $$('.language-v2 button[data-lang]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
@@ -2374,6 +2390,7 @@
   function markDeepTarget(element){if(!element)return false;$$('.deep-target').forEach(node=>node.classList.remove('deep-target'));element.classList.add('deep-target');element.open=true;try{element.scrollIntoView({behavior:'smooth',block:'center'})}catch{}setTimeout(()=>element.classList.remove('deep-target'),3600);return true}
   function findEpisodeFromDeep(value){const raw=String(value||''),number=Number(/^\d+$/.test(raw)?raw:raw.split('-')[0]);return episodeByNumber(number)}
   async function processDeepLink(){
+    if(startCatalog){requestArchiveForControl();return}
     if(questionUi.deepProcessing)return;if(location.hash==='#ask'){setView('ask');return}const raw=location.hash.replace(/^#/,'');if(!raw)return;const params=new URLSearchParams(raw),entry=[...params.entries()].find(([key])=>['episode','question','nonquestion','series'].includes(key));if(!entry)return;
     questionUi.deepProcessing=true;try{
       const [kind,value]=entry;
@@ -2568,34 +2585,61 @@
     return-1;
   }
   function disconnectParityObserver(view){const observer=parityUi.observers.get(view);if(observer)observer.disconnect();parityUi.observers.delete(view)}
-  function mountParityBatch(view,container,items,renderer,afterAppend){
+  function mountParityBatch(view,container,items,renderer,afterAppend,archivePending=false){
     disconnectParityObserver(view);const generation=(parityUi.generations.get(view)||0)+1;parityUi.generations.set(view,generation);window.MathJax?.typesetClear?.([container]);container.replaceChildren();
     if(!items.length){container.innerHTML='<div class="empty parity-empty">'+text('Nic jsem nenašel.','Nič som nenašiel.')+'</div>';return}
-    let rendered=0;const deepIndex=parityDeepIndex(view,items),firstCount=Math.max(PARITY_BATCH,deepIndex>=0?deepIndex+1:0);
+    let rendered=0,wantsMore=false;const deepIndex=parityDeepIndex(view,items),firstCount=Math.max(PARITY_BATCH,deepIndex>=0?deepIndex+1:0);
     const sentinel=document.createElement('button');sentinel.type='button';sentinel.className='parity-sentinel';
-    const append=(amount=PARITY_BATCH)=>{
-      if(parityUi.generations.get(view)!==generation)return;const end=Math.min(rendered+(rendered===0?firstCount:amount),items.length);
-      const html=items.slice(rendered,end).map((item,index)=>renderer(item,rendered+index)).join('');sentinel.insertAdjacentHTML('beforebegin',html);rendered=end;
-      afterAppend?.(container);applySearchHighlights(container);if(rendered>=items.length){sentinel.remove();disconnectParityObserver(view);return}
-      sentinel.textContent=text('Zobrazeno','Zobrazené')+' '+rendered+' / '+items.length+' · '+text('načíst další','načítať ďalšie');
+    const current=()=>parityUi.generations.get(view)===generation;
+    const updateSentinel=()=>{
+      if(rendered>=items.length&&!archivePending){sentinel.remove();disconnectParityObserver(view);return}
+      sentinel.textContent=text('Zobrazeno','Zobrazené')+' '+rendered+' / '+(archivePending?startCatalog.total:items.length)+' · '+text('načíst další','načítať ďalšie');
     };
-    container.appendChild(sentinel);sentinel.addEventListener('click',()=>append());append();
-    if(rendered<items.length&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))append()},{rootMargin:'650px 0px'});observer.observe(sentinel);parityUi.observers.set(view,observer)}
+    const append=(amount=PARITY_BATCH)=>{
+      if(!current())return;const end=Math.min(rendered+(rendered===0?firstCount:amount),items.length);
+      const html=items.slice(rendered,end).map((item,index)=>renderer(item,rendered+index)).join('');sentinel.insertAdjacentHTML('beforebegin',html);rendered=end;
+      afterAppend?.(container);applySearchHighlights(container);updateSentinel();
+    };
+    const more=(explicit=false)=>{
+      if(!current())return;
+      if(archivePending&&rendered>=items.length){
+        wantsMore=true;
+        if(explicit){sentinel.textContent=text('Načítám další epizody…','Načítavam ďalšie epizódy…');void finishBackgroundArchive()}
+        return;
+      }
+      append();
+    };
+    container.appendChild(sentinel);sentinel.addEventListener('click',()=>more(true));append();
+    if((archivePending||rendered<items.length)&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))more()},{rootMargin:'650px 0px'});observer.observe(sentinel);parityUi.observers.set(view,observer)}
+    return {extend(next){
+      if(!current())return;
+      // The visible prefix is the authoritative order for this visit. A deploy
+      // between requests must not swap a card under the reader or duplicate it.
+      const existing=new Set(items.map(item=>Number(item.number)));
+      items=[...items,...next.filter(item=>!existing.has(Number(item.number)))];
+      archivePending=false;container.dataset.visible=String(items.length);
+      if(wantsMore)append();else updateSentinel();
+    },failed(){
+      if(current()&&archivePending)sentinel.textContent=text('Další epizody se nepodařilo načíst. Zkusit znovu','Ďalšie epizódy sa nepodarilo načítať. Skúsiť znova');
+    }};
   }
 
+  const episodeListKey=()=>JSON.stringify([state.language,state.query.trim(),parityUi.episodeTopic,parityUi.episodeSort]);
   function renderEpisodes(){
     const container=$('#episodes-v2');if(!container)return;
-    const key=JSON.stringify([state.language,state.query.trim(),parityUi.episodeTopic,parityUi.episodeSort]);
+    const key=episodeListKey(),total=startCatalog?.total??state.data.episodes.length;
+    const showCount=count=>{if(state.view==='episodes')$('#count-v2').textContent=(state.query.trim()||parityUi.episodeTopic!=='all')?
+      text('Nalezeno ','Nájdených ')+count+' / '+total:total+' '+text('epizod','epizód')};
+    if(startCatalog&&(state.query.trim()||parityUi.episodeTopic!=='all'||parityUi.episodeSort!=='new')){requestArchiveForControl();return}
     if(alreadyRenderedTab('episodes',key,container)){
       if(state.view==='episodes')parityTypeset(container);
-      const count=Number(container.dataset.visible)||0;
-      $('#count-v2').textContent=(state.query.trim()||parityUi.episodeTopic!=='all')?text('Nalezeno ','Nájdených ')+count+' / '+state.data.episodes.length:state.data.episodes.length+' '+text('epizod','epizód');
+      showCount(Number(container.dataset.visible)||0);
       return;
     }
     const items=sortedParityEpisodes();
     container.dataset.visible=String(items.length);
-    mountParityBatch('episodes',container,items,item=>cardEpisode(item),root=>parityTypeset(root));
-    $('#count-v2').textContent=(state.query.trim()||parityUi.episodeTopic!=='all')?text('Nalezeno ','Nájdených ')+items.length+' / '+state.data.episodes.length:state.data.episodes.length+' '+text('epizod','epizód');
+    episodeBatch=mountParityBatch('episodes',container,items,item=>cardEpisode(item),root=>parityTypeset(root),Boolean(startCatalog));
+    showCount(items.length);
   }
   function refreshEpisodeCard(number){
     // Keep the followed summary mounted: progress updates otherwise replace its
@@ -2826,6 +2870,10 @@
     if(state.view==='playlists')$('#count-v2').textContent=query?shown+' '+text('nalezených playlistů','nájdených playlistov'):state.playlists.length+' '+text('playlistů','playlistov');else $('#count-v2').textContent=text('Lokální data','Lokálne dáta');applySearchHighlights(active);
   }
   function setView(view){
+    if(startCatalog){
+      queuedArchiveView=view==='episodes'?null:view;
+      if(queuedArchiveView){requestArchiveForControl();return}
+    }
     if(state.view==='ask')askUi.draft=$('#search-v2').value;
     $('#search-v2').value=view==='ask'?askUi.draft:state.query;
     state.view=view;document.body.classList.toggle('vedator-sliby-active',view==='sliby');$$('.tab-v2').forEach(button=>button.classList.toggle('active',button.dataset.view===view));$$('.view-v2').forEach(node=>node.classList.toggle('hidden',node.dataset.view!==view));
@@ -4947,33 +4995,126 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   }
   window.addEventListener('vedator-v2-ready',prewarmAskIndex,{once:true});
 
-  function downloadV2CatalogWithProgress(){
+  function downloadV2CatalogWithProgress(showProgress=true){
     return new Promise((resolve,reject)=>{
       const xhr=new XMLHttpRequest();
       xhr.open('GET','./content-v2.json',true);
       xhr.responseType='text';
       xhr.onprogress=event=>{
+        if(!showProgress)return;
         window.VedatorSetLoadingProgress?.('status-v2',text('Načítám epizody a katalog','Načítavam epizódy a katalóg'),
           event.lengthComputable&&event.total>0?Math.min(99,Math.floor(100*event.loaded/event.total)):null);
       };
       xhr.onerror=()=>reject(new Error('Stažení katalogu se nezdařilo'));
       xhr.onload=()=>{
         if(xhr.status<200||xhr.status>=300){reject(new Error('HTTP '+xhr.status));return}
-        window.VedatorSetLoadingProgress?.('status-v2',text('Připravuji epizody','Pripravujem epizódy'),99);
-        try{resolve(JSON.parse(xhr.responseText))}catch(error){reject(error)}
+        if(showProgress)window.VedatorSetLoadingProgress?.('status-v2',text('Připravuji epizody','Pripravujem epizódy'),99);
+        try{const data=JSON.parse(xhr.responseText);if(!Array.isArray(data.episodes)||!Array.isArray(data.questions)||!Array.isArray(data.series))throw new Error('Neplatný datový balík');resolve(data)}catch(error){reject(error)}
       };
       xhr.send();
     });
+  }
+
+  function startCatalogUrl(){
+    const preload=$('#vedator-start-catalog');
+    if(!preload||location.hash||parityUi.episodeSort!=='new')return '';
+    try{
+      const previousTab=localStorage.getItem('vedator-last-tab-v1');
+      if(previousTab&&previousTab!=='episodes')return '';
+    }catch{}
+    return preload.href;
+  }
+
+  async function downloadStartCatalog(url){
+    if(!url)return null;
+    // The full archive is also the fallback for an older deployment or offline cache.
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3500);
+    try{
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)return null;
+      const data=await response.json();
+      return data.version===1&&Number.isInteger(data.total)&&data.total>=data.episodes?.length&&data.episodes?.length===Math.min(data.total,PARITY_BATCH)&&
+        data.episodes.length&&Array.isArray(data.questions)&&Array.isArray(data.series)&&data.nonquestions?.episodes?data:null;
+    }catch{return null}
+    finally{clearTimeout(timeout)}
+  }
+
+  function announceCatalogReady(){
+    document.documentElement.dataset.vedatorV2Ready='1';
+    window.dispatchEvent(new CustomEvent('vedator-v2-ready',{detail:{episodes:state.data.episodes.length,
+      questions:state.data.questions.length,playlists:state.playlists.length,language:state.language}}));
+    setTimeout(importSharedPlaylist,0);
+  }
+
+  function installCatalogUi(){
+    buildLegacyQuestionIndex();loadUserData();installEpisodeExperienceStyles();installUiExperience();installFullParityUi();
+    installPlaylistParity();installFinalUiV2();applyStaticUi();bind();setView('episodes');void askAiInitialize();
+  }
+
+  function requestArchiveForControl(){
+    const count=$('#count-v2');
+    if(count)count.textContent=text('Načítám celý archiv…','Načítavam celý archív…');
+    void finishBackgroundArchive();
+  }
+
+  function finishBackgroundArchive(){
+    if(!startCatalog)return Promise.resolve();
+    if(startArchiveRequest)return startArchiveRequest;
+    startArchiveRequest=downloadV2CatalogWithProgress(false).then(data=>{
+      const first=state.data;
+      // Keep the original episode objects as well as their DOM. There is no
+      // reload or rerender of the list just because the background request ends.
+      const firstEpisodes=new Map(first.episodes.map(episode=>[Number(episode.number),episode]));
+      const seen=new Set(data.episodes.map(episode=>Number(episode.number)));
+      data.episodes=data.episodes.map(episode=>firstEpisodes.get(Number(episode.number))||episode);
+      data.episodes.push(...first.episodes.filter(episode=>!seen.has(Number(episode.number))));
+      const currentList=readyTabLists.get('episodes');
+      Object.assign(first,data);
+      startCatalog=null;buildLegacyQuestionIndex();
+      if(currentList?.data===first&&currentList.key===episodeListKey()){
+        episodeBatch?.extend(sortedParityEpisodes());
+        if(state.view==='episodes')$('#count-v2').textContent=first.episodes.length+' '+text('epizod','epizód');
+      }else renderEpisodes(); // An explicit search or sort occurred while loading.
+      if(state.current&&state.context?.type==='episodes'&&!continuousActive()){
+        const fullContext=mobileEpisodePlaybackContext(state.current.episode);
+        if(fullContext){state.context=fullContext;syncPlayer()}
+      }
+      const view=queuedArchiveView,reference=queuedArchiveReference,playlistItem=queuedPlaylistItem;
+      queuedArchiveView=null;queuedArchiveReference=null;queuedPlaylistItem=null;
+      announceCatalogReady();
+      if(view)setView(view);
+      if(reference)followEpisodeReference(reference);
+      else if(playlistItem&&playlistItem===state.current?.itemRef)openPlaylistPicker();
+    }).catch(error=>{
+      console.warn('Vedátor archive download failed',error);
+      if(!startCatalog)return;
+      episodeBatch?.failed();
+      const count=$('#count-v2');
+      if(count)count.textContent=startCatalog.total+' '+text('epizod','epizód');
+    }).finally(()=>{startArchiveRequest=null});
+    return startArchiveRequest;
   }
 
   async function start(){
     const status=$('#status-v2');
     try{
       window.VedatorSetLoadingProgress?.('status-v2',text('Načítám epizody a katalog','Načítavam epizódy a katalóg'),0);
-      state.data=await downloadV2CatalogWithProgress();
-      buildLegacyQuestionIndex();loadUserData();installEpisodeExperienceStyles();installUiExperience();installFullParityUi();installPlaylistParity();installFinalUiV2();applyStaticUi();renderEpisodes();renderSeries();renderQuestions();renderNonQuestions();renderPlaylists();renderData();bind();setView('episodes');void askAiInitialize();
-      window.VedatorSetLoadingProgress?.('status-v2',text('Epizody jsou připravené','Epizódy sú pripravené'),100);
-      document.documentElement.dataset.vedatorV2Ready='1';window.dispatchEvent(new CustomEvent('vedator-v2-ready',{detail:{episodes:state.data.episodes.length,questions:state.data.questions.length,playlists:state.playlists.length,language:state.language}}));requestAnimationFrame(()=>{status.textContent=''});setTimeout(importSharedPlaylist,0);
+      const seedUrl=startCatalogUrl();
+      startCatalog=seedUrl?await downloadStartCatalog(seedUrl):null;
+      if(startCatalog){
+        state.data={episodes:startCatalog.episodes,questions:startCatalog.questions,series:startCatalog.series,nonquestions:startCatalog.nonquestions};
+        status.textContent='';installCatalogUi();
+        // Yield until the first cards paint. Never put archive progress above them.
+        let started=false;
+        const background=()=>{if(!started){started=true;void finishBackgroundArchive()}};
+        requestAnimationFrame(()=>requestAnimationFrame(background));setTimeout(background,400);
+        window.addEventListener('online',()=>{if(startCatalog)void finishBackgroundArchive()});
+      }else{
+        state.data=await downloadV2CatalogWithProgress();
+        installCatalogUi();renderSeries();renderQuestions();renderNonQuestions();renderPlaylists();renderData();
+        window.VedatorSetLoadingProgress?.('status-v2',text('Epizody jsou připravené','Epizódy sú pripravené'),100);
+        announceCatalogReady();requestAnimationFrame(()=>{status.textContent=''});
+      }
     }catch(error){status.textContent=`${text('V2 se nepodařilo načíst','V2 sa nepodarilo načítať')}: ${error.message}`;status.classList.add('error');console.error(error)}
   }
 

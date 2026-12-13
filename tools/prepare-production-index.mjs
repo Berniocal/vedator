@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {writeStartCatalog} from './build-start-catalog.mjs';
 
 const indexPath='index.html';
 const appPath='app-v2.js';
@@ -22,6 +23,11 @@ const appScript=/<script src="\.\/app-v2\.js(?:\?v=[0-9a-f]+)?" defer><\/script>
 if(!appScript.test(html))throw new Error('app-v2.js script marker in index.html was not found');
 const versionedAppScript=`<script src="./app-v2.js?v=${appHash}" defer></script>`;
 html=html.replace(appScript,versionedAppScript);
+const startHash=crypto.createHash('sha256').update(writeStartCatalog()).digest('hex').slice(0,12);
+// The browser preload and application request share this exact URL. Older
+// full-archive entry points and static developer fixtures need no new asset.
+html=html.replace('</head>',`  <link id="vedator-start-catalog" rel="preload" as="fetch" href="./content-v2-start.json?v=${startHash}" crossorigin="anonymous">
+</head>`);
 
 const summaryOpenState=`<script id="v2-summary-open-state">
 (()=>{

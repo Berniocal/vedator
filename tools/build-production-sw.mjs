@@ -4,20 +4,23 @@ import crypto from 'node:crypto';
 const OFFLINE_AUDIO_CACHE='vedator-offline-audio-v1';
 const APP_CACHE_PREFIX='vedator-v3-app-';
 const DATA_CACHE='vedator-v3-data-v1';
+const startPath='content-v2-start.json';
+const startUrl=fs.readFileSync('index.html','utf8').match(/id="vedator-start-catalog"[^>]+href="(\.\/content-v2-start\.json\?v=[0-9a-f]{12})"/)?.[1]||'';
 const captionFiles=[...new Set(JSON.parse(fs.readFileSync('episode-videos.json','utf8')).map(item=>item.captionFile).filter(file=>/^captions\/episode-[1-9]\d*\.json$/.test(file||'')))];
-const shell=[...captionFiles,'wake-loop.mp4','audio-seek-index.json','index.html','app-v2.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const shell=[...captionFiles,...(startUrl?[startPath]:[]),'wake-loop.mp4','audio-seek-index.json','index.html','app-v2.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 for(const file of [...shell,'content-v2.json']){if(!fs.existsSync(file))throw new Error(`Missing production file: ${file}`)}
 
 const h=crypto.createHash('sha256');
 for(const file of shell){h.update(file);h.update('\0');h.update(fs.readFileSync(file));h.update('\0')}
 const APP_CACHE=`${APP_CACHE_PREFIX}${h.digest('hex').slice(0,16)}`;
-const APP_URLS=[...captionFiles.map(file=>'./'+file),'./wake-loop.mp4','./audio-seek-index.json','./','./index.html','./app-v2.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const APP_URLS=[...captionFiles.map(file=>'./'+file),...(startUrl?[startUrl]:[]),'./wake-loop.mp4','./audio-seek-index.json','./','./index.html','./app-v2.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 
 const source=`const APP_CACHE=${JSON.stringify(APP_CACHE)};
 const APP_CACHE_PREFIX=${JSON.stringify(APP_CACHE_PREFIX)};
 const LEGACY_APP_CACHE_PREFIX="vedator-v2-app-";
 const DATA_CACHE=${JSON.stringify(DATA_CACHE)};
 const DATA_URL="./content-v2.json";
+const START_URL=${JSON.stringify(startUrl)};
 const APP_URLS=${JSON.stringify(APP_URLS)};
 const OFFLINE_AUDIO_CACHE=${JSON.stringify(OFFLINE_AUDIO_CACHE)};
 const STATIC_NAMES=new Set(["wake-loop.mp4","audio-seek-index.json","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png"]);
@@ -91,6 +94,10 @@ self.addEventListener('fetch',event=>{
   if(request.mode==='navigate'){
     if(!APP_PAGES.has(url.pathname))return;
     event.respondWith(networkFirst(request,APP_CACHE,'./index.html',1600));
+    return;
+  }
+  if(START_URL&&url.href===new URL(START_URL,self.location.href).href){
+    event.respondWith(cacheFirst(request,APP_CACHE,START_URL));
     return;
   }
   if(name==='content-v2.json'){
