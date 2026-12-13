@@ -343,6 +343,7 @@ const episodeVideos=JSON.parse(read('episode-videos.json'));
 const videosByGuid=new Map();
 const videoEpisodeNumbersByGuid=new Map();
 const captionsByGuid=new Map();
+const englishCaptionsByGuid=new Set();
 const audioFilesByGuid=new Map();
 for(const video of episodeVideos){
   if(!video.guid||!Number.isInteger(video.episode)||!/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId)||videosByGuid.has(video.guid))throw new Error('Invalid/duplicate episode video: '+JSON.stringify(video));
@@ -361,11 +362,13 @@ for(const video of episodeVideos){
     const captions=JSON.parse(read(video.captionFile));
     if(captions.version!==1||captions.episode!==video.episode||captions.guid!==video.guid||captions.youtubeId!==video.youtubeId)throw new Error('Captions do not match RSS/YouTube: '+video.episode);
     let end=0;
+    const languages=captions.languages===3?['cs','sk','en']:['cs','sk'];
     if(!Array.isArray(captions.cues)||!captions.cues.length)throw new Error('Missing caption cues');
     for(const cue of captions.cues){
-      if(!Number.isFinite(cue.start)||!Number.isFinite(cue.end)||cue.start<end||cue.end<=cue.start||!['cs','sk'].every(lang=>typeof cue.text?.[lang]==='string'&&cue.text[lang].trim()&&cue.text[lang].length<=240))throw new Error('Invalid caption timing/text: '+video.episode);
+      if(!Number.isFinite(cue.start)||!Number.isFinite(cue.end)||cue.start<end||cue.end<=cue.start||!languages.every(lang=>typeof cue.text?.[lang]==='string'&&cue.text[lang].trim()&&cue.text[lang].length<=240))throw new Error('Invalid caption timing/text: '+video.episode);
       end=cue.end;
     }
+    if(captions.languages===3)englishCaptionsByGuid.add(video.guid);
     captionsByGuid.set(video.guid,video.captionFile);
   }
 }
@@ -389,7 +392,8 @@ const episodes=sourceEpisodes.map(e=>{
     id:String(e.id||''),
     ...(audioFilesByGuid.has(String(e.id))?{audioFile:audioFilesByGuid.get(String(e.id))}:{}),
     ...(videosByGuid.has(String(e.id))?{youtubeId:videosByGuid.get(String(e.id))}:{}),
-    ...(captionsByGuid.has(String(e.id))?{captionFile:captionsByGuid.get(String(e.id))}:{})
+    ...(captionsByGuid.has(String(e.id))?{captionFile:captionsByGuid.get(String(e.id))}:{}),
+    ...(englishCaptionsByGuid.has(String(e.id))?{captionEnglish:true}:{})
   };
   const translated=episodeTranslationData.byNumber.get(number)||episodeTranslationData.byTitle.get(titleKey(base.title));
   if(!translated)return base;
@@ -432,7 +436,7 @@ if(exists('episode-references.json')){
       if(!cueFiles.has(from.id))cueFiles.set(from.id,JSON.parse(read(from.captionFile)).cues);
       const cue=cueFiles.get(from.id).find(c=>Math.abs(c.start-entry.at)<.00001);
       if(!cue)invalid('caption start not found');
-      for(const lang of ['cs','sk']){
+      for(const lang of entry.phrase.en===undefined?['cs','sk']:['cs','sk','en']){
         const phrase=entry.phrase[lang], line=normalized(cue.text?.[lang]);
         if(typeof phrase!=='string'||normalized(phrase)!==phrase||!phrase||line.split(phrase).length!==2)invalid('caption wording must match exactly once in '+lang);
       }

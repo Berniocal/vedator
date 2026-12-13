@@ -129,9 +129,10 @@ body.vedator-video-fullscreen .player-shell{backdrop-filter:none;overflow:visibl
 .player-video-status-v2:empty{display:none}
 .player-video-status-v2 a{color:var(--accent)}
 .player-captions-v2{grid-column:1/-1;min-width:0;width:min(560px,100%);justify-self:center;margin-top:8px}
-#player-caption-toggle-v2{min-height:38px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
+#player-caption-toggle-v2,#player-caption-track-v2{min-height:38px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
 #player-caption-toggle-v2[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
-#player-caption-toggle-v2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#player-caption-track-v2{max-width:100%;font-size:.875rem}#player-caption-track-v2[hidden]{display:none!important}
+#player-caption-toggle-v2:focus-visible,#player-caption-track-v2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .player-caption-controls-v2{grid-column:1/-1;width:min(560px,100%);justify-self:center;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;font-size:clamp(.72rem,2.9vw,.86rem)}
 .player-caption-controls-v2 button{min-width:0;min-height:38px;white-space:nowrap;flex-shrink:1}
 #player-video-fullscreen-v2{margin-left:auto;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
@@ -448,7 +449,7 @@ body.vedator-sliby-active main > .panel{position:sticky;top:0;z-index:350;box-sh
       <button id="player-video-fullscreen-close-v2" class="player-video-fullscreen-close-v2" type="button" aria-label="Zmenšit video" title="Zmenšit video">⤡</button>
       <p id="player-video-status-v2" class="player-video-status-v2" aria-live="polite"></p>
     </div>
-    <div id="player-media-controls-v2" class="player-caption-controls-v2 hidden"><button id="player-caption-toggle-v2" type="button" aria-pressed="true" aria-controls="player-caption-text-v2">✓ Titulky</button><button id="player-caption-reader-button-v2" type="button" aria-controls="player-caption-reader-overlay-v2">▣ Čtečka</button><button id="player-video-fullscreen-v2" type="button" aria-pressed="false" aria-controls="player-video-panel-v2" hidden>⛶ Celá obrazovka</button></div>
+    <div id="player-media-controls-v2" class="player-caption-controls-v2 hidden"><button id="player-caption-toggle-v2" type="button" aria-pressed="true" aria-controls="player-caption-text-v2">✓ Titulky</button><select id="player-caption-track-v2" aria-label="Jazyk titulků" aria-controls="player-caption-text-v2" hidden><option value="auto">Titulky: podle aplikace</option><option value="en">Titulky: English</option><option value="off">Titulky: vypnuté</option></select><button id="player-caption-reader-button-v2" type="button" aria-controls="player-caption-reader-overlay-v2">▣ Čtečka</button><button id="player-video-fullscreen-v2" type="button" aria-pressed="false" aria-controls="player-video-panel-v2" hidden>⛶ Celá obrazovka</button></div>
     <div id="player-captions-v2" class="player-captions-v2 hidden">
         <p id="player-caption-text-v2" class="player-caption-text-v2" role="region" aria-label="Titulky" aria-live="off"></p>
         <p id="player-caption-note-v2" class="player-caption-note-v2"></p>

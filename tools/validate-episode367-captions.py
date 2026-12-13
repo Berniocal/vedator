@@ -1,4 +1,4 @@
-"""Structural checks for both captions of Vedátor 367 (run from repository root)."""
+"""Structural checks for all three caption tracks of Vedátor 367 (run from repository root)."""
 import argparse,hashlib,json,re
 from pathlib import Path
 arg=argparse.ArgumentParser()
@@ -22,6 +22,8 @@ assert abs(entry['duration']-s['duration'])<.1 and entry['size']==s['audioBytes'
 assert len(entry['anchors'])==3041 and entry['anchors'][-1]==[44930918, 3176.489796]
 assert all(a[0]<b[0] and a[1]<b[1] for a,b in zip(entry['anchors'],entry['anchors'][1:]))
 a,b=d['cues'],edit['cues']
+assert d['languages']==3 and edit['review']['englishEdition']['complete']
+assert edit['review']['englishEdition']['cues']==len(a)
 assert edit['review']['completeBilingualEditorialRevision'] and len(a)==len(b)>=660
 assert 0<a[0]['start']<25 and 0<s['duration']-a[-1]['end']<5
 assert 'podporu' in a[-1]['text']['cs'] and 'podporu' in a[-1]['text']['sk']
@@ -39,13 +41,13 @@ for i,(x,y) in enumerate(zip(a,b)):
  lo,hi=y['asrWordRange']
  assert words==lo<=hi and (hi>lo or 'restoredSpeech' in y)
  words=hi
- assert set(x['text'])=={'cs','sk'}
+ assert set(x['text'])=={'cs','sk','en'}
  for key,v in x['text'].items():
   lines=v.split('\n');assert 1<=len(lines)<=2 and all(1<=len(l)<=48 and l.strip()==l for l in lines)
 assert words==edit['review']['sourceAsrWords']==8361
 def millis(t):
  h,m,s,ms=map(int,re.split('[:,]',t));return (((h*60+m)*60+s)*1000+ms)
-for lang in ('cs','sk'):
+for lang in ('cs','sk','en'):
  blocks=(p/f'episode-367.{lang}.srt').read_text().strip().split('\n\n')
  assert len(blocks)==len(a)
  for i,(block,c) in enumerate(zip(blocks,a),1):
@@ -56,15 +58,15 @@ if args.registered:
  v=next(x for x in read('episode-videos.json') if x['episode']==367)
  assert v['guid']==d['guid'] and v['youtubeId']==d['youtubeId'] and v['captionFile']=='captions/episode-367.json'
  e=next(x for x in read('content-v2.json')['episodes'] if x['id']==d['guid'])
- assert e['captionFile']==v['captionFile'] and e['enclosure']==s['audio']
+ assert e['captionEnglish'] is True and e['captionFile']==v['captionFile'] and e['enclosure']==s['audio']
  # The later editorial pass verified the earlier announcement in #352.
  # The unnamed Monte Carlo callback remains unresolved and unlinked.
  refs=e.get('references',[])
  assert [(x['episode'],x['chapterAt'],x['at']) for x in refs]==[(352,449,465.033)]
- expected_phrase={'cs':'Už jsem o tom mluvil.','sk':'Aj som o tom hovoril.'}
+ expected_phrase={'cs':'Už jsem o tom mluvil.','sk':'Aj som o tom hovoril.','en':"I've talked about this before."}
  assert refs[0]['phrase']==expected_phrase
  cue=next(c for c in a if c['start']==refs[0]['at'])
- assert all(' '.join(cue['text'][k].split()).count(expected_phrase[k])==1 for k in ('cs','sk'))
+ assert all(' '.join(cue['text'][k].split()).count(expected_phrase[k])==1 for k in ('cs','sk','en'))
  assert not edit['review']['editorialAndClock']['earlierEpisodeMentions']
  assert [x['at'] for x in edit['review']['editorialAndClock']['unresolvedEarlierEpisodeMentions']]==[1459.06]
 print(json.dumps({'episode':367,'cues':len(a),'sourceWords':words,'clockOverlapsUpTo250ms':over,
