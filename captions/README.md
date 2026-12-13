@@ -266,3 +266,8 @@ Obě jazykové stopy jsou redigované a zarovnané k originálnímu Podbean MP3 
 542 českých a slovenských bloků používá stejné časy. Pauza se nechává na dočtení předchozího titulku, oba SRT odpovídají datům přehrávače. Ověřeno na šířkách 360 a 390 px i při zvětšeném písmu v MP3, videu a čtečce; ověřeno také skutečné vzdálené přetočení originálního MP3. Zvuk YouTube nebyl přímo porovnán.
 
 Po úplné kontrole nebyl doložen jednoznačný odkaz na jiný vydaný díl. Tematicky související zmínky o magnetech nebo Higgsově bosonu se proto nepropojují odhadem.
+## Díl 40 – Signál od mimozemšťanů
+
+928 českých a slovenských titulků vychází z redakce 7 415 slov z původního podcastového MP3, s přesným indexem 3 195 snímkových kotev. Slovenskou řeč jsme zarovnali proti původnímu zvuku; krátký anglický vstup má samostatně porovnanou časovou osu. Obě SRT používají stejné hranice jako JSON. Při pauze zůstává předchozí titulek do nástupu další řeči.
+
+Ověřené odkazy vedou na díly 36, 28 a 25. V titulcích a čtečce jsou u původních zmínek a ve shrnutí uvnitř příslušných kapitol. Akustické porovnání s videem na YouTube nebylo provedeno.
