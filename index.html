@@ -263,9 +263,13 @@ html[data-theme="dark"] .question-card mark.vedator-match,html[data-theme="dark"
   body:has(#player-v2.hidden){padding-bottom:20px}
   /* A native subtitle select must not set the width of the entire player. */
   .player-inner{position:relative!important;grid-template-columns:minmax(0,1fr)!important;padding:9px 9px max(9px,env(safe-area-inset-bottom))!important;gap:7px!important}
-  .player-caption-controls-v2{min-width:0;flex-wrap:wrap}
-  #player-caption-track-v2{min-width:0;font-size:inherit;padding-inline:7px}
-  .player-caption-controls-v2 button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .player-caption-controls-v2{min-width:0;flex-wrap:nowrap}
+  #player-caption-track-v2{min-width:0;flex:0 1 auto;font-size:inherit;padding-inline:7px;text-overflow:ellipsis}
+  .player-caption-controls-v2 button{flex:0 0 auto;white-space:nowrap;max-width:100%}
+  /* Keep the button's localized accessible name, but only show its icon on phones. */
+  #player-video-fullscreen-v2{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;font-size:0}
+  #player-video-fullscreen-v2[hidden]{display:none}
+  #player-video-fullscreen-v2::before{content:"⛶";font:700 1.15rem/1 system-ui}
   .player-main{padding-right:43px}.player-title{font-size:.92rem;line-height:1.25}.player-sub{font-size:.72rem}
   .player-controls{display:grid!important;grid-template-columns:repeat(20,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
   #player-prev-v2,#player-back10-v2,#player-play-v2,#player-forward10-v2,#player-next-v2{grid-column:span 4!important;grid-row:1!important;min-width:0!important;min-height:50px!important;border-radius:14px!important;font-size:.82rem!important;padding:5px 2px!important}

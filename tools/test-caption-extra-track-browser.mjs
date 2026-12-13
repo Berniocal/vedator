@@ -110,6 +110,28 @@ try{
       assert(actualWidth>0&&left>=-1&&right<=width+1,JSON.stringify({width,rootSize,selector,layout}));
     }
     assert(layout.boxes['#player-v2'][3]<=layout.boxes['#player-v2'][4]+1,JSON.stringify({width,rootSize,layout}));
+    const captionRow=await page.evaluate(()=>{
+      const track=document.getElementById('player-caption-track-v2');
+      const reader=document.getElementById('player-caption-reader-button-v2');
+      const full=document.getElementById('player-video-fullscreen-v2');
+      const bounds=[track,reader,full].map(node=>{
+        const {top,height,width}=node.getBoundingClientRect();
+        return {center:top+height/2,height,width};
+      });
+      return {bounds,fontSize:parseFloat(getComputedStyle(full).fontSize),
+        icon:getComputedStyle(full,'::before').content, name:full.getAttribute('aria-label')};
+    });
+    const rowY=captionRow.bounds.map(b=>b.center);
+    assert(Math.max(...rowY)-Math.min(...rowY)<1,JSON.stringify({width,rootSize,reason:'media controls must stay on one row',captionRow}));
+    if(width<=700){
+      assert.equal(captionRow.fontSize,0,'Only the full-screen symbol is displayed on phones');
+      assert.match(captionRow.icon,/⛶/);
+      assert(captionRow.bounds[2].width>=44 && captionRow.bounds[2].height>=44,'Keep a 44px full-screen touch target');
+      assert(captionRow.bounds[0].width>=105,'Keep the subtitle choice readable');
+    }else{
+      assert(captionRow.fontSize>0,'Keep desktop full-screen text');
+    }
+    assert.match(captionRow.name,/Video s titulky přes celou obrazovku/);
     for(const selector of ['#player-caption-track-v2','#player-caption-reader-button-v2','#player-video-fullscreen-v2']){
       const [left,right]=layout.boxes[selector];const [rowLeft,rowRight]=layout.boxes['#player-media-controls-v2'];
       assert(left>=rowLeft-1&&right<=rowRight+1,JSON.stringify({width,rootSize,selector,layout}));
@@ -117,7 +139,12 @@ try{
   }
   await page.setViewport({width:360,height:800,isMobile:true,hasTouch:true});
   await page.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
+  await page.click('#player-video-fullscreen-v2');
+  await page.waitForFunction(()=>document.querySelector('#player-video-fullscreen-v2').getAttribute('aria-pressed')==='true');
+  await page.click('#player-video-fullscreen-close-v2');
+  await page.waitForFunction(()=>document.querySelector('#player-video-fullscreen-v2').getAttribute('aria-pressed')==='false');
   await page.evaluate(()=>window.__testSubtitles.toggleVideo());
+  assert.equal(await page.$eval('#player-video-fullscreen-v2',n=>getComputedStyle(n).display),'none');
   await page.evaluate(()=>{window.__testSubtitles.clock=14.1;return window.__testSubtitles.open(14)});
   await waitText(inline,'Česká věta.');
   assert.equal(await page.$eval('#'+track,n=>n.hidden),true);
@@ -134,5 +161,5 @@ try{
   await page.evaluate(()=>window.__testSubtitles.open(367));await waitText(inline,'Aj som o tom hovoril.');
   assert.equal(await page.$eval('#'+track,n=>n.options[1].disabled&&n.value==='auto'),true);
   assert.deepEqual(errors,[]);
-  console.log('English caption track: MP3, YouTube, reader, per-episode state, off and CS/SK defaults and stale-cache fallback OK; player fits 320–1240 px with default and enlarged text');
+  console.log('Single-row mobile media controls and full-screen button; English caption track: MP3, YouTube, reader, per-episode state, off and CS/SK defaults and stale-cache fallback OK; player fits 320–1240 px with default and enlarged text');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
