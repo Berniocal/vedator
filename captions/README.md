@@ -277,3 +277,9 @@ Ověřené odkazy vedou na díly 36, 28 a 25. V titulcích a čtečce jsou u pů
 722 českých a slovenských bloků vychází z redakce 5 763 slov a 152 akustických oken originálního Podbean MP3 přehrávaného na Berniu. Obě jazykové stopy mají stejnou časovou osu, přesný index MP3 má 2 567 kotev. Kde se v původním zvuku prokázala chybějící řeč, je obnovená včetně krátké anglické ukázky o kvantovém systému. Další titulek nezačíná během pauzy, ale až s další promluvou; oba SRT odpovídají výstupnímu JSON.
 
 Obě verze prošly kontrolou zalamování ve videu, v MP3 a ve čtečce při 360 a 390 px i se zvětšeným písmem. Audit nenašel jednoznačný odkaz na už vydaný díl. Obecné připomínky Bekensteina a Maxwella zůstávají bez odkazu. Identita oficiálního videa je ověřena, jeho zvuk nebyl přímo porovnán s MP3.
+
+## Díl 42 – Jak velký je vesmír?
+
+České a slovenské titulky vycházejí z původního podcastového MP3, které používá přehrávač (42 365 136 B; SHA-256 `bfbc0d11ad137846d251d28c1bf6547a05862bd73a2593f9d65f422acb7b813d`). Po 5 967 slovech v primárním rozpoznání následovala dvojjazyčná redakce a kontrola nejasných úseků na původní nahrávce. Titulky v obou jazycích mají společné hranice podle akustického zarovnání slovenštiny. Pozice v MP3 podporuje 2 381 kotev. V pauze zůstává předchozí titulek až do další promluvy. Česká i slovenská SRT odpovídají výstupnímu JSON.
+
+Tři ověřené zmínky propojují díly 13 (paralaxa Měsíce), 36 (Dopplerův jev u světla) a 14 (reliktní záření). Každý proklik patří do správné kapitoly a je dostupný v titulku, čtečce a soupisu pod Číst více. Oficiální video je ověřené podle identity. Přímé akustické porovnání zvuku videa ani samostatný lidský poslech celého podcastu neproběhly.
