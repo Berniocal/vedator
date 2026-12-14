@@ -67,7 +67,7 @@ try{
   await page.click('#episodes-v2 .episode-card-v2[data-episode="346"] .play');
   await new Promise(resolve=>setTimeout(resolve,80));
   const collapseText=await page.$eval('#player-close-v2',node=>node.textContent);
-  assert(collapseText==='×',`Player should use a close cross, got ${collapseText}`);
+  assert(collapseText==='↓',`Player should keep the down arrow, got ${collapseText}`);
   await page.click('#player-grip-v2');await new Promise(resolve=>setTimeout(resolve,40));
   const collapsed=await page.evaluate(()=>({collapsed:document.querySelector('#player-v2').classList.contains('player-collapsed-v2'),expandHidden:document.querySelector('#player-expand-v2').hidden,expandText:document.querySelector('#player-expand-v2').textContent,backText:document.querySelector('#back-top-v2')?.textContent||''}));
   assert(collapsed.collapsed&&!collapsed.expandHidden&&collapsed.expandText==='🔊',`Collapsed player state is wrong: ${JSON.stringify(collapsed)}`);

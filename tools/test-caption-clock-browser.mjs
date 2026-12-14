@@ -279,7 +279,8 @@ try{
   await page.click('#player-expand-v2');await wait(100);
   check(await page.evaluate(()=>!!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.filter(x=>!x.released).length===1),'Expanding player restores keep-awake');
   await page.evaluate(()=>document.getElementById('player-close-v2').click());await wait(100);
-  check(await page.evaluate(()=>!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.every(x=>x.released)),'Closing player releases keep-awake');
+  check(await page.evaluate(()=>!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.every(x=>x.released)),'Arrow collapse releases keep-awake');
+  check(await page.evaluate(()=>!document.getElementById('audio-v2').paused&&!document.getElementById('player-bottom-grip-v2').hidden),'Arrow collapse leaves playback running and shows the separate center grip');
   check(errors.length===0,'No application exceptions',errors);
   console.log(JSON.stringify({ok:!failures.length,results,wake,advanced,failures,errors},null,2));
 }finally{await browser.close();await new Promise(r=>server.close(r))}

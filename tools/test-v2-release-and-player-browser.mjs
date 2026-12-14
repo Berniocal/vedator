@@ -82,7 +82,13 @@ try{
   const worker=await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL);
   await page.$eval(cards,node=>node.querySelector('.play').click());
   await page.waitForFunction(()=>document.querySelector('#audio-v2').currentTime>.18);
-  const grip='#player-grip-v2',speaker='#player-expand-v2',close='#player-close-v2';
+  const grip='#player-grip-v2',speaker='#player-expand-v2',dock='#player-bottom-grip-v2',arrow='#player-close-v2';
+  await page.$eval(grip,button=>{
+    const shell=button.parentElement.getBoundingClientRect(),tab=button.getBoundingClientRect();
+    const inner=document.querySelector('#player-v2 .player-inner').getBoundingClientRect();
+    if(getComputedStyle(button).position!=='absolute'||tab.top>=shell.top||Math.abs(tab.left+tab.width/2-innerWidth/2)>1||Math.abs(inner.top-shell.top)>1)
+      throw new Error('Raised top grip must be centered and take no layout space');
+  });
   const position=sel=>page.$eval(sel,node=>{const r=node.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}});
   const swipe=async(sel,distance)=>{
     const point=await position(sel);
@@ -98,11 +104,21 @@ try{
   await page.waitForSelector(speaker,{visible:true});
   await page.waitForFunction(t=>{const a=document.querySelector('#audio-v2');return !a.paused&&a.currentTime>t+.1},{timeout:4000},start);
   assert.equal(await page.$eval(speaker,n=>n.textContent),'🔊');
-  await swipe(speaker,-70);await page.waitForSelector(grip,{visible:true});
+  await page.waitForSelector(dock,{visible:true});
+  const placement=await page.evaluate((tab,icon)=>{
+    const a=document.querySelector(tab),b=document.querySelector(icon),r=a.getBoundingClientRect(),s=b.getBoundingClientRect();
+    return {centered:Math.abs(r.left+r.width/2-innerWidth/2)<1,edge:Math.abs(r.bottom-innerHeight)<1,
+      separate:r.right<s.left,round:getComputedStyle(b).borderRadius==='50%',plain:getComputedStyle(b,'::before').content==='none',
+      gray:getComputedStyle(a,'::after').backgroundColor};
+  },dock,speaker);
+  assert.deepEqual(placement,{centered:true,edge:true,separate:true,round:true,plain:true,gray:'rgb(129, 131, 140)'});
+  await swipe(dock,-70);await page.waitForSelector(grip,{visible:true});
   assert.equal(await page.$eval('#audio-v2',el=>el.paused),false);
-  assert.equal(await page.$eval(close,el=>el.textContent),'×');
-  await page.tap(close);
-  await page.waitForFunction(()=>{const a=document.getElementById('audio-v2');return a.paused&&!a.hasAttribute('src')&&document.querySelector('#player-v2').classList.contains('hidden')&&document.querySelector('#player-expand-v2').hidden});
+  assert.equal(await page.$eval(arrow,el=>el.textContent),'↓');
+  await page.tap(arrow);await page.waitForSelector(dock,{visible:true});
+  assert(await page.$eval('#audio-v2',el=>!el.paused&&el.hasAttribute('src')),'The down arrow must only collapse the player');
+  await page.tap(speaker);await page.waitForSelector(grip,{visible:true});
+  assert(await page.$eval(dock,el=>el.hidden),'Gentle tappable speaker remains separate from the bottom grip');
 
   const archiveBefore=counts.get('content-v2.json');
   const captionBefore=[...counts].filter(([key])=>key.startsWith('captions/')).reduce((n,[,v])=>n+v,0);
@@ -122,7 +138,8 @@ try{
   await after.waitForFunction(async()=>{const r=await (await caches.open('vedator-v3-data-v1')).match('./content-v2.json');return (await r?.json())?.episodes.some(e=>e.number===9899)});
   await after.setOfflineMode(true);await after.reload({waitUntil:'domcontentloaded'});await ready(after);
   await after.waitForSelector(cards+'[data-episode="9899"]');
-  assert(await after.$eval(speaker,n=>n.hidden),'Closed playback must not restore itself after reload');
+  await after.waitForSelector(dock,{visible:true});
+  assert(await after.$eval('#audio-v2',n=>n.paused),'Offline reload restores the mini player without autoplay');
   assert.deepEqual(errors,[]);
   console.log('Verified new release, no bulk caption downloads or repaint, offline reopen, and real playback during touch collapse and expansion.');
   await ctx.close();

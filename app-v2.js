@@ -2285,7 +2285,7 @@
     for(const event of ['pointerup','keyup'])n.seek.addEventListener(event,()=>{playerSeekEditing=false});
     for(const event of ['pointercancel','blur'])n.seek.addEventListener(event,()=>{playerSeekEditing=false;syncPlayer()});
     for(const event of ['play','playing','pause','timeupdate','durationchange','loadedmetadata','ended','error','ratechange','waiting','stalled'])n.audio.addEventListener(event,()=>{if(continuousActive())continuousPlayer.onAudio(event)});
-    n.play.addEventListener('click',restartCurrentAudio);n.prev.addEventListener('click',()=>navigateContext(-1));n.next.addEventListener('click',()=>navigateContext(1));n.speed.addEventListener('click',changeSpeed);$('#player-playlist-v2').addEventListener('click',openPlaylistPicker);n.offline.addEventListener('click',toggleOffline);$('#player-close-v2').addEventListener('click',closePlayer);n.seek.addEventListener('input',()=>{n.current.textContent=fmtTime(n.seek.value)});n.seek.addEventListener('change',()=>{playerSeekEditing=false;if(state.current)seekPlayback(Number(n.seek.value)||0)});n.audio.addEventListener('playing',()=>{playbackNeedsReload=false});n.audio.addEventListener('stalled',()=>{playbackNeedsReload=true});n.audio.addEventListener('error',()=>{playbackNeedsReload=true;if(playbackAutoplayWanted&&state.current)playbackFailure(n.audio.error)});document.addEventListener('visibilitychange',()=>{
+    n.play.addEventListener('click',restartCurrentAudio);n.prev.addEventListener('click',()=>navigateContext(-1));n.next.addEventListener('click',()=>navigateContext(1));n.speed.addEventListener('click',changeSpeed);$('#player-playlist-v2').addEventListener('click',openPlaylistPicker);n.offline.addEventListener('click',toggleOffline);$('#player-close-v2').addEventListener('click',()=>setInteractivePlayerCollapsed(true));n.seek.addEventListener('input',()=>{n.current.textContent=fmtTime(n.seek.value)});n.seek.addEventListener('change',()=>{playerSeekEditing=false;if(state.current)seekPlayback(Number(n.seek.value)||0)});n.audio.addEventListener('playing',()=>{playbackNeedsReload=false});n.audio.addEventListener('stalled',()=>{playbackNeedsReload=true});n.audio.addEventListener('error',()=>{playbackNeedsReload=true;if(playbackAutoplayWanted&&state.current)playbackFailure(n.audio.error)});document.addEventListener('visibilitychange',()=>{
       if(document.hidden){
         releaseCaptionWake();
         suspendYoutubeForBackground();
@@ -5253,9 +5253,9 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   episodeProgressHtml=function(){return''};
 
   function legacyVisualSyncCollapseButton(){
-    const grip=$('#player-grip-v2'),close=$('#player-close-v2');
-    if(grip){grip.title=text('Sbalit přehrávač','Zbaliť prehrávač');grip.setAttribute('aria-label',grip.title)}
-    if(close){close.title=text('Zavřít přehrávač','Zavrieť prehrávač');close.setAttribute('aria-label',close.title)}
+    for(const button of [$('#player-grip-v2'),$('#player-close-v2')]){
+      if(button){button.title=text('Sbalit přehrávač','Zbaliť prehrávač');button.setAttribute('aria-label',button.title)}
+    }
   }
 
   function legacyVisualSetPlayerCollapsed(collapsed){
@@ -5265,6 +5265,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     shell.classList.toggle('player-collapsed-v2',next);
     document.body.classList.toggle('player-collapsed-v2',next);
     if(expand)expand.hidden=!next;
+    const bottomGrip=$('#player-bottom-grip-v2');if(bottomGrip)bottomGrip.hidden=!next;
     refreshCaptionWake();if(!next)requestCaptionScreenLock(true);
   }
 
@@ -5308,8 +5309,8 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   syncPlayer=function(...args){
     const result=legacyVisualSyncPlayer(...args);
     legacyVisualSyncCollapseButton();
-    const expand=$('#player-expand-v2'),shell=$('#player-v2');
-    if(expand&&shell&&shell.classList.contains('hidden')){expand.hidden=true;document.body.classList.remove('player-collapsed-v2');shell.classList.remove('player-collapsed-v2')}
+    const shell=$('#player-v2');
+    if(shell&&shell.classList.contains('hidden')&&shell.classList.contains('player-collapsed-v2'))legacyVisualSetPlayerCollapsed(false);
     return result;
   };
 
@@ -5378,13 +5379,13 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   window.addEventListener('vedatorlanguagechange',()=>{
     legacyVisualSyncCollapseButton();
-    const expand=$('#player-expand-v2');
-    if(expand){expand.title=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.setAttribute('aria-label',expand.title)}
+    syncCollapsedPlayerIcon();
   });
 
   installLegacyVisualParity();
   bindPlayerGrip($('#player-grip-v2'),$('#player-v2'),true);
-  bindPlayerGrip($('#player-expand-v2'),$('#player-expand-v2'),false);
+  bindPlayerGrip($('#player-bottom-grip-v2'),$('#player-bottom-grip-v2'),false);
+  $('#player-expand-v2')?.addEventListener('click',()=>setInteractivePlayerCollapsed(false));
 
 
   /* V2_LAST_UX_FIXES_V1 */
@@ -5543,7 +5544,10 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   let playerFloatingFrame=0;
   function syncCollapsedPlayerIcon(){
-    const expand=$('#player-expand-v2');if(!expand)return;const label=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.title=label;expand.setAttribute('aria-label',label);
+    const label=text('Rozbalit přehrávač','Rozbaliť prehrávač');
+    for(const button of [$('#player-expand-v2'),$('#player-bottom-grip-v2')]){
+      if(button){button.title=label;button.setAttribute('aria-label',label)}
+    }
   }
   function syncPlayerFloatingPositions(){
     playerFloatingFrame=0;const back=$('#back-top-v2'),shell=$('#player-v2'),expand=$('#player-expand-v2');if(!back)return;
@@ -5863,7 +5867,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     document.addEventListener('touchstart',event=>{
       const target=event.target;
       if(!playerChapterFollow.number||state.view!=='episodes'||event.touches.length!==1||
-         (target instanceof Element&&target.closest('#player-v2,#player-expand-v2'))){
+         (target instanceof Element&&target.closest('#player-v2,#player-expand-v2,#player-bottom-grip-v2'))){
         touchOrigin=null;return;
       }
       const touch=event.touches[0];
@@ -5883,7 +5887,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     document.addEventListener('touchcancel',()=>{touchOrigin=null},{passive:true});
     document.addEventListener('wheel',event=>{
       if(!playerChapterFollow.number||state.view!=='episodes')return;
-      if(event.target instanceof Element&&event.target.closest('#player-v2,#player-expand-v2'))return;
+      if(event.target instanceof Element&&event.target.closest('#player-v2,#player-expand-v2,#player-bottom-grip-v2'))return;
       stopPlayerChapterFollow();
     },{passive:true});
     document.addEventListener('keydown',event=>{
