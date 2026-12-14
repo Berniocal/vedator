@@ -9,6 +9,15 @@ const target19=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||12);
 const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963},
   19:target19===18?{target:18,at:217.202}:{target:12,at:55.602},
   367:{target:352,at:465.033}};
+if(source===1902){
+  const e=data.episodes.find(e=>e.number===1902);
+  assert(e&&e.references);
+  assert.deepEqual(e.references.map(r=>[r.episode,r.chapterAt]),[[1901,11],[1901,3524]]);
+  const ordinal=Number(process.env.VEDATOR_REFERENCE_TEST_MENTION||0);
+  const ref=e.references[ordinal];
+  assert(ref?.phrase?.cs&&ref?.phrase?.sk);
+  fixtures[1902]={target:1901,at:ref.at};
+}
 if(source===48){
   const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||2);
   const links=data.episodes.find(e=>e.number===48).references;
@@ -234,7 +243,24 @@ try{
       const primary=async selector=>{
         await page.$eval(selector,el=>el.scrollIntoView({block:'center',behavior:'instant'}));
         await new Promise(resolve=>setTimeout(resolve,130));
-        if(mobile)await page.tap(selector);else await page.click(selector);
+        if(source===1902){
+          const pt=await page.evaluate(async sel=>{
+            let last=null;
+            for(let attempt=0;attempt<80;attempt++){
+              const el=document.querySelector(sel);
+              if(!el)throw Error('Control disappeared: '+sel);
+              const v=window.visualViewport, left=v?.offsetLeft||0, top=v?.offsetTop||0, width=v?.width||innerWidth, height=v?.height||innerHeight;
+              const candidates=[...el.getClientRects()].filter(r=>r.width>1&&r.height>1).flatMap(r=>[.5,.25,.75].map(f=>({x:r.x+r.width*f,y:r.y+r.height/2})));
+              const target=candidates.find(({x,y})=>{if(x<left+1||x>left+width-1||y<top+1||y>top+height-1)return false;const hit=document.elementFromPoint(x,y);return hit&&(el===hit||el.contains(hit));});
+              if(target&&last&&Math.abs(last.x-target.x)<.25&&Math.abs(last.y-target.y)<.25)return {x:(target.x-left)*(v?.scale||1),y:(target.y-top)*(v?.scale||1)};
+              last=target||candidates[0]||null;
+              if(attempt%12===0)el.scrollIntoView({block:'center',behavior:'instant'});
+              await new Promise(resolve=>requestAnimationFrame(resolve));
+            }
+            throw Error('Control never reached its tappable location: '+sel+' '+JSON.stringify(last));
+          },selector);
+          if(mobile)await page.touchscreen.tap(pt.x,pt.y);else await page.mouse.click(pt.x,pt.y);
+        }else if(mobile)await page.tap(selector);else await page.click(selector);
       };
       await page.goto(base()+`/#episode=${source}`,{waitUntil:'domcontentloaded'});
       await ready(page);
@@ -253,11 +279,11 @@ try{
       await primary(card+' .episode-summary-v2 > summary');
       const summaryLink=source===35
         ? card+' .episode-chapter-v2:has(button[data-seconds="'+(verified.chapterAt-5)+'"]) .episode-references-summary-v2 '+link
-        : (source===36||source===37||source===40||source===42||source===43||source===45||source===46||source===47||source===48)
+        : (source===36||source===37||source===40||source===42||source===43||source===45||source===46||source===47||source===48||source===1902)
           ? card+' .episode-chapter-v2:has(button[data-seconds="'+verified.chapterAt+'"]) .episode-references-summary-v2 '+link
           : card+' .episode-references-summary-v2 '+link;
       await page.waitForSelector(summaryLink,{visible:true});
-      if(source===35||source===36||source===37||source===40||source===42||source===43||source===45||source===46||source===47||source===48)assert.equal(await page.$$eval(summaryLink,els=>els.length),1,'FAQ link is attached to the exact source-time chapter');
+      if(source===35||source===36||source===37||source===40||source===42||source===43||source===45||source===46||source===47||source===48||source===1902)assert.equal(await page.$$eval(summaryLink,els=>els.length),1,'FAQ link is attached to the exact source-time chapter');
       await primary(summaryLink);
       await active(page,target,'summary');
 
@@ -309,7 +335,7 @@ try{
       await primary('.caption-book-line-v2 '+link);
       await active(page,target,'book');
       if(width===360){
-        for(const [n,cases] of (source===48?[[48,[[2,"01:07"],[2,"04:53"],[42,"10:35"]]]]:source===47?[[47,[[16,"31:28"],[41,"34:06"]]]]:source===46?[[46,[[6,"00:58"],[44,"00:58"],[45,"14:10"],[42,"33:00"],[9,"35:40"]]]]:source===43?[[43,[[42,"12:10"]]]]:source===42?[[42,[[13,"04:05"],[36,"25:10"],[14,"30:40"]]]]:source===40?[[40,[[36,"00:42"],[28,"26:18"],[25,"28:52"]]]]:source===37?[[37,[[18,"06:41"],[32,"25:55"],[32,"29:53"]]]]:source===36?[[36,[[27,"01:04"],[32,"01:04"],[27,"01:35"],[27,"11:46"],[13,"42:29"],[13,"47:25"],[32,"50:47"]]]]:source===35?[[35,[[30,"07:34"],[32,"07:34"],[32,"36:08"]]]]:source===34?[[34,[[10,"01:50"],[13,"18:27"],[14,"31:16"],[33,"42:21"]]]]:source===33?[[33,[[13,"08:23"],[27,"09:26"],[27,"14:54"],[30,"19:39"]]]]:source===32?[[32,[[25,"00:41"],[27,"00:41"],[25,"01:20"],[27,"01:20"],[27,"04:02"],[21,"06:23"],[6,"10:59"],[27,"32:33"],[6,"36:03"]]]]:source===28?[[28,[[11,"02:16"],[25,"02:16"],[27,"18:12"],[27,"20:00"],[13,"22:11"],[14,"27:38"],[22,"34:34"]]]]:source===27?[[27,[[25,"01:14"],[12,"06:45"]]]]:source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
+        for(const [n,cases] of (source===1902?[[1902,[[1901,"00:11"],[1901,"58:44"]]]]:source===48?[[48,[[2,"01:07"],[2,"04:53"],[42,"10:35"]]]]:source===47?[[47,[[16,"31:28"],[41,"34:06"]]]]:source===46?[[46,[[6,"00:58"],[44,"00:58"],[45,"14:10"],[42,"33:00"],[9,"35:40"]]]]:source===43?[[43,[[42,"12:10"]]]]:source===42?[[42,[[13,"04:05"],[36,"25:10"],[14,"30:40"]]]]:source===40?[[40,[[36,"00:42"],[28,"26:18"],[25,"28:52"]]]]:source===37?[[37,[[18,"06:41"],[32,"25:55"],[32,"29:53"]]]]:source===36?[[36,[[27,"01:04"],[32,"01:04"],[27,"01:35"],[27,"11:46"],[13,"42:29"],[13,"47:25"],[32,"50:47"]]]]:source===35?[[35,[[30,"07:34"],[32,"07:34"],[32,"36:08"]]]]:source===34?[[34,[[10,"01:50"],[13,"18:27"],[14,"31:16"],[33,"42:21"]]]]:source===33?[[33,[[13,"08:23"],[27,"09:26"],[27,"14:54"],[30,"19:39"]]]]:source===32?[[32,[[25,"00:41"],[27,"00:41"],[25,"01:20"],[27,"01:20"],[27,"04:02"],[21,"06:23"],[6,"10:59"],[27,"32:33"],[6,"36:03"]]]]:source===28?[[28,[[11,"02:16"],[25,"02:16"],[27,"18:12"],[27,"20:00"],[13,"22:11"],[14,"27:38"],[22,"34:34"]]]]:source===27?[[27,[[25,"01:14"],[12,"06:45"]]]]:source===26?[[26,[[22,'22:49']]]]:source===25?[[25,[[13,'18:38']]]]:source===23?[[23,[[17,'04:58'],[10,'06:06'],[10,'10:12']]]]:source===22?[[22,[[6,'17:21'],[16,'23:57']]]]:source===367?[[367,[[352,'07:29']]]]:source===19?[[19,[[12,'00:52'],[18,'02:46']]]]:source===18?[[18,[[12,'02:04']]]]:[[19,[[12,'00:52']]],[22,[[16,'23:57']]],[50,[[1,'38:03']]],[365,[[2,'18:51'],[363,'36:05'],[360,'38:00']]]])){
           await page.goto(base()+`/?placement=${n}#episode=${n}`,{waitUntil:'domcontentloaded'});
           await ready(page);
           const episodeCard=cardNumber(n);
@@ -321,7 +347,7 @@ try{
             ])
           }));
           assert.equal(observed.outside,0,`Episode ${n} has a detached summary link`);
-          if(n===23||n===35||n===36||n===37||n===40||n===42||n===43||n===46||n===47||n===48)assert.equal(observed.inside.length,cases.length,'Each verified mention is linked in its own chapter');
+          if(n===23||n===35||n===36||n===37||n===40||n===42||n===43||n===46||n===47||n===48||n===1902)assert.equal(observed.inside.length,cases.length,'Each verified mention is linked in its own chapter');
           for(const [target,time] of cases){
             const normalized=s=>s.split(':').reduce((sum,v)=>sum*60+Number(v),0);
             assert(observed.inside.some(([number,shown])=>number===target&&normalized(shown)===normalized(time)),`Episode ${n}, link to ${target} is not in chapter ${time}: ${JSON.stringify(observed.inside)}`);
