@@ -313,3 +313,9 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 - Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
 - Doplněné ověřené zmínky: 2.
 - Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.
+
+## Díl 48: Temná energie
+
+- Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
+- Doplněné ověřené zmínky: 3.
+- Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.
