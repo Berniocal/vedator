@@ -301,3 +301,9 @@ Slovenský text byl zarovnán k originálu v 84 CTC oknech. Audit využil 45 nez
 České a slovenské titulky jsou načasované podle registrovaného původního podcastového MP3 (35 320 906 bajtů, SHA-256 `445360b8b4d020dd14f70d2aa7c8c6e37831a1862109deeae7cf72cb00c812f3`). Vycházejí ze 4 797 slovních pozic prvotního rozpoznání. Redakce a akustická kontrola doplnily také původní krátké anglické vystoupení a několik přehlédnutých replik. Ve vnitřních pauzách je vidět předchozí titulek až do následující promluvy. Česká i slovenská SRT odpovídají výstupnímu JSON. Přesná registrace MP3 má 1 918 snímkových kotev.
 
 Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou v příslušných kapitolách, v titulcích a ve čtečce; přehled pod Číst více uvádí každý díl jen jednou. Oficiální video `omHmXxgFr5Y` bylo ověřeno podle identity, nikoli přímým porovnáním jeho zvuku. Akustické ověření nahrávky nepředstavuje samostatný lidský poslech celého dílu.
+
+## Díl 46: Nobelovy ceny za rok 2020
+
+- Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
+- Pět doložených zmínek je propojeno s díly 6, 44, 45, 42 a 9, vždy v odpovídající kapitole, v titulcích a ve čtečce.
+- Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.

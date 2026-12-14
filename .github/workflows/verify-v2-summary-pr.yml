@@ -261,6 +261,13 @@ jobs:
             run_checked python3 tools/validate-episode45-captions.py --audio "$episode45_audio" --registered
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=45 VEDATOR_REFERENCE_TEST_TARGET=40 VEDATOR_REFERENCE_TEST_CHAPTER=780 VEDATOR_REFERENCE_TEST_AUDIO="$episode45_audio" node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-46.json; then
+            episode46_audio="$RUNNER_TEMP/vedator-episode-46-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 -H 'Range: bytes=0-' 'https://mcdn.podbean.com/mf/web/dp84ub/ep_47_FINAL.mp3' -o "$episode46_audio"
+            printf '%s  %s\n' '6ab5b7dcd8b8aebf496bb0c3fe5002fd86879c97b74aa982ab2b55a8c2e22ee8' "$episode46_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode46-captions.py --audio "$episode46_audio" --registered
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=46 VEDATOR_REFERENCE_TEST_TARGET=6 VEDATOR_REFERENCE_TEST_AUDIO="$episode46_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
