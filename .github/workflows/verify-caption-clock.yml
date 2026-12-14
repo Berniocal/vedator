@@ -40,6 +40,7 @@ jobs:
       - name: Build current content
         run: |
           node tools/build-content-v2.mjs
+          node tools/augment-v2-extra-nonquestions.mjs
           node --check app-v2.js
       - name: Verify authenticated range downloader
         run: python3 tools/test-download-caption-reference.py
@@ -55,7 +56,7 @@ jobs:
             console.log(JSON.stringify({episode:n,enclosure:e.enclosure,captionFile:e.captionFile}));
             if(e.audioFile){fs.copyFileSync(e.audioFile,process.env.RUNNER_TEMP+'/caption-audio/episode-'+n+'.mp3');continue}
             if(n===9||n===11||n===12||n===13){execFileSync('python3',['tools/download-caption-reference.py','--episode',String(n),'--output',process.env.RUNNER_TEMP+'/caption-audio/episode-'+n+'.mp3'],{stdio:'inherit'});continue}
-            execFileSync('curl',['--fail','--location','--retry','3','--max-time','120',e.enclosure,'-o',process.env.RUNNER_TEMP+'/caption-audio/episode-'+n+'.mp3'],{stdio:'inherit'});
+            execFileSync('curl',['--fail','--location','--retry','3','--max-time','120',...(n===1902?['-H','Range: bytes=0-']:[]),e.enclosure,'-o',process.env.RUNNER_TEMP+'/caption-audio/episode-'+n+'.mp3'],{stdio:'inherit'});
           }
           JS
       - name: Install browser test dependencies
@@ -165,6 +166,9 @@ jobs:
       - name: Check both episode 46 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-46.json') != '' }}
         run: python3 tools/validate-episode46-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-46.mp3" --registered
+      - name: Check both public special 1902 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-1902.json') != '' }}
+        run: python3 tools/validate-episode1902-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-1902.mp3" --registered
       - name: Check both episode 48 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-48.json') != '' }}
         run: python3 tools/validate-episode48-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-48.mp3" --registered

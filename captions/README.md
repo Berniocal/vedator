@@ -319,3 +319,9 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 - Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
 - Doplněné ověřené zmínky: 3.
 - Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.
+
+## Žijem vedu 2 – Marek Schwendt
+
+- Obě jazykové stopy vycházejí z původního podcastového MP3, s ověřeným snímkovým indexem.
+- Dvě doložené zmínky o prvním speciálu s Petrou Hamerlík mají odkazy v příslušných kapitolách, v titulcích a ve čtečce.
+- U videa byla ověřena oficiální identita; přímé porovnání zvuku videa s MP3 neproběhlo.
