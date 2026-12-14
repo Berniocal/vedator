@@ -62,10 +62,10 @@ try{
 
   await page.click('#episodes-v2 .episode-card-v2[data-episode="344"] .play');
   await new Promise(resolve=>setTimeout(resolve,80));
-  await page.click('#player-close-v2');
+  await page.click('#player-grip-v2');
   await new Promise(resolve=>setTimeout(resolve,50));
   const collapsed=await page.evaluate(()=>({expandText:document.querySelector('#player-expand-v2')?.textContent||'',expandHidden:document.querySelector('#player-expand-v2')?.hidden,backText:document.querySelector('#back-top-v2')?.textContent||''}));
-  assert(!collapsed.expandHidden&&collapsed.expandText.includes('♫')&&collapsed.expandText.includes('↑'),`Player expand control must be distinguishable: ${JSON.stringify(collapsed)}`);
+  assert(!collapsed.expandHidden&&collapsed.expandText==='🔊',`Player expand control must be distinguishable: ${JSON.stringify(collapsed)}`);
   assert(collapsed.backText==='↑','Back-to-top arrow was changed by player collapse');
 
   await page.click('.tab-v2[data-view="series"]');

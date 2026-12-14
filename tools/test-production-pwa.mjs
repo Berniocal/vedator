@@ -33,14 +33,12 @@ try{new Function(seriesState)}catch(error){fail(`Series/topic state helper has i
 if(!sw.includes('const APP_CACHE_PREFIX="vedator-v3-app-";'))fail('New app cache namespace is missing');
 if(!sw.includes('const DATA_CACHE="vedator-v3-data-v1";'))fail('Separate data cache is missing');
 if(!sw.includes("request.mode==='navigate'"))fail('Navigation handler is missing');
-if(!sw.includes("networkFirst(request,APP_CACHE,'./index.html',1600)"))fail('Navigation is not network-first');
-if(!sw.includes("networkFirst(request,DATA_CACHE,DATA_URL,1600)"))fail('content-v2.json is not network-first');
-if(!sw.includes("networkFirst(request,APP_CACHE,'./app-v2.js',1600)"))fail('app-v2.js is not network-first');
-if(sw.match(/const APP_URLS=.*content-v2\.json/))fail('content-v2.json must not invalidate the whole app cache');
+if(!sw.includes("networkFirst(event,APP_CACHE,'./index.html',1600"))fail('Navigation is not network-first');
+if(!sw.includes("networkFirst(event,DATA_CACHE,DATA_URL,1600"))fail('content-v2.json is not network-first');
+if(!sw.includes("event.respondWith(versionedFirst(event))"))fail('Versioned assets must be cached by exact URL');
+assert(!sw.includes('const APP_URLS')&&!sw.includes('const CAPTION_NAMES'),'An episode update must not prefetch all media');
 const startUrl=html.match(/id="vedator-start-catalog"[^>]+href="([^"]+)"/)?.[1];
 assert.match(startUrl||'',/^\.\/content-v2-start\.json\?v=[0-9a-f]{12}$/);
-assert(sw.includes(`const START_URL=${JSON.stringify(startUrl)};`),'Startup catalog cache key differs from the HTML preload');
-assert(sw.includes("cacheFirst(request,APP_CACHE,START_URL)"),'Offline startup bundle is not served from the versioned app cache');
 assert.equal(JSON.parse(fs.readFileSync('content-v2-start.json','utf8')).episodes.length,20);
 
 
@@ -67,7 +65,7 @@ if(!app.includes("const activeSearch=Boolean(state.query.trim())"))fail('Episode
 if(!app.includes("activeSearch?searchHighlightRanges(raw,terms):mobileHighlightRanges(raw,terms)"))fail('Episode search excerpt still uses word-boundary highlighting');
 
 // A standalone page must never replace the cached application document.
-const handlers=new Map(),writes=[],requests=[];
+const handlers=new Map(),writes=[],requests=[],tasks=[];
 vm.runInNewContext(sw,{
   self:{location:{href:'https://bernio.cz/vedator/sw.js',origin:'https://bernio.cz'},addEventListener:(name,handler)=>handlers.set(name,handler)},
   URL,Response,setTimeout,
@@ -76,16 +74,17 @@ vm.runInNewContext(sw,{
 });
 for(const pathname of ['/vedator/sliby/','/vedator/sliby/index.html','/vedator/other.html']){
   let intercepted=false;
-  handlers.get('fetch')({request:{method:'GET',mode:'navigate',url:'https://bernio.cz'+pathname},respondWith:()=>{intercepted=true}});
+  handlers.get('fetch')({request:{method:'GET',mode:'navigate',url:'https://bernio.cz'+pathname},waitUntil:()=>{},respondWith:()=>{intercepted=true}});
   assert.equal(intercepted,false,`Standalone page intercepted: ${pathname}`);
 }
 assert.equal(writes.length,0);
 for(const pathname of ['/vedator/','/vedator/index.html?from=shortcut']){
   let response;
-  handlers.get('fetch')({request:{method:'GET',mode:'navigate',url:'https://bernio.cz'+pathname},respondWith:value=>{response=value}});
+  handlers.get('fetch')({request:{method:'GET',mode:'navigate',url:'https://bernio.cz'+pathname},waitUntil:value=>tasks.push(value),respondWith:value=>{response=value}});
   assert(response,`Application navigation bypassed: ${pathname}`);
   assert.equal(await (await response).text(),'application document');
 }
+await Promise.all(tasks);
 assert.equal(requests.length,2);
 assert.deepEqual(writes,[['./index.html','application document'],['./index.html','application document']]);
 

@@ -53,6 +53,7 @@
 
   // A bootstrap exists only on a normal visit to the newest-first episodes view.
   let startCatalog=null,startArchiveRequest=null,queuedArchiveView=null,queuedArchiveReference=null,queuedPlaylistItem=null;
+  let handledStartHash='';
   let episodeBatch=null;
 
   const sk=()=>state.language==='sk';
@@ -1931,7 +1932,7 @@
     void openPlayback(current.episode,{start:time,context:state.context,itemRef:current.itemRef,autoplay});
   }
   function restoreYoutubeWhenVisible(){
-    if(document.hidden||!videoBackgroundSuspended)return;
+    if(document.hidden||!videoBackgroundSuspended||$('#player-v2').classList.contains('player-collapsed-v2'))return;
     videoBackgroundSuspended=false;
     if(!youtubeEnabled||!state.current||!episodeYoutubeId(state.current.episode))return;
     const current=state.current,time=playbackClock().time;
@@ -1982,7 +1983,7 @@
     const clock=playbackClock(),duration=clock.duration,time=clock.time;
     if(!playerSeekEditing){n.seek.max=String(Math.max(1,Math.floor(duration||clock.available||1)));n.seek.value=String(Math.min(Number(n.seek.max),Math.max(0,Math.floor(time))))}
     n.current.textContent=fmtTime(n.seek.value);n.duration.textContent=duration?fmtTime(duration):'–:––';
-    $('#player-playlist-v2').textContent=text('＋ Playlist','＋ Playlist');$('#player-close-v2').title=text('Zavřít','Zavrieť');
+    $('#player-playlist-v2').textContent=text('＋ Playlist','＋ Playlist');
   }
   function saveCollectionProgress(time,duration,completed){
     const context=state.context,item=context?.items?.[context.index];if(!context||!item)return;
@@ -2143,7 +2144,7 @@
     state.current=null;state.context=null;videoBackgroundSuspended=false;n.shell.classList.add('hidden');
     refreshCaptionWake();
   }
-  function navigateContext(delta){const context=state.context;if(!context)return;const index=context.index+delta;if(index<0||index>=context.items.length)return;const next={...context,index},item=next.items[index];openPlayback(item.episode,{start:item.start||0,context:next,itemRef:item.ref||epRef(item.episode.number)})}
+  function navigateContext(delta){const context=state.context;if(!context)return;const index=context.index+delta;if(index<0||index>=context.items.length)return;const next={...context,index},item=next.items[index];openPlayback(item.episode,{start:item.start||0,context:next,itemRef:item.ref||epRef(item.episode.number),keepPlayerCollapsed:playerNodes().shell.classList.contains('player-collapsed-v2')})}
   function changeSpeed(){const speeds=[1,1.25,1.5,1.75,2,.75],i=speeds.indexOf(state.speed);state.speed=speeds[(i+1)%speeds.length];if(youtubeActive()){if(youtubeSession.ready)youtubeSession.player.setPlaybackRate(state.speed)}else playerNodes().audio.playbackRate=state.speed;syncPlayer()}
 
   function playlistEditorHtml(){
@@ -2426,7 +2427,16 @@
   function markDeepTarget(element){if(!element)return false;$$('.deep-target').forEach(node=>node.classList.remove('deep-target'));element.classList.add('deep-target');element.open=true;try{element.scrollIntoView({behavior:'smooth',block:'center'})}catch{}setTimeout(()=>element.classList.remove('deep-target'),3600);return true}
   function findEpisodeFromDeep(value){const raw=String(value||''),number=Number(/^\d+$/.test(raw)?raw:raw.split('-')[0]);return episodeByNumber(number)}
   async function processDeepLink(){
-    if(startCatalog){requestArchiveForControl();return}
+    if(handledStartHash&&handledStartHash===location.hash)return;
+    handledStartHash='';
+    if(startCatalog){
+      const params=new URLSearchParams(location.hash.slice(1)),target=parityDeepIndex('episodes',state.data.episodes);
+      const episode=target>=0?state.data.episodes[target]:null;
+      if(params.has('episode')&&episode&&markDeepTarget($('#episodes-v2 article[data-episode="'+episode.number+'"]'))){
+        handledStartHash=location.hash;return;
+      }
+      requestArchiveForControl();return;
+    }
     if(questionUi.deepProcessing)return;if(location.hash==='#ask'){setView('ask');return}const raw=location.hash.replace(/^#/,'');if(!raw)return;const params=new URLSearchParams(raw),entry=[...params.entries()].find(([key])=>['episode','question','nonquestion','series'].includes(key));if(!entry)return;
     questionUi.deepProcessing=true;try{
       const [kind,value]=entry;
@@ -5035,6 +5045,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   function downloadV2CatalogWithProgress(showProgress=true){
     return new Promise((resolve,reject)=>{
       const xhr=new XMLHttpRequest();
+      const firstVisit='serviceWorker' in navigator&&!navigator.serviceWorker.controller&&'caches' in window;
       xhr.open('GET','./content-v2.json',true);
       xhr.responseType='text';
       xhr.onprogress=event=>{
@@ -5046,7 +5057,16 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
       xhr.onload=()=>{
         if(xhr.status<200||xhr.status>=300){reject(new Error('HTTP '+xhr.status));return}
         if(showProgress)window.VedatorSetLoadingProgress?.('status-v2',text('Připravuji epizody','Pripravujem epizódy'),99);
-        try{const data=JSON.parse(xhr.responseText);if(!Array.isArray(data.episodes)||!Array.isArray(data.questions)||!Array.isArray(data.series))throw new Error('Neplatný datový balík');resolve(data)}catch(error){reject(error)}
+        try{
+          const data=JSON.parse(xhr.responseText);
+          if(!Array.isArray(data.episodes)||!Array.isArray(data.questions)||!Array.isArray(data.series))throw new Error('Neplatný datový balík');
+          resolve(data);
+          // The first page may finish before the service worker controls it.
+          // Keep the response for offline use without downloading a second copy.
+          if(firstVisit)void caches.open('vedator-v3-data-v1').then(cache=>
+            cache.put('./content-v2.json',new Response(xhr.responseText,{headers:{'Content-Type':'application/json; charset=utf-8'}}))
+          ).catch(()=>{});
+        }catch(error){reject(error)}
       };
       xhr.send();
     });
@@ -5054,7 +5074,11 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   function startCatalogUrl(){
     const preload=$('#vedator-start-catalog');
-    if(!preload||location.hash||parityUi.episodeSort!=='new')return '';
+    if(!preload||parityUi.episodeSort!=='new')return '';
+    if(location.hash){
+      const params=new URLSearchParams(location.hash.slice(1)),episode=String(params.get('episode')||'').split('-')[0];
+      return /^\d+$/.test(episode)&&preload.dataset.episodes?.split(',').includes(episode)?preload.href:'';
+    }
     try{
       const previousTab=localStorage.getItem('vedator-last-tab-v1');
       if(previousTab&&previousTab!=='episodes')return '';
@@ -5065,7 +5089,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   async function downloadStartCatalog(url){
     if(!url)return null;
     // The full archive is also the fallback for an older deployment or offline cache.
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3500);
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
     try{
       const response=await fetch(url,{signal:controller.signal});
       if(!response.ok)return null;
@@ -5141,6 +5165,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
       if(startCatalog){
         state.data={episodes:startCatalog.episodes,questions:startCatalog.questions,series:startCatalog.series,nonquestions:startCatalog.nonquestions};
         status.textContent='';installCatalogUi();
+        if(location.hash)void processDeepLink();
         // Yield until the first cards paint. Never put archive progress above them.
         let started=false;
         const background=()=>{if(!started){started=true;void finishBackgroundArchive()}};
@@ -5228,18 +5253,15 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   episodeProgressHtml=function(){return''};
 
   function legacyVisualSyncCollapseButton(){
-    const button=$('#player-close-v2');
-    if(!button)return;
-    button.textContent='↓';
-    button.title=text('Sbalit přehrávač','Zbaliť prehrávač');
-    button.setAttribute('aria-label',button.title);
+    const grip=$('#player-grip-v2'),close=$('#player-close-v2');
+    if(grip){grip.title=text('Sbalit přehrávač','Zbaliť prehrávač');grip.setAttribute('aria-label',grip.title)}
+    if(close){close.title=text('Zavřít přehrávač','Zavrieť prehrávač');close.setAttribute('aria-label',close.title)}
   }
 
   function legacyVisualSetPlayerCollapsed(collapsed){
     const shell=$('#player-v2'),expand=$('#player-expand-v2');
     if(!shell)return;
     const next=Boolean(collapsed)&&!shell.classList.contains('hidden');
-    if(next&&youtubeActive())pausePlayback();
     shell.classList.toggle('player-collapsed-v2',next);
     document.body.classList.toggle('player-collapsed-v2',next);
     if(expand)expand.hidden=!next;
@@ -5274,7 +5296,8 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     document.head.appendChild(style);
     if(!$('#player-expand-v2')){
       const expand=document.createElement('button');
-      expand.id='player-expand-v2';expand.type='button';expand.hidden=true;expand.textContent='↑';
+      expand.id='player-expand-v2';expand.type='button';expand.hidden=true;expand.setAttribute('aria-controls','player-v2');
+      const speaker=document.createElement('span');speaker.textContent='🔊';speaker.setAttribute('aria-hidden','true');expand.append(speaker);
       expand.title=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.setAttribute('aria-label',expand.title);
       document.body.appendChild(expand);
     }
@@ -5291,23 +5314,67 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   };
 
   const legacyVisualOpenPlayback=openPlayback;
-  openPlayback=function(...args){
-    legacyVisualSetPlayerCollapsed(false);
-    return legacyVisualOpenPlayback(...args);
+  openPlayback=function(episode,options){
+    if(!options?.keepPlayerCollapsed)legacyVisualSetPlayerCollapsed(false);
+    return legacyVisualOpenPlayback(episode,options);
   };
 
   const legacyVisualClosePlayer=closePlayer;
   closePlayer=function(...args){
     legacyVisualSetPlayerCollapsed(false);
-    return legacyVisualClosePlayer(...args);
+    const result=legacyVisualClosePlayer(...args);
+    // Keep progress per episode, but do not reopen a player explicitly closed.
+    writeJson(LAST_PLAYBACK_KEY,{version:1,dismissed:true});
+    return result;
   };
 
-  document.addEventListener('click',event=>{
-    const collapse=event.target.closest?.('#player-close-v2');
-    if(collapse){event.preventDefault();event.stopImmediatePropagation();legacyVisualSetPlayerCollapsed(true);return}
-    const expand=event.target.closest?.('#player-expand-v2');
-    if(expand){event.preventDefault();event.stopImmediatePropagation();legacyVisualSetPlayerCollapsed(false)}
-  },true);
+  function setInteractivePlayerCollapsed(collapsed){
+    if(!state.current||videoFullscreenActive)return;
+    legacyVisualSetPlayerCollapsed(collapsed);
+    if(collapsed&&youtubeActive()){
+      // The mini player has no video surface. Continue with the podcast MP3
+      // at the same time and restore the chosen video when expanded again.
+      const current=state.current,time=playbackClock().time,autoplay=playbackIsPlaying();
+      videoBackgroundSuspended=true;
+      void openPlayback(current.episode,{start:time,context:state.context,itemRef:current.itemRef,autoplay,keepPlayerCollapsed:true});
+    }else if(!collapsed)restoreYoutubeWhenVisible();
+  }
+
+  function bindPlayerGrip(grip,surface,collapse){
+    if(!grip||!surface)return;
+    let drag=null,skipClick=false;
+    const setOffset=value=>surface.style.setProperty('--player-drag-y',value+'px');
+    grip.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0||videoFullscreenActive)return;
+      skipClick=false;
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+      grip.setPointerCapture?.(event.pointerId);
+      surface.dataset.playerSwipeV2='dragging';
+    });
+    grip.addEventListener('pointermove',event=>{
+      if(drag?.id!==event.pointerId)return;
+      const delta=event.clientY-drag.y;
+      setOffset(collapse?Math.max(0,delta):Math.max(-110,Math.min(0,delta)));
+    });
+    function finish(event,allowCommit){
+      if(drag?.id!==event.pointerId)return;
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      drag=null;
+      const moved=allowCommit&&Math.hypot(dx,dy)>9;
+      const commit=moved&&(collapse?dy:-dy)>=32&&Math.abs(dy)>Math.abs(dx);
+      skipClick=moved;
+      surface.dataset.playerSwipeV2='settling';
+      setOffset(0);
+      if(commit)setInteractivePlayerCollapsed(collapse);
+    }
+    grip.addEventListener('pointerup',event=>finish(event,true));
+    grip.addEventListener('pointercancel',event=>finish(event,false));
+    grip.addEventListener('lostpointercapture',event=>finish(event,false));
+    grip.addEventListener('click',event=>{
+      if(skipClick&&event.detail!==0){skipClick=false;event.preventDefault();return}
+      skipClick=false;setInteractivePlayerCollapsed(collapse);
+    });
+  }
 
   window.addEventListener('vedatorlanguagechange',()=>{
     legacyVisualSyncCollapseButton();
@@ -5316,6 +5383,8 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   });
 
   installLegacyVisualParity();
+  bindPlayerGrip($('#player-grip-v2'),$('#player-v2'),true);
+  bindPlayerGrip($('#player-expand-v2'),$('#player-expand-v2'),false);
 
 
   /* V2_LAST_UX_FIXES_V1 */
@@ -5342,7 +5411,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   function lastUxSyncFloatingButtons(){
     const expand=$('#player-expand-v2'),back=$('#back-top-v2');
-    if(expand){expand.textContent='♫ ↑';expand.title=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.setAttribute('aria-label',expand.title)}
+    if(expand){expand.title=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.setAttribute('aria-label',expand.title)}
     if(back){back.textContent='↑';back.title=text('Nahoru','Nahor');back.setAttribute('aria-label',back.title)}
   }
   const lastUxSyncPlayer=syncPlayer;
@@ -5474,7 +5543,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   let playerFloatingFrame=0;
   function syncCollapsedPlayerIcon(){
-    const expand=$('#player-expand-v2');if(!expand)return;expand.textContent='🔊';const label=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.title=label;expand.setAttribute('aria-label',label);
+    const expand=$('#player-expand-v2');if(!expand)return;const label=text('Rozbalit přehrávač','Rozbaliť prehrávač');expand.title=label;expand.setAttribute('aria-label',label);
   }
   function syncPlayerFloatingPositions(){
     playerFloatingFrame=0;const back=$('#back-top-v2'),shell=$('#player-v2'),expand=$('#player-expand-v2');if(!back)return;
@@ -5507,27 +5576,22 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     const style=document.createElement('style');style.dataset.v2PlayerNavigationControls='1';style.textContent=[
       '.player-inner{position:relative!important}',
       '#player-prev-v2,#player-next-v2{font-weight:900!important;letter-spacing:-.08em!important}',
-      '.player-help{padding-right:38px!important}',
       '.player-help.player-question-nav-v2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;height:26px!important;min-height:26px!important;overflow:visible!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important}',
       '.player-question-jump-v2{height:26px!important;min-height:26px!important;min-width:0!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--raised)!important;color:var(--ink)!important;font-size:.7rem!important;font-weight:800!important;padding:2px 5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;cursor:pointer!important}',
       '.player-question-jump-v2:disabled{opacity:.38!important;cursor:default!important}',
-      '#player-dismiss-v2{position:absolute!important;right:8px!important;bottom:7px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important;background:var(--card)!important;color:var(--muted)!important;font-size:1.05rem!important;font-weight:900!important;line-height:1!important;z-index:4!important;cursor:pointer!important}',
-      '#player-dismiss-v2:hover{color:var(--ink)!important;border-color:var(--accent)!important;background:var(--raised)!important}',
       '#player-expand-v2{width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:50%!important;font-size:1.2rem!important;letter-spacing:0!important}',
       '#back-top-v2{bottom:var(--vedator-back-bottom,max(14px,env(safe-area-inset-bottom)))!important;background:linear-gradient(180deg,#55449a,#3f307b)!important;color:#fff!important;border-color:#8f80ff!important;box-shadow:0 6px 18px rgba(31,22,69,.34)!important}',
       '#back-top-v2:hover{background:linear-gradient(180deg,#5f4da7,#49378a)!important;border-color:#a99fff!important}',
       'html[data-theme="dark"] #back-top-v2{background:linear-gradient(180deg,#51408f,#3a2c70)!important;border-color:#9788ff!important;color:#fff!important}',
-      '@media(max-width:700px){#player-expand-v2{width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important}.player-help.player-question-nav-v2{height:26px!important;min-height:26px!important}.player-question-jump-v2{font-size:.68rem!important;padding:2px 4px!important}#player-dismiss-v2{right:7px!important;bottom:6px!important;width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important}}'
+      '@media(max-width:700px){#player-expand-v2{width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important}.player-help.player-question-nav-v2{height:26px!important;min-height:26px!important}.player-question-jump-v2{font-size:.68rem!important;padding:2px 4px!important}}'
     ].join('');document.head.appendChild(style);
-    const inner=$('#player-v2 .player-inner');if(inner&&!$('#player-dismiss-v2')){const button=document.createElement('button');button.id='player-dismiss-v2';button.type='button';button.textContent='×';const label=text('Zavřít přehrávač','Zavrieť prehrávač');button.title=label;button.setAttribute('aria-label',label);inner.appendChild(button)}
-    $('#player-dismiss-v2')?.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();closePlayer();queuePlayerFloatingPositions()});
     $('#player-help-v2')?.addEventListener('click',event=>{const button=event.target.closest?.('[data-question-delta]');if(!button)return;event.preventDefault();jumpPlayerQuestion(Number(button.dataset.questionDelta)||0)});
     window.addEventListener('resize',queuePlayerFloatingPositions,{passive:true});
     if('ResizeObserver'in window){const observer=new ResizeObserver(queuePlayerFloatingPositions);const shell=$('#player-v2'),expand=$('#player-expand-v2');if(shell)observer.observe(shell);if(expand)observer.observe(expand)}
     if('MutationObserver'in window){const observer=new MutationObserver(queuePlayerFloatingPositions),shell=$('#player-v2'),expand=$('#player-expand-v2');observer.observe(document.body,{attributes:true,attributeFilter:['class']});if(shell)observer.observe(shell,{attributes:true,attributeFilter:['class']});if(expand)observer.observe(expand,{attributes:true,attributeFilter:['hidden']})}
     syncCollapsedPlayerIcon();syncPlayer();queuePlayerFloatingPositions();
   }
-  window.addEventListener('vedatorlanguagechange',()=>{const dismiss=$('#player-dismiss-v2');if(dismiss){const label=text('Zavřít přehrávač','Zavrieť prehrávač');dismiss.title=label;dismiss.setAttribute('aria-label',label)}syncCollapsedPlayerIcon();syncPlayerQuestionControls()});
+  window.addEventListener('vedatorlanguagechange',()=>{syncCollapsedPlayerIcon();syncPlayerQuestionControls()});
   installPlayerNavigationControls();
 
 
@@ -5688,7 +5752,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
 
   async function restoreLastPlayback(){
     if(state.current||!state.data)return false;
-    let saved=readJson(LAST_PLAYBACK_KEY,null);if(!saved){saved=inferLegacyLastPlayback();if(saved)writeJson(LAST_PLAYBACK_KEY,saved)}if(!saved||Number(saved.version)!==1)return false;
+    let saved=readJson(LAST_PLAYBACK_KEY,null);if(!saved){saved=inferLegacyLastPlayback();if(saved)writeJson(LAST_PLAYBACK_KEY,saved)}if(!saved||Number(saved.version)!==1||saved.dismissed)return false;
     const episode=episodeByNumber(Number(saved.episode));if(!episode)return false;
     const context=rebuildLastPlaybackContext(saved.context,episode.number,saved.itemRef);
     const record=state.progress[episodeKey(episode.number)]||{};

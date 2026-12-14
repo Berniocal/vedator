@@ -76,8 +76,8 @@ const seriesTab=window.document.querySelector('.tab-v2[data-view="series"]');ser
 assert(window.document.querySelector('#series-v2 .series>summary>strong'),'Series title element missing');
 
 const play=progressCard.querySelector('.play');play.click();await new Promise(resolve=>setTimeout(resolve,40));
-const collapse=window.document.querySelector('#player-close-v2');
-assert(collapse.textContent==='↓','Player collapse button should be down arrow');
+const collapse=window.document.querySelector('#player-grip-v2');
+assert(collapse.getAttribute('aria-controls')==='player-v2','Player must have a separate collapse grip');
 collapse.click();await new Promise(resolve=>setTimeout(resolve,20));
 assert(window.document.querySelector('#player-v2').classList.contains('player-collapsed-v2'),'Player did not collapse');
 const expand=window.document.querySelector('#player-expand-v2');

@@ -90,6 +90,20 @@ main{padding:16px 18px 24px}
 #status-v2.error{color:var(--danger)}
 .player-shell{position:fixed;left:0;right:0;bottom:0;z-index:5000;background:var(--player);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.16);backdrop-filter:blur(12px)}
 .player-shell.hidden{display:none}
+/* Only the grips capture vertical gestures; the seek bar, controls, and page keep normal touch behavior. */
+.player-shell[data-player-swipe-v2],#player-expand-v2[data-player-swipe-v2]{transform:translateY(var(--player-drag-y,0px));transition:transform 150ms ease-out}
+.player-shell[data-player-swipe-v2="dragging"],#player-expand-v2[data-player-swipe-v2="dragging"]{transition:none}
+#player-grip-v2{touch-action:none;user-select:none;-webkit-user-select:none;display:block;width:84px;height:24px;margin:0 auto -4px;padding:0;border:0;border-radius:0 0 16px 16px;background:transparent;color:var(--muted);cursor:grab;position:relative}
+#player-grip-v2::before{content:"";display:block;width:38px;height:4px;margin:auto;border-radius:4px;background:currentColor;opacity:.72;position:relative;z-index:1}
+.player-shell:not(:has(.player-video-panel-v2:not(.hidden))) #player-grip-v2::after{content:"";position:absolute;inset:-6px 6px auto;height:12px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--player);pointer-events:none}
+#player-grip-v2:focus-visible,#player-expand-v2:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+#player-grip-v2:active,#player-expand-v2:active{cursor:grabbing}
+body.vedator-video-fullscreen #player-grip-v2{visibility:hidden}
+#player-expand-v2{touch-action:none;user-select:none;-webkit-user-select:none}
+#player-expand-v2::before{content:"";position:absolute;top:6px;left:50%;width:18px;height:3px;transform:translateX(-50%);border-radius:3px;background:currentColor;opacity:.82}
+#player-expand-v2>span{display:block;transform:translateY(3px);pointer-events:none}
+@media(min-width:701px){.player-inner{padding-top:2px}}
+
 .player-inner{max-width:1100px;margin:auto;padding:9px 16px max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
 .player-title{font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player-title-track{display:inline-block;min-width:max-content;will-change:transform}
@@ -436,6 +450,7 @@ body.vedator-sliby-active main > .panel{position:sticky;top:0;z-index:350;box-sh
 <audio id="audio-v2" playsinline preload="metadata"></audio>
 
 <section id="player-v2" class="player-shell hidden" aria-label="Přehrávač">
+  <button id="player-grip-v2" type="button" aria-controls="player-v2" aria-label="Sbalit přehrávač" title="Sbalit přehrávač"></button>
   <div class="player-inner">
     <div class="player-main">
       <div id="player-title-v2" class="player-title">Vedátorský podcast</div>
@@ -450,7 +465,7 @@ body.vedator-sliby-active main > .panel{position:sticky;top:0;z-index:350;box-sh
       <button id="player-offline-v2" type="button">📱 Offline</button>
       <a id="player-download-v2" href="#" target="_blank" rel="noopener">⇩ MP3</a>
       <button id="player-video-v2" type="button" aria-pressed="false" aria-controls="player-video-panel-v2" disabled>YouTube</button>
-      <button id="player-close-v2" type="button" aria-label="Sbalit přehrávač" title="Sbalit přehrávač">↓</button>
+      <button id="player-close-v2" type="button" aria-label="Zavřít přehrávač" title="Zavřít přehrávač">×</button>
     </div>
     <div id="player-video-panel-v2" class="player-video-panel-v2 hidden">
       <div id="player-video-host-v2" class="player-video-host-v2"></div>

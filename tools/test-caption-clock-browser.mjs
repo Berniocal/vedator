@@ -274,11 +274,11 @@ try{
   await page.evaluate(()=>window.__wakeLocks.at(-1)?.release());
   await page.click('#player-speed-v2');await wait(150);
   check(await page.evaluate(()=>window.__wakeLocks.filter(x=>!x.released).length===1),'Gesture restores system-released screen lock');
-  await page.evaluate(()=>document.getElementById('player-close-v2').click());await wait(100);
+  await page.evaluate(()=>document.getElementById('player-grip-v2').click());await wait(100);
   check(await page.evaluate(()=>!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.every(x=>x.released)),'Collapsing player releases keep-awake');
   await page.click('#player-expand-v2');await wait(100);
   check(await page.evaluate(()=>!!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.filter(x=>!x.released).length===1),'Expanding player restores keep-awake');
-  await page.evaluate(()=>document.getElementById('player-dismiss-v2').click());await wait(100);
+  await page.evaluate(()=>document.getElementById('player-close-v2').click());await wait(100);
   check(await page.evaluate(()=>!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.every(x=>x.released)),'Closing player releases keep-awake');
   check(errors.length===0,'No application exceptions',errors);
   console.log(JSON.stringify({ok:!failures.length,results,wake,advanced,failures,errors},null,2));

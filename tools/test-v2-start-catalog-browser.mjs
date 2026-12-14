@@ -19,13 +19,14 @@ assert(zipped.start.length<zipped.full.length/6,'Startup bundle is no longer sub
 const html=fs.readFileSync('index.html','utf8');
 assert.match(html,/id="vedator-start-catalog"[^>]+content-v2-start\.json\?v=[0-9a-f]{12}/);
 const files={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json'};
-let fullGate=null,fullRequests=0,previewRequests=0,failArchiveOnce=false,failPreview=false;
+let fullGate=null,fullRequests=0,previewRequests=0,failArchiveOnce=false,failPreview=false,previewDelay=0;
 const server=http.createServer(async(req,res)=>{
   const name=new URL(req.url,'http://127.0.0.1').pathname;
   const reply=(status,body,type='text/plain')=>res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store'}).end(body);
   if(name==='/sw.js')return reply(404,'Disabled in this archive test; online/offline cache is tested separately.');
   if(name==='/content-v2-start.json'){
     previewRequests++;
+    if(previewDelay)await new Promise(resolve=>setTimeout(resolve,previewDelay));
     if(failPreview)return reply(503,'No startup data');
     return res.writeHead(200,{'Content-Type':'application/json','Content-Encoding':'gzip','Content-Length':zipped.start.length,'Cache-Control':'no-store'}).end(zipped.start);
   }
@@ -139,6 +140,24 @@ try{
     const {ctx,page}=await setup(390);await page.goto(base+'/',{waitUntil:'domcontentloaded'});
     await ready(page);assert.equal((await ids(page)).length,20);await ctx.close();
   }
+  {
+    // At 3.5 s the previous start timeout abandoned the first 20 and blocked
+    // opening on the full archive. A slow new release must still open early.
+    const {ctx,page}=await setup(390);
+    hold();failPreview=false;previewDelay=4200;const episode=newest[0].number;
+    await page.goto(base+'/#episode='+episode,{waitUntil:'domcontentloaded'});
+    const target=cards+'[data-episode="'+episode+'"]';
+    await page.waitForSelector(target+'.deep-target',{timeout:8500});
+    assert.equal((await ids(page)).length,20,'Only the first twenty cards should be present');
+    await page.$eval(target,node=>window.firstSharedEpisode=node);
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.vedatorV2Ready),undefined);
+    previewDelay=0;unblock();await ready(page);
+    assert(await page.$eval(target,node=>window.firstSharedEpisode===node),'Latest shared episode should not repaint');
+    await ctx.close();
+  }
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({earlyCards:20,archive:catalog.episodes.length,startGzip:zipped.start.length,fullGzip:zipped.full.length,stableCards:true,stableFocusAndScroll:true,retry:true,olderSearchAndDeepLink:true,timing}));
 }finally{unblock();await browser.close();await new Promise(resolve=>server.close(resolve))}
+
+// Keep the release and touch regression on the same CI entry point.
+await import('./test-v2-release-and-player-browser.mjs');
