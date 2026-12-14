@@ -82,7 +82,7 @@ jobs:
           node tools/augment-v2-parity-content.mjs
           node tools/test-content-v2.mjs
           node tools/test-v2-faq-integrity.mjs
-          node tools/build-production-sw.mjs
+          # Production-only startup assets are prepared and tested in the final step.
           git diff --exit-code -- app-v2.js index.html
       - name: Verify application and ask integration
         run: |
@@ -284,6 +284,18 @@ jobs:
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=48 VEDATOR_REFERENCE_TEST_TARGET=2 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode48_audio" node tools/test-v2-episode-references-browser.mjs
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=48 VEDATOR_REFERENCE_TEST_TARGET=2 VEDATOR_REFERENCE_TEST_MENTION=1 VEDATOR_REFERENCE_TEST_AUDIO="$episode48_audio" node tools/test-v2-episode-references-browser.mjs
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=48 VEDATOR_REFERENCE_TEST_TARGET=42 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode48_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
+          if test -f captions/episode-49.json; then
+            episode49_audio="$RUNNER_TEMP/vedator-episode-49-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/t2heb3/ep_49_final.mp3' -o "$episode49_audio"
+            printf '%s  %s\n' '413f8122c5bdf0ba4fa6d332ef45761d98244bce9d534b4b9703968d7067e026' "$episode49_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode49-captions.py --audio "$episode49_audio" --registered
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=34 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=40 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=40 VEDATOR_REFERENCE_TEST_MENTION=1 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=32 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=6 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=49 VEDATOR_REFERENCE_TEST_TARGET=27 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode49_audio" node tools/test-v2-episode-references-browser.mjs
           fi
           if test -f captions/episode-47.json; then
             episode47_audio="$RUNNER_TEMP/vedator-episode-47-reference.mp3"
