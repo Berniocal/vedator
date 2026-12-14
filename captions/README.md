@@ -325,3 +325,9 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 - Obě jazykové stopy vycházejí z původního podcastového MP3, s ověřeným snímkovým indexem.
 - Dvě doložené zmínky o prvním speciálu s Petrou Hamerlík mají odkazy v příslušných kapitolách, v titulcích a ve čtečce.
 - U videa byla ověřena oficiální identita; přímé porovnání zvuku videa s MP3 neproběhlo.
+
+## Díl 49 – Hledání mimozemského života VI: Fermiho paradox
+
+Úplné české a slovenské titulky (1085 dvojic) vycházejí z původní podcastové MP3. Zachovávají význam, číselné údaje i vlastní opravy mluvčích; dvě krátká nejasná slova jsou označena, nikoli doplněna odhadem. Přirozená zalomení a zvukové hranice byly ověřeny v původním přehrávači, videopohledu a čtečce. Nejde o přímé nezávislé srovnání zvuku na YouTube ani o úplný nezávislý lidský poslech.
+
+Šest doložených zmínek vede na pět starších veřejných epizod. Oba odkazy na díl 40 mají vlastní čas i kapitolu; v přehledu pod popisem se zobrazí jen jednou.
