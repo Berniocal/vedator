@@ -283,3 +283,9 @@ Obě verze prošly kontrolou zalamování ve videu, v MP3 a ve čtečce při 360
 České a slovenské titulky vycházejí z původního podcastového MP3, které používá přehrávač (42 365 136 B; SHA-256 `bfbc0d11ad137846d251d28c1bf6547a05862bd73a2593f9d65f422acb7b813d`). Po 5 967 slovech v primárním rozpoznání následovala dvojjazyčná redakce a kontrola nejasných úseků na původní nahrávce. Titulky v obou jazycích mají společné hranice podle akustického zarovnání slovenštiny. Pozice v MP3 podporuje 2 381 kotev. V pauze zůstává předchozí titulek až do další promluvy. Česká i slovenská SRT odpovídají výstupnímu JSON.
 
 Tři ověřené zmínky propojují díly 13 (paralaxa Měsíce), 36 (Dopplerův jev u světla) a 14 (reliktní záření). Každý proklik patří do správné kapitoly a je dostupný v titulku, čtečce a soupisu pod Číst více. Oficiální video je ověřené podle identity. Přímé akustické porovnání zvuku videa ani samostatný lidský poslech celého podcastu neproběhly.
+
+## Díl 43 – Záhada všudypřítomné jedničky
+
+Celých 923 českých a slovenských titulků vychází z původního podcastového MP3, které používá přehrávač (50 166 115 B, SHA-256 `86819459e9acff3c6a6f6002d92ea4972bb7ab5997ee6236d32b2cc73457ad9a`). Primární přepis obsahuje 6 936 rozpoznaných slov. Po dvojjazyčné redakci jsou slovní hranice akusticky zarovnané k originálu; MP3 má 2 773 snímkových kotev. V pauze zůstává předchozí titulek až do další promluvy. Česká i slovenská SRT mají totožné hranice jako titulky v aplikaci.
+
+V kapitole od 12:10 mluvčí výslovně odkazují na předchozí díl o rozpínání vesmíru (#42). Odkaz je v kapitole, v titulku, ve čtečce a v soupisu pod Číst více. Oficiální video je ověřené podle identity. Přímé akustické porovnání zvuku videa ani samostatný lidský poslech celého podcastu neproběhly.
