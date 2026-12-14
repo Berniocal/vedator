@@ -289,3 +289,9 @@ Tři ověřené zmínky propojují díly 13 (paralaxa Měsíce), 36 (Dopplerův 
 Celých 923 českých a slovenských titulků vychází z původního podcastového MP3, které používá přehrávač (50 166 115 B, SHA-256 `86819459e9acff3c6a6f6002d92ea4972bb7ab5997ee6236d32b2cc73457ad9a`). Primární přepis obsahuje 6 936 rozpoznaných slov. Po dvojjazyčné redakci jsou slovní hranice akusticky zarovnané k originálu; MP3 má 2 773 snímkových kotev. V pauze zůstává předchozí titulek až do další promluvy. Česká i slovenská SRT mají totožné hranice jako titulky v aplikaci.
 
 V kapitole od 12:10 mluvčí výslovně odkazují na předchozí díl o rozpínání vesmíru (#42). Odkaz je v kapitole, v titulku, ve čtečce a v soupisu pod Číst více. Oficiální video je ověřené podle identity. Přímé akustické porovnání zvuku videa ani samostatný lidský poslech celého podcastu neproběhly.
+
+## Díl 44 – Ig Nobelovy ceny (29. 9. 2020)
+
+Původní veřejná podcastová MP3 má 25 697 094 bajtů a SHA-256 `8327f421b97876a816c555e2b2197e930b96daa736c0bfd1e101e5d2aca1b711`. Celý původní přepis (3 440 slovních pozic) byl redakčně zpracován ve slovenštině a přeložen do češtiny. Stopu tvoří 473 společně časovaných dvojic. JSON i obě SRT používají stejné texty a časové hranice. Viditelný titulek zůstává během vnitřní pauzy až do začátku následující promluvy. Přesná registrace MP3 obsahuje 1 441 snímkových kotev.
+
+Slovenský text byl zarovnán k originálu v 84 CTC oknech. Audit využil 45 nezávislých oken large-v3 bez VAD a 31 lokálních porovnání kandidátních formulací. Dvě krátké nesrozumitelné pasáže jsou označeny, nikoli doplněny odhadem. Nejde o nezávislý lidský poslech celé nahrávky. Ověřená identita oficiálního videa je `7Mn73MiJh2E`; přímé akustické porovnání jeho stopy s MP3 nebylo provedeno. Kontrola celého zdroje nepotvrdila žádný odkaz na konkrétní dříve vydanou epizodu.
