@@ -9,6 +9,15 @@ const target19=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||12);
 const fixtures={15:{target:6,at:1183.212},18:{target:12,at:133.963},
   19:target19===18?{target:18,at:217.202}:{target:12,at:55.602},
   367:{target:352,at:465.033}};
+if(source===45){
+  const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||40);
+  const chapter=Number(process.env.VEDATOR_REFERENCE_TEST_CHAPTER||780);
+  const links=data.episodes.find(e=>e.number===45).references;
+  assert.deepEqual([...new Set(links.map(e=>e.episode))].sort((a,b)=>a-b),[27,32,36,40]);
+  const selected=links.filter(e=>e.episode===target&&e.chapterAt===chapter&&e.phrase?.cs&&e.phrase.sk);
+  assert.equal(selected.length,1);
+  fixtures[45]={target,at:selected[0].at};
+}
 if(source===43){
   const refs=data.episodes.find(e=>e.number===43).references;
   assert.deepEqual(refs.map(e=>[e.episode,e.chapterAt]),[[42,730]]);
@@ -222,11 +231,11 @@ try{
       await primary(card+' .episode-summary-v2 > summary');
       const summaryLink=source===35
         ? card+' .episode-chapter-v2:has(button[data-seconds="'+(verified.chapterAt-5)+'"]) .episode-references-summary-v2 '+link
-        : (source===36||source===37||source===40||source===42||source===43)
+        : (source===36||source===37||source===40||source===42||source===43||source===45)
           ? card+' .episode-chapter-v2:has(button[data-seconds="'+verified.chapterAt+'"]) .episode-references-summary-v2 '+link
           : card+' .episode-references-summary-v2 '+link;
       await page.waitForSelector(summaryLink,{visible:true});
-      if(source===35||source===36||source===37||source===40||source===42||source===43)assert.equal(await page.$$eval(summaryLink,els=>els.length),1,'FAQ link is attached to the exact source-time chapter');
+      if(source===35||source===36||source===37||source===40||source===42||source===43||source===45)assert.equal(await page.$$eval(summaryLink,els=>els.length),1,'FAQ link is attached to the exact source-time chapter');
       await primary(summaryLink);
       await active(page,target,'summary');
 
@@ -245,7 +254,7 @@ try{
         await page.waitForSelector(inline+' '+link,{visible:true,timeout:14000});
       };
       await showCue();
-      const spoken=await page.$eval(inline,el=>({text:el.textContent,phrase:el.querySelector('a').textContent,style:getComputedStyle(el.querySelector('a')).textDecorationLine}));
+      const spoken=await page.$eval(inline,(el,selector)=>({text:el.textContent,phrase:el.querySelector(selector).textContent,style:getComputedStyle(el.querySelector(selector)).textDecorationLine}),link);
       assert.equal(spoken.text,cue.text[lang],'The subtitle string and line break must remain exactly the same');
       assert.equal(norm(spoken.phrase),verified.phrase[lang]);
       assert.match(spoken.style,/underline/);
