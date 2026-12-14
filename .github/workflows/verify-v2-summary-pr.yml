@@ -232,6 +232,15 @@ jobs:
           if test -f captions/episode-41.json; then
             run_checked python3 tools/validate-episode41-captions.py --registered
           fi
+          if test -f captions/episode-42.json; then
+            episode42_audio="$RUNNER_TEMP/vedator-episode-42-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/rab6h5/vedator_rozpinanie_vesmiru_FINAL7u52p.mp3' -o "$episode42_audio"
+            printf '%s  %s\n' 'bfbc0d11ad137846d251d28c1bf6547a05862bd73a2593f9d65f422acb7b813d' "$episode42_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode42-captions.py --audio "$episode42_audio" --registered
+            for target in 13 36 14; do
+              run_checked env VEDATOR_REFERENCE_TEST_EPISODE=42 VEDATOR_REFERENCE_TEST_TARGET="$target" VEDATOR_REFERENCE_TEST_AUDIO="$episode42_audio" node tools/test-v2-episode-references-browser.mjs
+            done
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
