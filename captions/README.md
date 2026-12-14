@@ -295,3 +295,9 @@ V kapitole od 12:10 mluvčí výslovně odkazují na předchozí díl o rozpín�
 Původní veřejná podcastová MP3 má 25 697 094 bajtů a SHA-256 `8327f421b97876a816c555e2b2197e930b96daa736c0bfd1e101e5d2aca1b711`. Celý původní přepis (3 440 slovních pozic) byl redakčně zpracován ve slovenštině a přeložen do češtiny. Stopu tvoří 473 společně časovaných dvojic. JSON i obě SRT používají stejné texty a časové hranice. Viditelný titulek zůstává během vnitřní pauzy až do začátku následující promluvy. Přesná registrace MP3 obsahuje 1 441 snímkových kotev.
 
 Slovenský text byl zarovnán k originálu v 84 CTC oknech. Audit využil 45 nezávislých oken large-v3 bez VAD a 31 lokálních porovnání kandidátních formulací. Dvě krátké nesrozumitelné pasáže jsou označeny, nikoli doplněny odhadem. Nejde o nezávislý lidský poslech celé nahrávky. Ověřená identita oficiálního videa je `7Mn73MiJh2E`; přímé akustické porovnání jeho stopy s MP3 nebylo provedeno. Kontrola celého zdroje nepotvrdila žádný odkaz na konkrétní dříve vydanou epizodu.
+
+## Díl 45 – Drakeova rovnice a zpráva pro mimozemšťany (6. 10. 2020)
+
+České a slovenské titulky jsou načasované podle registrovaného původního podcastového MP3 (35 320 906 bajtů, SHA-256 `445360b8b4d020dd14f70d2aa7c8c6e37831a1862109deeae7cf72cb00c812f3`). Vycházejí ze 4 797 slovních pozic prvotního rozpoznání. Redakce a akustická kontrola doplnily také původní krátké anglické vystoupení a několik přehlédnutých replik. Ve vnitřních pauzách je vidět předchozí titulek až do následující promluvy. Česká i slovenská SRT odpovídají výstupnímu JSON. Přesná registrace MP3 má 1 918 snímkových kotev.
+
+Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou v příslušných kapitolách, v titulcích a ve čtečce; přehled pod Číst více uvádí každý díl jen jednou. Oficiální video `omHmXxgFr5Y` bylo ověřeno podle identity, nikoli přímým porovnáním jeho zvuku. Akustické ověření nahrávky nepředstavuje samostatný lidský poslech celého dílu.
