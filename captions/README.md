@@ -307,3 +307,9 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 - Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
 - Pět doložených zmínek je propojeno s díly 6, 44, 45, 42 a 9, vždy v odpovídající kapitole, v titulcích a ve čtečce.
 - Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.
+
+## Díl 47: Fyzika létání
+
+- Obě jazykové stopy jsou zpracovány z původního podcastového MP3, s časováním podle zdrojového zvuku.
+- Doplněné ověřené zmínky: 2.
+- Ověřena shoda SRT a webové stopy, přehrávání původního MP3, přetáčení a čitelnost na displejích o šířce 360 a 390 px.
