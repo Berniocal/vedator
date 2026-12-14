@@ -40,6 +40,7 @@ jobs:
       - name: Build current content
         run: |
           node tools/build-content-v2.mjs
+          node tools/augment-v2-extra-nonquestions.mjs
           node --check app-v2.js
       - name: Verify authenticated range downloader
         run: python3 tools/test-download-caption-reference.py
