@@ -82,7 +82,7 @@ jobs:
           node tools/augment-v2-parity-content.mjs
           node tools/test-content-v2.mjs
           node tools/test-v2-faq-integrity.mjs
-          node tools/build-production-sw.mjs
+          # Production-only startup assets are prepared and tested in the final step.
           git diff --exit-code -- app-v2.js index.html
       - name: Verify application and ask integration
         run: |
