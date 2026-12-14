@@ -241,6 +241,13 @@ jobs:
               run_checked env VEDATOR_REFERENCE_TEST_EPISODE=42 VEDATOR_REFERENCE_TEST_TARGET="$target" VEDATOR_REFERENCE_TEST_AUDIO="$episode42_audio" node tools/test-v2-episode-references-browser.mjs
             done
           fi
+          if test -f captions/episode-43.json; then
+            episode43_audio="$RUNNER_TEMP/vedator-episode-43-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 -H 'Range: bytes=0-' 'https://mcdn.podbean.com/mf/web/a3isit/vedator_Benfordovo_pravidlo_FINAL8v270.mp3' -o "$episode43_audio"
+            printf '%s  %s\n' '86819459e9acff3c6a6f6002d92ea4972bb7ab5997ee6236d32b2cc73457ad9a' "$episode43_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode43-captions.py --audio "$episode43_audio" --registered
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=43 VEDATOR_REFERENCE_TEST_TARGET=42 VEDATOR_REFERENCE_TEST_AUDIO="$episode43_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
           if [ "$failures" -ne 0 ]; then echo "::error::$failures V2 integration checks failed"; exit 1; fi
       - name: Verify MathJax in the browser
         run: |
