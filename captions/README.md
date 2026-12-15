@@ -337,3 +337,7 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 1291 dvojic českých a slovenských titulků vychází z původní podcastové MP3. Dvě opravdu nejasná místa jsou označená. Akustické hranice jsou odlišené od doby zobrazení: do další promluvy zůstává na obrazovce předchozí text. Kontroly pokrývají mobilní přehrávač i čtečku. Přímé nezávislé srovnání se zvukem YouTube se neprovedlo.
 
 Odkaz na první díl je doložený původním zvukem a vložený přímo do příslušné kapitoly, titulku i čtečky.
+
+## Veřejný speciál 1514 – Udržateľnosť, prípadová štúdia: IKEA
+
+687 českých a slovenských titulkových dvojic podle původního podcastového MP3, s pěti krátkými označenými nejasnými úseky. Doba zobrazení využívá pauzy na dočtení předchozího titulku, aniž by další předbíhal řeč. Sedm doložených zmínek vede na díly 50, 33 a 30; odkazy jsou přímo v odpovídajících kapitolách, titulcích a čtečce. Nezávislé akustické srovnání s YouTube se neprovedlo.
