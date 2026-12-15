@@ -18,6 +18,13 @@ if(source===1902){
   assert(ref?.phrase?.cs&&ref?.phrase?.sk);
   fixtures[1902]={target:1901,at:ref.at};
 }
+if(source===50){
+  const links=data.episodes.find(e=>e.number===50).references;
+  assert.deepEqual(links.map(e=>[e.episode,e.chapterAt]),[[1,2283]]);
+  const ref=links[0];
+  assert(ref?.phrase?.cs&&ref?.phrase?.sk);
+  fixtures[50]={target:1,at:ref.at};
+}
 if(source===49){
   const target=Number(process.env.VEDATOR_REFERENCE_TEST_TARGET||34);
   const links=data.episodes.find(e=>e.number===49).references;

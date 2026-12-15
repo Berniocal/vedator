@@ -331,3 +331,9 @@ Dvanáct samostatných zmínek odkazuje na díly 27, 32, 36 a 40. Prokliky jsou 
 Úplné české a slovenské titulky (1085 dvojic) vycházejí z původní podcastové MP3. Zachovávají význam, číselné údaje i vlastní opravy mluvčích; dvě krátká nejasná slova jsou označena, nikoli doplněna odhadem. Přirozená zalomení a zvukové hranice byly ověřeny v původním přehrávači, videopohledu a čtečce. Nejde o přímé nezávislé srovnání zvuku na YouTube ani o úplný nezávislý lidský poslech.
 
 Šest doložených zmínek vede na pět starších veřejných epizod. Oba odkazy na díl 40 mají vlastní čas i kapitolu; v přehledu pod popisem se zobrazí jen jednou.
+
+## Díl 50 – Udržitelnost: (ne) je to velká věda
+
+1291 dvojic českých a slovenských titulků vychází z původní podcastové MP3. Dvě opravdu nejasná místa jsou označená. Akustické hranice jsou odlišené od doby zobrazení: do další promluvy zůstává na obrazovce předchozí text. Kontroly pokrývají mobilní přehrávač i čtečku. Přímé nezávislé srovnání se zvukem YouTube se neprovedlo.
+
+Odkaz na první díl je doložený původním zvukem a vložený přímo do příslušné kapitoly, titulku i čtečky.
