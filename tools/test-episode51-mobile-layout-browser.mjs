@@ -12,7 +12,9 @@ const numbers=[51];
 const workingDraft=process.env.VEDATOR_LAYOUT_WORKING_DRAFT==='1';
 const unregisteredFinal=process.env.VEDATOR_LAYOUT_UNREGISTERED_FINAL==='1';
 const layoutReviewPath='captions/source/episode-51-layout-overrides.json';
-const originalInherentWraps=fs.existsSync(layoutReviewPath)?JSON.parse(fs.readFileSync(layoutReviewPath,'utf8')).inherentNaturalWraps||[]:[];
+const layoutReview=fs.existsSync(layoutReviewPath)?JSON.parse(fs.readFileSync(layoutReviewPath,'utf8')):null;
+const originalInherentWraps=layoutReview?.inherentNaturalWraps||[];
+if(layoutReview&&!workingDraft)assert.equal(crypto.createHash('sha256').update(fs.readFileSync('captions/episode-51.json')).digest('hex'),layoutReview.captionSha256,'Natural-wrap review must apply to the exact caption track');
 function workingWrap(text){
  if(text.length<=48)return text;
  const choices=[...text.matchAll(/ /g)].map(m=>m.index).filter(i=>i<=48&&text.length-i-1<=48&&!/(?:^| )[aikosuvz]$/i.test(text.slice(0,i))&&text.slice(0,i).split(' ').length>1&&text.slice(i+1).split(' ').length>1);
@@ -113,9 +115,11 @@ try{
   for(const mode of ['mp3','video','reader']){
    if(mode==='video'){await page.evaluate(()=>window.__captionTest.video());await page.waitForFunction(()=>window.__yt)}
    if(mode==='reader'){await page.evaluate(()=>window.__captionTest.reader());await wait(100)}
-   const rows=await page.evaluate(({cues,mode,propose,inherentWraps})=>{
+   const rows=await page.evaluate(({cues,mode,propose,inherentWraps,width,fontOverride})=>{
     const node=document.getElementById(mode==='mp3'?'player-caption-text-v2':mode==='video'?'player-video-caption-v2':'player-caption-reader-text-v2');
-    function lines(){const words=[];const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let child;while(child=walker.nextNode()){const re=/\S+/g;let m;while(m=re.exec(child.textContent)){const r=document.createRange();r.setStart(child,m.index);r.setEnd(child,m.index+m[0].length);const b=r.getBoundingClientRect();words.push({text:m[0],y:Math.round(b.top)})}}const groups=[];for(const w of words){let g=groups.find(g=>Math.abs(g.y-w.y)<3);if(!g)groups.push(g={y:w.y,words:[]});g.words.push(w.text)}return groups.map(g=>g.words)}
+    if(fontOverride)node.style.fontFamily=fontOverride;
+    let fragmentedWords=[];
+    function lines(){const words=[];const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let child;while(child=walker.nextNode()){const re=/\S+/g;let m;while(m=re.exec(child.textContent)){const r=document.createRange();r.setStart(child,m.index);r.setEnd(child,m.index+m[0].length);const b=r.getBoundingClientRect();if(new Set([...r.getClientRects()].filter(x=>x.width>0).map(x=>Math.round(x.top))).size>1)fragmentedWords.push(m[0]);words.push({text:m[0],y:Math.round(b.top)})}}const groups=[];for(const w of words){let g=groups.find(g=>Math.abs(g.y-w.y)<3);if(!g)groups.push(g={y:w.y,words:[]});g.words.push(w.text)}return groups.map(g=>g.words)}
     if(mode==='reader')window.__captionTest.renderReader('Kontrola mobilního vykreslení titulků.',1);else node.textContent='Kontrola mobilního vykreslení titulků.';
     if(node.clientWidth<20||!node.getBoundingClientRect().height)return [{kind:'caption-surface-not-visible'}];
     const result=[],candidates=[],naturalOrphans=[],unbalanced=[];
@@ -140,13 +144,17 @@ try{
      window.__captionTest.language(lang);node.lang=lang;
      const value=cues[i].text[lang];
      if(mode==='reader')window.__captionTest.renderReader(value,scale);else{node.style.fontSize=(base*scale)+'px';node.textContent=value}
-     const wrapped=lines();
+     fragmentedWords=[];const wrapped=lines();
+     if(mode!=='reader'&&fragmentedWords.length)result.push({cue:i+1,lang,scale,words:fragmentedWords,kind:'word-fragment'});
+     if(mode!=='reader'&&scale===1&&wrapped.length>2)result.push({cue:i+1,lang,scale,wrapped,kind:'default-sized-extra-lines'});
      const lengths=wrapped.map(row=>row.join(' ').length);
      if(lengths.length>1&&Math.min(...lengths)<.45*Math.max(...lengths)&&Math.max(...lengths)>20)unbalanced.push({cue:i+1,lang,scale,wrapped,text:value,ratio:Math.min(...lengths)/Math.max(...lengths)});
      if(wrapped.length>1&&wrapped.some(l=>l.length===1)){
       naturalOrphans.push({cue:i+1,lang,scale,wrapped,text:value,textWrap:getComputedStyle(node).textWrap});
       const flat=value.replace(/\s+/g,' ').trim();
-      const inherent=!value.includes('\n')&&flat.split(' ').length===3&&inherentWraps.some(e=>e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.measuredMinimumFailureCount>0&&e.reason);
+      const inherent=scale===1.3&&flat===value&&flat.split(' ').length>=2&&flat.split(' ').length<=3&&inherentWraps.some(e=>
+        e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.measuredMinimumFailureCount>0&&e.reason&&
+        e.layouts?.some(l=>l.width===width&&l.mode===mode&&l.scale===scale&&JSON.stringify(l.wrapped)===JSON.stringify(wrapped)));
       if(mode!=='reader'&&!propose&&!inherent)result.push({cue:i+1,lang,scale,wrapped,kind:'unreviewed-natural-orphan'});
       if(mode==='reader')window.__captionTest.renderReader(value.replace(/\s+/g,' '),scale);else node.textContent=value.replace(/\s+/g,' ');
       const natural=lines();if(!natural.some(l=>l.length===1))result.push({cue:i+1,lang,scale,wrapped,natural,kind:'fixed-break-orphan'});
@@ -165,7 +173,7 @@ try{
      }
     }
     node.style.fontSize='';return {result,candidates,naturalOrphans,unbalanced};
-   },{cues:layoutCues,mode,propose:process.env.VEDATOR_LAYOUT_PROPOSE==='1',inherentWraps});
+   },{cues:layoutCues,mode,propose:process.env.VEDATOR_LAYOUT_PROPOSE==='1',inherentWraps,width,fontOverride:process.env.VEDATOR_CAPTION_TEST_FONT});
    if(Array.isArray(rows))findings.push(...rows.map(row=>({width,mode,...row})));else{findings.push(...rows.result.map(row=>({width,mode,...row})));candidateChecks.push(...rows.candidates);unbalancedRows.push(...rows.unbalanced.map(row=>({width,mode,...row})));naturalWrapReview.push(...rows.naturalOrphans.map(row=>({width,mode,...row})))}
    if(process.env.VEDATOR_LAYOUT_SCREENSHOTS&&width===360){
     for(const cueNumber of (process.env.VEDATOR_LAYOUT_SCREENSHOT_CUES||'3').split(',').map(Number))for(const lang of ['cs','sk']){
