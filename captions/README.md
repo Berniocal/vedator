@@ -341,3 +341,9 @@ Odkaz na první díl je doložený původním zvukem a vložený přímo do př�
 ## Veřejný speciál 1514 – Udržateľnosť, prípadová štúdia: IKEA
 
 687 českých a slovenských titulkových dvojic podle původního podcastového MP3, s pěti krátkými označenými nejasnými úseky. Doba zobrazení využívá pauzy na dočtení předchozího titulku, aniž by další předbíhal řeč. Sedm doložených zmínek vede na díly 50, 33 a 30; odkazy jsou přímo v odpovídajících kapitolách, titulcích a čtečce. Nezávislé akustické srovnání s YouTube se neprovedlo.
+
+## Díl 51: Dobré otázky 4
+
+Titulky vznikly z původní podcastové nahrávky MP3. Úplný slovenský přepis je jazykově redigovaný a akusticky zarovnaný k téže nahrávce; česká a slovenská stopa mají společné hranice promluv. Oba SRT se shodují s 988 bloky zobrazenými v aplikaci. Dvě krátká nerozpoznatelná místa jsou označená, místo aby se slova doplnila odhadem. Čas na dočtení v pauze patří předchozímu titulku. Registrace používá přesný MP3 index s 2 673 kotvami. Samostatnou akustickou shodu s obrazem na YouTube tento postup neověřuje. V přehrávači při výchozím písmu jsou nejvýše dva řádky. Při zvětšení mají některé dvou- nebo tříslovné fráze nevyhnutelné přirozené zalomení bez vloženého zlomu; přesné případy jsou doložené v kontrole mobilního vykreslení pro obě jazykové stopy.
+
+Šest odkazů na dřívější pořady je u přesného titulku, ve čtečce a u příslušné otázky ve shrnutí. Tři zmínky z úvodní části nejsou přiřazené k nesouvisející otázce: současná FAQ šablona nemá vlastní kapitolu pro tento úvod.

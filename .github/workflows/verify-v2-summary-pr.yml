@@ -285,6 +285,13 @@ jobs:
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=48 VEDATOR_REFERENCE_TEST_TARGET=2 VEDATOR_REFERENCE_TEST_MENTION=1 VEDATOR_REFERENCE_TEST_AUDIO="$episode48_audio" node tools/test-v2-episode-references-browser.mjs
             run_checked env VEDATOR_REFERENCE_TEST_EPISODE=48 VEDATOR_REFERENCE_TEST_TARGET=42 VEDATOR_REFERENCE_TEST_MENTION=0 VEDATOR_REFERENCE_TEST_AUDIO="$episode48_audio" node tools/test-v2-episode-references-browser.mjs
           fi
+          if test -f captions/episode-51.json; then
+            episode51_audio="$RUNNER_TEMP/vedator-episode-51-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/8j4p23/ep_51_FAQ_FINAL_LOUDER.mp3' -o "$episode51_audio"
+            printf '%s  %s\n' 'a1736bb099de8285b303d2499cceb205efaa2a75e6a39772d8213a0457367957' "$episode51_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode51-captions.py --audio "$episode51_audio" --registered
+            run_checked env VEDATOR_REFERENCE_TEST_EPISODE=51 VEDATOR_REFERENCE_TEST_TARGET=30 VEDATOR_REFERENCE_TEST_AUDIO="$episode51_audio" node tools/test-v2-episode-references-browser.mjs
+          fi
           if test -f captions/episode-1514.json; then
             episode1514_audio="$RUNNER_TEMP/vedator-episode-1514-reference.mp3"
             curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/ri8avh/VP_IKEA_FINAL.mp3' -o "$episode1514_audio"

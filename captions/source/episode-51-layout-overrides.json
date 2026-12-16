@@ -1,0 +1,407 @@
+{
+  "episode": 51,
+  "captionSha256": "2d13b59750b3332ccb6051b04cecf5d1fe97cf38a88ce7c2793afb4a45687dbb",
+  "scope": "Only these exact natural wraps at 130% are expected; no fixed break, word fragmentation, or overflow is accepted.",
+  "sourceBrowser": "HeadlessChrome/158.0.8127.88",
+  "sourceFont": "DejaVu Sans",
+  "preReviewSha256": "ef951132a225f4671882feb8f30c54260c29541ff1877c486436dd595aa636a3",
+  "inherentNaturalWraps": [
+    {
+      "cue": 14,
+      "language": "sk",
+      "flatText": "našim všetkým poslucháčom,",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "našim",
+              "všetkým"
+            ],
+            [
+              "poslucháčom,"
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "našim",
+              "všetkým"
+            ],
+            [
+              "poslucháčom,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 15,
+      "language": "sk",
+      "flatText": "podporovateľom, hejterom,",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Two long spoken words cannot both fit at this exact enlarged layout.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "podporovateľom,"
+            ],
+            [
+              "hejterom,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 286,
+      "language": "cs",
+      "flatText": "všechny elementární částice.",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "všechny",
+              "elementární"
+            ],
+            [
+              "částice."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "všechny",
+              "elementární"
+            ],
+            [
+              "částice."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 286,
+      "language": "sk",
+      "flatText": "všetky elementárne častice.",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "všetky",
+              "elementárne"
+            ],
+            [
+              "častice."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 291,
+      "language": "sk",
+      "flatText": "taká poprepletaná kade‑tade.",
+      "measuredMinimumFailureCount": 2,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "taká",
+              "poprepletaná"
+            ],
+            [
+              "kade‑tade."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "taká",
+              "poprepletaná"
+            ],
+            [
+              "kade‑tade."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "taká",
+              "poprepletaná"
+            ],
+            [
+              "kade‑tade."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 362,
+      "language": "cs",
+      "flatText": "To nemusíš [nesrozumitelné].",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "nemusíš"
+            ],
+            [
+              "[nesrozumitelné]."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "nemusíš"
+            ],
+            [
+              "[nesrozumitelné]."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 362,
+      "language": "sk",
+      "flatText": "To nemusíš [nezrozumiteľné].",
+      "measuredMinimumFailureCount": 2,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "nemusíš"
+            ],
+            [
+              "[nezrozumiteľné]."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "nemusíš"
+            ],
+            [
+              "[nezrozumiteľné]."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "To",
+              "nemusíš"
+            ],
+            [
+              "[nezrozumiteľné]."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 979,
+      "language": "cs",
+      "flatText": "Abyste vychovávali zvídavce,",
+      "measuredMinimumFailureCount": 1,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Abyste",
+              "vychovávali"
+            ],
+            [
+              "zvídavce,"
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Abyste",
+              "vychovávali"
+            ],
+            [
+              "zvídavce,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 981,
+      "language": "sk",
+      "flatText": "Dopredu sa ospravedlňujeme.",
+      "measuredMinimumFailureCount": 2,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 982,
+      "language": "sk",
+      "flatText": "Dopredu sa ospravedlňujeme.",
+      "measuredMinimumFailureCount": 2,
+      "reason": "Three spoken words cannot fit together at this exact enlarged layout; any two rows naturally have a single-word row.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Dopredu",
+              "sa"
+            ],
+            [
+              "ospravedlňujeme."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
