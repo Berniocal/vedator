@@ -152,16 +152,16 @@ try{
      if(wrapped.length>1&&wrapped.some(l=>l.length===1)){
       naturalOrphans.push({cue:i+1,lang,scale,wrapped,text:value,textWrap:getComputedStyle(node).textWrap});
       const flat=value.replace(/\s+/g,' ').trim();
-      const inherent=scale===1.3&&flat===value&&flat.split(' ').length>=2&&flat.split(' ').length<=3&&inherentWraps.some(e=>
-        e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.measuredMinimumFailureCount>0&&e.reason&&
-        e.layouts?.some(l=>l.width===width&&l.mode===mode&&l.scale===scale&&JSON.stringify(l.wrapped)===JSON.stringify(wrapped)));
-      if(mode!=='reader'&&!propose&&!inherent)result.push({cue:i+1,lang,scale,wrapped,kind:'unreviewed-natural-orphan'});
+      const documented=scale===1.3&&flat===value&&flat.split(' ').length>=2&&flat.split(' ').length<=3&&inherentWraps.find(e=>
+        e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.measuredMinimumFailureCount>0&&e.reason);
+      if(mode!=='reader'&&!propose&&!documented)result.push({cue:i+1,lang,scale,wrapped,kind:'unreviewed-natural-orphan'});
       if(mode==='reader')window.__captionTest.renderReader(value.replace(/\s+/g,' '),scale);else node.textContent=value.replace(/\s+/g,' ');
       const natural=lines();if(!natural.some(l=>l.length===1))result.push({cue:i+1,lang,scale,wrapped,natural,kind:'fixed-break-orphan'});
      }
      if(node.scrollWidth>node.clientWidth+1)result.push({cue:i+1,lang,scale,kind:'horizontal-overflow'});
     }
-    if(propose&&mode!=='reader')for(const lang of ['cs','sk'])for(const scale of [1,1.3])for(let i=0;i<cues.length;i++){
+    if((propose||inherentWraps.length)&&mode!=='reader')for(const lang of ['cs','sk'])for(const scale of [1,1.3])for(let i=0;i<cues.length;i++){
+     if(!propose&&!inherentWraps.some(x=>x.cue===i+1&&x.language===lang))continue;
      window.__captionTest.language(lang);node.lang=lang;
      const value=cues[i].text[lang],flat=value.replace(/\s+/g,' ');node.style.fontSize=(base*scale)+'px';node.textContent=flat;
      const naturalOrphan=lines().some(l=>l.length===1);
@@ -192,12 +192,31 @@ try{
   }
  }
  const totals=new Map();for(const c of candidateChecks){const key=c.cue+':'+c.lang+':'+c.text,old=totals.get(key)||{...c,fail:0,balancePenalty:0};old.fail+=c.fail;old.balancePenalty+=c.balancePenalty;totals.set(key,old)}
+ const layoutDiagnostics=process.env.VEDATOR_LAYOUT_PROPOSE==='1';
+ if(!layoutDiagnostics)for(const e of inherentWraps){
+   // Test the tied, reviewed phrase across all actual target widths, modes, and scales under this
+   // machine's font stack. Accept its 130% natural wrap only if no single wording-preserving
+   // layout can eliminate it everywhere. Never excuse a new cue or default-size break.
+   const observed=naturalWrapReview.filter(x=>x.cue===e.cue&&x.lang===e.language&&x.mode!=='reader');
+   if(observed.length){
+    const choices=[...totals.values()].filter(x=>x.cue===e.cue&&x.lang===e.language);
+    const avoidable=choices.find(x=>x.fail===0);
+    if(!choices.length||avoidable)findings.push({cue:e.cue,lang:e.language,kind:'documented-wrap-now-avoidable',avoidable,observed});
+   }
+ }
  const keys=[...new Set((process.env.VEDATOR_LAYOUT_PROPOSE==='1'?[...naturalWrapReview.filter(f=>f.mode!=='reader'),...unbalancedRows.filter(f=>f.mode!=='reader')]:findings).filter(f=>f.cue).map(f=>f.cue+':'+f.lang))];
  const layoutCost=c=>{const rows=c.text.split('\n');return (rows.length>1?100+Math.abs(rows[0].length-rows[1].length):0)+4*(c.text.match(/\u00a0/g)||[]).length};
  const proposals=keys.map(key=>[...totals.values()].filter(c=>c.cue+':'+c.lang===key).sort((a,b)=>a.fail-b.fail||a.balancePenalty-b.balancePenalty||layoutCost(a)-layoutCost(b))[0]);
  const font=await page.evaluate(()=>getComputedStyle(document.getElementById('player-caption-text-v2')).fontFamily);
  const browserVersion=await browser.version();
- await new Promise(resolve=>process.stdout.write(JSON.stringify({episode:53,status:process.env.VEDATOR_LAYOUT_PROPOSE==='1'?'unapproved-layout-candidates':reviewedSegments?'manually-resegmented-text-layout-not-final-aligned-captions':workingDraft?'working-source-groups-not-final-caption-layout':unregisteredFinal?'private-layout-probe-unregistered':'final-caption-layout',sourceGroupsReviewed:reviewedSegments?.sourceGroupsReviewed,browser:browserVersion,font,captionSha256:workingDraft?undefined:crypto.createHash('sha256').update(fs.readFileSync('captions/episode-53.json')).digest('hex'),pageErrors:errors,checkedCues:layoutCues.length,widths:[360,390],languages:['cs','sk'],scales:[1,1.3],modes:['mp3','video','reader'],naturalWrapReview,unbalancedRows,findings,proposals},null,2)+'\n',resolve));
+ if(findings.length){
+  // GitHub annotations show exact failures even when end-to-end runner logs are inaccessible.
+  for(const finding of findings.slice(0,20)){
+    const info=JSON.stringify(finding).replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');
+    console.error('::error file=tools/test-episode53-mobile-layout-browser.mjs::'+info);
+  }
+}
+await new Promise(resolve=>process.stdout.write(JSON.stringify({episode:53,status:process.env.VEDATOR_LAYOUT_PROPOSE==='1'?'unapproved-layout-candidates':reviewedSegments?'manually-resegmented-text-layout-not-final-aligned-captions':workingDraft?'working-source-groups-not-final-caption-layout':unregisteredFinal?'private-layout-probe-unregistered':'final-caption-layout',sourceGroupsReviewed:reviewedSegments?.sourceGroupsReviewed,browser:browserVersion,font,captionSha256:workingDraft?undefined:crypto.createHash('sha256').update(fs.readFileSync('captions/episode-53.json')).digest('hex'),pageErrors:errors,checkedCues:layoutCues.length,widths:[360,390],languages:['cs','sk'],scales:[1,1.3],modes:['mp3','video','reader'],naturalWrapReview:process.env.CI?naturalWrapReview.filter(x=>x.mode!=='reader'):naturalWrapReview,unbalancedRows:process.env.CI?[]:unbalancedRows,findings,proposals},null,2)+'\n',resolve));
 assert.equal(findings.length,0,'Mobile caption overflow or avoidable fixed-break orphan');
 assert.equal(errors.length,0,'Caption page JavaScript errors');
 }finally{await browser.close();server.close()}
