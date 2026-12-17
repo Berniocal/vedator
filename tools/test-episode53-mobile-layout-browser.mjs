@@ -76,7 +76,6 @@ const server=http.createServer((req,res)=>{
       clock:playbackClock,sync:syncYoutubeCaptions,seek:seekPlayback,language:setLanguage,
       part:()=>continuousPlayer?.part(),engine:()=>continuousPlayer,
       video:toggleYoutubePlayback,
-      adaptive:(node,value,maxLines)=>showAdaptiveCaption(node,value,[],'',maxLines),
       reader:enterCaptionReader,exitReader:exitCaptionReader,renderReader:(value,scale)=>{captionReaderScale=scale;captionReaderValue=value;layoutCaptionReader()}
     };
 `+marker);
@@ -144,7 +143,7 @@ try{
     for(const lang of ['cs','sk'])for(const scale of [1,1.3])for(let i=0;i<cues.length;i++){
      window.__captionTest.language(lang);node.lang=lang;
      const value=cues[i].text[lang];
-     if(mode==='reader')window.__captionTest.renderReader(value,scale);else{node.style.fontSize=(base*scale)+'px';if(!node.textContent)node.textContent=value;window.__captionTest.adaptive(node,value,scale===1?2:Infinity)}
+     if(mode==='reader')window.__captionTest.renderReader(value,scale);else{node.style.fontSize=(base*scale)+'px';node.textContent=value}
      fragmentedWords=[];const wrapped=lines();
      if(mode!=='reader'&&fragmentedWords.length)result.push({cue:i+1,lang,scale,words:fragmentedWords,kind:'word-fragment'});
      if(mode!=='reader'&&scale===1&&wrapped.length>2)result.push({cue:i+1,lang,scale,wrapped,kind:'default-sized-extra-lines'});

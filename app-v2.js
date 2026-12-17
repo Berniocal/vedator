@@ -1639,65 +1639,6 @@
       else addCaptionReaderHistory();
     }catch(_){addCaptionReaderHistory()}
   }
-  // Match a cue to the actual font without changing its words or reference offsets.
-  function fitEpisodeCaption(value, width, measure, maxLines=Infinity) {
-    const clean=value.replace(/\s/g,' ');
-    const words=[...clean.matchAll(/\S+/g)];
-    if(words.length<2||width<=0)return {value,scale:1};
-    const text=(a,b)=>clean.slice(words[a].index,words[b-1].index+words[b-1][0].length);
-    const preferred=value.split('\n').map(line=>line.trim());
-    if(preferred.length<=maxLines&&preferred.every(line=>measure(line)<=width)&&(preferred.length===1||preferred.every(line=>line.split(/\s+/).length>=2)))return {value,scale:1};
-    for(const scale of [1,.98,.96,.94,.92,.90,.88,.86,.84]){
-      const max=width/scale, n=words.length;
-      const cost=[{score:0,ends:[]}];
-      for(let b=1;b<=n;b++){
-        for(let a=0;a<b;a++){
-          if(!cost[a]||b-a<2||cost[a].ends.length>=maxLines)continue;
-          if(b<n&&/^[aikosuvz]$/i.test(words[b-1][0]))continue;
-          const line=text(a,b), w=measure(line);
-          if(w>max)continue;
-          // Prefer fewer lines, then a natural phrase break and similar lengths.
-          const score=cost[a].score+10+(1-w/max)**2+(b<n&&/[,;:!?…]$/.test(line)?-.12:0);
-          if(!cost[b]||score<cost[b].score)cost[b]={score,ends:[...cost[a].ends,b]};
-        }
-      }
-      const ends=cost[n]?.ends;
-      if(ends){
-        let out=clean;
-        for(const b of ends.slice(0,-1).reverse()){
-          const next=words[b].index;
-          out=out.slice(0,next-1)+'\n'+out.slice(next);
-        }
-        return {value:out,scale};
-      }
-    }
-    return {value,scale:1};
-  }
-  const adaptiveCaptionNodes=new WeakMap();
-  let adaptiveCaptionContext;
-  function showAdaptiveCaption(node,value,marks,referenceKey,maxLines=2){
-    if(!value){adaptiveCaptionNodes.delete(node);node.textContent='';return}
-    const style=getComputedStyle(node),fontSize=parseFloat(style.fontSize);
-    const isVideo=node.id==='player-video-caption-v2';
-    const container=(node.offsetParent||node.parentElement).clientWidth;
-    const maxWidth=style.maxWidth.endsWith('px')?parseFloat(style.maxWidth):container*.92;
-    const outer=isVideo?Math.min(container*.92,maxWidth):node.clientWidth;
-    const width=outer-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-2;
-    const font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-    const current=adaptiveCaptionNodes.get(node);
-    if(current?.value===value&&current.referenceKey===referenceKey&&current.width===width&&current.font===font&&current.maxLines===maxLines&&node.firstChild===current.span)return;
-    const ctx=adaptiveCaptionContext||(adaptiveCaptionContext=document.createElement('canvas').getContext('2d'));
-    let fit={value,scale:1};
-    if(ctx&&width>0){
-      ctx.font=font;
-      fit=fitEpisodeCaption(value,width,str=>ctx.measureText(str).width,maxLines);
-    }
-    const span=document.createElement('span');
-    if(fit.scale<1&&fontSize)span.style.fontSize=fontSize*fit.scale+'px';
-    appendReferencedCaption(span,fit.value,marks);
-    node.replaceChildren(span);
-    adaptiveCaptionNodes.set(node,{value,referenceKey,width,font,maxLines,span});
-  }
   function syncYoutubeCaptions(){
     const box=$('#player-captions-v2'),display=$('#player-caption-text-v2'),videoDisplay=$('#player-video-caption-v2');
     const controls=$('#player-media-controls-v2'),note=$('#player-caption-note-v2'),session=activeCaptionSession();
@@ -1744,9 +1685,7 @@
     const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value};
     const setCaptionText=(value,reader=true,marks=[])=>{
       const key=marks.map(mark=>[mark.from,mark.to,mark.record.episode].join(':')).join(',');
-      if(session?.captions?.episode===53){
-        showAdaptiveCaption(target,value,marks,key);
-      }else if(target.textContent!==value||target.dataset.referenceKey!==key){
+      if(target.textContent!==value||target.dataset.referenceKey!==key){
         if(marks.length){
           const line=document.createElement('span');
           appendReferencedCaption(line,value,marks);
