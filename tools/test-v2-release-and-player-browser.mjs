@@ -116,7 +116,10 @@ try{
     },{timeout:5000},selector);
     try{return await result.jsonValue()}finally{await result.dispose()}
   };
-  const tap=async selector=>{const point=await position(selector);await page.touchscreen.tap(point.x,point.y)};
+  // Keep the gesture assertions on real touch input. Exercise the independent
+  // fallback buttons with a real mouse click: Chromium can deliver touchend
+  // without synthesizing click after a drag moved the panel under the pointer.
+  const click=async selector=>{const point=await position(selector);await page.mouse.click(point.x,point.y)};
   const swipe=async(sel,distance)=>{
     const point=await position(sel);
     const touch=await page.touchscreen.touchStart(point.x,point.y);
@@ -142,9 +145,9 @@ try{
   await swipe(dock,-70);await page.waitForSelector(grip,{visible:true});
   assert.equal(await page.$eval('#audio-v2',el=>el.paused),false);
   assert.equal(await page.$eval(arrow,el=>el.textContent),'↓');
-  await tap(arrow);await page.waitForSelector(dock,{visible:true});
+  await click(arrow);await page.waitForSelector(dock,{visible:true});
   assert(await page.$eval('#audio-v2',el=>!el.paused&&el.hasAttribute('src')),'The down arrow must only collapse the player');
-  await tap(speaker);await page.waitForSelector(grip,{visible:true});
+  await click(speaker);await page.waitForSelector(grip,{visible:true});
   assert(await page.$eval(dock,el=>el.hidden),'Gentle tappable speaker remains separate from the bottom grip');
 
   const archiveBefore=counts.get('content-v2.json');
@@ -168,6 +171,6 @@ try{
   await after.waitForSelector(dock,{visible:true});
   assert(await after.$eval('#audio-v2',n=>n.paused),'Offline reload restores the mini player without autoplay');
   assert.deepEqual(errors,[]);
-  console.log('Verified new release, no bulk caption downloads or repaint, offline reopen, and real playback during touch collapse and expansion.');
+  console.log('Verified new release, no bulk caption downloads or repaint, offline reopen, and real playback during touch gestures and button activation.');
   await ctx.close();
 }finally{releaseHold?.();await browser.close();await new Promise(resolve=>server.close(resolve))}
