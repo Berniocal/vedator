@@ -65,6 +65,11 @@ const hold=()=>{fullGate=new Promise(resolve=>{release=resolve})};
 const unblock=()=>{release?.();fullGate=null};
 const timing=[];
 try{
+  // Episode 367 is the established chapter/link fixture. The newest feed item
+  // need not have editor-authored chapters yet, but remains in the first-batch assertion.
+  const chapterFixture=367;
+  assert(newest.slice(0,20).some(e=>Number(e.number)===chapterFixture&&e.references?.some(ref=>ref.episode===352)), 'The known first-batch chapter fixture is absent');
+  const chapterCard=cards+'[data-episode="'+chapterFixture+'"]';
   for(const [width,language] of [[390,'cz'],[1280,'sk']]){
     const {ctx,page}=await setup(width,language);
     hold();const afterRequests=fullRequests,afterPreview=previewRequests;
@@ -73,28 +78,30 @@ try{
     assert.deepEqual(await ids(page),newest.slice(0,20).map(e=>Number(e.number)));
     assert.equal(await page.evaluate(()=>document.documentElement.dataset.vedatorV2Ready),undefined,'Full catalog did not actually wait');
     assert.equal(previewRequests-afterPreview,1,'Bootstrap preload was not reused');
-    const before=await page.evaluate(selector=>{
-      const root=document.querySelector('#episodes-v2'),card=root.querySelector(selector);
+    const before=await page.evaluate((selector,chapterSelector)=>{
+      const root=document.querySelector('#episodes-v2'),card=root.querySelector(chapterSelector);
       card.querySelector('.episode-more-v2').click();
-      const opened=root.querySelector(selector),details=opened.querySelector('details');
+      const opened=root.querySelector(chapterSelector),details=opened.querySelector('details');
+      if(!details)throw Error('Missing reviewed details for '+chapterSelector);
       details.open=true;scrollTo({top:Math.round(opened.offsetTop+90),behavior:'instant'});
       const button=opened.querySelector('.episode-more-v2');button.focus({preventScroll:true});
       const refs=[...opened.querySelectorAll('a[data-episode-reference]')].map(a=>a.dataset.episodeReference);
       window.testInitialCards=[...root.querySelectorAll(selector)];
       window.testInitialDetails=details;
+      window.testChapterCard=opened;
       window.testInitialButton=button;
       window.testScroll=scrollY;
       return {t:performance.now(),refs,copy:opened.querySelector('.desc-v2').innerHTML};
-    },cards);
+    },cards,chapterCard);
     assert(before.refs.includes('352'),'First batch lacks the same chapter/description link as the full archive');
-    await page.waitForFunction(()=>document.querySelector('#episodes-v2 article details')?.open);
+    await page.waitForFunction(selector=>document.querySelector(selector+' details')?.open,{},chapterCard);
     unblock();await ready(page);
     const result=await page.evaluate(selector=>{
       const items=[...document.querySelectorAll(selector)];
       return {t:performance.now(),sameNodes:window.testInitialCards.every((node,i)=>node===items[i]),
-        details:window.testInitialDetails.open,open:window.testInitialCards[0].classList.contains('episode-open-v2'),
+        details:window.testInitialDetails.open,open:window.testChapterCard.classList.contains('episode-open-v2'),
         focus:document.activeElement===window.testInitialButton,delta:scrollY-window.testScroll,
-        copy:items[0].querySelector('.desc-v2').innerHTML};
+        copy:window.testChapterCard.querySelector('.desc-v2').innerHTML};
     },cards);
     assert(result.sameNodes&&result.details&&result.open&&result.focus&&Math.abs(result.delta)<=1&&result.copy===before.copy,
       'Archive handoff altered the existing cards, open state, focus, description or scroll: '+JSON.stringify({...result,copy:undefined}));

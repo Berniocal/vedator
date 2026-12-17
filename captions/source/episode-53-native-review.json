@@ -1,0 +1,188 @@
+{
+  "status": "local editorial and acoustic review; publication verification required after merge",
+  "captionSha256": "62022b02b35a97bf155ffe27ee9445786013c4eebe4f98b09c124a0a4fe3be01",
+  "audio": {
+    "audio": "https://mcdn.podbean.com/mf/web/ansx3h/ep_53_FINAL.mp3",
+    "audioSha256": "e88f1ef4215b7bf6b6f2796d3fa2828f1fc9f98675d5c77317e637569b9fad99",
+    "audioBytes": 39603554,
+    "duration": 2242.168163,
+    "sourceDuration": 2242.1058125,
+    "language": "sk",
+    "type": "original registered podcast MP3",
+    "wordTimestamps": true,
+    "model": "faster-whisper large-v3-turbo",
+    "alignmentModel": "comodoro/wav2vec2-xls-r-300m-sk-cv8"
+  },
+  "cueCount": 785,
+  "sourceRows": 435,
+  "originalWordSlots": 5094,
+  "nativeFirstPass": {
+    "groups": 204,
+    "sourceSha256": "6ecf6f8452510e847ed975a72bc1d39d8f547cde42298186098563a93028664a"
+  },
+  "focusedAudits": {
+    "53-editorial-audit.md": "7c6d1896bce75dbfe3b6c90089a71595a7f7c2cc905caa22fb6b0a7a0eaabcc1",
+    "53-native-ref-audit.md": "6b575f251a34ee94bb0f63983ec34558d81d059ece0f74d241b32d19acd8e3d6",
+    "53-curated-ctc.json": "5900ff8ce898976c37e65a36e52f7de391c4dcaa173acef744fa69c4e96c7aa6",
+    "53-followup-ctc.json": "448c89a9becb93642e25f65271dda10b10bf360d76f34f41d1407e70c57ba852",
+    "53-seam-ctc.json": "c7aa350fba1883904b28b35d824de464ebe9b65728d7068fe5798d32c78821c2",
+    "53-segment-ctc.json": "c1ce69f9fc07084ad74d487019bc05f235e0d4936afaa9356e0936f4fcf8eb99",
+    "53-closure-split-ctc.json": "c92f9003fd1ca7e195a7b3b0253fd895033c26d6ca93840359718495c221e4a1",
+    "53-micro-ctc.json": "52b284d2b1599206f9371f8e5993e2effd6641298bae7d3cdc58d5bd55a2c677",
+    "53-final-seam-ctc.json": "a644ae21e819b8dcc2a68c23a4ee8bf83d8575c404fec4675e2962c5712e87ef"
+  },
+  "unresolvedSpeech": [
+    {
+      "at": 242.232,
+      "note": "Independent original-audio windows and phonetic contrasts did not yield a confident complete reading; explicitly marked."
+    },
+    {
+      "at": 350.712,
+      "note": "Independent original-audio windows and phonetic contrasts did not yield a confident complete reading; explicitly marked."
+    },
+    {
+      "at": 990.473,
+      "note": "Independent original-audio windows and phonetic contrasts did not yield a confident complete reading; explicitly marked."
+    }
+  ],
+  "referenceAudits": [
+    {
+      "episode": 51,
+      "chapterAt": 85,
+      "phrase": {
+        "cs": "při Fakt dobrých otázkách",
+        "sk": "pri Fakt dobrých otázkach"
+      },
+      "at": 178.772,
+      "acoustic": [
+        180.752,
+        181.912
+      ]
+    },
+    {
+      "episode": 47,
+      "chapterAt": 1030,
+      "phrase": {
+        "cs": "při fyzice létání",
+        "sk": "pri fyzike lietania"
+      },
+      "at": 1042.263,
+      "acoustic": [
+        1043.273,
+        1044.213
+      ]
+    },
+    {
+      "episode": 34,
+      "chapterAt": 1855,
+      "phrase": {
+        "cs": "neutrina",
+        "sk": "neutrína"
+      },
+      "at": 1883.203,
+      "acoustic": [
+        1884.153,
+        1884.753
+      ]
+    },
+    {
+      "episode": 10,
+      "chapterAt": 1855,
+      "phrase": {
+        "cs": "Higgsův boson",
+        "sk": "Higgsov bozón"
+      },
+      "at": 1883.203,
+      "acoustic": [
+        1885.332,
+        1886.312
+      ]
+    }
+  ],
+  "browserLayout": [
+    {
+      "fontStackScenario": "system",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "widths": [
+        360,
+        390
+      ],
+      "languages": [
+        "cs",
+        "sk"
+      ],
+      "scales": [
+        1,
+        1.3
+      ],
+      "modes": [
+        "mp3",
+        "video",
+        "reader"
+      ],
+      "cueCount": 785,
+      "findings": 0
+    },
+    {
+      "fontStackScenario": "arial",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "widths": [
+        360,
+        390
+      ],
+      "languages": [
+        "cs",
+        "sk"
+      ],
+      "scales": [
+        1,
+        1.3
+      ],
+      "modes": [
+        "mp3",
+        "video",
+        "reader"
+      ],
+      "cueCount": 785,
+      "findings": 0
+    },
+    {
+      "fontStackScenario": "DejaVu Sans",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "widths": [
+        360,
+        390
+      ],
+      "languages": [
+        "cs",
+        "sk"
+      ],
+      "scales": [
+        1,
+        1.3
+      ],
+      "modes": [
+        "mp3",
+        "video",
+        "reader"
+      ],
+      "cueCount": 785,
+      "findings": 0
+    }
+  ],
+  "note": "Source-clock MP3 timing, not an independent human listening pass or an acoustic comparison to YouTube audio. The official YouTube video identity remains unchanged.",
+  "staticMobileReview": {
+    "method": "Static authoring only; no application changes. Exact original audio and the existing primary Slovak CTC word boundaries were used for contextual regrouping. Widths 360 and 390 CSS px; system, Arial and DejaVu Sans; default and +30 percent. Documented inherent oversized wraps are isolated by exact surface and rendered words; no default-size exception.",
+    "slovakWordSequence": "All 5101 normalized editorial Slovak words are identical to the already-audited input, in the same order. No speech removed.",
+    "extraBoundaryEvidence": [
+      1014.543,
+      1694.622
+    ],
+    "unchangedReferenceAnchors": [
+      178.772,
+      1042.263,
+      1883.203
+    ],
+    "regroupingAcousticAudit": "d6cc2ccc74dc6c03a7801f45494dff6dcd9b9ea2a09e04bf41450cda7e8961ac"
+  }
+}
