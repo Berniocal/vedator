@@ -66,6 +66,9 @@ jobs:
       - name: Verify episode 51 mobile caption layout in both languages
         if: ${{ hashFiles('captions/episode-51.json') != '' }}
         run: VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode51-mobile-layout-browser.mjs
+      - name: Verify episode 52 mobile caption layout in both languages
+        if: ${{ hashFiles('captions/episode-52.json') != '' }}
+        run: VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode52-mobile-layout-browser.mjs
       - name: Build exact MP3 frame indexes
         run: |
           node --input-type=module <<'JS'
@@ -187,6 +190,9 @@ jobs:
       - name: Check both episode 51 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-51.json') != '' }}
         run: python3 tools/validate-episode51-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-51.mp3" --registered
+      - name: Check both episode 52 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-52.json') != '' }}
+        run: python3 tools/validate-episode52-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-52.mp3" --registered
       - name: Check both IKEA special SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-1514.json') != '' }}
         run: python3 tools/validate-episode1514-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-1514.mp3" --registered
