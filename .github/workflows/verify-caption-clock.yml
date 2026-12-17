@@ -74,6 +74,7 @@ jobs:
         run: |
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode53-mobile-layout-browser.mjs
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="Arial, sans-serif" node tools/test-episode53-mobile-layout-browser.mjs
+          VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="DejaVu Sans" node tools/test-episode53-mobile-layout-browser.mjs
       - name: Build exact MP3 frame indexes
         run: |
           node --input-type=module <<'JS'

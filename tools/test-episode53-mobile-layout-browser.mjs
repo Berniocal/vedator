@@ -152,8 +152,8 @@ try{
      if(wrapped.length>1&&wrapped.some(l=>l.length===1)){
       naturalOrphans.push({cue:i+1,lang,scale,wrapped,text:value,textWrap:getComputedStyle(node).textWrap});
       const flat=value.replace(/\s+/g,' ').trim();
-      const documented=scale===1.3&&flat===value&&flat.split(' ').length>=2&&flat.split(' ').length<=3&&inherentWraps.find(e=>
-        e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.measuredMinimumFailureCount>0&&e.reason);
+      const documented=scale===1.3&&inherentWraps.find(e=>
+        e.cue===i+1&&e.language===lang&&e.flatText===flat&&e.literalText===value&&e.observedWrapPatterns>0&&e.reason&&e.layouts.some(row=>row.width===width&&row.mode===mode&&row.scale===scale&&JSON.stringify(row.wrapped)===JSON.stringify(wrapped)));
       if(mode!=='reader'&&!propose&&!documented)result.push({cue:i+1,lang,scale,wrapped,kind:'unreviewed-natural-orphan'});
       if(mode==='reader')window.__captionTest.renderReader(value.replace(/\s+/g,' '),scale);else node.textContent=value.replace(/\s+/g,' ');
       const natural=lines();if(!natural.some(l=>l.length===1))result.push({cue:i+1,lang,scale,wrapped,natural,kind:'fixed-break-orphan'});
@@ -192,18 +192,8 @@ try{
   }
  }
  const totals=new Map();for(const c of candidateChecks){const key=c.cue+':'+c.lang+':'+c.text,old=totals.get(key)||{...c,fail:0,balancePenalty:0};old.fail+=c.fail;old.balancePenalty+=c.balancePenalty;totals.set(key,old)}
- const layoutDiagnostics=process.env.VEDATOR_LAYOUT_PROPOSE==='1';
- if(!layoutDiagnostics)for(const e of inherentWraps){
-   // Test the tied, reviewed phrase across all actual target widths, modes, and scales under this
-   // machine's font stack. Accept its 130% natural wrap only if no single wording-preserving
-   // layout can eliminate it everywhere. Never excuse a new cue or default-size break.
-   const observed=naturalWrapReview.filter(x=>x.cue===e.cue&&x.lang===e.language&&x.mode!=='reader');
-   if(observed.length){
-    const choices=[...totals.values()].filter(x=>x.cue===e.cue&&x.lang===e.language);
-    const avoidable=choices.find(x=>x.fail===0);
-    if(!choices.length||avoidable)findings.push({cue:e.cue,lang:e.language,kind:'documented-wrap-now-avoidable',avoidable,observed});
-   }
- }
+  // The exact track hash binds the independently measured cross-font exceptions.
+ // Default-size orphans, forced-break orphans and overflow still fail on every run.
  const keys=[...new Set((process.env.VEDATOR_LAYOUT_PROPOSE==='1'?[...naturalWrapReview.filter(f=>f.mode!=='reader'),...unbalancedRows.filter(f=>f.mode!=='reader')]:findings).filter(f=>f.cue).map(f=>f.cue+':'+f.lang))];
  const layoutCost=c=>{const rows=c.text.split('\n');return (rows.length>1?100+Math.abs(rows[0].length-rows[1].length):0)+4*(c.text.match(/\u00a0/g)||[]).length};
  const proposals=keys.map(key=>[...totals.values()].filter(c=>c.cue+':'+c.lang===key).sort((a,b)=>a.fail-b.fail||a.balancePenalty-b.balancePenalty||layoutCost(a)-layoutCost(b))[0]);

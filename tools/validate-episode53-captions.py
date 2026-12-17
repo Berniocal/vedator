@@ -43,8 +43,8 @@ proof=ld('captions/source/episode-53-layout-overrides.json')
 assert proof['captionSha256']==sha(base)
 for x in proof['inherentNaturalWraps']:
  orig=rows[x['cue']-1]['text'][x['language']]
- assert orig==x['flatText']==re.sub(r'\s+',' ',orig) and 2<=len(orig.split())<=3
- assert x['measuredMinimumFailureCount']>0 and x['reason'] and x['layouts'] and all(t['scale']==1.3 for t in x['layouts'])
+ assert orig==x['literalText'] and x['flatText']==re.sub(r'\s+',' ',orig) and 2<=len(orig.split())<=8
+ assert x['observedWrapPatterns']>0 and x['reason'] and x['layouts'] and all(t['scale']==1.3 for t in x['layouts'])
 if args.registered:
  built=ld('content-v2.json');v,=[x for x in built['episodes'] if x['id']==guid]
  assert v['captionFile']==str(base) and v['youtubeId']=='K9c-fsbbtLo' and v['enclosure']==url

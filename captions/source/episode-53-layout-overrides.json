@@ -1,12 +1,13 @@
 {
-  "captionSha256": "19ed68cb5bcb996cbce6e23fed4d81e98e1277b10a36df038c1f79e560a26ed0",
+  "captionSha256": "62022b02b35a97bf155ffe27ee9445786013c4eebe4f98b09c124a0a4fe3be01",
   "inherentNaturalWraps": [
     {
       "cue": 31,
       "language": "cs",
       "flatText": "ale slovensko-anglická výslovnost.",
-      "measuredMinimumFailureCount": 3,
-      "reason": "The three-word source phrase fits in default size. At 130%, tested natural and fixed breaks cannot eliminate the inherent wrap without dropping or moving spoken text. No forced line break is stored.",
+      "literalText": "ale slovensko-anglická výslovnost.",
+      "observedWrapPatterns": 4,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
       "layouts": [
         {
           "width": 360,
@@ -39,6 +40,20 @@
         {
           "width": 390,
           "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "ale",
+              "slovensko-anglická"
+            ],
+            [
+              "výslovnost."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "video",
           "scale": 1.3,
           "wrapped": [
             [
@@ -56,8 +71,9 @@
       "cue": 31,
       "language": "sk",
       "flatText": "ale slovensko-anglická výslovnosť.",
-      "measuredMinimumFailureCount": 3,
-      "reason": "The three-word source phrase fits in default size. At 130%, tested natural and fixed breaks cannot eliminate the inherent wrap without dropping or moving spoken text. No forced line break is stored.",
+      "literalText": "ale slovensko-anglická výslovnosť.",
+      "observedWrapPatterns": 4,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
       "layouts": [
         {
           "width": 360,
@@ -98,6 +114,342 @@
             ],
             [
               "výslovnosť."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "ale",
+              "slovensko-anglická"
+            ],
+            [
+              "výslovnosť."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 337,
+      "language": "cs",
+      "flatText": "elektromagnetického záření,",
+      "literalText": "elektromagnetického záření,",
+      "observedWrapPatterns": 1,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "elektromagnetického"
+            ],
+            [
+              "záření,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 337,
+      "language": "sk",
+      "flatText": "elektromagnetického žiarenia,",
+      "literalText": "elektromagnetického žiarenia,",
+      "observedWrapPatterns": 3,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "elektromagnetického"
+            ],
+            [
+              "žiarenia,"
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "elektromagnetického"
+            ],
+            [
+              "žiarenia,"
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "elektromagnetického"
+            ],
+            [
+              "žiarenia,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 340,
+      "language": "sk",
+      "flatText": "Prepájajú ich najpodivnejšie a najrôznejšie",
+      "literalText": "Prepájajú ich najpodivnejšie a najrôznejšie",
+      "observedWrapPatterns": 1,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "Prepájajú",
+              "ich"
+            ],
+            [
+              "najpodivnejšie"
+            ],
+            [
+              "a",
+              "najrôznejšie"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 580,
+      "language": "cs",
+      "flatText": "v elektromagnetických polích.",
+      "literalText": "v elektromagnetických polích.",
+      "observedWrapPatterns": 3,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "polích."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "polích."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "polích."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 580,
+      "language": "sk",
+      "flatText": "v elektromagnetických poliach.",
+      "literalText": "v elektromagnetických poliach.",
+      "observedWrapPatterns": 3,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "poliach."
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "poliach."
+            ]
+          ]
+        },
+        {
+          "width": 390,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "v",
+              "elektromagnetických"
+            ],
+            [
+              "poliach."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 676,
+      "language": "sk",
+      "flatText": "je tak neuveriteľne fundamentálne,",
+      "literalText": "je tak\nneuveriteľne fundamentálne,",
+      "observedWrapPatterns": 2,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "je",
+              "tak"
+            ],
+            [
+              "neuveriteľne"
+            ],
+            [
+              "fundamentálne,"
+            ]
+          ]
+        },
+        {
+          "width": 360,
+          "mode": "video",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "je",
+              "tak"
+            ],
+            [
+              "neuveriteľne"
+            ],
+            [
+              "fundamentálne,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 688,
+      "language": "cs",
+      "flatText": "elektromagnetickou energii,",
+      "literalText": "elektromagnetickou energii,",
+      "observedWrapPatterns": 1,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "elektromagnetickou"
+            ],
+            [
+              "energii,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 688,
+      "language": "sk",
+      "flatText": "energiu elektromagnetickú,",
+      "literalText": "energiu elektromagnetickú,",
+      "observedWrapPatterns": 1,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "energiu"
+            ],
+            [
+              "elektromagnetickú,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cue": 734,
+      "language": "sk",
+      "flatText": "až šokujúceho spiatočníctva a neschopnosti",
+      "literalText": "až šokujúceho spiatočníctva a neschopnosti",
+      "observedWrapPatterns": 1,
+      "reason": "Default-sized layout is clear. At 130% the measured form has the same orphan when all hard breaks are removed. A static cue uses the same wording and formatting across font stacks; preserve the spoken phrase and timings instead of clipping it or forcing an extra break.",
+      "layouts": [
+        {
+          "width": 360,
+          "mode": "mp3",
+          "scale": 1.3,
+          "wrapped": [
+            [
+              "až",
+              "šokujúceho"
+            ],
+            [
+              "spiatočníctva"
+            ],
+            [
+              "a",
+              "neschopnosti"
             ]
           ]
         }

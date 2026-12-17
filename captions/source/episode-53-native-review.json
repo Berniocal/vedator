@@ -1,6 +1,6 @@
 {
   "status": "local editorial and acoustic review; publication verification required after merge",
-  "captionSha256": "19ed68cb5bcb996cbce6e23fed4d81e98e1277b10a36df038c1f79e560a26ed0",
+  "captionSha256": "62022b02b35a97bf155ffe27ee9445786013c4eebe4f98b09c124a0a4fe3be01",
   "audio": {
     "audio": "https://mcdn.podbean.com/mf/web/ansx3h/ep_53_FINAL.mp3",
     "audioSha256": "e88f1ef4215b7bf6b6f2796d3fa2828f1fc9f98675d5c77317e637569b9fad99",
@@ -13,7 +13,7 @@
     "model": "faster-whisper large-v3-turbo",
     "alignmentModel": "comodoro/wav2vec2-xls-r-300m-sk-cv8"
   },
-  "cueCount": 781,
+  "cueCount": 785,
   "sourceRows": 435,
   "originalWordSlots": 5094,
   "nativeFirstPass": {
@@ -120,7 +120,7 @@
         "video",
         "reader"
       ],
-      "cueCount": 781,
+      "cueCount": 785,
       "findings": 0
     },
     {
@@ -143,9 +143,46 @@
         "video",
         "reader"
       ],
-      "cueCount": 781,
+      "cueCount": 785,
+      "findings": 0
+    },
+    {
+      "fontStackScenario": "DejaVu Sans",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "widths": [
+        360,
+        390
+      ],
+      "languages": [
+        "cs",
+        "sk"
+      ],
+      "scales": [
+        1,
+        1.3
+      ],
+      "modes": [
+        "mp3",
+        "video",
+        "reader"
+      ],
+      "cueCount": 785,
       "findings": 0
     }
   ],
-  "note": "Source-clock MP3 timing, not an independent human listening pass or an acoustic comparison to YouTube audio. The official YouTube video identity remains unchanged."
+  "note": "Source-clock MP3 timing, not an independent human listening pass or an acoustic comparison to YouTube audio. The official YouTube video identity remains unchanged.",
+  "staticMobileReview": {
+    "method": "Static authoring only; no application changes. Exact original audio and the existing primary Slovak CTC word boundaries were used for contextual regrouping. Widths 360 and 390 CSS px; system, Arial and DejaVu Sans; default and +30 percent. Documented inherent oversized wraps are isolated by exact surface and rendered words; no default-size exception.",
+    "slovakWordSequence": "All 5101 normalized editorial Slovak words are identical to the already-audited input, in the same order. No speech removed.",
+    "extraBoundaryEvidence": [
+      1014.543,
+      1694.622
+    ],
+    "unchangedReferenceAnchors": [
+      178.772,
+      1042.263,
+      1883.203
+    ],
+    "regroupingAcousticAudit": "d6cc2ccc74dc6c03a7801f45494dff6dcd9b9ea2a09e04bf41450cda7e8961ac"
+  }
 }
