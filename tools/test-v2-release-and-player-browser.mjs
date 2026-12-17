@@ -11,16 +11,13 @@ const root=process.cwd();
 const production=fs.readFileSync('index.html','utf8');
 const archive=JSON.parse(fs.readFileSync('content-v2.json','utf8'));
 const newest=JSON.parse(fs.readFileSync('content-v2-start.json','utf8')).episodes[0];
-const audioUrl='https://example.test/vedator-regression.wav';
-function wav(){
-  const sampleRate=8000,length=sampleRate*25*2,b=Buffer.alloc(44+length);
-  b.write('RIFF',0);b.writeUInt32LE(length+36,4);b.write('WAVEfmt ',8);
-  b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
-  b.writeUInt32LE(sampleRate,24);b.writeUInt32LE(sampleRate*2,28);
-  b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(length,40);
-  return b;
-}
-const sample=wav();
+const samplePath='__test-player-audio.mp3';
+let audioUrl;
+// One complete silent MP3 frame (32 kHz, mono, 32 kb/s, reservoir off).
+// The encoder produced this same 144-byte frame throughout the 25-second fixture.
+const silentFrame=Buffer.from('//sYxAADwAABpAAAACAAADSAAAAETEFNRTMuMTAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA','base64');
+assert.equal(silentFrame.length,144);
+const sample=Buffer.concat(Array(696).fill(silentFrame));
 function build(data){
   const first=buildStartCatalog(data),json=JSON.stringify(first);
   const hash=crypto.createHash('sha256').update(json).digest('hex').slice(0,12);
@@ -28,10 +25,7 @@ function build(data){
     html:production.replace(/content-v2-start\.json\?v=[0-9a-f]{12}/,'content-v2-start.json?v='+hash)
       .replace(/data-episodes="[0-9,]+"/,'data-episodes="'+first.episodes.map(e=>e.number).join(',')+'"')};
 }
-let release=build({...archive,episodes:archive.episodes.map(e=>e.number===newest.number?{...e,enclosure:audioUrl}:e)});
-const incoming={...newest,number:9899,id:'local-release-only',date:'2090-01-02T00:00:00.000Z',
-  title:'Nový zkušební díl',i18n:{cs:{title:'Nový zkušební díl'},sk:{title:'Nová skúšobná epizóda'}},enclosure:audioUrl,references:[]};
-const next=build({...archive,episodes:[...archive.episodes,incoming]});
+let release,next;
 const counts=new Map();
 let hold=null,releaseHold;
 const server=http.createServer(async(req,res)=>{
@@ -40,6 +34,15 @@ const server=http.createServer(async(req,res)=>{
   counts.set(name,(counts.get(name)||0)+1);
   function reply(status,body,type='text/plain',headers={}){
     res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store',...headers}).end(body);
+  }
+  // Serve bytes through the test server rather than a synthetic intercepted response.
+  // Serve a real same-origin, seekable MP3 for both page and worker requests.
+  if(name===samplePath){
+    const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+    const from=range?Number(range[1]):0,to=range&&range[2]?Math.min(sample.length-1,Number(range[2])):sample.length-1;
+    if(from>to)return reply(416,'','audio/mpeg',{'Content-Range':'bytes */'+sample.length});
+    return reply(range?206:200,req.method==='HEAD'?'':sample.subarray(from,to+1),'audio/mpeg',
+      {'Accept-Ranges':'bytes','Content-Length':String(to-from+1),...(range?{'Content-Range':'bytes '+from+'-'+to+'/'+sample.length}:{})});
   }
   if(name===''||name==='index.html')return reply(200,snapshot.html,'text/html; charset=utf-8');
   if(name==='content-v2-start.json'){
@@ -56,6 +59,11 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port+'/vedator/';
+audioUrl=base+samplePath;
+release=build({...archive,episodes:archive.episodes.map(e=>e.number===newest.number?{...e,enclosure:audioUrl,audioFile:undefined}:e)});
+const incoming={...newest,number:9899,id:'local-release-only',date:'2090-01-02T00:00:00.000Z',
+  title:'Nový zkušební díl',i18n:{cs:{title:'Nový zkušební díl'},sk:{title:'Nová skúšobná epizóda'}},enclosure:audioUrl,audioFile:undefined,references:[]};
+next=build({...archive,episodes:[...archive.episodes,incoming]});
 const executablePath=[process.env.CHROME_PATH,'/usr/bin/google-chrome','/usr/bin/chromium'].filter(Boolean).find(fs.existsSync);
 assert(executablePath);
 const browser=await puppeteer.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
@@ -68,7 +76,6 @@ const init=(ctx,width)=>ctx.newPage().then(async page=>{
   await page.setRequestInterception(true);
   page.on('request',req=>{
     if(req.url().startsWith(base))return req.continue();
-    if(req.url()===audioUrl)return req.respond({status:200,contentType:'audio/wav',headers:{'Access-Control-Allow-Origin':'*'},body:sample});
     return req.abort();
   });
   return page;
@@ -82,6 +89,7 @@ try{
   const worker=await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL);
   await page.$eval(cards,node=>node.querySelector('.play').click());
   await page.waitForFunction(()=>document.querySelector('#audio-v2').currentTime>.18);
+  assert((counts.get(samplePath)||0)>0,'The player did not request the fixture MP3');
   const grip='#player-grip-v2',speaker='#player-expand-v2',dock='#player-bottom-grip-v2',arrow='#player-close-v2';
   await page.$eval(grip,button=>{
     const shell=button.parentElement.getBoundingClientRect(),tab=button.getBoundingClientRect();
@@ -89,7 +97,26 @@ try{
     if(getComputedStyle(button).position!=='absolute'||tab.top>=shell.top||Math.abs(tab.left+tab.width/2-innerWidth/2)>1||Math.abs(inner.top-shell.top)>1)
       throw new Error('Raised top grip must be centered and take no layout space');
   });
-  const position=sel=>page.$eval(sel,node=>{const r=node.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}});
+  const position=async selector=>{
+    // A visible player control may still be moving after the CSS transition.
+    // Wait for its center to stay stationary and hit-testable before real touch input.
+    await page.evaluate(()=>{delete window.releaseTestPosition});
+    const result=await page.waitForFunction(sel=>{
+      const node=document.querySelector(sel);
+      if(!node)return false;
+      const r=node.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+      if(!r.width||!r.height||!node.contains(document.elementFromPoint(x,y))){
+        delete window.releaseTestPosition;return false;
+      }
+      const previous=window.releaseTestPosition,now=performance.now();
+      if(!previous||Math.abs(x-previous.x)>.25||Math.abs(y-previous.y)>.25){
+        window.releaseTestPosition={x,y,at:now};return false;
+      }
+      return now-previous.at>=180&&{x,y};
+    },{timeout:5000},selector);
+    try{return await result.jsonValue()}finally{await result.dispose()}
+  };
+  const tap=async selector=>{const point=await position(selector);await page.touchscreen.tap(point.x,point.y)};
   const swipe=async(sel,distance)=>{
     const point=await position(sel);
     const touch=await page.touchscreen.touchStart(point.x,point.y);
@@ -115,9 +142,9 @@ try{
   await swipe(dock,-70);await page.waitForSelector(grip,{visible:true});
   assert.equal(await page.$eval('#audio-v2',el=>el.paused),false);
   assert.equal(await page.$eval(arrow,el=>el.textContent),'↓');
-  await page.tap(arrow);await page.waitForSelector(dock,{visible:true});
+  await tap(arrow);await page.waitForSelector(dock,{visible:true});
   assert(await page.$eval('#audio-v2',el=>!el.paused&&el.hasAttribute('src')),'The down arrow must only collapse the player');
-  await page.tap(speaker);await page.waitForSelector(grip,{visible:true});
+  await tap(speaker);await page.waitForSelector(grip,{visible:true});
   assert(await page.$eval(dock,el=>el.hidden),'Gentle tappable speaker remains separate from the bottom grip');
 
   const archiveBefore=counts.get('content-v2.json');
