@@ -6,44 +6,43 @@
   "link": "https://vedatorskypodcast.podigee.io/411-vedatorsky-podcast-367-kvantove-snurky",
   "guid": "ad70f394d02418208e3ba3abca1656ac",
   "audio": "https://audio.podigee-cdn.net/2675388-m-59ca03e96dc72a60d0ad9dfb9230ba3a.mp3?source=feed",
-  "status": "catalog-and-summary-live-native-caption-and-promises-reviewed",
+  "status": "native-content-live-youtube-source-archive-pending",
   "sourceFeed": "https://vedatorskypodcast.podigee.io/feed/mp3",
-  "checkedAt": "2026-12-12",
+  "checkedAt": "2026-12-18",
   "officialArticle": "https://vedator.space/vedatorsky-podcast-367-kvantove-snurky/",
   "videoVerification": "Official Vedátor SK Atom feed confirms video ID, channel and episode title; MP3 vs YouTube acoustic clock not compared.",
-  "sourceRepositorySHA": "2384a90510eb56919b887069998a2cc26ff941bc",
+  "sourceRepositorySHA": "a99f0dc81dc22b201be56adca0d8752516dbdb12",
   "sourceSrt": "captions/episode-367.sk.srt",
   "sourceSrtSha256": "49fa5ce515315e5afd1244af667b69790f190b10924cb4245ace75403f58ab9f",
   "fullRead": true,
   "summaryItemsCs": 21,
   "summaryItemsSk": 21,
   "format": "normal-interview",
-  "newPromises": 1,
+  "newPromises": 3,
   "newIdeas": 1,
   "attachedMentions": 0,
   "olderFulfilled": 1,
   "ownCaptionCountCs": 746,
   "ownCaptionCountSk": 746,
-  "published": false,
+  "published": true,
   "blockers": [
     {
-      "type": "youtube-access",
-      "status": "LOGIN_REQUIRED",
-      "reason": "Přihlaste se a potvrďte, že nejste robot",
-      "captionTracks": 0,
-      "responseCaptured": "ytInitialPlayerResponse from public watch page; no authentication bypass or alternate client after refusal"
-    },
-    {
-      "type": "catalog-build",
-      "run": "https://github.com/Berniocal/vedator/actions/runs/48632721836",
-      "reason": "Webb episode 142 must play its own audio",
-      "commit": "skipped",
-      "deploy": "skipped",
-      "resolution": "Add the verified new RSS episode while preserving all registered archive GUIDs, audio URLs and dates. Local V2 regression checks pass."
+      "type": "youtube-source-archive",
+      "reason": "Direct SK caption endpoint returns 0 bytes; standard yt-dlp ends with HTTP 403. No YouTube SRT or hash obtained."
     }
   ],
-  "seriesReview": "Pending review of full native audio transcript; not inferred from title or description.",
-  "nextAction": "Udržet evidenci Slibů i odkazů u každého dalšího veřejného dílu; nejasný cíl zmínky z 24:19 nehádat.",
+  "seriesReview": {
+    "series": [
+      "Ženy ve vědě"
+    ],
+    "topics": [
+      "Matematika",
+      "Kvantový svět",
+      "Jak funguje věda"
+    ],
+    "verifiedAgainst": "full native transcript and deployed data"
+  },
+  "nextAction": "Resume 367 source YouTube SRT archive and unresolved 24:19 target before starting 368. Do not duplicate deployed native captions/summary. Sources remain honestly identified as original RSS MP3.",
   "priorEpisode366": {
     "complete": true,
     "merge": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
@@ -70,14 +69,55 @@
   "sourceAudioBytes": 44936770,
   "sourceAudioDuration": 3176.881633,
   "earlierEpisodeReferences": {
-    "verified": 0,
+    "verified": 1,
+    "targetEpisodes": [
+      352
+    ],
     "unresolved": [
       {
         "seconds": 1459.06,
-        "topic": "Náhodné výpočty a simulace"
+        "topic": "Náhodné výpočty a simulace",
+        "status": "target-not-established-do-not-guess"
       }
     ]
   },
   "catalogEntryVerified": true,
-  "sourceSrtOrigin": "Original publisher MP3; not a YouTube transcript."
+  "sourceSrtOrigin": "Original publisher MP3; not a YouTube transcript.",
+  "youtubeSourceCaptions": {
+    "fullRead": false,
+    "path": null,
+    "sha256": null,
+    "status": "download-blocked",
+    "checkedAt": "2026-12-18",
+    "metadata": "video ID 8Ft39pkGcjE, correct channel UCMryZl6xsxq4s54FvTgdtbA and title verified; public player OK, SK automatic captionTrack present",
+    "directTimedtextResult": "HTTP success but 0 bytes; no valid JSON3 or SRT",
+    "downloaderResult": "yt-dlp: Unable to download API page: HTTP Error 403: Forbidden; only images available; requested format not available",
+    "verification": "TLS verified with the provided trusted CA bundle; certificate validation was not disabled; no authentication bypass or alternate client after refusal"
+  },
+  "backwardPromiseReview": {
+    "date": "2026-12-18",
+    "source": "complete native MP3 SRT",
+    "newFirmPromisesTotal": 3,
+    "newIdeasTotal": 1,
+    "olderFulfilledTotal": 1,
+    "newCandidateIds": [
+      1964,
+      1965
+    ],
+    "verifiedOlderCandidate": 1833,
+    "verifiedOlderEpisode": 352,
+    "verifiedOlderTime": 788.48,
+    "checkedOtherCandidates": [
+      1442,
+      1555,
+      1659,
+      1812,
+      1917,
+      1846
+    ],
+    "note": "Research/article plans of this episode not conflated with earlier differently described papers. Conditional recording-time lecture announcement is not proof the event occurred. Existing own-paper format cards already fulfilled; no duplicate fulfilment."
+  },
+  "backlog": [
+    368
+  ]
 }
