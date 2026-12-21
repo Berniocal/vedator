@@ -351,3 +351,9 @@ Titulky vznikly z původní podcastové nahrávky MP3. Úplný slovenský přepi
 ## Díl 52 – Jaká je maximální teplota ve vesmíru?
 
 Česká a slovenská stopa byly redakčně připraveny podle původního podcastového MP3, nikoli odhadem posunu YouTube. Při dvou průchodech původní nahrávkou byly věty zarovnány slovenským CTC a nejisté pasáže zkontrolovány nezávislým strojovým přepisem. Nejasný zvuk nebo nedoložené slovo je označeno místo odhadu. Uvnitř epizody zůstává předchozí titulek přes pauzu až do skutečného začátku následující promluvy. Český a slovenský SRT a aplikace mají stejný text a časování. Kapitola o Hagedornovi odkazuje na původní díl o kosmickém záření; další neurčitou zmínku o kvantové mechanice nepřiřazujeme naslepo. Přímá akustická shoda s YouTube nebyla nezávisle ověřena.
+
+## Speciál 1513 – Prečo je v nealko pive alkohol?
+
+Česká a slovenská stopa vycházejí z původního podcastového MP3, nikoli z odhadovaného posunu videa. Časová osa má 2 132 přesných kotev, obě jazykové stopy 673 společných bloků. Redigovaný slovenský text je zarovnaný k nahrávce; český překlad zachovává odpovídající promluvy a časy. Pauzy patří předchozímu titulku. Nejistá slova jsou označená, nikoli doplněná odhadem. Přepis s návazností na 4 808 původních rozpoznaných slov a výsledky kontrol jsou v `captions/source/episode-1513-*`. Tři vyslovené zmínky vedou na díl 33 a odkaz se zobrazuje v čase promluvy i v příslušné kapitole.
+
+Při výchozím písmu jsou v přehrávači nejvýše dva řádky; při zvětšení se některé fráze přirozeně zalomí. Dvě delší slovenské řádky se záměrně zalamují automaticky, aby pevný zlom na mobilu nevytvořil samostatné slovo. Původní MP3 byl ověřen akusticky a v přehrávači. Samostatnou akustickou shodu s YouTube ani úplný nezávislý lidský poslech netvrdíme.

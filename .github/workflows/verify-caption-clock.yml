@@ -211,6 +211,9 @@ jobs:
       - name: Check both episode 54 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-54.json') != '' }}
         run: python3 tools/validate-episode54-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-54.mp3" --registered
+      - name: Check episode 1513 against the original MP3 and both SRT files
+        if: ${{ hashFiles('captions/episode-1513.json') != '' }}
+        run: python3 tools/validate-episode1513-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-1513.mp3" --registered
       - name: Check both IKEA special SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-1514.json') != '' }}
         run: python3 tools/validate-episode1514-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-1514.mp3" --registered
