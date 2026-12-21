@@ -317,6 +317,15 @@ jobs:
               run_checked env VEDATOR_REFERENCE_TEST_EPISODE=54 VEDATOR_REFERENCE_TEST_TARGET="${mention54%:*}" VEDATOR_REFERENCE_TEST_MENTION="${mention54#*:}" VEDATOR_REFERENCE_TEST_AUDIO="$episode54_audio" node tools/test-v2-episode-references-browser.mjs
             done
           fi
+          if test -f captions/episode-1513.json; then
+            episode1513_audio="$RUNNER_TEMP/vedator-episode-1513-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/pkyc5v/ep_birell_FINAL2.mp3' -o "$episode1513_audio"
+            printf '%s  %s\n' 'dcf1ea5b3aa5f4158c12cb31e65fd9975aa1a568d08bdf24a9cf2443ada3f7fd' "$episode1513_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode1513-captions.py --audio "$episode1513_audio" --registered
+            for mention1513 in 0 1 2; do
+              run_checked env VEDATOR_REFERENCE_TEST_EPISODE=1513 VEDATOR_REFERENCE_TEST_MENTION="$mention1513" VEDATOR_REFERENCE_TEST_AUDIO="$episode1513_audio" node tools/test-v2-episode-references-browser.mjs
+            done
+          fi
           if test -f captions/episode-1514.json; then
             episode1514_audio="$RUNNER_TEMP/vedator-episode-1514-reference.mp3"
             curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/ri8avh/VP_IKEA_FINAL.mp3' -o "$episode1514_audio"
