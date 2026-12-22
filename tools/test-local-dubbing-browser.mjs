@@ -40,6 +40,7 @@ await page.evaluateOnNewDocument(()=>{
   if(window.top!==window||!/^https?:/.test(location.protocol))return;
   localStorage.setItem('vedator-ui-language-v1','cz');
   localStorage.setItem('vedator-youtube-enabled-v1','false');
+  localStorage.setItem('vedator-local-dubbing-voices-v1',JSON.stringify({cs:'Local Czech second|cs-CZ'}));
   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
     getVoices:()=>[{name:'Local Czech test',lang:'cs-CZ',localService:true,default:true},{name:'Local Czech second',lang:'cs-CZ',localService:true},{name:'Remote Czech',lang:'cs-CZ',localService:false},{name:'Local Slovak test',lang:'sk-SK',localService:true}],
     speak:u=>{window.__spoken.push({text:u.text,lang:u.lang,rate:u.rate});window.__utterance=u},
@@ -76,8 +77,7 @@ try{
   await page.click(selector);assert(!await page.evaluate(()=>document.querySelector('#audio-v2').muted));await page.evaluate(()=>{window.__spoken.length=0});
   await page.click('#player-video-v2');
   await page.waitForFunction(()=>window.__yt&&document.querySelector('#video-dubbing-toggle-v2')&&!document.querySelector('#video-dubbing-toggle-v2').disabled);
-  assert.equal(await page.$$eval('#video-dubbing-voice-v2 option',x=>x.length),2);
-  await page.select('#video-dubbing-voice-v2','Local Czech second|cs-CZ');
+  assert.equal(await page.$$eval('#video-dubbing-voice-v2,#video-dubbing-language-v2',x=>x.length),0,'No dubbing dropdowns');
   await page.evaluate(()=>window.__yt.playVideo());
   await page.waitForFunction(()=>window.__yt.getPlayerState()===1);
   await page.evaluate(t=>{window.__yt.time=t},cues[5].end-.1);
@@ -89,11 +89,14 @@ try{
     await page.setViewport({width,height:844,isMobile:true,hasTouch:true});
     await page.evaluate(font=>document.documentElement.style.fontSize=font+'px',font);
     const layout=await page.evaluate(()=>{
-      const selectors=['#player-v2','#player-video-panel-v2','#video-dubbing-v2','#video-dubbing-language-v2','#video-dubbing-voice-v2','#video-dubbing-toggle-v2','#video-dubbing-status-v2','#player-media-controls-v2'];
+      const selectors=['#player-v2','#player-video-panel-v2','#video-dubbing-toggle-v2','#player-caption-toggle-v2','#player-caption-reader-button-v2','#player-media-controls-v2'];
       return Object.fromEntries(selectors.map(s=>{const el=document.querySelector(s);if(!el)return [s,[-999,-999,0,0,0]];const r=el.getBoundingClientRect();return [s,[r.left,r.right,r.width,el.clientWidth,el.scrollWidth]]}));
     });
     for(const [name,[left,right,w,client,scroll]] of Object.entries(layout))assert(w>0&&left>=-1&&right<=width+1&&scroll<=client+2,JSON.stringify({name,width,font,layout}));
   }
+  const style=await page.evaluate(()=>{const a=getComputedStyle(document.querySelector('#video-dubbing-toggle-v2')),b=getComputedStyle(document.querySelector('#player-caption-toggle-v2'));return ['backgroundColor','borderRadius','borderColor','fontSize','fontWeight','minHeight','color'].map(k=>[k,a[k],b[k]])});
+  assert(style.every(([,a,b])=>a===b),JSON.stringify(style));
+  assert(await page.evaluate(()=>document.querySelector('#video-dubbing-status-v2').hidden));
   const old=await page.evaluate(()=>window.__cancels);
   await page.evaluate(()=>{window.__yt.time+=.3});await wait(250);
   assert.equal(await page.evaluate(()=>window.__cancels),old,'Do not cut off sentence at caption boundary');
@@ -102,13 +105,21 @@ try{
   await page.evaluate(()=>window.__yt.pauseVideo());const count=await page.evaluate(()=>window.__spoken.length);await wait(300);
   assert.equal(await page.evaluate(()=>window.__spoken.length),count);
   await page.evaluate(()=>window.__yt.playVideo());await page.waitForFunction(n=>window.__spoken.length>n,{},count);
-  await page.click(selector);assert(!await page.evaluate(()=>window.__yt.muted));
-  await page.select('#video-dubbing-language-v2','sk');await page.click(selector);
+  await page.click('.language-v2 [data-lang=sk]');
+  assert(await page.evaluate(()=>window.__yt.muted));
   await page.waitForFunction(()=>window.__spoken.at(-1).lang==='sk-SK');
   await page.evaluate(()=>window.__utterance.onerror());
   assert(!await page.evaluate(()=>window.__yt.muted),'Broken voice restores original sound');
+  assert.equal(await page.$eval(selector,b=>b.getAttribute('aria-pressed')),'true');await page.click(selector);
+  await page.click('#player-caption-toggle-v2');
+  assert.equal(await page.$eval('#player-caption-toggle-v2',b=>b.getAttribute('aria-pressed')),'false');
+  await page.click(selector);await page.waitForFunction(()=>window.__yt.muted);
+  assert.equal(await page.$eval('#player-caption-toggle-v2',b=>b.getAttribute('aria-pressed')),'false');
+  await page.click('#player-video-v2');await page.waitForFunction(()=>document.querySelector('#audio-v2').readyState>0&&document.querySelector('#audio-v2').muted);
+  assert.equal(await page.$eval(selector,b=>b.getAttribute('aria-pressed')),'true');
+  await page.click(selector);assert(!await page.$eval('#audio-v2',a=>a.muted));
   assert.equal(errors.length,0,errors.join('\n'));
   await page.goto(origin+'/#episode=267');await page.waitForFunction(()=>document.documentElement.dataset.vedatorV2Ready==='1');
-  assert.equal(await page.evaluate(()=>document.querySelector('#video-dubbing-toggle-v2')?.getAttribute('aria-pressed')||'false'),'false','Reload never opts in to dubbing automatically');
+  assert.equal(await page.evaluate(()=>document.querySelector('#video-dubbing-toggle-v2')?.getAttribute('aria-pressed')||'false'),'false','Explicit opt-out remains off after reload');
   console.log('Experimental dubbing browser OK: episode 267 actual captions, mock local voices/video clock, 320/360/390/1280 layout, mute, pause, language and error recovery.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}

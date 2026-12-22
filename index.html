@@ -143,14 +143,20 @@ body.vedator-video-fullscreen .player-shell{backdrop-filter:none;overflow:visibl
 .player-video-status-v2:empty{display:none}
 .player-video-status-v2 a{color:var(--accent)}
 .player-captions-v2{grid-column:1/-1;min-width:0;width:min(560px,100%);justify-self:center;margin-top:8px}
-#player-caption-toggle-v2,#player-caption-track-v2{min-height:38px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
-#player-caption-toggle-v2[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#player-caption-toggle-v2,#player-caption-track-v2,#video-dubbing-toggle-v2{min-height:38px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
+#player-caption-toggle-v2[aria-pressed="true"],#video-dubbing-toggle-v2[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
 #player-caption-track-v2{max-width:100%;font-size:.875rem}#player-caption-track-v2[hidden]{display:none!important}
-#player-caption-toggle-v2:focus-visible,#player-caption-track-v2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#player-caption-toggle-v2:focus-visible,#player-caption-track-v2:focus-visible,#video-dubbing-toggle-v2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .player-caption-controls-v2{grid-column:1/-1;width:min(560px,100%);justify-self:center;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;font-size:clamp(.72rem,2.9vw,.86rem)}
+.player-dubbing-extra-v2{grid-column:1/-1;width:min(560px,100%);justify-self:center;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:clamp(.72rem,2.9vw,.86rem)}
+.player-dubbing-extra-v2:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.player-dubbing-extra-v2[hidden],#video-dubbing-toggle-v2[hidden],#video-dubbing-status-v2[hidden]{display:none!important}
+#video-dubbing-status-v2{flex:1 0 100%;margin:0;color:var(--muted);font-size:.78rem}
+#video-dubbing-toggle-v2:disabled{opacity:.45;cursor:not-allowed}
 .player-caption-controls-v2 button{min-width:0;min-height:38px;white-space:nowrap;flex-shrink:1}
 #player-video-fullscreen-v2{margin-left:auto;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
 #player-video-fullscreen-v2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:420px){.player-caption-controls-v2:has(#video-dubbing-toggle-v2:not([hidden])){gap:4px;flex-wrap:wrap}.player-caption-controls-v2:has(#video-dubbing-toggle-v2:not([hidden])) button{padding-inline:7px}}
 .player-caption-text-v2{min-height:4.1em;box-sizing:border-box;margin:7px 0 0;padding:9px 12px;border-radius:8px;background:#111;color:#fff;text-align:center;font-size:clamp(1rem,2.4vw,1.15rem);font-weight:750;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
 .player-caption-note-v2{margin:4px 0 0;font-size:.7rem;color:var(--muted)}
 #player-caption-reader-button-v2{min-height:38px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:750;cursor:pointer}
@@ -280,7 +286,12 @@ html[data-theme="dark"] .question-card mark.vedator-match,html[data-theme="dark"
   .player-inner{position:relative!important;grid-template-columns:minmax(0,1fr)!important;padding:9px 9px max(9px,env(safe-area-inset-bottom))!important;gap:7px!important}
   .player-caption-controls-v2{min-width:0;flex-wrap:nowrap}
   #player-caption-track-v2{min-width:0;flex:0 1 auto;font-size:inherit;padding-inline:7px;text-overflow:ellipsis}
-  .player-caption-controls-v2 button{flex:0 0 auto;white-space:nowrap;max-width:100%}
+  .player-dubbing-extra-v2{grid-column:1/-1;width:min(560px,100%);justify-self:center;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:clamp(.72rem,2.9vw,.86rem)}
+.player-dubbing-extra-v2:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.player-dubbing-extra-v2[hidden],#video-dubbing-toggle-v2[hidden],#video-dubbing-status-v2[hidden]{display:none!important}
+#video-dubbing-status-v2{flex:1 0 100%;margin:0;color:var(--muted);font-size:.78rem}
+#video-dubbing-toggle-v2:disabled{opacity:.45;cursor:not-allowed}
+.player-caption-controls-v2 button{flex:0 0 auto;white-space:nowrap;max-width:100%}
   /* Keep the button's localized accessible name, but only show its icon on phones. */
   #player-video-fullscreen-v2{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-height:44px;padding:0;font-size:0}
   #player-video-fullscreen-v2[hidden]{display:none}
