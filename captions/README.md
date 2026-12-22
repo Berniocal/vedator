@@ -357,3 +357,8 @@ Titulky vznikly z původní podcastové nahrávky MP3. Úplný slovenský přepi
 Česká a slovenská stopa vycházejí z původního podcastového MP3, nikoli z odhadovaného posunu videa. Časová osa má 2 132 přesných kotev, obě jazykové stopy 673 společných bloků. Redigovaný slovenský text je zarovnaný k nahrávce; český překlad zachovává odpovídající promluvy a časy. Pauzy patří předchozímu titulku. Nejistá slova jsou označená, nikoli doplněná odhadem. Přepis s návazností na 4 808 původních rozpoznaných slov a výsledky kontrol jsou v `captions/source/episode-1513-*`. Tři vyslovené zmínky vedou na díl 33 a odkaz se zobrazuje v čase promluvy i v příslušné kapitole.
 
 Při výchozím písmu jsou v přehrávači nejvýše dva řádky; při zvětšení se některé fráze přirozeně zalomí. Dvě delší slovenské řádky se záměrně zalamují automaticky, aby pevný zlom na mobilu nevytvořil samostatné slovo. Původní MP3 byl ověřen akusticky a v přehrávači. Samostatnou akustickou shodu s YouTube ani úplný nezávislý lidský poslech netvrdíme.
+
+
+## Díl 267 – Jürgen Schukraft
+
+785 českých a slovenských bloků vychází z původního podcastového MP3, se slovenským úvodem a závěrem a anglickým rozhovorem. Zdrojová slova a akustická evidence jsou uloženy v `captions/source/episode-267-*`; neurčitá slova jsou označena, 13 nejistých řečových konců je v auditu ponecháno bez přesného tvrzení. Mezi pořadem a mluvenou upoutávkou na konci je skutečná hudební mezera. Přímé akustické srovnání s YouTube ani nezávislý lidský poslech nebyly provedeny. Odkazy směřují na díly 10, 163 a 225.
