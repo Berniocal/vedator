@@ -14,6 +14,7 @@ on:
       - 'tools/test-v2-playback-identity.mjs'
       - 'tools/test-v2-youtube-player.mjs'
       - 'tools/test-caption-extra-track-browser.mjs'
+      - 'tools/test-local-dubbing-browser.mjs'
       - 'episode-videos.json'
       - 'episode-references.json'
       - 'episode-description-links.json'
@@ -113,6 +114,7 @@ jobs:
           run_checked node tools/test-v2-youtube-player.mjs
           run_checked python3 tools/validate-episode367-captions.py --registered
           run_checked node tools/test-caption-extra-track-browser.mjs
+          run_checked node tools/test-local-dubbing-browser.mjs
           run_checked node tools/test-v2-episode-context-order.mjs
           run_checked node tools/test-v2-series-playback-order.mjs
           run_checked node tools/test-v2-series-topics.mjs

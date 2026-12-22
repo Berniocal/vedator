@@ -10,9 +10,9 @@ const unavailable=data.episodes.find(e=>!e.youtubeId);assert(unavailable);
 const fixtureNumbers=new Set([1,2,3,4,10,11,142,1642,1701,1715,366,unavailable.number]);
 const fixture={...data,episodes:data.episodes.filter(e=>fixtureNumbers.has(e.number)),series:[],questions:[]};
 const wait=()=>new Promise(resolve=>setTimeout(resolve,25));
-async function boot(storage={},api=true,captionMode='ok',nativeMode='ready'){
+async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubbingTest=false){
   const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e));
-  const dom=new JSDOM(html,{url:'https://example.test/vedator/',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc}),w=dom.window;
+  const dom=new JSDOM(html,{url:'https://example.test/vedator/'+(dubbingTest?'?dabing=1':''),runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc}),w=dom.window;
   for(const [key,value] of Object.entries(storage))w.localStorage.setItem(key,value);
   w.localStorage.setItem('vedator-ui-language-v1','cz');
   w.XMLHttpRequest=class{open(){}send(){queueMicrotask(()=>{this.status=200;this.responseText=JSON.stringify(fixture);this.onload()})}};
@@ -34,15 +34,26 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready'){
   media.pause=function(){const wasPlaying=!this.paused;this._paused=true;if(wasPlaying)this.dispatchEvent(new w.Event('pause'))};
   media.play=function(){this._paused=false;this.dispatchEvent(new w.Event('play'));return Promise.resolve()};
   media.load=function(){this._loaded=false;this.currentTime=0;const version=this._version=(this._version||0)+1;if(this.getAttribute('src')){const finish=()=>{if(version!==this._version)return;this._loaded=true;this.dispatchEvent(new w.Event('loadedmetadata'))};if(nativeMode==='delay')this._resolveMetadata=finish;else queueMicrotask(finish)}};
+  const spoken=[],voiceList=[
+    {name:'Remote Czech',lang:'cs-CZ',localService:false,default:true},
+    {name:'Local Czech',lang:'cs-CZ',localService:true,default:false},
+    {name:'Local Slovak',lang:'sk-SK',localService:true,default:false}
+  ];let cancelled=0;
+  if(dubbingTest){
+    w.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
+    w.speechSynthesis={getVoices:()=>voiceList,speak:u=>{spoken.push(u)},cancel:()=>{cancelled++}};
+  }
   const players=[];
   class Player{
-    constructor(frame,{events}){this.frame=frame;this.events=events;this.time=0;this.destroyed=false;this.paused=true;players.push(this);}
+    constructor(frame,{events}){this.frame=frame;this.events=events;this.time=0;this.destroyed=false;this.paused=true;this.muted=false;this.playerState=-1;players.push(this);}
     ready(){this.events.onReady({target:this});}
-    emit(value){this.events.onStateChange({target:this,data:value});}
+    emit(value){this.playerState=value;this.events.onStateChange({target:this,data:value});}
     playVideo(){this.paused=false;this.emit(1)}
     pauseVideo(){this.paused=true;this.emit(2)}
     seekTo(time){if(!this.delaySeek)this.time=time;this.lastSeek=time}
     setPlaybackRate(speed){this.speed=speed}
+    getPlayerState(){return this.playerState}
+    isMuted(){return this.muted}mute(){this.muted=true}unMute(){this.muted=false}
     getCurrentTime(){return this.time}
     getDuration(){return 1800}
     destroy(){this.destroyed=true;this.frame.remove()}
@@ -60,11 +71,12 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready'){
     else{if(toggle.getAttribute('aria-pressed')==='false')toggle.click();$('.language-v2 [data-lang="'+(value==='sk'?'sk':'cz')+'"]').click()}
     await wait();
   }
-  return {dom,w,$,audio,players,play,click,errors,captionLanguage,captionRequests,resolveCaptions:()=>resolveCaptions?.(),snapshot:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))};
+  return {dom,w,$,audio,players,play,click,errors,spoken,voiceList,cancelled:()=>cancelled,captionLanguage,captionRequests,resolveCaptions:()=>resolveCaptions?.(),snapshot:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))};
 }
 const t=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('sk')});
 try{
   assert(!t.$('#player-caption-language-v2'),'Caption language selector is removed');
+  assert(!t.$('#video-dubbing-v2'),'Ordinary entry does not expose experimental dubbing');
   await t.play(1);assert(!t.$('#player-video-v2').disabled);assert.equal(t.captionRequests.length,1,'MP3 captions load once when available');
   t.audio.currentTime=153.5;t.audio.dispatchEvent(new t.w.Event('timeupdate'));await wait();
   assert.equal(t.$('#player-caption-text-v2').textContent,captionAt(153.5,'cs'));
@@ -181,3 +193,45 @@ if(mappings.find(m=>m.episode===366)?.captionFile){
     console.log('Episode 366 Czech and Slovak captions rendered in MP3 and YT player fixtures.');
   }finally{t366.dom.window.close()}
 }
+
+const dub=await boot({},true,'ok','ready',true);
+const longer=captions.cues.filter(c=>c.start>1&&c.end-c.start>2);
+const spokenText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
+const tickWait=()=>new Promise(r=>setTimeout(r,150));
+try{
+  await dub.play(1);const experimental=dub.$('#video-dubbing-v2');
+  assert(experimental.hidden,'Test controls are hidden for audio only');
+  await dub.click('#player-video-v2');let p=dub.players.at(-1);p.ready();await wait();
+  assert(!experimental.hidden);assert(!dub.$('#video-dubbing-toggle-v2').disabled);
+  p.time=longer[0].start+.05;
+  await dub.click('#video-dubbing-toggle-v2');
+  assert(p.muted);assert.equal(dub.spoken.length,1);assert.equal(dub.spoken[0].text,spokenText(longer[0],'cs'));assert.equal(dub.spoken[0].voice.name,'Local Czech');
+  assert(dub.spoken[0].rate>=.85&&dub.spoken[0].rate<=2.5);
+  await tickWait();assert.equal(dub.spoken.length,1,'No repeated utterance at the same clock');
+  const firstCancel=dub.cancelled();
+  p.time=longer[1].start+.05;await tickWait();
+  assert(dub.cancelled()>firstCancel);assert.equal(dub.spoken.at(-1).text,spokenText(longer[1],'cs'));
+  const started=dub.spoken.length;const pauseCancel=dub.cancelled();
+  p.pauseVideo();await tickWait();assert(dub.cancelled()>pauseCancel);assert.equal(dub.spoken.length,started);
+  p.playVideo();p.time=longer[2].start+.05;await tickWait();assert.equal(dub.spoken.at(-1).text,spokenText(longer[2],'cs'));
+  p.emit(3);const count=dub.spoken.length;p.time=longer[3].start+.05;await tickWait();assert.equal(dub.spoken.length,count,'Never read while YouTube buffers');
+  p.emit(1);await tickWait();assert.equal(dub.spoken.at(-1).text,spokenText(longer[3],'cs'));
+  await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);
+  const lang=dub.$('#video-dubbing-language-v2');lang.value='sk';lang.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
+  p.time=longer[4].start+.05;await dub.click('#video-dubbing-toggle-v2');
+  assert.equal(dub.spoken.at(-1).voice.name,'Local Slovak');assert.equal(dub.spoken.at(-1).text,spokenText(longer[4],'sk'));
+  dub.spoken.at(-1).onerror();await wait();assert(!p.muted,'TTS failure restores original sound');
+  assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'false');
+  dub.voiceList.splice(1,2);
+  const before=dub.spoken.length;await dub.click('#video-dubbing-toggle-v2');
+  assert(!p.muted);assert.equal(dub.spoken.length,before,'Never use a cloud voice');assert.match(dub.$('#video-dubbing-status-v2').textContent,/Chybí místní hlas/);
+  dub.voiceList.push({name:'Local Slovak',lang:'sk-SK',localService:true});
+  p.mute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
+  await dub.click('#video-dubbing-toggle-v2');assert(p.muted,'Preserves pre-existing mute');
+  p.unMute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
+  await dub.captionLanguage('off');assert(!p.muted,'Caption off restores sound');
+  await dub.captionLanguage('cs');await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
+  await dub.click('#player-video-v2');assert(!p.muted,'Video switch restores the original mute state before destruction');
+  assert(experimental.hidden);assert.equal(dub.errors.length,0,dub.errors.map(String).join('\n'));
+  console.log('Experimental local dubbing: local CZ/SK voices, no network voice, seek, pause/buffer, error and normal audio restoration passed.');
+}finally{dub.dom.window.close()}
