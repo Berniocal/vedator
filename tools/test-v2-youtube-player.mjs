@@ -36,7 +36,8 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubb
   media.load=function(){this._loaded=false;this.currentTime=0;const version=this._version=(this._version||0)+1;if(this.getAttribute('src')){const finish=()=>{if(version!==this._version)return;this._loaded=true;this.dispatchEvent(new w.Event('loadedmetadata'))};if(nativeMode==='delay')this._resolveMetadata=finish;else queueMicrotask(finish)}};
   const spoken=[],voiceList=[
     {name:'Remote Czech',lang:'cs-CZ',localService:false,default:true},
-    {name:'Local Czech',lang:'cs-CZ',localService:true,default:false},
+    {name:'Local Czech',lang:'cs-CZ',localService:true,default:true},
+    {name:'Local Czech 2',lang:'cs-CZ',localService:true,default:false},
     {name:'Local Slovak',lang:'sk-SK',localService:true,default:false}
   ];let cancelled=0;
   if(dubbingTest){
@@ -76,7 +77,7 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubb
 const t=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('sk')});
 try{
   assert(!t.$('#player-caption-language-v2'),'Caption language selector is removed');
-  assert(!t.$('#video-dubbing-v2'),'Ordinary entry does not expose experimental dubbing');
+  assert(!t.$('#video-dubbing-v2'),'No dubbing controls before opening an episode');
   await t.play(1);assert(!t.$('#player-video-v2').disabled);assert.equal(t.captionRequests.length,1,'MP3 captions load once when available');
   t.audio.currentTime=153.5;t.audio.dispatchEvent(new t.w.Event('timeupdate'));await wait();
   assert.equal(t.$('#player-caption-text-v2').textContent,captionAt(153.5,'cs'));
@@ -105,7 +106,8 @@ try{
   t.w.document.dispatchEvent(new t.w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait();
   assert(!panel.classList.contains('video-fullscreen-v2'));assert(!t.w.document.body.classList.contains('vedator-video-fullscreen'));
   assert.equal(t.$('#player-youtube-frame-v2'),frame,'Fullscreen fallback must never reparent or reload the iframe');
-  await t.click('#player-video-fullscreen-v2');t.w.history.back();await wait();
+  await t.click('#player-video-fullscreen-v2');t.w.history.back();
+  for(let retry=0;retry<30&&panel.classList.contains('video-fullscreen-v2');retry++)await wait();
   assert(!panel.classList.contains('video-fullscreen-v2'),'Back exits the fallback without leaving the application');
   panel.requestFullscreen=async()=>{fullscreenElement=panel;t.w.document.dispatchEvent(new t.w.Event('fullscreenchange'))};
   const seek=t.$('#player-seek-v2');seek.value='201';seek.dispatchEvent(new t.w.Event('change'));assert.equal(player.lastSeek,201);
@@ -195,43 +197,47 @@ if(mappings.find(m=>m.episode===366)?.captionFile){
 }
 
 const dub=await boot({},true,'ok','ready',true);
-const longer=captions.cues.filter(c=>c.start>1&&c.end-c.start>2);
-const spokenText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
+const cueText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
+const intro=captions.cues.slice(2,5).map(c=>cueText(c,'cs')).join(' ');
 const tickWait=()=>new Promise(r=>setTimeout(r,150));
 try{
   await dub.play(1);const experimental=dub.$('#video-dubbing-v2');
-  assert(experimental.hidden,'Test controls are hidden for audio only');
-  await dub.click('#player-video-v2');let p=dub.players.at(-1);p.ready();await wait();
-  assert(!experimental.hidden);assert(!dub.$('#video-dubbing-toggle-v2').disabled);
-  p.time=longer[0].start+.05;
-  await dub.click('#video-dubbing-toggle-v2');
-  assert(p.muted);assert.equal(dub.spoken.length,1);assert.equal(dub.spoken[0].text,spokenText(longer[0],'cs'));assert.equal(dub.spoken[0].voice.name,'Local Czech');
+  assert(!experimental.hidden,'Controls visible even in audio mode');
+  await dub.click('#video-dubbing-toggle-v2');let p=dub.players.at(-1);p.ready();await wait();
+  assert(!dub.$('#video-dubbing-toggle-v2').disabled);
+  const voice=dub.$('#video-dubbing-voice-v2');assert.equal(voice.options.length,2,'Only local Czech voices are offered');
+  voice.value=voice.options[1].value;voice.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
+  p.time=captions.cues[4].end-.15;
+  await dub.click('#video-dubbing-toggle-v2');assert(p.muted);assert.equal(dub.spoken.length,1);
+  assert.equal(dub.spoken[0].text,intro,'One multi-cue sentence group, no dropped ending');assert.equal(dub.spoken[0].voice.name,'Local Czech 2');
   assert(dub.spoken[0].rate>=.85&&dub.spoken[0].rate<=2.5);
-  await tickWait();assert.equal(dub.spoken.length,1,'No repeated utterance at the same clock');
-  const firstCancel=dub.cancelled();
-  p.time=longer[1].start+.05;await tickWait();
-  assert(dub.cancelled()>firstCancel);assert.equal(dub.spoken.at(-1).text,spokenText(longer[1],'cs'));
-  const started=dub.spoken.length;const pauseCancel=dub.cancelled();
-  p.pauseVideo();await tickWait();assert(dub.cancelled()>pauseCancel);assert.equal(dub.spoken.length,started);
-  p.playVideo();p.time=longer[2].start+.05;await tickWait();assert.equal(dub.spoken.at(-1).text,spokenText(longer[2],'cs'));
-  p.emit(3);const count=dub.spoken.length;p.time=longer[3].start+.05;await tickWait();assert.equal(dub.spoken.length,count,'Never read while YouTube buffers');
-  p.emit(1);await tickWait();assert.equal(dub.spoken.at(-1).text,spokenText(longer[3],'cs'));
+  const firstCancel=dub.cancelled();p.time+=.3;await tickWait();
+  assert.equal(dub.cancelled(),firstCancel,'Natural caption boundary must not cancel an unfinished sentence');assert.equal(dub.spoken.length,1);
+  dub.spoken[0].onend();await tickWait();assert.equal(dub.spoken[1].text,cueText(captions.cues[5],'cs'),'Next whole sentence starts up to two seconds early');
+  const started=dub.spoken.length;const pauseCancel=dub.cancelled();p.pauseVideo();await tickWait();assert(dub.cancelled()>pauseCancel);assert.equal(dub.spoken.length,started);
+  p.playVideo();await tickWait();assert.equal(dub.spoken.at(-1).text,cueText(captions.cues[5],'cs'),'Pause resumes the unfinished group');
+  p.emit(3);const count=dub.spoken.length;await tickWait();assert.equal(dub.spoken.length,count,'Never read while YouTube buffers');
+  p.emit(1);await tickWait();assert(dub.spoken.length>count);
+  // Seek cancels stale speech and starts from the new group, not old backlog.
+  p.time=captions.cues[9].start+.05;await tickWait();assert.equal(dub.spoken.at(-1).text,cueText(captions.cues[9],'cs'));
+  const catchUpCancel=dub.cancelled(),catchUpSpeech=dub.spoken.at(-1);
+  for(let i=0;i<22&&!p.paused;i++){p.time+=.6;await tickWait()}
+  assert(p.paused,'An excessively slow voice temporarily holds video instead of skipping words');
+  assert.equal(dub.cancelled(),catchUpCancel);assert.equal(dub.spoken.at(-1),catchUpSpeech);
+  catchUpSpeech.onend();await tickWait();assert.notEqual(dub.spoken.at(-1),catchUpSpeech,'Backlogged sentence is read, not discarded');
+  for(let i=0;i<4&&p.paused;i++){dub.spoken.at(-1).onend();await tickWait()}
+  assert(!p.paused,'Video resumes after speech catches up');
   await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);
   const lang=dub.$('#video-dubbing-language-v2');lang.value='sk';lang.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
-  p.time=longer[4].start+.05;await dub.click('#video-dubbing-toggle-v2');
-  assert.equal(dub.spoken.at(-1).voice.name,'Local Slovak');assert.equal(dub.spoken.at(-1).text,spokenText(longer[4],'sk'));
+  p.time=captions.cues[0].start+.05;await dub.click('#video-dubbing-toggle-v2');
+  assert.equal(dub.spoken.at(-1).voice.name,'Local Slovak');assert.equal(dub.spoken.at(-1).text,cueText(captions.cues[0],'sk'));
   dub.spoken.at(-1).onerror();await wait();assert(!p.muted,'TTS failure restores original sound');
   assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'false');
-  dub.voiceList.splice(1,2);
-  const before=dub.spoken.length;await dub.click('#video-dubbing-toggle-v2');
-  assert(!p.muted);assert.equal(dub.spoken.length,before,'Never use a cloud voice');assert.match(dub.$('#video-dubbing-status-v2').textContent,/Chybí místní hlas/);
-  dub.voiceList.push({name:'Local Slovak',lang:'sk-SK',localService:true});
-  p.mute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
+  dub.voiceList.splice(1);const before=dub.spoken.length;await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);assert.equal(dub.spoken.length,before,'Never use a cloud voice');assert.match(dub.$('#video-dubbing-status-v2').textContent,/Chybí místní hlas/);
+  dub.voiceList.push({name:'Local Slovak',lang:'sk-SK',localService:true});p.mute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
   await dub.click('#video-dubbing-toggle-v2');assert(p.muted,'Preserves pre-existing mute');
-  p.unMute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
-  await dub.captionLanguage('off');assert(!p.muted,'Caption off restores sound');
-  await dub.captionLanguage('cs');await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
-  await dub.click('#player-video-v2');assert(!p.muted,'Video switch restores the original mute state before destruction');
-  assert(experimental.hidden);assert.equal(dub.errors.length,0,dub.errors.map(String).join('\n'));
-  console.log('Experimental local dubbing: local CZ/SK voices, no network voice, seek, pause/buffer, error and normal audio restoration passed.');
+  p.unMute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);await dub.captionLanguage('off');assert(!p.muted,'Caption off restores sound');
+  await dub.captionLanguage('cs');await dub.click('#video-dubbing-toggle-v2');assert(p.muted);await dub.click('#player-video-v2');assert(!p.muted,'Video switch restores the original mute state before destruction');
+  assert(!experimental.hidden,'Control remains discoverable in MP3');assert.equal(dub.errors.length,0,dub.errors.map(String).join('\n'));
+  console.log('Local dubbing: visible without special link, local voice selection, multi-cue sentences, early reading, pause/seek, error and audio restoration passed.');
 }finally{dub.dom.window.close()}
