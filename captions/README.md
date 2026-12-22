@@ -362,3 +362,7 @@ Při výchozím písmu jsou v přehrávači nejvýše dva řádky; při zvětše
 ## Díl 267 – Jürgen Schukraft
 
 800 českých a slovenských bloků vychází z původního podcastového MP3, se slovenským úvodem a závěrem a anglickým rozhovorem. Zdrojová slova a akustická evidence jsou uloženy v `captions/source/episode-267-*`; neurčitá slova jsou označena, 13 nejistých řečových konců je v auditu ponecháno bez přesného tvrzení. Po ověření širšího písma na mobilu byly některé bloky redakčně přelomeny a patnáct rozděleno na doložené akustické hranici; obsah zůstal zachován. Mezi pořadem a mluvenou upoutávkou na konci je skutečná hudební mezera. Přímé akustické srovnání s YouTube ani nezávislý lidský poslech nebyly provedeny. Odkazy směřují na díly 10, 163 a 225.
+
+## Díl 234 – David Eicher (STARMUS interview)
+
+Dvojjazyčné titulky vycházejí z úplného slovně časovaného anglického rozhovoru a slovenského úvodu/závěru v původním RSS MP3. Uložený audit dokumentuje zdrojový hash, návaznost všech 7 732 slov, 183 původních nativních CTC skupin, 28 nezávislých kontrolních přepisů, redakční opravy, skutečná zobrazovaná a řečová časování, zdrojově podložené rozdělení titulků a dva ověřené odkazy na související epizody. Ověření neznamená nezávislý lidský poslech všech slov ani akustickou shodu YouTube s MP3. Mobilní kontrola je vázána na přesný hash zveřejněné stopy; oba SRT sdílejí časy a text.
