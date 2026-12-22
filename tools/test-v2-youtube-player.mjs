@@ -301,3 +301,37 @@ try{
   Object.defineProperty(independent.w.document,'hidden',{configurable:true,get:()=>false});independent.w.document.dispatchEvent(new independent.w.Event('visibilitychange'));await wait();assert(!independent.audio.paused,'Unexpected background pause recovers when visible');assert(independent.audio.muted);
   await independent.click('#video-dubbing-toggle-v2');assert(!independent.audio.muted);assert.equal(independent.snapshot()['vedator-local-dubbing-enabled-v1'],'false');
 }finally{independent.w.close()}
+
+// A background speech-engine error or a missing completion callback must
+// never silently consume a muted MP3's listening position.
+for(const failure of ['error','silent','frozen']){
+  const t=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('off')},true,'ok','ready',true);
+  try{
+    await t.play(1);const initial=captions.cues[4].end-.15;
+    t.audio.currentTime=initial;t.audio.dispatchEvent(new t.w.Event('timeupdate'));
+    await t.click('#video-dubbing-toggle-v2');assert(t.audio.muted);
+    const unfinished=t.spoken.at(-1),now=t.w.performance.now.bind(t.w.performance);
+    let elapsed=0;Object.defineProperty(t.w.performance,'now',{configurable:true,value:()=>now()+elapsed});
+    Object.defineProperty(t.w.document,'hidden',{configurable:true,get:()=>true});
+    t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));
+    if(failure==='error')unfinished.onerror();
+    else{
+      elapsed=90000;t.audio.currentTime=initial+90;
+      if(failure==='silent')t.audio.dispatchEvent(new t.w.Event('timeupdate'));
+    }
+    if(failure!=='frozen'){
+      await wait();assert(t.audio.paused,failure+' must not leave the muted clock advancing');
+      assert(t.audio.currentTime<=initial,failure+' rewinds to the unfinished group');
+      assert.equal(t.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
+      assert(!t.$('#video-dubbing-status-v2').hidden);
+    }
+    Object.defineProperty(t.w.document,'hidden',{configurable:true,get:()=>false});
+    t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));await tickWait();
+    assert(t.audio.currentTime<=initial,failure+' preserves listening position on foreground');
+    assert(!t.audio.paused,failure+' resumes playback');
+    assert(t.audio.muted);assert.equal(t.spoken.at(-1).text,unfinished.text,failure+' replays unfinished sentence');
+    assert.equal(t.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+    assert.equal(t.errors.length,0,t.errors.map(String).join('\n'));
+  }finally{t.w.close()}
+}
+console.log('Background speech failures: explicit error, missing callback, frozen JS preserve unfinished sentence.');

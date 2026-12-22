@@ -73,7 +73,14 @@ try{
   await page.waitForFunction(()=>window.__spoken.length>=2);
   assert(Math.abs(first-await page.evaluate(()=>window.__spoken.at(-1).rate))<=.041,'Smooth tempo in hidden MP3');
   assert(await page.evaluate(()=>document.querySelector('#audio-v2').muted));
+  const interrupted=await page.evaluate(()=>({time:document.querySelector('#audio-v2').currentTime,text:window.__utterance.text,spoken:window.__spoken.length}));
+  await page.evaluate(()=>window.__utterance.onerror());
+  await page.waitForFunction(()=>{const a=document.querySelector('#audio-v2');return a.paused&&!a.seeking&&!document.querySelector('#video-dubbing-status-v2').hidden});
+  assert(await page.evaluate(t=>document.querySelector('#audio-v2').currentTime<=t+4.05,interrupted.time),'Hidden TTS failure cannot silently consume MP3');
+  assert.equal(await page.$eval(selector,b=>b.getAttribute('aria-pressed')),'true');
   await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))});
+  await page.waitForFunction(n=>!document.querySelector('#audio-v2').paused&&window.__spoken.length>n,{},interrupted.spoken);
+  assert.equal(await page.evaluate(()=>window.__utterance.text),interrupted.text,'Return repeats unfinished sentence');
   await page.click(selector);assert(!await page.evaluate(()=>document.querySelector('#audio-v2').muted));await page.evaluate(()=>{window.__spoken.length=0});
   await page.click('#player-video-v2');
   await page.waitForFunction(()=>window.__yt&&document.querySelector('#video-dubbing-toggle-v2')&&!document.querySelector('#video-dubbing-toggle-v2').disabled);
