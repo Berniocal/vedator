@@ -370,3 +370,7 @@ Dvojjazyčné titulky vycházejí z úplného slovně časovaného anglického r
 ### Česká a slovenská terminologie
 
 Na Janovo přání používej v titulcích pro částicová zařízení „urychlovač“ / „urýchľovač“ místo „srážeč“ / „zrážač“ (např. protonový urychlovač). Pojmy označující vlastní srážky částic se nemění.
+
+## Díl 236 – Steven Chu (STARMUS interview)
+
+960 českých a slovenských bloků vychází z doloženého nativního slovního časování anglického rozhovoru a slovenského úvodu/závěru. Audit zahrnuje 7 294 zdrojových slov, 208 nativních skupin, 95 redakčních rozhodnutí, 110 ověřených začátků a 24 konců, sedm rozhodnutí o mezerách (zachovány dvě skutečné programové mezery), přesný MP3 index s 3 139 kotvami a úplnou mobilní kontrolu ve třech fontových sadách. Oba SRT mají totožný text a časy jako JSON. Nezávislé akustické ověření shody YouTube s MP3 ani úplný lidský poslech netvrdíme. Nebyla nalezena jednoznačná zmínka o dříve vydané epizodě, která by opravňovala nový odkaz. Shrnutí zachovává 25 původních kapitol a doplňuje jednu původním zvukem doloženou kapitolu v čase 49:36.
