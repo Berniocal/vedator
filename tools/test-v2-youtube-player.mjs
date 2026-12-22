@@ -196,6 +196,38 @@ if(mappings.find(m=>m.episode===366)?.captionFile){
   }finally{t366.dom.window.close()}
 }
 
+// Native ended must advance exactly one item, only once the final dubbing
+// utterance has finished; it must also advance when no narration remains.
+for(const finalOutstanding of [true,false]){
+  const end=await boot({},true,'ok','ready',true);
+  try{
+    await end.play(1);
+    const title=end.$('#player-title-v2').textContent;
+    const cards=[...end.w.document.querySelectorAll('#episodes-v2 .episode-card-v2')];
+    const index=cards.findIndex(c=>c.dataset.episode==='1');
+    const nextNumber=Number(cards[index+1].dataset.episode);
+    const nextEpisode=fixture.episodes.find(e=>e.number===nextNumber);
+    assert(nextEpisode&&nextNumber!==1);
+    const last=captions.cues.at(-1);
+    end.audio.currentTime=finalOutstanding?last.start+.01:last.end+.5;
+    end.audio.dispatchEvent(new end.w.Event('timeupdate'));
+    await end.click('#video-dubbing-toggle-v2');
+    assert(end.audio.muted);
+    assert.equal(end.spoken.length,finalOutstanding?1:0);
+    end.audio.currentTime=1800;
+    end.audio.dispatchEvent(new end.w.Event('ended'));
+    if(finalOutstanding){
+      assert.equal(end.$('#player-title-v2').textContent,title,'Media end must not cut off the final spoken sentence');
+      assert(end.audio.muted);
+      end.spoken.at(-1).onend();
+    }
+    await wait();
+    assert(end.audio.getAttribute('src').endsWith(new URL(nextEpisode.enclosure).pathname),'Advance exactly to next episode after final narration');
+    assert(!end.audio.muted,'Next episode restores original audio');
+    assert.equal(end.errors.length,0);
+  }finally{end.w.close()}
+}
+
 const dub=await boot({},true,'ok','ready',true);
 const cueText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
 const intro=captions.cues.slice(2,5).map(c=>cueText(c,'cs')).join(' ');

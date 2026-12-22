@@ -1725,7 +1725,7 @@
       if(d.video&&!d.finishedVideo&&!d.holding&&time>d.groups[d.next].end+DUBBING_MAX_LAG){d.holding=true;try{s.player.pauseVideo()}catch{failDubbing()}}
       return;
     }
-    const group=d.groups[d.next];if(!group){releaseDubbingHold(d,true);if(d.finishedVideo){stopDubbing();if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1)}return}
+    const group=d.groups[d.next];if(!group){releaseDubbingHold(d,true);if(d.finishedVideo){stopDubbing();advancePlaybackContext()}return}
     // Fill short gaps when a sentence has just finished, while keeping
     // intentional long pauses and a maximum four-second anticipation.
     const lead=d.next>0&&group.start-d.groups[d.next-1].end<4?DUBBING_MAX_LEAD:DUBBING_LEAD;
@@ -2443,10 +2443,9 @@
     for(const event of ['play','playing','pause','timeupdate','durationchange','loadedmetadata','ended','error','ratechange','waiting','stalled'])n.audio.addEventListener(event,()=>{if(continuousActive())continuousPlayer.onAudio(event)});
     // Timeupdate and speech onend supplement throttled background timers. Never
     // require a visible document for MP3; platform speech may still suspend.
-    for(const event of ['play','playing','pause','timeupdate','seeking','seeked','waiting','stalled','error','ended'])n.audio.addEventListener(event,()=>{
+    for(const event of ['play','playing','pause','timeupdate','seeking','seeked','waiting','stalled','error'])n.audio.addEventListener(event,()=>{
       const d=dubbing;if(!d||d.video)return;
       if(event==='error'){failDubbing();return}
-      if(event==='ended'){d.finishedVideo=true;d.buffering=false;dubbingTick();return}
       if(event==='seeking'||event==='seeked'){resetDubbingSpeech(true);if(event==='seeking')return}
       if(event==='waiting'||event==='stalled'){d.buffering=true;resetDubbingSpeech();return}
       if(event==='play'||event==='playing'||event==='timeupdate')d.buffering=false;
@@ -2466,7 +2465,7 @@
       restoreYoutubeWhenVisible();
       resumePendingAudioWhenVisible();
       refreshCaptionWake();requestCaptionScreenLock(true);
-    });n.audio.addEventListener('play',syncPlayer);n.audio.addEventListener('pause',()=>{if(!continuousActive()&&!playbackSwitchingSource&&!playbackSourcePending&&!n.audio.ended&&n.audio.paused)playbackAutoplayWanted=false;saveProgress(true,false);syncPlayer()});n.audio.addEventListener('timeupdate',()=>{syncPlayer();saveProgress(false,false)});n.audio.addEventListener('seeked',()=>{const pending=nativePendingPosition;if(pending?.sequence===playbackSequence&&pending.key===state.current?.key&&Math.abs(n.audio.currentTime-pending.time)<.2)nativePendingPosition=null;syncPlayer()});n.audio.addEventListener('durationchange',syncPlayer);n.audio.addEventListener('loadeddata',syncPlayer);n.audio.addEventListener('ended',()=>{if(youtubeActive())return;saveProgress(true,true);syncPlayer()});window.addEventListener('pagehide',()=>{stopDubbing();saveProgress(true,false)});document.addEventListener('visibilitychange',()=>{if(document.hidden)saveProgress(true,false)});$('#data-file-v2').addEventListener('change',()=>{const file=$('#data-file-v2').files?.[0];if(file)importBackup(file)});
+    });n.audio.addEventListener('play',syncPlayer);n.audio.addEventListener('pause',()=>{if(!continuousActive()&&!playbackSwitchingSource&&!playbackSourcePending&&!n.audio.ended&&n.audio.paused)playbackAutoplayWanted=false;saveProgress(true,false);syncPlayer()});n.audio.addEventListener('timeupdate',()=>{syncPlayer();saveProgress(false,false)});n.audio.addEventListener('seeked',()=>{const pending=nativePendingPosition;if(pending?.sequence===playbackSequence&&pending.key===state.current?.key&&Math.abs(n.audio.currentTime-pending.time)<.2)nativePendingPosition=null;syncPlayer()});n.audio.addEventListener('durationchange',syncPlayer);n.audio.addEventListener('loadeddata',syncPlayer);n.audio.addEventListener('ended',finishNativePlayback);window.addEventListener('pagehide',()=>{stopDubbing();saveProgress(true,false)});document.addEventListener('visibilitychange',()=>{if(document.hidden)saveProgress(true,false)});$('#data-file-v2').addEventListener('change',()=>{const file=$('#data-file-v2').files?.[0];if(file)importBackup(file)});
   }
 
 
@@ -3556,7 +3555,16 @@
   if(window.ResizeObserver&&captionReaderOverlay)new ResizeObserver(layoutCaptionReader).observe(captionReaderOverlay);
   window.addEventListener('resize',layoutCaptionReader);
   document.fonts?.ready.then(layoutCaptionReader);
-  $('#audio-v2')?.addEventListener('ended',()=>{if(youtubeActive()||dubbing&&!dubbing.video&&dubbing.finishedVideo)return;if(continuousActive()){playbackAutoplayWanted=false;return}if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1);else playbackAutoplayWanted=false});
+  function advancePlaybackContext(){if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1);else playbackAutoplayWanted=false}
+  // One owner for native MP3 completion. Save the finished item before any
+  // synchronous source switch; dubbed playback must drain its final sentence.
+  function finishNativePlayback(){
+    if(youtubeActive())return;
+    saveProgress(true,true);syncPlayer();
+    if(continuousActive()){playbackAutoplayWanted=false;return}
+    const d=dubbing;if(d&&!d.video){d.finishedVideo=true;d.buffering=false;dubbingTick();return}
+    advancePlaybackContext();
+  }
 
   /* V2_FINAL_UI_FAQ_GUIDE_V1 */
   const finalFormatMb=bytes=>((Number(bytes)||0)/1048576).toFixed(1).replace('.',',')+' MB';
