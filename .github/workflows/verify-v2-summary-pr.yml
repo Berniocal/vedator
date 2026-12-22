@@ -317,6 +317,15 @@ jobs:
               run_checked env VEDATOR_REFERENCE_TEST_EPISODE=54 VEDATOR_REFERENCE_TEST_TARGET="${mention54%:*}" VEDATOR_REFERENCE_TEST_MENTION="${mention54#*:}" VEDATOR_REFERENCE_TEST_AUDIO="$episode54_audio" node tools/test-v2-episode-references-browser.mjs
             done
           fi
+          if test -f captions/episode-267.json; then
+            episode267_audio="$RUNNER_TEMP/vedator-episode-267-reference.mp3"
+            curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/g7yxicf4uditd8cn/Vedatorsky_podcast_2679m6ov.mp3' -o "$episode267_audio"
+            printf '%s  %s\n' '2e63ce9e769488525be346e3bb26e50609e2a4b714c0a51ee1a2259eaddde828' "$episode267_audio" | sha256sum --check
+            run_checked python3 tools/validate-episode267-captions.py --audio "$episode267_audio" --registered
+            for episode267_target in 10 163 225; do
+              run_checked env VEDATOR_REFERENCE_TEST_EPISODE=267 VEDATOR_REFERENCE_TEST_TARGET="$episode267_target" VEDATOR_REFERENCE_TEST_AUDIO="$episode267_audio" node tools/test-v2-episode-references-browser.mjs
+            done
+          fi
           if test -f captions/episode-1513.json; then
             episode1513_audio="$RUNNER_TEMP/vedator-episode-1513-reference.mp3"
             curl --fail --location --retry 2 --max-time 120 'https://mcdn.podbean.com/mf/web/pkyc5v/ep_birell_FINAL2.mp3' -o "$episode1513_audio"
