@@ -485,6 +485,7 @@
       if(session.ready)session.player.seekTo(target,true);
       saveProgress(true,false);syncPlayer();return;
     }
+    if(dubbing&&!dubbing.video)resetDubbingSpeech(true);
     if(continuousActive()){
       if(continuousPlayer.seek(target)){saveProgress(true,false);syncPlayer();return}
       if(restart&&state.current)openPlayback(state.current.episode,{start:target,context:state.context,itemRef:state.current.itemRef,autoplay:playbackIsPlaying()});
@@ -1640,7 +1641,8 @@
     }catch(_){addCaptionReaderHistory()}
   }
   // Opt-in local dubbing. Read contiguous sentences, not individual caption cards.
-  const DUBBING_LEAD=2,DUBBING_MAX_LAG=6;
+  const DUBBING_LEAD=2,DUBBING_MAX_LAG=6,DUBBING_MAX_LEAD=4;
+  const DUBBING_RATE_MIN=.88,DUBBING_RATE_MAX=1.18,DUBBING_RATE_STEP=.04;
   let dubbing=null,dubbingLanguage=null,dubbingVoiceChoices=readJson('vedator-local-dubbing-voices-v1',{})||{};
   const dubbingVoiceId=v=>String(v.voiceURI||v.name+'|'+v.lang);
   function localDubbingVoices(lang){
@@ -1662,9 +1664,28 @@
     if(current)groups.push(current);return groups;
   }
   function dubbingIndex(groups,time){let lo=0,hi=groups.length;while(lo<hi){const mid=(lo+hi)>>>1;if(groups[mid].end<=time)lo=mid+1;else hi=mid}return lo}
+  // Use several upcoming sentences, not each cue's deadline, to keep the
+  // selected voice near its natural tempo. Changes are small and continuous.
+  function dubbingRate(d,time,speed){
+    let chars=0,required=0;
+    for(let i=d.next;i<Math.min(d.next+12,d.groups.length);i++){
+      const g=d.groups[i];if(i>d.next&&g.start>d.groups[i-1].end+4)break;
+      if(i>d.next&&g.start-time>35*speed)break;
+      chars+=g.text.length;
+      const available=(g.end-time)/speed+DUBBING_LEAD;
+      if(available>=8||i===d.groups.length-1||i===d.next+11)required=Math.max(required,chars/(Math.max(8,available)*d.charsPerSecond));
+    }
+    const target=Math.max(DUBBING_RATE_MIN,Math.min(DUBBING_RATE_MAX,required||1));
+    const rate=d.rate+Math.max(-DUBBING_RATE_STEP,Math.min(DUBBING_RATE_STEP,(target-d.rate)*.35));
+    return d.rate=Math.max(DUBBING_RATE_MIN,Math.min(DUBBING_RATE_MAX,rate));
+  }
+  function dubbingAudioAvailable(){return !(window.VedatorNative&&typeof window.VedatorNative.postMessage==='function')}
+  function dubbingMute(d,value){if(d.video){if(value)d.session.player.mute();else d.session.player.unMute()}else d.audio.muted=value}
+  function dubbingMuted(d){return d.video?d.session.player.isMuted():d.audio.muted}
+  function dubbingTime(d){return d.video?d.session.player.getCurrentTime():playbackClock().time}
   function releaseDubbingHold(d,resume){
     if(!d.holding)return;d.holding=false;
-    if(resume&&youtubeSession===d.session&&d.session.wantPlay&&!document.hidden)try{d.session.player.playVideo()}catch{}
+    if(resume&&d.video&&youtubeSession===d.session&&d.session.wantPlay&&!document.hidden)try{d.session.player.playVideo()}catch{}
   }
   function resetDubbingSpeech(resetCue=false){
     if(!dubbing)return;const d=dubbing;d.token++;
@@ -1676,18 +1697,21 @@
   function stopDubbing(message=null){
     if(!dubbing)return;
     const d=dubbing;const wasHolding=d.holding;resetDubbingSpeech();dubbing=null;clearInterval(d.timer);
-    try{if(d.wasMuted)d.session.player.mute();else d.session.player.unMute();if(wasHolding&&d.session.wantPlay&&!document.hidden)d.session.player.playVideo()}catch{}
-    const button=$('#video-dubbing-toggle-v2');if(button){button.setAttribute('aria-pressed','false');button.textContent=text('🔊 Zapnout dabing (test)','🔊 Zapnúť dabing (test)')}
+    try{dubbingMute(d,d.wasMuted);if(d.video&&wasHolding&&d.session.wantPlay&&!document.hidden)d.session.player.playVideo()}catch{}
+    const button=$('#video-dubbing-toggle-v2');if(button){button.setAttribute('aria-pressed','false');button.title=text('Zapnout dabing','Zapnúť dabing');button.textContent=text('🔊 Dabing','🔊 Dabing')}
     if(message)dubbingMessage(...message);else dubbingMessage('Původní zvuk obnoven.','Pôvodný zvuk obnovený.');
   }
   function failDubbing(){stopDubbing(['Předčítání se zastavilo. Původní zvuk je obnoven.','Predčítanie sa zastavilo. Pôvodný zvuk je obnovený.'])}
   function dubbingTick(){
     const d=dubbing;if(!d)return;const s=d.session;
-    if(youtubeSession!==s||document.hidden||captionMode()==='off'||s.captionError||(s.ended&&!d.finishedVideo)){stopDubbing();return}
-    if(!s.ready||(!s.wantPlay&&!d.finishedVideo)||s.pendingSeek!==null){resetDubbingSpeech(s.pendingSeek!==null);return}
+    if(activeCaptionSession()!==s||d.video&&document.hidden||captionMode()==='off'||s.captionError||(d.video&&s.ended&&!d.finishedVideo)){stopDubbing();return}
+    const clock=d.video?null:playbackClock();
+    if(d.video?(!s.ready||(!s.wantPlay&&!d.finishedVideo)||s.pendingSeek!==null):(!clock.ready||clock.pending||d.audio.seeking||d.audio.paused&&!d.finishedVideo||d.buffering)){
+      resetDubbingSpeech(d.video?s.pendingSeek!==null:Boolean(clock?.pending||d.audio.seeking));return;
+    }
     let time;try{
-      if(!d.finishedVideo&&!d.holding&&(s.playbackState!==1||typeof s.player.getPlayerState==='function'&&s.player.getPlayerState()!==1)){resetDubbingSpeech();return}
-      time=d.finishedVideo?Math.max(s.duration||0,d.groups.at(-1)?.end||0):s.player.getCurrentTime();if(!s.player.isMuted())s.player.mute();
+      if(d.video&&!d.finishedVideo&&!d.holding&&(s.playbackState!==1||typeof s.player.getPlayerState==='function'&&s.player.getPlayerState()!==1)){resetDubbingSpeech();return}
+      time=d.finishedVideo?Math.max(d.video?s.duration||0:clock.duration||0,d.groups.at(-1)?.end||0):dubbingTime(d);if(!dubbingMuted(d))dubbingMute(d,true);
     }catch{failDubbing();return}
     if(!Number.isFinite(time)||time<0)return;
     const speed=Number(state.speed)||1,now=performance.now();
@@ -1697,15 +1721,18 @@
     // Let every sentence finish, even if a new subtitle is already visible.
     // A very slow voice may need a temporary video hold rather than lost words.
     if(d.utterance){
-      if(now-d.utteranceStarted>Math.max(60000,d.utteranceExpected*3000)){failDubbing();return}
-      if(!d.finishedVideo&&!d.holding&&time>d.groups[d.next].end+DUBBING_MAX_LAG){d.holding=true;try{s.player.pauseVideo()}catch{failDubbing()}}
+      if(now-d.utteranceStarted>Math.max(60000,d.utteranceExpected*3000)||!d.video&&document.hidden&&window.speechSynthesis.speaking===false&&now-d.utteranceStarted>Math.max(8000,d.utteranceExpected*1000+4000)){failDubbing();return}
+      if(d.video&&!d.finishedVideo&&!d.holding&&time>d.groups[d.next].end+DUBBING_MAX_LAG){d.holding=true;try{s.player.pauseVideo()}catch{failDubbing()}}
       return;
     }
-    const group=d.groups[d.next];if(!group){releaseDubbingHold(d,true);if(d.finishedVideo){stopDubbing();if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1)}return}
-    if(time+DUBBING_LEAD*speed<group.start){releaseDubbingHold(d,true);return}
-    const available=Math.max(.5,(group.end-time)/speed),utterance=new SpeechSynthesisUtterance(group.text);
+    const group=d.groups[d.next];if(!group){releaseDubbingHold(d,true);if(d.finishedVideo){stopDubbing();advancePlaybackContext()}return}
+    // Fill short gaps when a sentence has just finished, while keeping
+    // intentional long pauses and a maximum four-second anticipation.
+    const lead=d.next>0&&group.start-d.groups[d.next-1].end<4?DUBBING_MAX_LEAD:DUBBING_LEAD;
+    if(time+lead*speed<group.start){releaseDubbingHold(d,true);return}
+    const utterance=new SpeechSynthesisUtterance(group.text);
     utterance.voice=d.voice;utterance.lang=d.voice.lang;
-    utterance.rate=Math.max(.85,Math.min(2.5,group.text.length/(Math.max(.5,available-.15)*d.charsPerSecond)));
+    utterance.rate=dubbingRate(d,time,speed);
     const token=++d.token,started=performance.now();d.utterance=utterance;d.utteranceStarted=started;d.utteranceExpected=group.text.length/(d.charsPerSecond*utterance.rate);
     utterance.onend=()=>{
       if(dubbing!==d||d.token!==token)return;d.utterance=null;d.next++;
@@ -1720,41 +1747,45 @@
   }
   function toggleDubbing(){
     if(dubbing){stopDubbing();return}
-    const s=youtubeSession,lang=dubbingLanguage||(sk()?'sk':'cs');
-    if(!s){toggleYoutubePlayback();dubbingMessage('Video se načítá. Pak zapněte dabing.','Video sa načítava. Potom zapnite dabing.');return}
+    const s=activeCaptionSession(),video=Boolean(youtubeSession),audio=playerNodes().audio,lang=dubbingLanguage||(sk()?'sk':'cs');
+    if(!s||!video&&!dubbingAudioAvailable())return;
     if(captionMode()==='off'){if(state.current?.episode?.captionEnglish===true)setEpisodeCaptionMode('auto');else toggleCaptions();dubbingMessage('Titulky zapnuty; až se načtou, zapněte dabing.','Titulky zapnuté; po načítaní zapnite dabing.');return}
-    if(!s.ready||!s.captions?.cues?.length)return;
+    if((video?!s.ready:!playbackClock().ready)||!s.captions?.cues?.length)return;
     if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function'){dubbingMessage('Tento prohlížeč místní předčítání nepodporuje.','Tento prehliadač miestne predčítanie nepodporuje.');return}
     const voice=localDubbingVoice(lang);
     if(!voice){dubbingMessage('Chybí místní hlas. V nastavení telefonu otevřete Převod textu na řeč → Nainstalovat hlasová data (CZ/SK).','Chýba miestny hlas. V nastaveniach telefónu otvorte Prevod textu na reč → Inštalovať hlasové dáta (CZ/SK).');return}
-    let wasMuted;try{wasMuted=s.player.isMuted();s.player.mute()}catch{dubbingMessage('Zvuk videa se nepodařilo bezpečně vypnout.','Zvuk videa sa nepodarilo bezpečne vypnúť.');return}
-    dubbing={session:s,lang,voice,wasMuted,groups:dubbingGroups(s.captions.cues,lang),next:null,holding:false,utterance:null,token:0,lastClock:null,lastWall:null,charsPerSecond:14,timer:null};
-    const button=$('#video-dubbing-toggle-v2');button.setAttribute('aria-pressed','true');button.textContent=text('⏹ Vypnout dabing','⏹ Vypnúť dabing');
-    dubbingMessage('Místní hlas: '+voice.name+'. Celé věty s malým náskokem.','Miestny hlas: '+voice.name+'. Celé vety s malým náskokom.');
+    const d={session:s,video,audio,lang,voice,groups:dubbingGroups(s.captions.cues,lang),next:null,holding:false,utterance:null,token:0,lastClock:null,lastWall:null,charsPerSecond:14,rate:1,timer:null,buffering:false};
+    try{d.wasMuted=dubbingMuted(d);dubbingMute(d,true)}catch{dubbingMessage('Původní zvuk se nepodařilo bezpečně vypnout.','Pôvodný zvuk sa nepodarilo bezpečne vypnúť.');return}
+    dubbing=d;
+    const button=$('#video-dubbing-toggle-v2');button.setAttribute('aria-pressed','true');button.textContent=text('⏹ Dabing','⏹ Dabing');
+    dubbingMessage('Místní hlas: '+voice.name+'. Plynulé věty s malým náskokem.','Miestny hlas: '+voice.name+'. Plynulé vety s malým náskokom.');
     dubbing.timer=setInterval(dubbingTick,100);dubbingTick();
   }
   function syncDubbingControls(session){
-    const video=youtubeSession,host=$('#player-video-panel-v2'),episode=state.current?.episode;if(!host)return;
-    const show=Boolean(episodeYoutubeId(episode)&&episodeCaptionFile(episode));
+    const video=youtubeSession,host=$('#player-media-controls-v2'),episode=state.current?.episode;if(!host)return;
+    const show=Boolean(episodeCaptionFile(episode)&&(video||dubbingAudioAvailable()));
     let box=$('#video-dubbing-v2');if(!box&&!show)return;
     if(!box){
       box=document.createElement('div');box.id='video-dubbing-v2';box.hidden=true;
-      box.style.cssText='grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;line-height:1.35';
+      box.style.cssText='grid-column:1/-1;width:min(560px,100%);justify-self:center;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;line-height:1.35';
       box.innerHTML='<button id="video-dubbing-toggle-v2" type="button" aria-pressed="false" style="min-height:36px"></button><select id="video-dubbing-language-v2" aria-label="Jazyk dabingu"><option value="cs">Čeština</option><option value="sk">Slovenčina</option></select><select id="video-dubbing-voice-v2" aria-label="Hlas dabingu" style="max-width:100%;min-width:0"></select><p id="video-dubbing-status-v2" role="status" style="flex:1 0 100%;margin:0;opacity:.85"></p>';
-      host.before(box);$('#video-dubbing-toggle-v2').addEventListener('click',toggleDubbing);
+      host.after(box);host.insertBefore(box.querySelector('#video-dubbing-toggle-v2'),$('#player-video-fullscreen-v2'));$('#video-dubbing-toggle-v2').addEventListener('click',toggleDubbing);
       window.speechSynthesis?.addEventListener?.('voiceschanged',()=>syncDubbingControls(activeCaptionSession()));
-      $('#video-dubbing-language-v2').addEventListener('change',e=>{if(dubbing)stopDubbing();dubbingLanguage=e.target.value;syncDubbingControls(activeCaptionSession());dubbingMessage('Vybraný jazyk. Zapněte dabing.','Zvolený jazyk. Zapnite dabing.')});
-      $('#video-dubbing-voice-v2').addEventListener('change',e=>{if(dubbing)stopDubbing();dubbingVoiceChoices[dubbingLanguage||(sk()?'sk':'cs')]=e.target.value;writeJson('vedator-local-dubbing-voices-v1',dubbingVoiceChoices);dubbingMessage('Vybraný hlas. Zapněte dabing.','Zvolený hlas. Zapnite dabing.')});
+      $('#video-dubbing-language-v2').addEventListener('change',e=>{const active=Boolean(dubbing);if(active)stopDubbing();dubbingLanguage=e.target.value;syncDubbingControls(activeCaptionSession());if(active)toggleDubbing();else dubbingMessage('Vybraný jazyk. Zapněte dabing.','Zvolený jazyk. Zapnite dabing.')});
+      $('#video-dubbing-voice-v2').addEventListener('change',e=>{const active=Boolean(dubbing);if(active)stopDubbing();dubbingVoiceChoices[dubbingLanguage||(sk()?'sk':'cs')]=e.target.value;writeJson('vedator-local-dubbing-voices-v1',dubbingVoiceChoices);if(active)toggleDubbing();else dubbingMessage('Vybraný hlas. Zapněte dabing.','Zvolený hlas. Zapnite dabing.')});
     }
-    box.hidden=!show;box.style.display=show?'flex':'none';if(!show){stopDubbing();return}
+    box.hidden=!show;box.style.display=show?'flex':'none';$('#video-dubbing-toggle-v2').hidden=!show;if(!show){stopDubbing();return}
     const button=$('#video-dubbing-toggle-v2'),select=$('#video-dubbing-language-v2'),voiceSelect=$('#video-dubbing-voice-v2'),status=$('#video-dubbing-status-v2'),lang=dubbingLanguage||(sk()?'sk':'cs');
+    // The extra English subtitle selector needs its existing single video row.
+    // Keep MP3 dubbing directly alongside captions and reader.
+    if(video&&episode?.captionEnglish===true){if(button.parentElement!==box)box.prepend(button)}else if(button.parentElement!==host)host.insertBefore(button,$('#player-video-fullscreen-v2'));
     select.value=lang;const voices=localDubbingVoices(lang),key=JSON.stringify(voices.map(v=>[dubbingVoiceId(v),v.name]));
     if(voiceSelect.dataset.key!==key){voiceSelect.dataset.key=key;voiceSelect.replaceChildren(...(voices.length?voices.map(v=>new Option(v.name,dubbingVoiceId(v))):[new Option(text('Místní hlas není dostupný','Miestny hlas nie je dostupný'),'')]));voiceSelect.disabled=!voices.length}
     const selected=localDubbingVoice(lang);if(selected)voiceSelect.value=dubbingVoiceId(selected);
-    button.disabled=Boolean(video&&captionMode()!=='off'&&(!video.ready||!video.captions||video.captionError));
-    button.textContent=dubbing?text('⏹ Vypnout dabing','⏹ Vypnúť dabing'):video?text('🔊 Zapnout dabing (test)','🔊 Zapnúť dabing (test)'):text('🔊 Dabing (test)','🔊 Dabing (test)');
+    button.disabled=Boolean(captionMode()!=='off'&&(!session?.captions||session.captionError||(video?!video.ready:!playbackClock().ready)));
+    button.textContent=dubbing?text('⏹ Dabing','⏹ Dabing'):text('🔊 Dabing','🔊 Dabing');button.title=dubbing?text('Vypnout dabing','Vypnúť dabing'):text('Zapnout dabing','Zapnúť dabing');
     if(!status.textContent)dubbingMessage('Zkušební dabing čte celé věty místním hlasem.','Skúšobný dabing číta celé vety miestnym hlasom.');
-    if(dubbing&&(!video||video!==session||captionMode()==='off'||video.captionError))stopDubbing();
+    if(dubbing&&(dubbing.session!==session||Boolean(video)!==dubbing.video||captionMode()==='off'||session?.captionError))stopDubbing();
   }
 
   function syncYoutubeCaptions(){
@@ -2201,6 +2232,7 @@
   async function openPlayback(episode,{start=null,context=null,itemRef='',autoplay=true}={}){
     if(!episode?.enclosure)return;
     saveProgress(true,false);
+    stopDubbing();
     const sequence=++playbackSequence;
     stopYoutubePlayback(videoFullscreenActive&&youtubeEnabled&&!videoBackgroundSuspended&&Boolean(episodeYoutubeId(episode)));
     stopContinuousPlayback();
@@ -2257,6 +2289,7 @@
   function closePlayer(){
     exitCaptionReader(false,false);
     saveProgress(true,false);
+    stopDubbing();
     ++playbackSequence;nativePendingPosition=null;playbackAutoplayWanted=false;playbackNeedsReload=false;playbackSourcePending=false;
     stopYoutubePlayback();
     stopContinuousPlayback();
@@ -2408,6 +2441,17 @@
     for(const event of ['pointerup','keyup'])n.seek.addEventListener(event,()=>{playerSeekEditing=false});
     for(const event of ['pointercancel','blur'])n.seek.addEventListener(event,()=>{playerSeekEditing=false;syncPlayer()});
     for(const event of ['play','playing','pause','timeupdate','durationchange','loadedmetadata','ended','error','ratechange','waiting','stalled'])n.audio.addEventListener(event,()=>{if(continuousActive())continuousPlayer.onAudio(event)});
+    // Timeupdate and speech onend supplement throttled background timers. Never
+    // require a visible document for MP3; platform speech may still suspend.
+    for(const event of ['play','playing','pause','timeupdate','seeking','seeked','waiting','stalled','error'])n.audio.addEventListener(event,()=>{
+      const d=dubbing;if(!d||d.video)return;
+      if(event==='error'){failDubbing();return}
+      if(event==='seeking'||event==='seeked'){resetDubbingSpeech(true);if(event==='seeking')return}
+      if(event==='waiting'||event==='stalled'){d.buffering=true;resetDubbingSpeech();return}
+      if(event==='play'||event==='playing'||event==='timeupdate')d.buffering=false;
+      if(event==='pause'){if(!d.audio.ended)resetDubbingSpeech();return}
+      dubbingTick();
+    });
     n.play.addEventListener('click',restartCurrentAudio);n.prev.addEventListener('click',()=>navigateContext(-1));n.next.addEventListener('click',()=>navigateContext(1));n.speed.addEventListener('click',changeSpeed);$('#player-playlist-v2').addEventListener('click',openPlaylistPicker);n.offline.addEventListener('click',toggleOffline);$('#player-close-v2').addEventListener('click',()=>setInteractivePlayerCollapsed(true));n.seek.addEventListener('input',()=>{n.current.textContent=fmtTime(n.seek.value)});n.seek.addEventListener('change',()=>{playerSeekEditing=false;if(state.current)seekPlayback(Number(n.seek.value)||0)});n.audio.addEventListener('playing',()=>{playbackNeedsReload=false});n.audio.addEventListener('stalled',()=>{playbackNeedsReload=true});n.audio.addEventListener('error',()=>{playbackNeedsReload=true;if(playbackAutoplayWanted&&state.current)playbackFailure(n.audio.error)});document.addEventListener('visibilitychange',()=>{
       if(document.hidden){
         releaseCaptionWake();
@@ -2421,7 +2465,7 @@
       restoreYoutubeWhenVisible();
       resumePendingAudioWhenVisible();
       refreshCaptionWake();requestCaptionScreenLock(true);
-    });n.audio.addEventListener('play',syncPlayer);n.audio.addEventListener('pause',()=>{if(!continuousActive()&&!playbackSwitchingSource&&!playbackSourcePending&&!n.audio.ended&&n.audio.paused)playbackAutoplayWanted=false;saveProgress(true,false);syncPlayer()});n.audio.addEventListener('timeupdate',()=>{syncPlayer();saveProgress(false,false)});n.audio.addEventListener('seeked',()=>{const pending=nativePendingPosition;if(pending?.sequence===playbackSequence&&pending.key===state.current?.key&&Math.abs(n.audio.currentTime-pending.time)<.2)nativePendingPosition=null;syncPlayer()});n.audio.addEventListener('durationchange',syncPlayer);n.audio.addEventListener('loadeddata',syncPlayer);n.audio.addEventListener('ended',()=>{if(youtubeActive())return;saveProgress(true,true);syncPlayer()});window.addEventListener('pagehide',()=>saveProgress(true,false));document.addEventListener('visibilitychange',()=>{if(document.hidden)saveProgress(true,false)});$('#data-file-v2').addEventListener('change',()=>{const file=$('#data-file-v2').files?.[0];if(file)importBackup(file)});
+    });n.audio.addEventListener('play',syncPlayer);n.audio.addEventListener('pause',()=>{if(!continuousActive()&&!playbackSwitchingSource&&!playbackSourcePending&&!n.audio.ended&&n.audio.paused)playbackAutoplayWanted=false;saveProgress(true,false);syncPlayer()});n.audio.addEventListener('timeupdate',()=>{syncPlayer();saveProgress(false,false)});n.audio.addEventListener('seeked',()=>{const pending=nativePendingPosition;if(pending?.sequence===playbackSequence&&pending.key===state.current?.key&&Math.abs(n.audio.currentTime-pending.time)<.2)nativePendingPosition=null;syncPlayer()});n.audio.addEventListener('durationchange',syncPlayer);n.audio.addEventListener('loadeddata',syncPlayer);n.audio.addEventListener('ended',finishNativePlayback);window.addEventListener('pagehide',()=>{stopDubbing();saveProgress(true,false)});document.addEventListener('visibilitychange',()=>{if(document.hidden)saveProgress(true,false)});$('#data-file-v2').addEventListener('change',()=>{const file=$('#data-file-v2').files?.[0];if(file)importBackup(file)});
   }
 
 
@@ -3511,7 +3555,16 @@
   if(window.ResizeObserver&&captionReaderOverlay)new ResizeObserver(layoutCaptionReader).observe(captionReaderOverlay);
   window.addEventListener('resize',layoutCaptionReader);
   document.fonts?.ready.then(layoutCaptionReader);
-  $('#audio-v2')?.addEventListener('ended',()=>{if(youtubeActive())return;if(continuousActive()){playbackAutoplayWanted=false;return}if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1);else playbackAutoplayWanted=false});
+  function advancePlaybackContext(){if(state.context&&state.context.index<state.context.items.length-1)navigateContext(1);else playbackAutoplayWanted=false}
+  // One owner for native MP3 completion. Save the finished item before any
+  // synchronous source switch; dubbed playback must drain its final sentence.
+  function finishNativePlayback(){
+    if(youtubeActive())return;
+    saveProgress(true,true);syncPlayer();
+    if(continuousActive()){playbackAutoplayWanted=false;return}
+    const d=dubbing;if(d&&!d.video){d.finishedVideo=true;d.buffering=false;dubbingTick();return}
+    advancePlaybackContext();
+  }
 
   /* V2_FINAL_UI_FAQ_GUIDE_V1 */
   const finalFormatMb=bytes=>((Number(bytes)||0)/1048576).toFixed(1).replace('.',',')+' MB';

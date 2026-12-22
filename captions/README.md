@@ -366,3 +366,7 @@ Při výchozím písmu jsou v přehrávači nejvýše dva řádky; při zvětše
 ## Díl 234 – David Eicher (STARMUS interview)
 
 Dvojjazyčné titulky vycházejí z úplného slovně časovaného anglického rozhovoru a slovenského úvodu/závěru v původním RSS MP3. Uložený audit dokumentuje zdrojový hash, návaznost všech 7 732 slov, 183 původních nativních CTC skupin, 28 nezávislých kontrolních přepisů, redakční opravy, skutečná zobrazovaná a řečová časování, zdrojově podložené rozdělení titulků a dva ověřené odkazy na související epizody. Ověření neznamená nezávislý lidský poslech všech slov ani akustickou shodu YouTube s MP3. Mobilní kontrola je vázána na přesný hash zveřejněné stopy; oba SRT sdílejí časy a text.
+
+### Česká a slovenská terminologie
+
+Na Janovo přání používej v titulcích pro částicová zařízení „urychlovač“ / „urýchľovač“ místo „srážeč“ / „zrážač“ (např. protonový urychlovač). Pojmy označující vlastní srážky částic se nemění.

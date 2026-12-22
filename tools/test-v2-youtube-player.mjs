@@ -196,6 +196,38 @@ if(mappings.find(m=>m.episode===366)?.captionFile){
   }finally{t366.dom.window.close()}
 }
 
+// Native ended must advance exactly one item, only once the final dubbing
+// utterance has finished; it must also advance when no narration remains.
+for(const finalOutstanding of [true,false]){
+  const end=await boot({},true,'ok','ready',true);
+  try{
+    await end.play(1);
+    const title=end.$('#player-title-v2').textContent;
+    const cards=[...end.w.document.querySelectorAll('#episodes-v2 .episode-card-v2')];
+    const index=cards.findIndex(c=>c.dataset.episode==='1');
+    const nextNumber=Number(cards[index+1].dataset.episode);
+    const nextEpisode=fixture.episodes.find(e=>e.number===nextNumber);
+    assert(nextEpisode&&nextNumber!==1);
+    const last=captions.cues.at(-1);
+    end.audio.currentTime=finalOutstanding?last.start+.01:last.end+.5;
+    end.audio.dispatchEvent(new end.w.Event('timeupdate'));
+    await end.click('#video-dubbing-toggle-v2');
+    assert(end.audio.muted);
+    assert.equal(end.spoken.length,finalOutstanding?1:0);
+    end.audio.currentTime=1800;
+    end.audio.dispatchEvent(new end.w.Event('ended'));
+    if(finalOutstanding){
+      assert.equal(end.$('#player-title-v2').textContent,title,'Media end must not cut off the final spoken sentence');
+      assert(end.audio.muted);
+      end.spoken.at(-1).onend();
+    }
+    await wait();
+    assert(end.audio.getAttribute('src').endsWith(new URL(nextEpisode.enclosure).pathname),'Advance exactly to next episode after final narration');
+    assert(!end.audio.muted,'Next episode restores original audio');
+    assert.equal(end.errors.length,0);
+  }finally{end.w.close()}
+}
+
 const dub=await boot({},true,'ok','ready',true);
 const cueText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
 const intro=captions.cues.slice(2,5).map(c=>cueText(c,'cs')).join(' ');
@@ -203,14 +235,24 @@ const tickWait=()=>new Promise(r=>setTimeout(r,150));
 try{
   await dub.play(1);const experimental=dub.$('#video-dubbing-v2');
   assert(!experimental.hidden,'Controls visible even in audio mode');
-  await dub.click('#video-dubbing-toggle-v2');let p=dub.players.at(-1);p.ready();await wait();
+  assert.equal(dub.$('#video-dubbing-toggle-v2').parentElement,dub.$('#player-media-controls-v2'));
+  dub.audio.currentTime=captions.cues[4].end-.15;dub.audio.dispatchEvent(new dub.w.Event('timeupdate'));
+  await dub.click('#video-dubbing-toggle-v2');assert(dub.audio.muted,'MP3 original audio muted');assert.equal(dub.players.length,0,'MP3 does not start YouTube');assert.equal(dub.spoken.at(-1).text,intro);
+  const firstRate=dub.spoken.at(-1).rate,initialCount=dub.spoken.length;
+  Object.defineProperty(dub.w.document,'hidden',{configurable:true,get:()=>true});dub.w.document.dispatchEvent(new dub.w.Event('visibilitychange'));
+  dub.spoken.at(-1).onend();await tickWait();assert(dub.spoken.length>initialCount,'MP3 narration continues after hiding document');
+  assert(Math.abs(dub.spoken.at(-1).rate-firstRate)<=.041,'Bounded smooth rate change');assert(dub.audio.muted);
+  dub.audio.pause();await tickWait();const paused=dub.spoken.length;await tickWait();assert.equal(dub.spoken.length,paused);await dub.audio.play();await tickWait();assert(dub.spoken.length>paused);
+  Object.defineProperty(dub.w.document,'hidden',{configurable:true,get:()=>false});dub.w.document.dispatchEvent(new dub.w.Event('visibilitychange'));
+  await dub.click('#video-dubbing-toggle-v2');assert(!dub.audio.muted,'MP3 mute restored');dub.spoken.length=0;
+  await dub.click('#player-video-v2');let p=dub.players.at(-1);p.ready();await wait();
   assert(!dub.$('#video-dubbing-toggle-v2').disabled);
   const voice=dub.$('#video-dubbing-voice-v2');assert.equal(voice.options.length,2,'Only local Czech voices are offered');
   voice.value=voice.options[1].value;voice.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
   p.time=captions.cues[4].end-.15;
   await dub.click('#video-dubbing-toggle-v2');assert(p.muted);assert.equal(dub.spoken.length,1);
   assert.equal(dub.spoken[0].text,intro,'One multi-cue sentence group, no dropped ending');assert.equal(dub.spoken[0].voice.name,'Local Czech 2');
-  assert(dub.spoken[0].rate>=.85&&dub.spoken[0].rate<=2.5);
+  assert(dub.spoken[0].rate>=.88&&dub.spoken[0].rate<=1.18);
   const firstCancel=dub.cancelled();p.time+=.3;await tickWait();
   assert.equal(dub.cancelled(),firstCancel,'Natural caption boundary must not cancel an unfinished sentence');assert.equal(dub.spoken.length,1);
   dub.spoken[0].onend();await tickWait();assert.equal(dub.spoken[1].text,cueText(captions.cues[5],'cs'),'Next whole sentence starts up to two seconds early');
