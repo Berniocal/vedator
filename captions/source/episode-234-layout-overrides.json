@@ -1,0 +1,58 @@
+{
+  "episode": 234,
+  "captionSha256": "65f0b0914fe78bc780844fa7acff6073a55d2c52afb29b3b7165e21e656209b8",
+  "inherentNaturalWraps": [],
+  "actualCandidateProof": [
+    {
+      "fontStack": "system",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "findings": 0,
+      "pageErrors": 0,
+      "candidateSha256": "6c542434ed3d6aba2e697e8180c6ce1d573699dfb48611d7b4dfd7274655d2ee"
+    },
+    {
+      "fontStack": "arial",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "findings": 0,
+      "pageErrors": 0,
+      "candidateSha256": "6c542434ed3d6aba2e697e8180c6ce1d573699dfb48611d7b4dfd7274655d2ee"
+    },
+    {
+      "fontStack": "dejavu",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "findings": 0,
+      "pageErrors": 0,
+      "candidateSha256": "6c542434ed3d6aba2e697e8180c6ce1d573699dfb48611d7b4dfd7274655d2ee"
+    }
+  ],
+  "equivalence": "Exact registered runtime tested in real Chromium 153 (system UI, Arial, DejaVu Sans), zero findings in both languages and sizes; no layout exceptions.",
+  "actualRegisteredProof": [
+    {
+      "fontStack": "system",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "captionSha256": "65f0b0914fe78bc780844fa7acff6073a55d2c52afb29b3b7165e21e656209b8",
+      "findings": 0,
+      "pageErrors": 0
+    },
+    {
+      "fontStack": "arial",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "captionSha256": "65f0b0914fe78bc780844fa7acff6073a55d2c52afb29b3b7165e21e656209b8",
+      "findings": 0,
+      "pageErrors": 0
+    },
+    {
+      "fontStack": "dejavu",
+      "browser": "HeadlessChrome/153.0.8010.0",
+      "checkedCues": 918,
+      "captionSha256": "65f0b0914fe78bc780844fa7acff6073a55d2c52afb29b3b7165e21e656209b8",
+      "findings": 0,
+      "pageErrors": 0
+    }
+  ]
+}
