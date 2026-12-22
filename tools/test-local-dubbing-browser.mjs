@@ -10,12 +10,20 @@ const content=JSON.parse(fs.readFileSync('content-v2.json','utf8'));
 const episode=content.episodes.find(e=>e.number===267);
 assert(episode?.captionFile&&episode.youtubeId);
 const cues=JSON.parse(fs.readFileSync(episode.captionFile,'utf8')).cues;
-const fixture={...content,episodes:[episode],questions:[],series:[]};
+// Real MP3 when supplied; deterministic silent PCM otherwise for browser transport.
+const mediaPath=process.env.VEDATOR_DUBBING_AUDIO,media=mediaPath?fs.readFileSync(mediaPath):Buffer.alloc(44+8000*2*90);
+if(!mediaPath){media.write('RIFF',0);media.writeUInt32LE(media.length-8,4);media.write('WAVEfmt ',8);media.writeUInt32LE(16,16);media.writeUInt16LE(1,20);media.writeUInt16LE(1,22);media.writeUInt32LE(8000,24);media.writeUInt32LE(16000,28);media.writeUInt16LE(2,32);media.writeUInt16LE(16,34);media.write('data',36);media.writeUInt32LE(media.length-44,40)}
+const fixture={...content,episodes:[{...episode,enclosure:'/dubbing-test-audio'}],questions:[],series:[]};
 let origin;
 const server=http.createServer((request,response)=>{
   const name=new URL(request.url,origin).pathname;
   const send=(type,body)=>{response.setHeader('content-type',type);response.end(body)};
   if(name==='/sw.js')return send('text/javascript','');
+  if(name==='/dubbing-test-audio'){
+    const range=request.headers.range?.match(/^bytes=(\d+)-(\d*)$/),start=range?Number(range[1]):0,end=range&&range[2]?Math.min(media.length-1,Number(range[2])):media.length-1;
+    if(start>=media.length){response.writeHead(416);return response.end()}
+    response.writeHead(range?206:200,{'Content-Type':mediaPath?'audio/mpeg':'audio/wav','Content-Length':end-start+1,'Accept-Ranges':'bytes',...(range?{'Content-Range':`bytes ${start}-${end}/${media.length}`}:{})});return response.end(media.subarray(start,end+1));
+  }
   if(name==='/content-v2.json'||name==='/content-v2-start.json')return send('application/json',JSON.stringify(fixture));
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){response.writeHead(404);return response.end()}
@@ -55,7 +63,18 @@ try{
   await page.waitForSelector('.episode-card-v2[data-episode="267"] > .actions .play');
   await page.$eval('.episode-card-v2[data-episode="267"] > .actions .play',b=>b.click());
   await page.waitForFunction(()=>document.querySelector('#video-dubbing-toggle-v2')&&!document.querySelector('#video-dubbing-v2').hidden);
-  await page.click(selector);
+  await page.waitForFunction(()=>!document.querySelector('#video-dubbing-toggle-v2').disabled&&document.querySelector('#audio-v2').readyState>0);
+  await page.evaluate(async t=>{const a=document.querySelector('#audio-v2');a.currentTime=t;await new Promise(r=>a.addEventListener('seeked',r,{once:true}));await a.play()},cues[5].end-.1);
+  await page.click(selector);await page.waitForFunction(()=>window.__spoken.length>0);
+  assert(await page.evaluate(()=>document.querySelector('#audio-v2').muted&&!window.__yt));
+  const first=await page.evaluate(()=>window.__spoken.at(-1).rate);
+  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));window.__utterance.onend()});
+  await page.waitForFunction(()=>window.__spoken.length>=2);
+  assert(Math.abs(first-await page.evaluate(()=>window.__spoken.at(-1).rate))<=.041,'Smooth tempo in hidden MP3');
+  assert(await page.evaluate(()=>document.querySelector('#audio-v2').muted));
+  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))});
+  await page.click(selector);assert(!await page.evaluate(()=>document.querySelector('#audio-v2').muted));await page.evaluate(()=>{window.__spoken.length=0});
+  await page.click('#player-video-v2');
   await page.waitForFunction(()=>window.__yt&&document.querySelector('#video-dubbing-toggle-v2')&&!document.querySelector('#video-dubbing-toggle-v2').disabled);
   assert.equal(await page.$$eval('#video-dubbing-voice-v2 option',x=>x.length),2);
   await page.select('#video-dubbing-voice-v2','Local Czech second|cs-CZ');
