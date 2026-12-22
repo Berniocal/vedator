@@ -96,7 +96,7 @@ await page.evaluateOnNewDocument(()=>{
   }}});
   class Player{
     constructor(frame,{events}){this.events=events;this.frame=frame;this.time=0;window.__yt=this;queueMicrotask(()=>events.onReady({target:this}))}
-    seekTo(t){this.time=t}getCurrentTime(){return this.time}getDuration(){return 2242}setPlaybackRate(){}
+    seekTo(t){this.time=t}getCurrentTime(){return this.time}getDuration(){return 2733.12}setPlaybackRate(){}
     playVideo(){this.events.onStateChange({data:1})}pauseVideo(){this.events.onStateChange({data:2})}destroy(){this.frame.remove()}
   }
   window.YT={Player};

@@ -23,7 +23,7 @@ r=b['review'];assert r['reviewComplete'] and r['rawWordSlots']==6986 and r['engl
 ledger=ld(r['sourceWordFile']);assert ledger['sourceAudioSha256']==h and sha(r['sourceWordFile'])==r['sourceWordSha256']
 words=ledger['selectedWords'];assert len(words)==6986
 ids={x[0]:i for i,x in enumerate(words)};covered=set()
-rows=a['cues'];assert len(rows)==len(b['cues'])==785
+rows=a['cues'];assert len(rows)==len(b['cues'])==800
 gaps=[];unknown=0
 for i,(c,x) in enumerate(zip(rows,b['cues'],strict=True)):
  assert all(x[k]==v for k,v in c.items())
@@ -39,7 +39,13 @@ for i,(c,x) in enumerate(zip(rows,b['cues'],strict=True)):
  if x['sourceFirst'] in ids and x['sourceLast'] in ids:
   lo,hi=ids[x['sourceFirst']],ids[x['sourceLast']]
   if lo<=hi:covered.update(i for i in range(lo,hi+1) if words[i][1]=='en')
-assert unknown==13 and gaps==[(2688.873,2695.992)]
+assert unknown==13 and unknown==r['sourceEndUncertaintyCount'] and gaps==[(2688.873,2695.992)]
+assert r['responsiveLayoutRevision']['oldCueCount']==785 and r['responsiveLayoutRevision']['newCueCount']==800 and r['responsiveLayoutRevision']['sourceBoundSplits']==15
+for x in b['cues']:
+ if x.get('layoutSplit') and x['sourceFirst']==x['layoutSplit']['sourceId']:
+  assert abs(x['speechStart']-x['layoutSplit']['nativeStart'])<=.00051 and x['start']==x['layoutSplit']['newCueStart']
+  word=words[ids[x['sourceFirst']]]
+  assert word[5][0]==x['layoutSplit']['nativeStart'] and word[2].strip()==x['layoutSplit']['sourceWord']
 assert sum(words[i][1]=='en' for i in covered)==6448
 for lang in ('cs','sk'):
  blocks=base.with_suffix(f'.{lang}.srt').read_text().strip().split('\n\n')
