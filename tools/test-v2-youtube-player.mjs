@@ -223,12 +223,13 @@ for(const finalOutstanding of [true,false]){
     }
     await wait();
     assert(end.audio.getAttribute('src').endsWith(new URL(nextEpisode.enclosure).pathname),'Advance exactly to next episode after final narration');
-    assert(!end.audio.muted,'Next episode restores original audio');
+    assert.equal(end.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true','Dubbing preference survives automatic episode advance');
+    assert.equal(end.audio.muted,Boolean(nextEpisode.captionFile||nextEpisode.number===2),'Next episode keeps dubbing if captions exist, otherwise restores original audio');
     assert.equal(end.errors.length,0);
   }finally{end.w.close()}
 }
 
-const dub=await boot({},true,'ok','ready',true);
+const dub=await boot({'vedator-local-dubbing-voices-v1':JSON.stringify({cs:'Local Czech 2|cs-CZ'})},true,'ok','ready',true);
 const cueText=(cue,lang)=>cue.text[lang].replace(/\s+/gu,' ').trim();
 const intro=captions.cues.slice(2,5).map(c=>cueText(c,'cs')).join(' ');
 const tickWait=()=>new Promise(r=>setTimeout(r,150));
@@ -247,8 +248,8 @@ try{
   await dub.click('#video-dubbing-toggle-v2');assert(!dub.audio.muted,'MP3 mute restored');dub.spoken.length=0;
   await dub.click('#player-video-v2');let p=dub.players.at(-1);p.ready();await wait();
   assert(!dub.$('#video-dubbing-toggle-v2').disabled);
-  const voice=dub.$('#video-dubbing-voice-v2');assert.equal(voice.options.length,2,'Only local Czech voices are offered');
-  voice.value=voice.options[1].value;voice.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
+  assert(!dub.$('#video-dubbing-language-v2')&&!dub.$('#video-dubbing-voice-v2'),'No dubbing dropdowns');
+  assert.equal(dub.$('#video-dubbing-toggle-v2').textContent,'Dabing');
   p.time=captions.cues[4].end-.15;
   await dub.click('#video-dubbing-toggle-v2');assert(p.muted);assert.equal(dub.spoken.length,1);
   assert.equal(dub.spoken[0].text,intro,'One multi-cue sentence group, no dropped ending');assert.equal(dub.spoken[0].voice.name,'Local Czech 2');
@@ -269,17 +270,68 @@ try{
   catchUpSpeech.onend();await tickWait();assert.notEqual(dub.spoken.at(-1),catchUpSpeech,'Backlogged sentence is read, not discarded');
   for(let i=0;i<4&&p.paused;i++){dub.spoken.at(-1).onend();await tickWait()}
   assert(!p.paused,'Video resumes after speech catches up');
-  await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);
-  const lang=dub.$('#video-dubbing-language-v2');lang.value='sk';lang.dispatchEvent(new dub.w.Event('change',{bubbles:true}));
-  p.time=captions.cues[0].start+.05;await dub.click('#video-dubbing-toggle-v2');
+  assert.equal(dub.$('#video-dubbing-toggle-v2').textContent,'✓ Dabing');
+  p.time=captions.cues[0].start+.05;await dub.click('.language-v2 [data-lang=sk]');await tickWait();
+  assert(p.muted,'Changing app language preserves active dubbing');
   assert.equal(dub.spoken.at(-1).voice.name,'Local Slovak');assert.equal(dub.spoken.at(-1).text,cueText(captions.cues[0],'sk'));
   dub.spoken.at(-1).onerror();await wait();assert(!p.muted,'TTS failure restores original sound');
-  assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'false');
-  dub.voiceList.splice(1);const before=dub.spoken.length;await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);assert.equal(dub.spoken.length,before,'Never use a cloud voice');assert.match(dub.$('#video-dubbing-status-v2').textContent,/Chybí místní hlas/);
-  dub.voiceList.push({name:'Local Slovak',lang:'sk-SK',localService:true});p.mute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
+  assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true','A failed voice never erases opt-in');
+  await dub.click('#video-dubbing-toggle-v2'); // explicit off after failure
+  dub.voiceList.splice(1);const before=dub.spoken.length;await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);assert.equal(dub.spoken.length,before,'Never use a cloud voice');assert.match(dub.$('#video-dubbing-status-v2').textContent,/Chýba miestny hlas/);assert(!dub.$('#video-dubbing-status-v2').hidden);
+  await dub.click('#video-dubbing-toggle-v2');dub.voiceList.push({name:'Local Slovak',lang:'sk-SK',localService:true});p.mute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);
   await dub.click('#video-dubbing-toggle-v2');assert(p.muted,'Preserves pre-existing mute');
-  p.unMute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);await dub.captionLanguage('off');assert(!p.muted,'Caption off restores sound');
-  await dub.captionLanguage('cs');await dub.click('#video-dubbing-toggle-v2');assert(p.muted);await dub.click('#player-video-v2');assert(!p.muted,'Video switch restores the original mute state before destruction');
+  p.unMute();await dub.click('#video-dubbing-toggle-v2');assert(p.muted);await dub.captionLanguage('off');assert(p.muted,'Turning captions off must not stop dubbing');
+  await dub.click('#video-dubbing-toggle-v2');assert(!p.muted);await dub.click('#video-dubbing-toggle-v2');assert(p.muted,'Single click starts dubbing with captions off');assert.equal(dub.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+  await dub.click('#player-video-v2');await tickWait();assert(!p.muted,'Old video mute restored before destruction');assert(dub.audio.muted,'Dubbing resumes on new MP3 source');assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
+  await dub.click('#player-video-v2');p=dub.players.at(-1);p.ready();await tickWait();assert(p.muted,'Dubbing resumes on new video source');
+  Object.defineProperty(dub.w.document,'hidden',{configurable:true,get:()=>true});dub.w.document.dispatchEvent(new dub.w.Event('visibilitychange'));await tickWait();assert(!p.muted);assert(dub.audio.muted,'Background video-to-MP3 handoff keeps dubbing');assert.equal(dub.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
+  Object.defineProperty(dub.w.document,'hidden',{configurable:true,get:()=>false});dub.w.document.dispatchEvent(new dub.w.Event('visibilitychange'));await wait();p=dub.players.at(-1);p.ready();await tickWait();assert(p.muted,'Foreground video restore keeps dubbing');
+  await dub.click('#video-dubbing-toggle-v2');assert(!p.muted,'Only explicit off disables dubbing');
   assert(!experimental.hidden,'Control remains discoverable in MP3');assert.equal(dub.errors.length,0,dub.errors.map(String).join('\n'));
-  console.log('Local dubbing: visible without special link, local voice selection, multi-cue sentences, early reading, pause/seek, error and audio restoration passed.');
+  console.log('Local dubbing: single toggle, caption independence, source/background continuity, automatic language, local voice and error recovery passed.');
 }finally{dub.dom.window.close()}
+
+const independent=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('off')},true,'delay','ready',true);
+try{
+  await independent.play(1);assert.equal(independent.captionRequests.length,0);assert.equal(independent.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+  await independent.click('#video-dubbing-toggle-v2');assert.equal(independent.captionRequests.length,1);assert.equal(independent.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');assert(!independent.audio.muted,'Wait for available narration before muting');
+  independent.resolveCaptions();await wait();assert(independent.audio.muted);assert.equal(independent.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+  const saved=independent.snapshot();assert.equal(saved['vedator-local-dubbing-enabled-v1'],'true');
+  Object.defineProperty(independent.w.document,'hidden',{configurable:true,get:()=>true});independent.w.document.dispatchEvent(new independent.w.Event('visibilitychange'));independent.audio.pause();await wait();assert.equal(independent.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
+  Object.defineProperty(independent.w.document,'hidden',{configurable:true,get:()=>false});independent.w.document.dispatchEvent(new independent.w.Event('visibilitychange'));await wait();assert(!independent.audio.paused,'Unexpected background pause recovers when visible');assert(independent.audio.muted);
+  await independent.click('#video-dubbing-toggle-v2');assert(!independent.audio.muted);assert.equal(independent.snapshot()['vedator-local-dubbing-enabled-v1'],'false');
+}finally{independent.w.close()}
+
+// A background speech-engine error or a missing completion callback must
+// never silently consume a muted MP3's listening position.
+for(const failure of ['error','silent','frozen']){
+  const t=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('off')},true,'ok','ready',true);
+  try{
+    await t.play(1);const initial=captions.cues[4].end-.15;
+    t.audio.currentTime=initial;t.audio.dispatchEvent(new t.w.Event('timeupdate'));
+    await t.click('#video-dubbing-toggle-v2');assert(t.audio.muted);
+    const unfinished=t.spoken.at(-1),now=t.w.performance.now.bind(t.w.performance);
+    let elapsed=0;Object.defineProperty(t.w.performance,'now',{configurable:true,value:()=>now()+elapsed});
+    Object.defineProperty(t.w.document,'hidden',{configurable:true,get:()=>true});
+    t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));
+    if(failure==='error')unfinished.onerror();
+    else{
+      elapsed=90000;t.audio.currentTime=initial+90;
+      if(failure==='silent')t.audio.dispatchEvent(new t.w.Event('timeupdate'));
+    }
+    if(failure!=='frozen'){
+      await wait();assert(t.audio.paused,failure+' must not leave the muted clock advancing');
+      assert(t.audio.currentTime<=initial,failure+' rewinds to the unfinished group');
+      assert.equal(t.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
+      assert(!t.$('#video-dubbing-status-v2').hidden);
+    }
+    Object.defineProperty(t.w.document,'hidden',{configurable:true,get:()=>false});
+    t.w.document.dispatchEvent(new t.w.Event('visibilitychange'));await tickWait();
+    assert(t.audio.currentTime<=initial,failure+' preserves listening position on foreground');
+    assert(!t.audio.paused,failure+' resumes playback');
+    assert(t.audio.muted);assert.equal(t.spoken.at(-1).text,unfinished.text,failure+' replays unfinished sentence');
+    assert.equal(t.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+    assert.equal(t.errors.length,0,t.errors.map(String).join('\n'));
+  }finally{t.w.close()}
+}
+console.log('Background speech failures: explicit error, missing callback, frozen JS preserve unfinished sentence.');
