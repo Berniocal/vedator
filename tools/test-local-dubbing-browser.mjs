@@ -13,21 +13,26 @@ const cues=JSON.parse(fs.readFileSync(episode.captionFile,'utf8')).cues;
 // Real MP3 when supplied; deterministic silent PCM otherwise for browser transport.
 const mediaPath=process.env.VEDATOR_DUBBING_AUDIO,media=mediaPath?fs.readFileSync(mediaPath):Buffer.alloc(44+8000*2*90);
 if(!mediaPath){media.write('RIFF',0);media.writeUInt32LE(media.length-8,4);media.write('WAVEfmt ',8);media.writeUInt32LE(16,16);media.writeUInt16LE(1,20);media.writeUInt16LE(1,22);media.writeUInt32LE(8000,24);media.writeUInt32LE(16000,28);media.writeUInt16LE(2,32);media.writeUInt16LE(16,34);media.write('data',36);media.writeUInt32LE(media.length-44,40)}
+const englishEpisode=content.episodes.find(e=>e.number===367);assert(englishEpisode?.captionEnglish&&englishEpisode.captionFile);
+const englishCues=JSON.parse(fs.readFileSync(englishEpisode.captionFile,'utf8')).cues;
+const englishMediaPath=process.env.VEDATOR_DUBBING_ENGLISH_AUDIO,englishMedia=englishMediaPath?fs.readFileSync(englishMediaPath):media;
 const fixture={...content,episodes:[{...episode,enclosure:'/dubbing-test-audio'}],questions:[],series:[]};
+let englishFixture=false;
 let origin;
 const server=http.createServer((request,response)=>{
   const name=new URL(request.url,origin).pathname;
   const send=(type,body)=>{response.setHeader('content-type',type);response.end(body)};
   if(name==='/sw.js')return send('text/javascript','');
   if(name==='/dubbing-test-audio'){
-    const range=request.headers.range?.match(/^bytes=(\d+)-(\d*)$/),start=range?Number(range[1]):0,end=range&&range[2]?Math.min(media.length-1,Number(range[2])):media.length-1;
-    if(start>=media.length){response.writeHead(416);return response.end()}
-    response.writeHead(range?206:200,{'Content-Type':mediaPath?'audio/mpeg':'audio/wav','Content-Length':end-start+1,'Accept-Ranges':'bytes',...(range?{'Content-Range':`bytes ${start}-${end}/${media.length}`}:{})});return response.end(media.subarray(start,end+1));
+    const asset=englishFixture?englishMedia:media,mp3=englishFixture?(englishMediaPath||mediaPath):mediaPath;
+    const range=request.headers.range?.match(/^bytes=(\d+)-(\d*)$/),start=range?Number(range[1]):0,end=range&&range[2]?Math.min(asset.length-1,Number(range[2])):asset.length-1;
+    if(start>=asset.length){response.writeHead(416);return response.end()}
+    response.writeHead(range?206:200,{'Content-Type':mp3?'audio/mpeg':'audio/wav','Content-Length':end-start+1,'Accept-Ranges':'bytes',...(range?{'Content-Range':`bytes ${start}-${end}/${asset.length}`}:{})});return response.end(asset.subarray(start,end+1));
   }
   if(name==='/content-v2.json'||name==='/content-v2-start.json')return send('application/json',JSON.stringify(fixture));
   const file=path.resolve(root,'.'+(name==='/'?'/index.html':name));
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){response.writeHead(404);return response.end()}
-  send(({'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'})[path.extname(file)]||'application/octet-stream',fs.readFileSync(file));
+  send(({'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.mp4':'video/mp4'})[path.extname(file)]||'application/octet-stream',fs.readFileSync(file));
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;
 const executablePath=[process.env.CHROME_PATH,'/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].filter(Boolean).find(file=>fs.existsSync(file));
@@ -42,12 +47,13 @@ await page.evaluateOnNewDocument(()=>{
   localStorage.setItem('vedator-youtube-enabled-v1','false');
   localStorage.setItem('vedator-local-dubbing-voices-v1',JSON.stringify({cs:'Local Czech second|cs-CZ'}));
   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
-    getVoices:()=>[{name:'Local Czech test',lang:'cs-CZ',localService:true,default:true},{name:'Local Czech second',lang:'cs-CZ',localService:true},{name:'Remote Czech',lang:'cs-CZ',localService:false},{name:'Local Slovak test',lang:'sk-SK',localService:true}],
+    getVoices:()=>[{name:'Local Czech test',lang:'cs-CZ',localService:true,default:true},{name:'Local Czech second',lang:'cs-CZ',localService:true},{name:'Remote Czech',lang:'cs-CZ',localService:false},{name:'Local Slovak test',lang:'sk-SK',localService:true},{name:'Remote English',lang:'en-US',localService:false,default:true},{name:'Local English test',lang:'en-GB',localService:true}],
     speak:u=>{window.__spoken.push({text:u.text,lang:u.lang,rate:u.rate});window.__utterance=u},
     cancel:()=>{window.__cancels++}
   }});
   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(t){this.text=t}}});
-  window.__spoken=[];window.__cancels=0;
+  window.__spoken=[];window.__cancels=0;window.__wakeLocks=[];
+  Object.defineProperty(navigator,'wakeLock',{configurable:true,value:{request:async()=>{const lock=new EventTarget();lock.released=false;lock.release=async()=>{lock.released=true;lock.dispatchEvent(new Event('release'))};window.__wakeLocks.push(lock);return lock}}});
   window.YT={Player:class {
     constructor(frame,{events}){this.frame=frame;this.events=events;this.time=0;this.state=-1;this.muted=false;window.__yt=this;queueMicrotask(()=>events.onReady({target:this}))}
     seekTo(t){this.time=t}getCurrentTime(){return this.time}getDuration(){return 2733}setPlaybackRate(){}
@@ -122,11 +128,29 @@ try{
   assert.equal(await page.$eval('#player-caption-toggle-v2',b=>b.getAttribute('aria-pressed')),'false');
   await page.click(selector);await page.waitForFunction(()=>window.__yt.muted);
   assert.equal(await page.$eval('#player-caption-toggle-v2',b=>b.getAttribute('aria-pressed')),'false');
+  await page.waitForFunction(()=>{const v=document.querySelector('.vedator-caption-wake-video');return v?.readyState>=2&&!v.paused&&window.__wakeLocks.some(l=>!l.released)});
+  const wakeTime=await page.$eval('.vedator-caption-wake-video',v=>v.currentTime);
+  await wait(550);assert.notEqual(await page.$eval('.vedator-caption-wake-video',v=>v.currentTime),wakeTime,'Actual silent loop advances with visual captions off');
   await page.click('#player-video-v2');await page.waitForFunction(()=>document.querySelector('#audio-v2').readyState>0&&document.querySelector('#audio-v2').muted);
   assert.equal(await page.$eval(selector,b=>b.getAttribute('aria-pressed')),'true');
+  await page.waitForFunction(()=>!!document.querySelector('.vedator-caption-wake-video'));
   await page.click(selector);assert(!await page.$eval('#audio-v2',a=>a.muted));
+  await page.waitForFunction(()=>!document.querySelector('.vedator-caption-wake-video')&&window.__wakeLocks.every(l=>l.released));
   assert.equal(errors.length,0,errors.join('\n'));
   await page.goto(origin+'/#episode=267');await page.waitForFunction(()=>document.documentElement.dataset.vedatorV2Ready==='1');
   assert.equal(await page.evaluate(()=>document.querySelector('#video-dubbing-toggle-v2')?.getAttribute('aria-pressed')||'false'),'false','Explicit opt-out remains off after reload');
+  englishFixture=true;fixture.episodes=[{...englishEpisode,enclosure:'/dubbing-test-audio'}];
+  await page.goto(origin+'/?english-pilot=1#episode=367');await page.waitForFunction(()=>document.documentElement.dataset.vedatorV2Ready==='1');
+  await page.waitForSelector('.episode-card-v2[data-episode="367"] > .actions .play');await page.$eval('.episode-card-v2[data-episode="367"] > .actions .play',b=>b.click());
+  await page.waitForFunction(()=>document.querySelector('#audio-v2').readyState>0&&!document.querySelector('#video-dubbing-english-v2').hidden);
+  await page.evaluate(async t=>{const a=document.querySelector('#audio-v2');a.currentTime=t;await new Promise(r=>a.addEventListener('seeked',r,{once:true}));await a.play()},englishCues[0].start+.05);
+  await page.click('#video-dubbing-english-v2');await page.waitForFunction(()=>window.__spoken.at(-1)?.lang==='en-GB');
+  assert(await page.evaluate(text=>window.__spoken.at(-1).text.startsWith(text),englishCues[0].text.en.replace(/\s+/gu,' ').trim()));
+  assert.equal(await page.$eval('#player-caption-track-v2',x=>x.value),'off');
+  assert(await page.$eval('#audio-v2',a=>a.muted));
+  for(const width of [320,360,390,1280]){await page.setViewport({width,height:844,isMobile:true,hasTouch:true});for(const id of ['#video-dubbing-toggle-v2','#video-dubbing-english-v2','#player-caption-track-v2','#player-caption-reader-button-v2']){const r=await page.$eval(id,b=>{const r=b.getBoundingClientRect();return [r.left,r.right,r.width]});assert(r[0]>=-1&&r[1]<=width+1&&r[2]>0,JSON.stringify({id,width,r}))}}
+  await page.click('#video-dubbing-english-v2');assert(!await page.$eval('#audio-v2',a=>a.muted));
+  assert.equal(errors.length,0,errors.join('\n'));
+  console.log('English pilot and actual foreground silent video with independent captions OK.');
   console.log('Experimental dubbing browser OK: episode 267 actual captions, mock local voices/video clock, 320/360/390/1280 layout, mute, pause, language and error recovery.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}

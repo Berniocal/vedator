@@ -7,7 +7,7 @@ const mappings=JSON.parse(fs.readFileSync('episode-videos.json','utf8'));
 const captions=JSON.parse(fs.readFileSync('captions/episode-1.json','utf8'));
 const captionAt=(time,lang)=>captions.cues.find(c=>c.start<=time&&time<c.end)?.text[lang]||'';
 const unavailable=data.episodes.find(e=>!e.youtubeId);assert(unavailable);
-const fixtureNumbers=new Set([1,2,3,4,10,11,142,1642,1701,1715,366,unavailable.number]);
+const fixtureNumbers=new Set([1,2,3,4,10,11,142,1642,1701,1715,366,367,unavailable.number]);
 const fixture={...data,episodes:data.episodes.filter(e=>fixtureNumbers.has(e.number)),series:[],questions:[]};
 const wait=()=>new Promise(resolve=>setTimeout(resolve,25));
 async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubbingTest=false){
@@ -38,9 +38,13 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubb
     {name:'Remote Czech',lang:'cs-CZ',localService:false,default:true},
     {name:'Local Czech',lang:'cs-CZ',localService:true,default:true},
     {name:'Local Czech 2',lang:'cs-CZ',localService:true,default:false},
-    {name:'Local Slovak',lang:'sk-SK',localService:true,default:false}
+    {name:'Local Slovak',lang:'sk-SK',localService:true,default:false},
+    {name:'Remote English',lang:'en-US',localService:false,default:true},
+    {name:'Local English',lang:'en-GB',localService:true,default:false}
   ];let cancelled=0;
+  const wakeLocks=[];
   if(dubbingTest){
+    Object.defineProperty(w.navigator,'wakeLock',{configurable:true,value:{request:async()=>{const lock=new w.EventTarget();lock.released=false;lock.release=async()=>{lock.released=true;lock.dispatchEvent(new w.Event('release'))};wakeLocks.push(lock);return lock}}});
     w.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
     w.speechSynthesis={getVoices:()=>voiceList,speak:u=>{spoken.push(u)},cancel:()=>{cancelled++}};
   }
@@ -72,7 +76,7 @@ async function boot(storage={},api=true,captionMode='ok',nativeMode='ready',dubb
     else{if(toggle.getAttribute('aria-pressed')==='false')toggle.click();$('.language-v2 [data-lang="'+(value==='sk'?'sk':'cz')+'"]').click()}
     await wait();
   }
-  return {dom,w,$,audio,players,play,click,errors,spoken,voiceList,cancelled:()=>cancelled,captionLanguage,captionRequests,resolveCaptions:()=>resolveCaptions?.(),snapshot:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))};
+  return {dom,w,$,audio,players,play,click,errors,spoken,voiceList,cancelled:()=>cancelled,captionLanguage,captionRequests,resolveCaptions:()=>resolveCaptions?.(),wakeLocks,snapshot:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))};
 }
 const t=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('sk')});
 try{
@@ -295,11 +299,16 @@ const independent=await boot({'vedator-youtube-caption-language-v1':JSON.stringi
 try{
   await independent.play(1);assert.equal(independent.captionRequests.length,0);assert.equal(independent.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
   await independent.click('#video-dubbing-toggle-v2');assert.equal(independent.captionRequests.length,1);assert.equal(independent.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');assert(!independent.audio.muted,'Wait for available narration before muting');
+  assert(independent.$('.vedator-caption-wake-video'),'Cold caption fetch: tiny wake video starts immediately with captions off');
+  assert(independent.wakeLocks.some(l=>!l.released));
   independent.resolveCaptions();await wait();assert(independent.audio.muted);assert.equal(independent.$('#player-caption-toggle-v2').getAttribute('aria-pressed'),'false');
+  independent.audio.pause();await wait();assert(!independent.$('.vedator-caption-wake-video'),'Paused dubbing with captions off releases wake video');assert(independent.wakeLocks.every(l=>l.released));
+  await independent.click('#player-play-v2');await wait();assert(independent.$('.vedator-caption-wake-video'),'Resuming dubbing restores wake video');
+  await independent.click('#player-close-v2');assert(independent.$('.vedator-caption-wake-video'),'Collapsed player keeps active dubbing awake');
   const saved=independent.snapshot();assert.equal(saved['vedator-local-dubbing-enabled-v1'],'true');
   Object.defineProperty(independent.w.document,'hidden',{configurable:true,get:()=>true});independent.w.document.dispatchEvent(new independent.w.Event('visibilitychange'));independent.audio.pause();await wait();assert.equal(independent.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'true');
   Object.defineProperty(independent.w.document,'hidden',{configurable:true,get:()=>false});independent.w.document.dispatchEvent(new independent.w.Event('visibilitychange'));await wait();assert(!independent.audio.paused,'Unexpected background pause recovers when visible');assert(independent.audio.muted);
-  await independent.click('#video-dubbing-toggle-v2');assert(!independent.audio.muted);assert.equal(independent.snapshot()['vedator-local-dubbing-enabled-v1'],'false');
+  await independent.click('#video-dubbing-toggle-v2');assert(!independent.audio.muted);assert.equal(independent.snapshot()['vedator-local-dubbing-enabled-v1'],'false');assert(!independent.$('.vedator-caption-wake-video'));assert(independent.wakeLocks.every(l=>l.released));
 }finally{independent.w.close()}
 
 // A background speech-engine error or a missing completion callback must
@@ -335,3 +344,27 @@ for(const failure of ['error','silent','frozen']){
   }finally{t.w.close()}
 }
 console.log('Background speech failures: explicit error, missing callback, frozen JS preserve unfinished sentence.');
+
+// The only registered English pilot has a separate explicit toggle; subtitles
+// remain independent and ordinary episodes never use the English voice.
+const en=await boot({'vedator-youtube-caption-language-v1':JSON.stringify('off')},true,'ok','ready',true);
+try{
+  const tracks=JSON.parse(fs.readFileSync('captions/episode-367.json','utf8'));assert.equal(tracks.languages,3);
+  await en.play(367);assert(!en.$('#video-dubbing-english-v2').hidden);assert.equal(en.$('#player-caption-track-v2').value,'off');
+  en.audio.currentTime=tracks.cues[0].start+.01;en.audio.dispatchEvent(new en.w.Event('timeupdate'));
+  await en.click('#video-dubbing-english-v2');await tickWait();assert(en.audio.muted);
+  assert.equal(en.spoken.at(-1).lang,'en-GB');assert(en.spoken.at(-1).text.startsWith(cueText(tracks.cues[0],'en')));
+  assert.equal(en.$('#video-dubbing-english-v2').getAttribute('aria-pressed'),'true');assert.equal(en.$('#video-dubbing-toggle-v2').getAttribute('aria-pressed'),'false');
+  assert.equal(en.$('#player-caption-track-v2').value,'off');assert(en.$('.vedator-caption-wake-video'));
+  await en.click('#video-dubbing-toggle-v2');await tickWait();assert(en.audio.muted);assert.equal(en.spoken.at(-1).lang,'cs-CZ');
+  await en.click('#video-dubbing-english-v2');await tickWait();assert.equal(en.spoken.at(-1).lang,'en-GB');
+  await en.click('#player-video-v2');const player=en.players.at(-1);player.ready();await tickWait();assert(player.muted);assert.equal(en.$('#video-dubbing-english-v2').getAttribute('aria-pressed'),'true');
+  player.time=tracks.cues[0].start+.01;await tickWait();assert.equal(en.spoken.at(-1).lang,'en-GB');
+  await en.play(1);const ordinary=en.players.at(-1);ordinary.ready();ordinary.time=captions.cues[0].start+.01;await tickWait();assert(en.$('#video-dubbing-english-v2').hidden);assert.equal(en.spoken.at(-1).lang,'cs-CZ');
+  await en.play(367);const noVoice=en.players.at(-1);noVoice.ready();await tickWait();
+  await en.click('#video-dubbing-english-v2'); // turn off prior English preference
+  for(let i=en.voiceList.length-1;i>=0;i--)if(en.voiceList[i].lang.startsWith('en')&&en.voiceList[i].localService)en.voiceList.splice(i,1);
+  await en.click('#video-dubbing-english-v2');await tickWait();assert(!noVoice.muted,'Missing local English voice restores original audio');assert.match(en.$('#video-dubbing-status-v2').textContent,/anglický hlas/);
+  assert.equal(en.errors.length,0,en.errors.map(String).join('\n'));
+  console.log('English pilot: exact English captions, only local English voice, independent subtitles, MP3/video switching and ordinary Czech fallback passed.');
+}finally{en.w.close()}
