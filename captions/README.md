@@ -384,3 +384,7 @@ Na Janovo přání používej v titulcích pro částicová zařízení „urych
 Úplné dvojjazyčné titulky vznikly z přesné původní veřejné RSS MP3 (SHA-256 `402d64fbdb3a260bab2344ba1f6d68510eb22d094391d1fb5099ae8c77772f66`), protože standardní veřejná stopa YouTube vrátila prázdný obsah. Nejde o stažené titulky YouTube. Původní slovenská řeč byla redigována a přeložena, 8 015 zdrojových slov zarovnáno ve 209 oknech slovenského CTC; cílené nezávislé ASR ověřilo nejasná místa. Přetrvávající nesrozumitelné zvuky jsou označeny, nejistý text se nedoplňoval odhadem. Přímá akustická shoda YouTube s MP3 není nezávisle ověřena; bez odhadovaného posunu.
 
 Titulkový soubor je samostatně načítán pro konkrétní epizodu. Přesný seek index, zdrojový audit, shoda obou SRT, layout a PWA jsou kontrolovány.
+
+### Epizoda 240 – Carole Mundell (STARMUS)
+
+602 českých a slovenských titulkových bloků vychází z původního registrovaného RSS MP3 (SHA-256 `75bc3d797d33223e7d53a087e8412fa267dfa283a2bd667ee9483c4306060621`). Audit dokumentuje 4 718 zdrojových slov, 97 nativních anglických/slovenských CTC skupin, 59 redakčních a 45 cílených nezávislých ASR přepisů pro časování, obnovené krátké promluvy a 1 419 MP3 seek kotev. Nejistá krátká místa jsou označena, oba SRT sdílejí přesný text a časy s JSON. Ověřeno na skutečném mobilním zobrazení ve třech fontových sadách. Původních deset dvojjazyčných kapitol je zachováno; nebyl doložen žádný konkrétní odkaz na starší veřejný díl. YouTube ID je ověřeno, nezávislá akustická shoda YouTube s MP3 a úplný lidský poslech nikoli.
