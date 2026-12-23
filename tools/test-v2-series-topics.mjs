@@ -26,12 +26,12 @@ assert(!women.episodes.includes(199),'Mise Lucy must not be classified as a woma
 assert(!women.episodes.includes(1510),'An audiobook narrator alone is not a podcast guest');
 for(const number of [141,240,265,55,83,159,193,264,268,293,301,303,316,327,331,344,345,348,349,354,366,'vesmir:15','genetika:3','genetika:6','veda:1'])assert(women.episodes.includes(number),`Women in science is missing episode ${number}`);
 const pioneers=byName.get('Průkopnice vědy');
-const historicalWomen=[53,85,140,205,220,222,288,302,305,320];
+const historicalWomen=[53,70,85,140,205,220,222,288,302,305,320];
 assert(pioneers?.people===true,'Historical women must retain people formatting');
 assert(historicalWomen.every(number=>pioneers.episodes.includes(number)&&women.episodes.includes(number)),'Historical biographies must remain in both collections');
 assert(pioneers.episodes.every(number=>women.episodes.includes(number)),'All biographies must also remain in Women in science');
 for(const number of [55,83,141,240,265,366,367])assert(!pioneers.episodes.includes(number),`Guest interview ${number} is not a historical biography`);
-assert(!pioneers.episodes.includes(70)&&women.episodes.includes(70),'Jocelyn Bell Burnell is not a deceased researcher');
+assert(pioneers.episodes.includes(70)&&women.episodes.includes(70),'Living scientist biographies also belong to both collections');
 const scientists=byName.get('Vědci');
 for(const number of [236,238,242,250,253,256,267])assert(scientists.episodes.includes(number),`Vědci is missing episode ${number}`);
 const particles=byName.get('Částice a částicová fyzika');
