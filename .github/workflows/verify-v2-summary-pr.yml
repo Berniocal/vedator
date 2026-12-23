@@ -407,5 +407,7 @@ jobs:
         run: node tools/test-v2-start-catalog-browser.mjs
       - name: Verify progressive promises in the standalone and embedded views
         run: node tools/test-sliby-progressive-browser.mjs
+      - name: Verify promise playback can be stopped on desktop and mobile
+        run: node tools/test-sliby-playback-browser.mjs
       - name: Verify ask in prepared production PWA
         run: node tools/test-v2-ask-browser.mjs

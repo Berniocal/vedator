@@ -11,7 +11,7 @@ class Element{
 }
 const elements={};for(const m of html.matchAll(/id="([\w-]+)"/g))elements[m[1]]=new Element('div');elements['audit-data'].textContent=JSON.stringify(data);
 const buttons=['','Splněno později','Splněno už dříve','Nesplněno'].map(status=>{const e=new Element('button');e.dataset.status=status;return e});
-const context={document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element('#fragment'),querySelectorAll:s=>{assert.equal(s,'.summary button');return buttons}},Blob,URL,setTimeout};
+const context={document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element('#fragment'),querySelectorAll:s=>{if(s==='.summary button')return buttons;assert.equal(s,'a[data-sliby-playback]');const out=[];const walk=e=>{if(e.tag==='a'&&e.dataset.slibyPlayback)out.push(e);for(const n of e.children||[])if(typeof n!=='string')walk(n)};walk(elements.cards);return out}},Blob,URL,setTimeout};
 vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 const count=()=>elements.cards.children.filter(n=>n.tag==='article').length;
 const sections=elements.sections.children;
@@ -131,8 +131,10 @@ a.pause();const plays=a.playCount;back.onclick();assert.equal(a.currentTime,r.se
 a.currentTime=3;back.onclick();assert.equal(a.currentTime,0);
 a.currentTime=95;a.duration=100;forward.onclick();assert.equal(a.currentTime,100);
 a.duration=NaN;forward.onclick();assert.equal(a.currentTime,110);
-// Repeated links to an already loaded recording use the newest start immediately.
-a.duration=20000;click(first);assert.equal(a.currentTime,r.seconds);
+// The timestamp itself stops the current excerpt, even if the native audio
+// has been paused. Clicking it again starts at the original timestamp.
+a.duration=20000;click(first);assert(!a.played&&elements['audio-panel'].hidden);assert(first.textContent.startsWith('▶'));
+click(first);assert.equal(a.currentTime,r.seconds);assert(first.textContent.startsWith('■'));assert(a.played);
 const different=links.find(link=>link.href.split('#')[0]!==a.src);assert(different);
 click(different);assert.equal(a.readyState,0);click(first);click(different);
 const requested=Number(different.href.split('#t=')[1]);
@@ -141,6 +143,10 @@ a.readyState=1;a.duration=20000;a.listeners.loadedmetadata();assert.equal(a.curr
 // A short recording clamps any requested start to its actual duration.
 click(first);a.readyState=1;a.duration=5;a.listeners.loadedmetadata();assert.equal(a.currentTime,Math.min(5,r.seconds));
 elements['audio-close'].onclick();assert(!a.played&&elements['audio-panel'].hidden);
+click(different);assert(a.played);assert.equal(a.readyState,0);
+click(different);assert(!a.played&&elements['audio-panel'].hidden);
+a.readyState=1;a.duration=20000;a.currentTime=0;a.listeners.loadedmetadata();assert.equal(a.currentTime,0,'Closing before metadata must clear the pending seek');
+click(different);assert(a.played);elements['audio-close'].onclick();assert(!a.played&&elements['audio-panel'].hidden);
 buttons[2].onclick();assert.equal(count(),inSection('episodes').filter(r=>r.stav==='Splněno už dříve').length);assert.equal(buttons[2].attrs['aria-pressed'],'true');
 console.log(`PASS: ${data.findings.length} records, four checkbox filters, both/neither scopes and categories, episode default, scoped counts/search/filters, time links, pending seeks, rapid ±10 s presses, duration bounds and paused playback.`);
 

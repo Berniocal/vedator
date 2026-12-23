@@ -37,7 +37,7 @@
 <div class="toolbar"><input id="q" type="search" placeholder="Hledat v názvu nebo popisu slibu…" aria-label="Hledat"><select id="status" aria-label="Výsledek"><option value="">Všechny výsledky</option></select></div>
 <div id="shown" class="count" aria-live="polite"></div><section id="cards" aria-label="Záznamy"></section>
 </main>
-<aside id="audio-panel" class="audio-panel" aria-label="Přehrávač výroku" hidden><div class="audio-inner"><div><div id="audio-name" class="audio-name"></div><div id="audio-hint" class="audio-hint"></div><div id="audio-error" class="audio-error" role="status"></div></div><div class="audio-controls"><button id="audio-back" type="button" aria-label="Posunout o 10 sekund zpět">−10 s</button><audio id="audio" controls preload="none"></audio><button id="audio-forward" type="button" aria-label="Posunout o 10 sekund vpřed">+10 s</button></div><button id="audio-close" type="button" aria-label="Zavřít přehrávač">✕</button></div></aside>
+<aside id="audio-panel" class="audio-panel" aria-label="Přehrávač výroku" hidden><div class="audio-inner"><div><div id="audio-name" class="audio-name"></div><div id="audio-hint" class="audio-hint"></div><div id="audio-error" class="audio-error" role="status"></div></div><div class="audio-controls"><button id="audio-back" type="button" aria-label="Posunout o 10 sekund zpět">−10 s</button><audio id="audio" controls preload="none"></audio><button id="audio-forward" type="button" aria-label="Posunout o 10 sekund vpřed">+10 s</button></div><button id="audio-close" type="button" aria-label="Zastavit a zavřít přehrávač" title="Zastavit přehrávání">■ Zastavit</button></div></aside>
 <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-text">
 <h2 id="delete-dialog-title">Opravdu smazat tento záznam?</h2><p id="delete-dialog-text"></p>
 <div class="delete-dialog-actions"><button id="delete-cancel" type="button" autofocus>Zrušit</button><button id="delete-confirm" type="button" class="confirm-delete">Ano, smazat</button><button id="delete-always" type="button">Ano a příště se už neptej</button></div>
@@ -204,20 +204,25 @@ if(typeof window!=='undefined')window.addEventListener('storage',event=>{
  if(event.key!==STORAGE_KEY&&event.key!==null)return;
  const latest=readPersonalState();if(latest)personalState={...latest,...unsavedState};render();
 });
-const audio=el('audio');let pendingStart=null;
+const audio=el('audio');let pendingStart=null,activeSegment=null,playbackGeneration=0;
 function boundedTime(seconds){const value=Number.isFinite(seconds)?Math.max(0,seconds):0;return audio.readyState>=1&&Number.isFinite(audio.duration)?Math.min(value,Math.max(0,audio.duration)):value}
 function seekPending(){if(pendingStart===null||audio.readyState<1)return;try{audio.currentTime=boundedTime(pendingStart);pendingStart=null}catch(e){}}
 function shiftPlayback(delta){const from=pendingStart??audio.currentTime;pendingStart=boundedTime((Number.isFinite(from)?from:0)+delta);seekPending()}
 el('audio-back').onclick=()=>shiftPlayback(-10);
 el('audio-forward').onclick=()=>shiftPlayback(10);
 audio.addEventListener('loadedmetadata',seekPending);
-audio.addEventListener('error',()=>{el('audio-error').textContent='Zvuk se nepodařilo načíst. Časový odkaz lze otevřít také přímo v nové kartě.'});
-function playSegment(recording,seconds,time){el('audio-panel').hidden=false;el('audio-name').textContent=recording.title;el('audio-hint').textContent='Výrok od '+time;el('audio-error').textContent='';pendingStart=Number(seconds)||0;
+audio.addEventListener('error',()=>{if(el('audio-panel').hidden)return;el('audio-error').textContent='Zvuk se nepodařilo načíst. Časový odkaz lze otevřít také přímo v nové kartě.'});
+function segmentKey(recording,seconds){return JSON.stringify([recording.audioURL,Number(seconds)||0])}
+function paintSegmentLink(a){const active=activeSegment!==null&&a.dataset.slibyPlayback===activeSegment;a.textContent=(active?'■ ':'▶ ')+a.dataset.slibyTime;a.title=active?'Zastavit přehrávání':a.dataset.slibyTitle;a.setAttribute('aria-label',a.title)}
+function repaintSegmentLinks(){for(const link of document.querySelectorAll('a[data-sliby-playback]'))paintSegmentLink(link)}
+function stopSegment(){playbackGeneration++;activeSegment=null;pendingStart=null;audio.pause();el('audio-panel').hidden=true;el('audio-error').textContent='';repaintSegmentLinks()}
+function playSegment(recording,seconds,time){const generation=++playbackGeneration;activeSegment=segmentKey(recording,seconds);el('audio-panel').hidden=false;el('audio-name').textContent=recording.title;el('audio-hint').textContent='Výrok od '+time;el('audio-error').textContent='';pendingStart=Number(seconds)||0;
  if(audio.getAttribute('src')!==recording.audioURL){audio.src=recording.audioURL;audio.load()}else seekPending();
- const p=audio.play();if(p&&p.catch)p.catch(()=>{if(!audio.error)el('audio-error').textContent='Pro spuštění použijte tlačítko přehrávání.'});
+ repaintSegmentLinks();const p=audio.play();if(p&&p.catch)p.catch(()=>{if(generation===playbackGeneration&&!audio.error)el('audio-error').textContent='Pro spuštění použijte tlačítko přehrávání.'});
 }
-function timeLink(time,url,recording,seconds){const a=node('a','▶ '+time,'time');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.title='Přehrát '+recording.title+' od '+time;a.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();playSegment(recording,seconds,time)});return a}
-el('audio-close').onclick=()=>{audio.pause();el('audio-panel').hidden=true};
+function timeLink(time,url,recording,seconds){const a=node('a','▶ '+time,'time');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.dataset.slibyPlayback=segmentKey(recording,seconds);a.dataset.slibyTime=time;a.dataset.slibyTitle='Přehrát '+recording.title+' od '+time;paintSegmentLink(a);a.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();if(activeSegment===a.dataset.slibyPlayback)stopSegment();else playSegment(recording,seconds,time);paintSegmentLink(a)});return a}
+el('audio-close').onclick=stopSegment;
+audio.addEventListener('ended',stopSegment);
 const selectedCategories=new Set(D.classification.categories),selectedSections=new Set([D.sections.default]);
 function addFilter(container,value,label,selected,key){
  const option=node('label',undefined,'filter-option');option.dataset[key]=value;
