@@ -391,7 +391,7 @@ body.vedator-feedback-active main > .panel > .controls,
 body.vedator-feedback-active main > .status-row {display:none!important}
 #sliby-v2,#feedback-v2{width:100%;min-width:0;max-width:100%}
 #sliby-frame-v2,#feedback-frame-v2{display:block;width:100%;height:calc(100dvh - 180px);min-height:450px;border:1px solid var(--line,#d5d7e0);border-radius:12px;background:var(--card,#fff)}
-#sliby-frame-v2{border:0;border-radius:0;background:transparent;height:calc(100dvh - 220px);min-height:360px}
+#sliby-frame-v2{border:0;border-radius:0;background:transparent;height:var(--sliby-frame-height,calc(100dvh - 220px));min-height:0}
 body.vedator-sliby-active main > .panel > .controls{display:flex!important}
 #sliby-v2{margin-top:0!important;position:relative}
 body.vedator-sliby-active main > .panel{position:sticky;top:0;z-index:350;box-shadow:var(--shadow-strong)}
@@ -416,7 +416,7 @@ body.vedator-sliby-active main > .panel{position:sticky;top:0;z-index:350;box-sh
 @media(prefers-reduced-motion:reduce){.vedator-loading-spinner-v2{animation:none}.vedator-loading-fill-v2{transition:none}}
 
 #feedback-v2 .feedback-link{display:inline-block;margin-top:10px;color:var(--accent);font-size:.85rem}
-@media(max-width:700px){#sliby-frame-v2,#feedback-frame-v2{height:calc(100dvh - 155px);min-height:420px}#sliby-frame-v2{height:calc(100dvh - 210px);min-height:350px}}
+@media(max-width:700px){#sliby-frame-v2,#feedback-frame-v2{height:calc(100dvh - 155px);min-height:420px}#sliby-frame-v2{height:var(--sliby-frame-height,calc(100dvh - 210px));min-height:0}}
 </style>
 </head>
 <body>
@@ -1073,7 +1073,7 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
       installSlibyViewMemory(doc);
       installMainSlibyFilters(doc);
       // Reveal only after the final embedded layout, sorting and stored filters are ready.
-      iframe.dataset.slibyReady='true';
+      iframe.dataset.slibyReady='true';fitSlibyFrame();
       window.VedatorSetLoadingProgress?.('sliby-loading-v2',document.documentElement.lang.toLowerCase().startsWith('sk')?'Načítavam sľuby':'Načítám sliby',100);
       document.getElementById('sliby-loading-v2')?.setAttribute('hidden','');
     }catch(error){console.warn('Sliby theme synchronization unavailable',error)}
@@ -1082,6 +1082,27 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
   // The iframe keeps all original data, filtering, sorting and saved user choices.
   const mainSearch=document.getElementById('search-v2');
   const slibyTab=()=>document.querySelector('.tab-v2.active[data-view]')?.dataset.view==='sliby';
+  // The report's fixed audio controls are fixed to the iframe, not the outer window.
+  // Fit the frame to the space left by the actual header and filters.
+  let fitQueued=false;
+  const fitSlibyFrame=()=>{
+    if(!slibyTab()||fitQueued)return;
+    fitQueued=true;requestAnimationFrame(()=>{
+      fitQueued=false;if(!slibyTab())return;
+      const top=Math.max(0,iframe.getBoundingClientRect().top);
+      const available=Math.max(160,Math.floor((window.visualViewport?.height||window.innerHeight)-top-12));
+      const height=available+'px';if(iframe.style.getPropertyValue('--sliby-frame-height')!==height)iframe.style.setProperty('--sliby-frame-height',height);
+    });
+  };
+  window.addEventListener('resize',fitSlibyFrame);
+  window.addEventListener('scroll',fitSlibyFrame,{passive:true});
+  window.visualViewport?.addEventListener('resize',fitSlibyFrame);
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(fitSlibyFrame);
+    for(const element of [document.querySelector('body>header'),document.querySelector('main>.panel')])if(element)observer.observe(element);
+  }
+  const stopSlibyPlayback=()=>{try{if(iframe.contentDocument?.getElementById('audio-panel')?.hidden===false)iframe.contentWindow.stopSegment?.()}catch{}};
+
   let slibyActive=false, previousSearch='';
   const childSearch=()=>{try{return iframe.contentDocument?.getElementById('q')||null}catch{return null}};
   const savedSlibySearch=()=>{
@@ -1117,6 +1138,7 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
     if(!mainSearch)return;
     const next=slibyTab();
     if(next)startSlibyOnce();
+    if(next)fitSlibyFrame();else stopSlibyPlayback();
     if(next&&!slibyActive){
       previousSearch=mainSearch.value;
       slibyActive=true;
@@ -1133,7 +1155,7 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
   // Restore the previous query before the app switches tabs, including to 'Zeptej se'.
   document.querySelectorAll('.tab-v2[data-view]').forEach(tab=>tab.addEventListener('click',()=>{
     if(slibyActive&&tab.dataset.view!=='sliby'&&mainSearch){
-      slibyActive=false; // Don't send the previous tab's search into the Sliby report.
+      stopSlibyPlayback();slibyActive=false; // Don't send the previous tab's search into the Sliby report.
       mainSearch.value=previousSearch;
       mainSearch.dispatchEvent(new Event('input',{bubbles:true}));
     }
