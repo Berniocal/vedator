@@ -132,8 +132,9 @@ Běžná série má tento tvar:
 - pořadí čísel v `episodes` neurčuje pořadí v aplikaci; build díly seřadí podle skutečného data vydání;
 - `"kind": "series"` označuje skutečný cyklus/formát; `"kind": "topic"` tematickou kolekci. Obě se za běhu chovají stejně a jsou stále součástí jediného `content-v2.json`;
 - `"legacyNames": ["Starý název"]` používej při přejmenování kolekce, aby zůstaly funkční staré deep-linky, poslední přehrávání a uložený průběh;
-- série `Vědci` a `Ženy ve vědě` a téma `Osobnosti vědy` mají `"people": true`, aby se zachovalo speciální formátování jmen.
+- série `Vědci`, `Ženy ve vědě` a `Průkopnice vědy` a téma `Osobnosti vědy` mají `"people": true`, aby se zachovalo speciální formátování jmen.
 - do série `Ženy ve vědě` patří kromě tematických dílů o vědkyních také každý veřejný díl, v němž je žena skutečně pozvanou hostkou (i jako jedna z více hostů nebo v jiném cyklu/speciálu). Členství ověř podle oficiálního popisu či představení v nahrávce; pouhá zmínka, předčítačka knihy, moderátorka nebo nedoložené jméno nejsou důvodem k zařazení.
+- `Průkopnice vědy` (`Priekopníčky vedy`) jsou výběr dílů o životě a vědeckém díle vědkyň, ať žijí, nebo již zemřely, o nichž se v epizodě mluví. Každý takový díl musí zůstat zároveň v šířeji pojaté sérii `Ženy ve vědě`; běžné tematické rozhovory s hostkami do výběru nepřidávej. Aktuální výchozí sada: 53, 70, 85, 140, 205, 220, 222, 288, 302, 305 a 320. U každého nového životopisného dílu ověř totožnost a zaměření; současný životní status není podmínkou.
 
 Běžné díly zapisuj číslem Vedátorského podcastu. Pro tři samostatně číslované série používej čitelné aliasy, ne interní technická čísla:
 
