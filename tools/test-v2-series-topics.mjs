@@ -23,7 +23,8 @@ const women=byName.get('Ženy ve vědě');
 assert(women?.people===true,'Women in science must retain people formatting');
 assert(women?.legacyNames?.includes('Vědkyně'),'Women in science must preserve the old Vědkyně storage/deep-link alias');
 assert(!women.episodes.includes(199),'Mise Lucy must not be classified as a woman scientist');
-for(const number of [141,240,265])assert(women.episodes.includes(number),`Women in science is missing episode ${number}`);
+assert(!women.episodes.includes(1510),'An audiobook narrator alone is not a podcast guest');
+for(const number of [141,240,265,55,83,159,193,264,268,293,301,303,316,327,331,344,345,348,349,354,366,'vesmir:15','genetika:3','genetika:6','veda:1'])assert(women.episodes.includes(number),`Women in science is missing episode ${number}`);
 const scientists=byName.get('Vědci');
 for(const number of [236,238,242,250,253,256,267])assert(scientists.episodes.includes(number),`Vědci is missing episode ${number}`);
 const particles=byName.get('Částice a částicová fyzika');
@@ -34,8 +35,10 @@ assert(built.length===41,`Expected 41 built collections, got ${built.length}`);
 assert(built.filter(item=>item.kind==='series').length===21,'Built data lost series/topic split');
 assert(built.filter(item=>item.kind==='topic').length===20,'Built data lost topic entries');
 assert(built.find(item=>item.name==='Ženy ve vědě')?.legacyNames?.includes('Vědkyně'),'Built data lost Vědkyně legacy alias');
+const builtWomen=built.find(item=>item.name==='Ženy ve vědě');
+for(const number of [55,83,159,193,264,268,293,301,303,316,327,331,344,345,348,349,354,366,1715,1803,1806,1901])assert(builtWomen?.episodes.includes(number),`Built Women in science is missing episode ${number}`);
 assert(built.find(item=>item.name==='Částice a částicová fyzika')?.legacyNames?.includes('Částice'),'Built data lost Částice legacy alias');
-for(const [name,expected] of [['Ženy ve vědě',0],['Biologie',1],['Člověk a zdraví',1],['Mozek a mysl',1]]){
+for(const [name,expected] of [['Ženy ve vědě',1],['Biologie',1],['Člověk a zdraví',1],['Mozek a mysl',1]]){
   for(const collection of [byName.get(name),built.find(item=>item.name===name)]){
     assert(collection?.episodes.filter(number=>number===366).length===expected,`Testosterón must appear ${expected} times in ${name}`);
   }

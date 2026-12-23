@@ -133,6 +133,7 @@ Běžná série má tento tvar:
 - `"kind": "series"` označuje skutečný cyklus/formát; `"kind": "topic"` tematickou kolekci. Obě se za běhu chovají stejně a jsou stále součástí jediného `content-v2.json`;
 - `"legacyNames": ["Starý název"]` používej při přejmenování kolekce, aby zůstaly funkční staré deep-linky, poslední přehrávání a uložený průběh;
 - série `Vědci` a `Ženy ve vědě` a téma `Osobnosti vědy` mají `"people": true`, aby se zachovalo speciální formátování jmen.
+- do série `Ženy ve vědě` patří kromě tematických dílů o vědkyních také každý veřejný díl, v němž je žena skutečně pozvanou hostkou (i jako jedna z více hostů nebo v jiném cyklu/speciálu). Členství ověř podle oficiálního popisu či představení v nahrávce; pouhá zmínka, předčítačka knihy, moderátorka nebo nedoložené jméno nejsou důvodem k zařazení.
 
 Běžné díly zapisuj číslem Vedátorského podcastu. Pro tři samostatně číslované série používej čitelné aliasy, ne interní technická čísla:
 
