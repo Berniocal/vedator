@@ -19,6 +19,7 @@ for(const name of ['Matematika','Vesmír a kosmologie','Černé díry','Temná h
   assert(byName.get(name)?.kind==='topic',`Missing topic: ${name}`);
 }
 
+for(const c of config)assert(c.episodes.filter(n=>n===368).length===(['Vesmír a kosmologie','Černé díry','Jak funguje věda'].includes(c.cs)?1:0),'Episode 368 topic placement');
 const women=byName.get('Ženy ve vědě');
 assert(women?.people===true,'Women in science must retain people formatting');
 assert(women?.legacyNames?.includes('Vědkyně'),'Women in science must preserve the old Vědkyně storage/deep-link alias');

@@ -13,8 +13,8 @@ for(const catalog of [d,d.archive]){
  for(const row of rows)for(const member of [row,...(row.mergedFrom||[])]){
   assert(!excluded.has(member.candidate),'Paid promise retained: '+member.candidate);
  }
- assert.equal(rows.length,910);
- assert.equal(new Set(rows.flatMap(r=>(r.mergedFrom||[r]).map(m=>JSON.stringify([m.candidate,m.tema])))).size,1046);
+ assert.equal(rows.length,915);
+ assert.equal(new Set(rows.flatMap(r=>(r.mergedFrom||[r]).map(m=>JSON.stringify([m.candidate,m.tema])))).size,1053);
  for(const section of catalog.sections.options)assert.equal(section.count,rows.filter(r=>r.section===section.id).length);
  for(const [label,count] of Object.entries(catalog.classification.categoryCounts))assert.equal(count,rows.filter(r=>r.kategorie===label).length);
  for(const [label,count] of Object.entries(catalog.classification.statusCounts))assert.equal(count,rows.filter(r=>r.stav===label).length);
@@ -51,5 +51,15 @@ for(const catalog of [d,d.archive]){
  assert.equal(history[0].subtitleType,'native-mp3-editorial');
  assert.equal(history[0].olderFindingsUpdated,1);
  assert(!catalog.readingProgress.pendingMissingTranscripts.some(e=>e.episode===367));
+}
+for(const catalog of [d,d.archive]){
+ const exact=catalog.findings.filter(r=>r.episode===368);
+ assert.equal(exact.length,5);assert.equal(exact.filter(r=>r.kategorie==='Sliby').length,4);
+ assert.equal(exact.filter(r=>r.kategorie==='Návrhy / nápady').length,1);
+ assert(exact.every(r=>r.stav==='Nesplněno'&&r.sourceRecording.guid==='af44c9fbd6b0c1ac34f0316c272355db'));
+ for(const id of [959,1846])assert.equal(catalog.findings.find(r=>r.candidate===id).mergedFrom.filter(m=>m.episode===368).length,1);
+ const [r]=catalog.readingProgress.files.filter(r=>r.episode===368);assert(r.fullRead&&r.findingsAdded===5&&r.mentionsAdded===2&&r.olderFindingsUpdated===0&&r.subtitleType==='native-mp3-editorial');
+ assert(!catalog.readingProgress.pendingMissingTranscripts.some(e=>e.episode===368));
+ assert(!exact.some(r=>/herohero|labák/i.test(r.tema)));
 }
 console.log('PASS: #367 closes the exact #352 guest promise, independently checks the public FKS link and leaves its future interview as an idea.');

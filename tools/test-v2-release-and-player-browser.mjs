@@ -87,8 +87,10 @@ try{
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   await page.waitForFunction(async()=>Boolean(await (await caches.open('vedator-v3-data-v1')).match('./content-v2.json')));
   const worker=await page.evaluate(()=>navigator.serviceWorker.controller.scriptURL);
-  await page.$eval(cards,node=>node.querySelector('.play').click());
-  await page.waitForFunction(()=>document.querySelector('#audio-v2').currentTime>.18);
+  // A chapter button may precede the episode action inside a card.
+  // The short fixture must start at zero, not at a chapter timestamp.
+  await page.$eval(cards,node=>node.querySelector('.actions .play[data-seconds=""]').click());
+  await page.waitForFunction(()=>{const a=document.querySelector('#audio-v2');return !a.paused&&!a.ended&&a.currentTime>.18&&a.currentTime<5});
   assert((counts.get(samplePath)||0)>0,'The player did not request the fixture MP3');
   const grip='#player-grip-v2',speaker='#player-expand-v2',dock='#player-bottom-grip-v2',arrow='#player-close-v2';
   await page.$eval(grip,button=>{

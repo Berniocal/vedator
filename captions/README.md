@@ -378,3 +378,9 @@ Na Janovo přání používej v titulcích pro částicová zařízení „urych
 ### Epizoda 238 – Kip Thorne (STARMUS)
 
 České a slovenské titulky z původního registrovaného RSS MP3. 593 dvojjazyčných úseků, 4 627 zdrojových slov, nezávislé časování a kontrola skutečného mobilního zobrazení ve třech sadách písem. Původní MP3 má délku 1989,955918 s. YouTube ID je ověřené, shoda zvukových stop nikoli. Odkaz na dřívější rozhovor se Stevenem Chuem (236) je doložen konkrétní pasáží v obou nahrávkách.
+
+## Díl 368 – Fotky černých děr (23. 12. 2026)
+
+Úplné dvojjazyčné titulky vznikly z přesné původní veřejné RSS MP3 (SHA-256 `402d64fbdb3a260bab2344ba1f6d68510eb22d094391d1fb5099ae8c77772f66`), protože standardní veřejná stopa YouTube vrátila prázdný obsah. Nejde o stažené titulky YouTube. Původní slovenská řeč byla redigována a přeložena, 8 015 zdrojových slov zarovnáno ve 209 oknech slovenského CTC; cílené nezávislé ASR ověřilo nejasná místa. Přetrvávající nesrozumitelné zvuky jsou označeny, nejistý text se nedoplňoval odhadem. Přímá akustická shoda YouTube s MP3 není nezávisle ověřena; bez odhadovaného posunu.
+
+Titulkový soubor je samostatně načítán pro konkrétní epizodu. Přesný seek index, zdrojový audit, shoda obou SRT, layout a PWA jsou kontrolovány.
