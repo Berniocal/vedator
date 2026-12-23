@@ -31,7 +31,7 @@ permissions:
 jobs:
   captions:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -99,6 +99,12 @@ jobs:
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode236-mobile-layout-browser.mjs
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="Arial, sans-serif" node tools/test-episode236-mobile-layout-browser.mjs
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="DejaVu Sans" node tools/test-episode236-mobile-layout-browser.mjs
+      - name: Verify episode 368 mobile caption layout in both languages and font stacks
+        if: ${{ hashFiles('captions/episode-368.json') != '' }}
+        run: |
+          VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode368-mobile-layout-browser.mjs
+          VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="Arial, sans-serif" node tools/test-episode368-mobile-layout-browser.mjs
+          VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="DejaVu Sans" node tools/test-episode368-mobile-layout-browser.mjs
       - name: Build exact MP3 frame indexes
         run: |
           node --input-type=module <<'JS'
@@ -112,6 +118,9 @@ jobs:
           JS
       - name: Verify checked-in seek indexes
         run: git diff --exit-code -- audio-seek-index.json
+      - name: Check episode 368 bilingual SRT and native MP3 source
+        if: ${{ hashFiles('captions/episode-368.json') != '' }}
+        run: python3 tools/validate-episode368-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-368.mp3" --registered
       - name: Check both episode 17 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-17.json') != '' }}
         run: python3 tools/validate-episode17-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-17.mp3" --registered

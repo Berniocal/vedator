@@ -11,7 +11,7 @@ api.apply(data,review);
 assert.deepEqual(data.findings.map(key),original.findings.map(key));
 assert.deepEqual(data.findings.map(r=>r.stav),statuses,'Finding a link never fulfils the promise');
 assert.deepEqual(data.findings.map(r=>r.seconds),original.findings.map(r=>r.seconds));
-assert.equal(new Set(review.entries.map(key)).size,72);
+assert.equal(new Set(review.entries.map(key)).size,73);
 for(const entry of review.entries){
   const matches=data.findings.filter(row=>key(row)===key(entry));
   assert.equal(matches.length,1,'Review must match one real record: '+key(entry));
@@ -23,8 +23,8 @@ for(const entry of review.entries){
   assert(entry.resources.every(resource=>['description','found','related'].includes(resource.origin)));
 }
 assert.deepEqual(Array.from(data.sections.options,s=>s.id),['episodes','links','other']);
-assert.deepEqual(Array.from(data.sections.options,s=>s.count),[273,72,565]);
-assert.equal(data.findings.filter(r=>r.section==='links'&&r.stav==='Nesplněno').length,30);
+assert.deepEqual(Array.from(data.sections.options,s=>s.count),[276,73,566]);
+assert.equal(data.findings.filter(r=>r.section==='links'&&r.stav==='Nesplněno').length,31);
 assert.equal(data.findings.filter(r=>r.section==='links'&&r.stav!=='Nesplněno').length,42);
 assert.notEqual(data.findings.find(r=>r.candidate===1366).section,'links','Privately sending a book link is not a description promise');
 assert.notEqual(data.findings.find(r=>r.candidate===1848).section,'links','Publishing a form plus sending invitations remains a distinct organisational promise');
@@ -81,6 +81,6 @@ assert.equal(patchReport(patched),patched);
 const manual={};vm.runInNewContext(fs.readFileSync('sliby/admin-status.js','utf8'),manual);
 manual.VedatorSlibyAdminStatus.apply(data,require('../sliby/admin-overrides.json'));
 assert.equal(data.findings.filter(r=>r.section==='links'&&r.stav==='Budoucí slib').length,0);
-assert.equal(data.findings.filter(r=>r.section==='links').length,72,'Manual status overlay retains the new section');
+assert.equal(data.findings.filter(r=>r.section==='links').length,73,'Manual status overlay retains the new section');
 assert(fs.readFileSync('index.html','utf8').includes("if(record.section==='links')return true;"),'Episode topics must not hide selected link promises');
-console.log('PASS: 72 exact link promises, 71 resources, three sections, original statuses/anchors, archive/export, safe clickable resources and description evidence.');
+console.log('PASS: 73 exact link promises, 72 resources, three sections, original statuses/anchors, archive/export, safe clickable resources and description evidence.');

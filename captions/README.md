@@ -374,3 +374,10 @@ Na Janovo přání používej v titulcích pro částicová zařízení „urych
 ## Díl 236 – Steven Chu (STARMUS interview)
 
 960 českých a slovenských bloků vychází z doloženého nativního slovního časování anglického rozhovoru a slovenského úvodu/závěru. Audit zahrnuje 7 294 zdrojových slov, 208 nativních skupin, 95 redakčních rozhodnutí, 110 ověřených začátků a 24 konců, sedm rozhodnutí o mezerách (zachovány dvě skutečné programové mezery), přesný MP3 index s 3 139 kotvami a úplnou mobilní kontrolu ve třech fontových sadách. Oba SRT mají totožný text a časy jako JSON. Nezávislé akustické ověření shody YouTube s MP3 ani úplný lidský poslech netvrdíme. Nebyla nalezena jednoznačná zmínka o dříve vydané epizodě, která by opravňovala nový odkaz. Shrnutí zachovává 25 původních kapitol a doplňuje jednu původním zvukem doloženou kapitolu v čase 49:36.
+
+
+## Díl 368 – Fotky černých děr (23. 12. 2026)
+
+Úplné dvojjazyčné titulky vznikly z přesné původní veřejné RSS MP3 (SHA-256 `402d64fbdb3a260bab2344ba1f6d68510eb22d094391d1fb5099ae8c77772f66`), protože standardní veřejná stopa YouTube vrátila prázdný obsah. Nejde o stažené titulky YouTube. Původní slovenská řeč byla redigována a přeložena, 8 015 zdrojových slov zarovnáno ve 209 oknech slovenského CTC; cílené nezávislé ASR ověřilo nejasná místa. Přetrvávající nesrozumitelné zvuky jsou označeny, nejistý text se nedoplňoval odhadem. Přímá akustická shoda YouTube s MP3 není nezávisle ověřena; bez odhadovaného posunu.
+
+Titulkový soubor je samostatně načítán pro konkrétní epizodu. Přesný seek index, zdrojový audit, shoda obou SRT, layout a PWA jsou kontrolovány.
