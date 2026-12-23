@@ -1671,12 +1671,38 @@
     const groups=[];let current=null;
     for(const cue of cues){
       const value=String(cue.text?.[lang]||'').replace(/\s+/gu,' ').trim();if(!value)continue;
-      if(!current)current={start:cue.start,end:cue.end,text:value};
-      else{current.text+=' '+value;current.end=cue.end}
+      if(!current)current={start:cue.start,end:cue.end,text:value,parts:[{offset:0,cue}]};
+      else{current.parts.push({offset:current.text.length+1,cue});current.text+=' '+value;current.end=cue.end}
       // A sentence may span several cues. Never lose an unfinished fragment.
       if(/[.!?…][”’»"')\]]*$/u.test(value)||current.text.length>=700){groups.push(current);current=null}
     }
     if(current)groups.push(current);return groups;
+  }
+  // A sentence is still spoken as one utterance at the existing rate. Each
+  // original multilingual cue has an offset in that utterance, so captions
+  // can follow the spoken voice rather than the (muted) MP3/video clock.
+  function dubbingCaptionCue(session,now=performance.now()){
+    const d=dubbing;
+    if(!d||d.session!==session||!dubbingWanted)return undefined;
+    const progress=d.captionProgress;
+    if(!d.utterance||!progress||d.suspended)return null;
+    if(progress.startedAt===null){
+      // Some local engines report speaking but never emit onstart.
+      if(window.speechSynthesis?.speaking!==true||window.speechSynthesis?.pending===true)return null;
+      progress.startedAt=now;
+    }
+    let position=progress.charIndex;
+    const sinceBoundary=now-(progress.boundaryAt??progress.startedAt);
+    // Real word boundaries take precedence. Engines without word events use
+    // the same measured voice speed as the existing dubbing scheduler. A
+    // sparse event stream can recover by extrapolating from its last event.
+    if(!progress.sawWord||sinceBoundary>2500){
+      position+=Math.max(0,sinceBoundary)*progress.charsPerSecond/1000;
+    }
+    const parts=progress.group.parts;
+    let lo=0,hi=parts.length;
+    while(lo<hi){const mid=(lo+hi)>>>1;if(parts[mid].offset<=position)lo=mid+1;else hi=mid}
+    return parts[Math.max(0,lo-1)]?.cue||null;
   }
   function dubbingIndex(groups,time){let lo=0,hi=groups.length;while(lo<hi){const mid=(lo+hi)>>>1;if(groups[mid].end<=time)lo=mid+1;else hi=mid}return lo}
   // Use several upcoming sentences, not each cue's deadline, to keep the
@@ -1703,7 +1729,7 @@
     if(resume&&d.video&&youtubeSession===d.session&&d.session.wantPlay&&!document.hidden)try{d.session.player.playVideo()}catch{}
   }
   function resetDubbingSpeech(resetCue=false){
-    if(!dubbing)return;const d=dubbing;d.token++;
+    if(!dubbing)return;const d=dubbing;d.token++;d.captionProgress=null;
     if(d.utterance){d.utterance=null;try{window.speechSynthesis.cancel()}catch{}}
     releaseDubbingHold(d,false);
     if(resetCue)d.next=null;
@@ -1812,8 +1838,20 @@
     utterance.voice=d.voice;utterance.lang=d.voice.lang;
     utterance.rate=dubbingRate(d,time,speed);
     const token=++d.token,started=performance.now();d.utterance=utterance;d.utteranceStarted=started;d.utteranceExpected=group.text.length/(d.charsPerSecond*utterance.rate);
+    const progress=d.captionProgress={group,startedAt:null,boundaryAt:null,charIndex:0,sawWord:false,charsPerSecond:d.charsPerSecond*utterance.rate};
+    utterance.onstart=()=>{if(dubbing===d&&d.token===token&&progress.startedAt===null)progress.startedAt=performance.now()};
+    utterance.onboundary=event=>{
+      if(dubbing!==d||d.token!==token)return;
+      const index=Number(event.charIndex),now=performance.now();
+      if(progress.startedAt===null)progress.startedAt=now;
+      if(!Number.isFinite(index)||index<0||index>=group.text.length||index<progress.charIndex)return;
+      if(event.name==='word'||index>progress.charIndex){
+        progress.sawWord=progress.sawWord||event.name==='word'||!event.name;
+        progress.charIndex=index;progress.boundaryAt=now;
+      }
+    };
     utterance.onend=()=>{
-      if(dubbing!==d||d.token!==token)return;d.utterance=null;d.next++;
+      if(dubbing!==d||d.token!==token)return;d.utterance=null;d.captionProgress=null;d.next++;
       const seconds=(performance.now()-started)/1000;if(seconds>.25){const observed=group.text.length/(seconds*utterance.rate);if(observed>=5&&observed<=35)d.charsPerSecond=.8*d.charsPerSecond+.2*observed}
       // Hold until the oldest queued sentence is within the allowed lag;
       // normally the two-second lead avoids any interruption.
@@ -1956,13 +1994,13 @@
     const cues=session.captions.cues,lang=captionBookLanguage();
     let lo=0,hi=cues.length;
     while(lo<hi){const mid=(lo+hi)>>>1;if(cues[mid].start<=time)lo=mid+1;else hi=mid}
-    const cue=cues[lo-1],visible=cue&&time<cue.end?cue:null,value=visible?.text?.[lang]||'';
+    const cue=cues[lo-1],dubbed=dubbingCaptionCue(session),visible=dubbed===undefined?(cue&&time<cue.end?cue:null):dubbed,value=visible?.text?.[lang]||'';
     setCaptionText(value,false,captionReferenceMarks(visible,lang,value));
     if(captionReaderActive){
       if(captionBookMode){if(playbackIsPlaying())pausePlayback();renderCaptionBook()}
       else {
-        const window=readerCaptionWindowAt(cues,lang,time);
-        updateCaptionReader(window?.value||'',captionReferenceMarks(window?.sourceCue,lang));
+        if(dubbed!==undefined)updateCaptionReader(captionSpace(dubbed?.text?.[lang]),captionReferenceMarks(dubbed,lang));
+        else{const window=readerCaptionWindowAt(cues,lang,time);updateCaptionReader(window?.value||'',captionReferenceMarks(window?.sourceCue,lang))}
       }
     }
     target.lang=lang;

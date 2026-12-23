@@ -149,8 +149,48 @@ try{
   assert.equal(await page.$eval('#player-caption-track-v2',x=>x.value),'off');
   assert(await page.$eval('#audio-v2',a=>a.muted));
   for(const width of [320,360,390,1280]){await page.setViewport({width,height:844,isMobile:true,hasTouch:true});for(const id of ['#video-dubbing-toggle-v2','#video-dubbing-english-v2','#player-caption-track-v2','#player-caption-reader-button-v2']){const r=await page.$eval(id,b=>{const r=b.getBoundingClientRect();return [r.left,r.right,r.width]});assert(r[0]>=-1&&r[1]<=width+1&&r[2]>0,JSON.stringify({id,width,r}))}}
+  // EN narration uses whole sentences, and Czech/Slovak subtitles must
+  // follow the actual spoken word boundary rather than native media time.
+  const normalized=s=>s.replace(/\s+/gu,' ').trim();
+  const waitCaption=(selector,value)=>page.waitForFunction((sel,v)=>document.querySelector(sel)?.textContent.replace(/\s+/gu,' ').trim()===v,{timeout:6000},selector,normalized(value));
+  const groupText=englishCues.slice(2,4).map(c=>normalized(c.text.en)).join(' '),secondOffset=normalized(englishCues[2].text.en).length+1;
+  const inline='#player-caption-text-v2',overlay='#player-video-caption-v2',reader='#player-caption-reader-text-v2';
+  await page.select('#player-caption-track-v2','auto');
+  await page.evaluate(async t=>{const a=document.querySelector('#audio-v2');window.__oldEnglishUtterance=window.__utterance;a.currentTime=t;await new Promise(r=>a.addEventListener('seeked',r,{once:true}));await a.play()},englishCues[2].start+.05);
+  await page.waitForFunction(expected=>window.__utterance?.text===expected,{},groupText);
+  assert.equal(await page.$eval(inline,n=>n.textContent),'','Do not show the translated cue before voice starts');
+  await page.evaluate(()=>{window.__utterance.onstart();window.__utterance.onboundary({name:'word',charIndex:0})});
+  await waitCaption(inline,englishCues[2].text.cs);
+  await page.evaluate(offset=>window.__utterance.onboundary({name:'word',charIndex:offset}),secondOffset);
+  await waitCaption(inline,englishCues[3].text.cs);
+  assert(await page.$eval('#audio-v2',(a,t)=>a.currentTime<t,englishCues[3].start),'Czech cue follows the English boundary ahead of the muted media clock');
+  await page.evaluate(()=>window.__oldEnglishUtterance.onboundary?.({name:'word',charIndex:0}));
+  await waitCaption(inline,englishCues[3].text.cs);
+  await page.click('.language-v2 [data-lang=sk]');
+  await waitCaption(inline,englishCues[3].text.sk);
+  assert.equal(await page.evaluate(()=>window.__utterance.lang),'en-GB','Switching subtitles does not switch the English voice');
+  await page.select('#player-caption-track-v2','en');await waitCaption(inline,englishCues[3].text.en);
+  await page.select('#player-caption-track-v2','auto');await waitCaption(inline,englishCues[3].text.sk);
+  // The listening reader follows the same current part, not the native clock.
+  await page.click('#player-caption-reader-button-v2');await waitCaption(reader,englishCues[3].text.sk);
+  await page.evaluate(()=>document.querySelector('#caption-reader-close-v2').click());
+  await page.waitForFunction(()=>document.querySelector('#player-caption-reader-overlay-v2').hidden);
   await page.click('#video-dubbing-english-v2');assert(!await page.$eval('#audio-v2',a=>a.muted));
+  await page.evaluate(async t=>{const a=document.querySelector('#audio-v2');a.currentTime=t;await new Promise(r=>a.addEventListener('seeked',r,{once:true}));await a.play()},englishCues[4].start+.1);
+  await waitCaption(inline,englishCues[4].text.sk);
+  // A local engine without word-boundary events falls back to the learned
+  // speech velocity, still independent of the video position. The test video
+  // clock is deliberately stationary inside the first cue.
+  await page.click('#player-video-v2');await page.waitForFunction(()=>window.__yt&&document.querySelector('#video-dubbing-english-v2')&&!document.querySelector('#video-dubbing-english-v2').hidden);
+  await page.evaluate(t=>{window.__yt.time=t;window.__yt.playVideo()},englishCues[2].start+.05);
+  await page.click('#video-dubbing-english-v2');await page.waitForFunction(expected=>window.__utterance?.text===expected&&window.__yt.muted,{},groupText);
+  await page.evaluate(()=>window.__utterance.onstart());await waitCaption(overlay,englishCues[2].text.sk);
+  await waitCaption(overlay,englishCues[3].text.sk);
+  assert(await page.evaluate(t=>window.__yt.time<t,englishCues[3].start),'No-boundary fallback uses voice duration, not video position');
+  await page.click('#video-dubbing-english-v2');assert(!await page.evaluate(()=>window.__yt.muted));
+  await waitCaption(overlay,englishCues[2].text.sk);
   assert.equal(errors.length,0,errors.join('\n'));
+  console.log('English dubbing synced to actual CS/SK/EN captions in MP3, video and reader; word events, fallback, stale events, and original timing after opt-out OK.');
   console.log('English pilot and actual foreground silent video with independent captions OK.');
   console.log('Experimental dubbing browser OK: episode 267 actual captions, mock local voices/video clock, 320/360/390/1280 layout, mute, pause, language and error recovery.');
 }finally{await browser.close();await new Promise(r=>server.close(r))}
