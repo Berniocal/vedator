@@ -1,0 +1,3832 @@
+{
+  "episode": 238,
+  "sourceAudioSha256": "7678ac7cad2d90464ddd0496767217a0f3f673831a3e9e7c678ffd3e9763f087",
+  "status": "Complete native source and bilingual editorial review, exact final three-font browser proof; repository CI and live deployment pending",
+  "fullSourceWords": 4627,
+  "nativeGroups": 128,
+  "nativeModelRevisions": {
+    "en": "facebook/wav2vec2-base-960h@22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+    "sk": "comodoro/wav2vec2-xls-r-300m-sk-cv8@caba6c9c8800778823ce75d96bed9ee2eb56ea3a"
+  },
+  "independentFocusedASRModel": "Systran/faster-whisper-large-v3@edaa852ec7e145841d8ffdb056a99866b5f0a478",
+  "independentFocusedExcerpts": 76,
+  "wordingDecisions": [
+    {
+      "id": 1,
+      "rangeWords": [
+        151,
+        170
+      ],
+      "reason": "ASR may confuse time symmetry and asymmetry; independent focused original audio needed.",
+      "start": 74.38,
+      "end": 89.6,
+      "language": "en",
+      "result": "Independent large-v3 original audio agrees time symmetry only at microscopic scale, property of some laws. Revised grouping 151–160 and 161–170."
+    },
+    {
+      "id": 2,
+      "rangeWords": [
+        182,
+        198
+      ],
+      "reason": "Year phrase storm 72 unclear, verify exact spoken.",
+      "start": 89.19,
+      "end": 104.63,
+      "language": "en",
+      "result": "Tighter independent excerpt confirms around 1973 or 72; CTC independently both years. Corrected both."
+    },
+    {
+      "id": 3,
+      "rangeWords": [
+        246,
+        257
+      ],
+      "reason": "ASR loss of quantum gravity, which we’ve done uncertain; independent focus needed.",
+      "start": 117.88,
+      "end": 128.04000000000002,
+      "language": "en",
+      "result": "Independent large-v3 confirms laws of quantum gravity, which we don’t understand; overlap also confirms exact ending; corrected bilingual draft. ASR confusing loss/laws homophones context clear."
+    },
+    {
+      "id": 4,
+      "rangeWords": [
+        55,
+        72
+      ],
+      "reason": "Intro wording Starmus/Samo, verify Slovak proper nouns.",
+      "start": 33.54,
+      "end": 46.88,
+      "language": "sk",
+      "result": "Independent SK confirms spoken Starmus and the name Samo twice (Samo sám), preserve phrasing."
+    },
+    {
+      "id": 5,
+      "rangeWords": [
+        657,
+        675
+      ],
+      "reason": "John Wheeler and unclear phrase after PhD advisor",
+      "start": 295.31,
+      "end": 312.01,
+      "language": "en",
+      "result": "Twice large-v3 and native CTC confirm John Wheeler PhD advisor; residual two-word phrase in Fiden’s / AND FLIDIN cannot be decoded reliably, mark brief [nesrozumitelné], no invented location or relation."
+    },
+    {
+      "id": 6,
+      "rangeWords": [
+        733,
+        748
+      ],
+      "reason": "therapists vs theorists",
+      "start": 328.49,
+      "end": 341.61,
+      "language": "en",
+      "result": "Tighter independent recognizer repeats therapeutic therapists and CTC imperfect, but context is exclusively quantum gravity theoretical researchers. Corrected theorists; exact word uncertainty explained, no therapist claim."
+    },
+    {
+      "id": 7,
+      "rangeWords": [
+        749,
+        761
+      ],
+      "reason": "quantum space or quantum spacetime",
+      "start": 335.07,
+      "end": 347.45,
+      "language": "en",
+      "result": "Independent confirms quantum space, 10 years ago. Keep quantum space rather than expand."
+    },
+    {
+      "id": 8,
+      "rangeWords": [
+        835,
+        868
+      ],
+      "reason": "question particle/ascribe and Susskind black hole wars wording",
+      "start": 365.72,
+      "end": 385.92,
+      "language": "en",
+      "result": "Independent confirms particular (unfinished), Susskind and fuzzball context. Editorial corrected incomplete question."
+    },
+    {
+      "id": 9,
+      "rangeWords": [
+        1120,
+        1160
+      ],
+      "reason": "Hartle and Gell-Mann? proper names and final phrase",
+      "start": 502.88,
+      "end": 526.96,
+      "language": "en",
+      "result": "Independent confirms Hartle and Gell-Mann (proper noun corroboration from established Hartle–Gell-Mann quantum cosmology), Gell-Mann and Feynman did not get along. Corrected."
+    },
+    {
+      "id": 10,
+      "rangeWords": [
+        1161,
+        1190
+      ],
+      "reason": "Gell-Mann name verify continuation",
+      "start": 521.4,
+      "end": 544.75,
+      "language": "en",
+      "result": "Independent confirms Gell-Mann name twice and adopted path integrals in cosmology."
+    },
+    {
+      "id": 11,
+      "rangeWords": [
+        1191,
+        1207
+      ],
+      "reason": "space-time that has to help unclear",
+      "start": 538.87,
+      "end": 556.01,
+      "language": "en",
+      "result": "Multiple independent models disagree has talked a few / has taught / has to help; the speaker breaks off. Mark short unresolved phrase after that has, preserve next distinct conditional clause."
+    },
+    {
+      "id": 12,
+      "rangeWords": [
+        1378,
+        1406
+      ],
+      "reason": "host pronoun and closed timelike curves/wormholes syntax",
+      "start": 622.02,
+      "end": 638.86,
+      "language": "en",
+      "result": "Independent confirms wormholes, novel Contact, closed timelike curves. Wording around possibility unclear, use non-overstated translation."
+    },
+    {
+      "id": 13,
+      "rangeWords": [
+        1495,
+        1534
+      ],
+      "reason": "mass direction self-correction preserve",
+      "start": 668.56,
+      "end": 690.21,
+      "language": "en",
+      "result": "Independent confirms immediate self-correction of mouth mass down to up then exiting mass down. Preserved exactly."
+    },
+    {
+      "id": 14,
+      "rangeWords": [
+        1614,
+        1620
+      ],
+      "reason": "rub the hair down unclear",
+      "start": 713.69,
+      "end": 722.85,
+      "language": "en",
+      "result": "Tighter independent audio says rub the head around; idiom wrap the head around is clear in context. Natural Czech/Slovak Je těžké si to představit, no invented exact English."
+    },
+    {
+      "id": 15,
+      "rangeWords": [
+        1638,
+        1654
+      ],
+      "reason": "John Koch likely cosmologist Gold? verify exact original, do not assume",
+      "start": 721.22,
+      "end": 737.78,
+      "language": "en",
+      "result": "Independent confirms spoken John Cocke, colleague, early 1960s; unique corroboration W. John Cocke 1967 original paper https://journals.aps.org/pr/abstract/10.1103/PhysRev.160.1165 and NASA https://www.giss.nasa.gov/pubs/abs/co02100q.html; bibliographic full name William John Cocke. Correct name."
+    },
+    {
+      "id": 16,
+      "rangeWords": [
+        1674,
+        1689
+      ],
+      "reason": "normally divide/define direction of future",
+      "start": 742.08,
+      "end": 759.14,
+      "language": "en",
+      "result": "Independent repeats divide/define direction of future, contextual meaning as normally defined. Use natural wording without overclaim."
+    },
+    {
+      "id": 17,
+      "rangeWords": [
+        1795,
+        1815
+      ],
+      "reason": "era vs arrow time",
+      "start": 800.69,
+      "end": 819.31,
+      "language": "en",
+      "result": "Independent era of time; context and sound arrow of time. Correct standard term."
+    },
+    {
+      "id": 18,
+      "rangeWords": [
+        1971,
+        1982
+      ],
+      "reason": "ASR not as interesting as professional person; verify exact adjective",
+      "start": 882.84,
+      "end": 894.36,
+      "language": "en",
+      "result": "Independent says not as impressive as a professional person, not interesting. Preserve as not as impressively/deeply as professional rather than guessing extra."
+    },
+    {
+      "id": 19,
+      "rangeWords": [
+        2098,
+        2117
+      ],
+      "reason": "post/pause movie and quick subtitles",
+      "start": 937.82,
+      "end": 953.33,
+      "language": "en",
+      "result": "Independent repeats post, but subsequent exact audio says paused Interstellar to inspect blackboards, so meaning pause; preserve."
+    },
+    {
+      "id": 20,
+      "rangeWords": [
+        2289,
+        2296
+      ],
+      "reason": "ready to sell it/explain exact words",
+      "start": 1010.68,
+      "end": 1019.55,
+      "language": "en",
+      "result": "Independent full phrase three chapters in my book about The Science of Interstellar that explain that. Recognizer mangles title ending the cellar, confirmed earlier named book; corrected bilingual phrasing without invented readiness/selling."
+    },
+    {
+      "id": 21,
+      "rangeWords": [
+        2341,
+        2359
+      ],
+      "reason": "brane not brain in bulk spacetime",
+      "start": 1032.05,
+      "end": 1044.65,
+      "language": "en",
+      "result": "Independent repeats brain, but explicit bulk and our brane contrast is homophone and physical term. Closed timelike curves in bulk, not our brane. Preserved."
+    },
+    {
+      "id": 22,
+      "rangeWords": [
+        2402,
+        2442
+      ],
+      "reason": "film/book wording, different speakers interruption",
+      "start": 1058.9,
+      "end": 1082.32,
+      "language": "en",
+      "result": "Independent confirms film twice and at some point in interrupted exchange. Keep speaker turns, no speculative book replacement."
+    },
+    {
+      "id": 23,
+      "rangeWords": [
+        2505,
+        2525
+      ],
+      "reason": "illustrator science background wording",
+      "start": 1104.2,
+      "end": 1119.02,
+      "language": "en",
+      "result": "Independent repeats illustrator which was very little science, then best part brainstorming illustrations. Render neutral little connection with science, no invented credentials."
+    },
+    {
+      "id": 24,
+      "rangeWords": [
+        2637,
+        2654
+      ],
+      "reason": "question Wheeler magnetic fields and hoop conjecture; verify exact phrasing",
+      "start": 1152.41,
+      "end": 1165.41,
+      "language": "en",
+      "result": "Independent confirms question magnetic fields collapsing and Hop/Hoo(p) conjecture. Established term hoop conjecture, Czech hypotéza obruče."
+    },
+    {
+      "id": 25,
+      "rangeWords": [
+        2673,
+        2690
+      ],
+      "reason": "book title Black Holes and Time Warps; retain English if SK translation uncertain",
+      "start": 1167.84,
+      "end": 1180.76,
+      "language": "en",
+      "result": "Independent confirms English exact published title Black Holes and Time Warps and lone wolf. Both translations now preserve original English book title."
+    },
+    {
+      "id": 26,
+      "rangeWords": [
+        2998,
+        3008
+      ],
+      "reason": "unboiling egg phrase unclear",
+      "start": 1295.46,
+      "end": 1307.38,
+      "language": "en",
+      "result": "Turbo unboiling the egg, CTC independently UN ABOILING THE IN OSSIBLE; clear contrast with technical difficulty shows not unboiling-the-egg impossible. Preserve rhetorical analogy and both very."
+    },
+    {
+      "id": 27,
+      "rangeWords": [
+        3021,
+        3044
+      ],
+      "reason": "ASR I hit things for far enough along",
+      "start": 1305.27,
+      "end": 1322.03,
+      "language": "en",
+      "result": "Independent confirms until I had things were far enough along and I understood the challenges well enough. Natural negative Czech/Slovak subordinate clauses, preserve prior decision not taken until conditions met."
+    },
+    {
+      "id": 28,
+      "rangeWords": [
+        3045,
+        3066
+      ],
+      "reason": "50% probability wording unclear",
+      "start": 1315.03,
+      "end": 1328.64,
+      "language": "en",
+      "result": "Focused large-v3 1315–1328 confirms 50% probability of all-in-one success, surrounding 30% or 70%; native CTC greedy ALTERNAELY OR SUCCESS. Context final ultimate success, natural bilingual konečný úspech, no claim of annual probabilities."
+    },
+    {
+      "id": 29,
+      "rangeWords": [
+        3259,
+        3286
+      ],
+      "reason": "colliding black hole computer simulation wording",
+      "start": 1401.67,
+      "end": 1420.85,
+      "language": "en",
+      "result": "Independent confirms bringing computer simulations of colliding black holes together so that they reached fruition at least when collecting data. Existing draft faithful."
+    },
+    {
+      "id": 30,
+      "rangeWords": [
+        3404,
+        3436
+      ],
+      "reason": "Ray Weiss and Vladimir Braginsky proper nouns",
+      "start": 1467.66,
+      "end": 1491.34,
+      "language": "en",
+      "result": "Independent confirms Ray Weiss, interferometers and Vladimir Berginsky in Moscow; established scientist Vladimir Braginsky; proper names retained."
+    },
+    {
+      "id": 31,
+      "rangeWords": [
+        3499,
+        3519
+      ],
+      "reason": "quantum space and Snyder",
+      "start": 1507.16,
+      "end": 1521.38,
+      "language": "en",
+      "result": "Independent confirms quantum space, Snyder, long ago. Preserve attribution and speaker uncertainty."
+    },
+    {
+      "id": 32,
+      "rangeWords": [
+        3595,
+        3624
+      ],
+      "reason": "GRB and speculative claim exact words preserve attribution",
+      "start": 1547.44,
+      "end": 1565.11,
+      "language": "en",
+      "result": "Independent confirms host GRB very strong burst one or two years ago and which again can be explained by this quantum structure of space. Keep as host hypothetical statement, not endorsed observation."
+    },
+    {
+      "id": 33,
+      "rangeWords": [
+        3651,
+        3684
+      ],
+      "reason": "overlapping speakers; verify interruption and missing information",
+      "start": 1569.4,
+      "end": 1587.1,
+      "language": "en",
+      "result": "Independent confirms overlapping you don’t/I don’t/no worry/I won’t blame you/I don’t have enough/no. Removed editorial guessed information; preserve interrupted utterance."
+    },
+    {
+      "id": 34,
+      "rangeWords": [
+        3854,
+        3870
+      ],
+      "reason": "20 years verify numeric statement",
+      "start": 1666.47,
+      "end": 1677.85,
+      "language": "en",
+      "result": "Independent confirms after about 20 years. Added approximation."
+    },
+    {
+      "id": 35,
+      "rangeWords": [
+        3943,
+        3980
+      ],
+      "reason": "NSF funding officer quote exact",
+      "start": 1703.68,
+      "end": 1724.7,
+      "language": "en",
+      "result": "Independent confirms funding officer at NSF and exact quote Why do you think this is going to succeed? Because Kip says it will. Not invented."
+    },
+    {
+      "id": 36,
+      "rangeWords": [
+        4065,
+        4097
+      ],
+      "reason": "Starmus for Schools, Jane Goodall, Reason for Hope talk not necessarily book",
+      "start": 1755.6,
+      "end": 1773.95,
+      "language": "en",
+      "result": "Independent confirms Starmus for School and Jane Goodall with Reason for Hope, climate change, short attention span. No book assumed; official event naming Starmus for Schools retained."
+    },
+    {
+      "id": 37,
+      "rangeWords": [
+        4118,
+        4131
+      ],
+      "reason": "Steven Chu 75 years turn ship; check exact earlier #236 recording for genuine episode link",
+      "start": 1774.11,
+      "end": 1786.47,
+      "language": "en",
+      "result": "Independent confirms We heard from Stephen True (misrecognition of Steven Chu), 75 years to turn the boat, turn the ship; actual prior #236 same ship metaphor verified. Preserved boat then ship, removed unsupported big."
+    },
+    {
+      "id": 38,
+      "rangeWords": [
+        4148,
+        4171
+      ],
+      "reason": "Ray Weiss at MIT name",
+      "start": 1789.11,
+      "end": 1806.88,
+      "language": "en",
+      "result": "Independent confirms real partner in deepest sense gravitational waves Ray Walsh/Weiss at MIT; standard identity Rainer (Ray) Weiss and prior source consistent. Focused What should I tell the people of the world expansion not supported by turbo or CTC full group, retain What should I tell."
+    },
+    {
+      "id": 39,
+      "rangeWords": [
+        4249,
+        4276
+      ],
+      "reason": "fun vs fund and winding up",
+      "start": 1841.72,
+      "end": 1857.08,
+      "language": "en",
+      "result": "Independent confirms fun, interest, winding up in a collaboration with interesting people. Existing bilingual wording corrected to fun not fund."
+    },
+    {
+      "id": 40,
+      "rangeWords": [
+        4449,
+        4453
+      ],
+      "reason": "speakers or I don’t tell her anymore",
+      "start": 1910.72,
+      "end": 1918.92,
+      "language": "en",
+      "result": "Native independent CTC greedy says I DON’T TELL HER THAT ANYMORE, turbo and focused confirm rest of phrase but omit very short I. Speaker continues first person. Corrected to Už jí to neříkám, no imperative."
+    },
+    {
+      "id": 41,
+      "rangeWords": [
+        4530,
+        4542
+      ],
+      "reason": "Rozhovory o vesmíre book and order wording",
+      "start": 1939.92,
+      "end": 1951.52,
+      "language": "sk",
+      "result": "Independent confirms book Rozhovory o vesmíre as knižka, widespread ordering and summer events. Retain publisher title and app mention."
+    },
+    {
+      "id": 42,
+      "rangeWords": [
+        4575,
+        4627
+      ],
+      "reason": "cross-promo exact original; host names confirmed 2024 original source https://tlacovespravy.sme.sk/c/23336575/orange-podcast-roka-2024-oznamuje-nominacie.html",
+      "start": 1960.24,
+      "end": 1987.82,
+      "language": "sk",
+      "result": "Independent confirms barania masť, sedemtisícovka, stráženie mačky, Všesvet podcast, Tuesday, YouTube, SME.sk. Proper names confirmed from publisher official nomination press release. Final cross-promo translated completely."
+    },
+    {
+      "id": 43,
+      "rangeWords": [
+        1,
+        1
+      ],
+      "reason": "Independent check 0–12.4 intro music and first spoken words; confirm no missing speech",
+      "start": 0,
+      "end": 18,
+      "language": "sk",
+      "result": "Independent large-v3 VAD 0–18 starts at 12.69 with Od čiernych dier cez gravitačné vlny až po mentoring, matching selected first words; no earlier speech detected. No added source words required."
+    },
+    {
+      "id": 44,
+      "rangeWords": [
+        4627,
+        4627
+      ],
+      "reason": "Independent check ending 1983.82–1989.95, music/no additional speech",
+      "start": 1978,
+      "end": 1989.9559375,
+      "language": "sk",
+      "result": "Independent large-v3 VAD 1978–1989.955 confirms final cross-promo words and names ending at 1983.72, selected raw ends 1983.82; no additional speech detected. Publisher source confirms Tina Paholík Hamárová and Lukáš Onderčanin. No new source words needed."
+    },
+    {
+      "id": 45,
+      "rangeWords": [
+        182,
+        198
+      ],
+      "reason": "Tighter independent check of original flag 2",
+      "start": 91.53999999999999,
+      "end": 101.28,
+      "language": "en",
+      "result": "Confirms 1973 or 72, revised flag2."
+    },
+    {
+      "id": 46,
+      "rangeWords": [
+        657,
+        675
+      ],
+      "reason": "Tighter independent check of original flag 5",
+      "start": 297.66,
+      "end": 308.65999999999997,
+      "language": "en",
+      "result": "Confirms main sentence, remaining phrase still undecodable; flag5 explicitly marked."
+    },
+    {
+      "id": 47,
+      "rangeWords": [
+        733,
+        748
+      ],
+      "reason": "Tighter independent check of original flag 6",
+      "start": 330.84000000000003,
+      "end": 338.26,
+      "language": "en",
+      "result": "Repeated odd recognition; physical topic and contextual theorists robust, see flag6."
+    },
+    {
+      "id": 48,
+      "rangeWords": [
+        1191,
+        1207
+      ],
+      "reason": "Tighter independent check of original flag 11",
+      "start": 541.22,
+      "end": 552.66,
+      "language": "en",
+      "result": "Still garbled; brief unresolved passage marked flag11."
+    },
+    {
+      "id": 49,
+      "rangeWords": [
+        1614,
+        1620
+      ],
+      "reason": "Tighter independent check of original flag 14",
+      "start": 716.0400000000001,
+      "end": 719.5,
+      "language": "en",
+      "result": "Independent says head around, contextual idiom confirmed; flag14 revised."
+    },
+    {
+      "id": 50,
+      "rangeWords": [
+        2998,
+        3008
+      ],
+      "reason": "Tighter independent check of original flag 26",
+      "start": 1297.81,
+      "end": 1304.0300000000002,
+      "language": "en",
+      "result": "Independent clearly confirms Not unboiling the egg impossible, but technologically very, very difficult. Exact analogy retained."
+    },
+    {
+      "id": 51,
+      "rangeWords": [
+        4450,
+        4520
+      ],
+      "reason": "End of conversation goodbye to cross-promo gap 1956.81–1963.53: check original audio for speech or separate musical transition.",
+      "start": 1953.2,
+      "end": 1966.3,
+      "language": "sk",
+      "result": "Independent VAD 1953.2–1966.3 confirms last goodbye speech ends1956.74, no intervening speech detected. Separate independent flag42 confirms new cross-promo starts1963.02; raw and native 1963.24/1963.53. Separate program transition, no fabricated captions in intervening span."
+    }
+  ],
+  "manualStartDecisions": [
+    {
+      "sourceFirst": "en:000:2:1",
+      "time": 53.3,
+      "evidence": {
+        "start": 53.3,
+        "reasonStart": "Independent clock-001 full 32-word context has Thank onset 53.30, raw 53.22, native weaker.",
+        "evidenceStart": {
+          "raw": [
+            53.22,
+            53.58
+          ],
+          "native": [
+            53.6825,
+            53.8425
+          ],
+          "nativeScore": 0.4177,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-001.json",
+              "matchBlock": 32,
+              "matchedIndex": 0,
+              "word": " Thank",
+              "start": 53.300000000000004,
+              "end": 53.74,
+              "prob": 0.9741067290306091,
+              "context": "zapnutie tytulkou. Enjoy! Thank you for finding"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:000:3:1",
+      "time": 58.92,
+      "evidence": {
+        "start": 58.92,
+        "reasonStart": "Independent exact Does onset 58.92, native 59.02, raw included preceding silence.",
+        "evidenceStart": {
+          "raw": [
+            58.22,
+            59.3
+          ],
+          "native": [
+            59.0225,
+            59.2425
+          ],
+          "nativeScore": 0.4885,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-001.json",
+              "matchBlock": 32,
+              "matchedIndex": 24,
+              "word": " Does",
+              "start": 58.92,
+              "end": 59.36,
+              "prob": 0.9991697072982788,
+              "context": "a long time. Does black hole merger"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:001:2:38",
+      "time": 105.0525,
+      "evidence": {
+        "start": 105.0525,
+        "reasonStart": "Native short and high score near raw end between merger and run.",
+        "evidenceStart": {
+          "raw": [
+            104.15,
+            105.11
+          ],
+          "native": [
+            105.0525,
+            105.1125
+          ],
+          "nativeScore": 0.9984,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:002:1:56",
+      "time": 140.2825,
+      "evidence": {
+        "start": 140.2825,
+        "reasonStart": "Native with strong score .96 adjacent context clear, raw starts long before actual onset.",
+        "evidenceStart": {
+          "raw": [
+            139.29,
+            140.47
+          ],
+          "native": [
+            140.2825,
+            140.4225
+          ],
+          "nativeScore": 0.9557,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:002:3:39",
+      "time": 183.7525,
+      "evidence": {
+        "start": 183.7525,
+        "reasonStart": "Native matches short And after clear prior holes; raw start stretched into pause.",
+        "evidenceStart": {
+          "raw": [
+            183.22,
+            183.82
+          ],
+          "native": [
+            183.7525,
+            183.8125
+          ],
+          "nativeScore": 0.7144,
+          "sourceProbability": 0.9527432322502136,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:002:4:35",
+      "time": 214.3575,
+      "evidence": {
+        "start": 214.3575,
+        "reasonStart": "Strong match have at end of stretched raw start; prior gravity ends 213.56.",
+        "evidenceStart": {
+          "raw": [
+            213.55,
+            214.51
+          ],
+          "native": [
+            214.3575,
+            214.4775
+          ],
+          "nativeScore": 0.9513,
+          "sourceProbability": 0.997329831123352,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:2:60",
+      "time": 287.3125,
+      "evidence": {
+        "start": 287.3125,
+        "reasonStart": "Strong short and after break down; raw begins in earlier pause.",
+        "evidenceStart": {
+          "raw": [
+            286.11,
+            287.39
+          ],
+          "native": [
+            287.3125,
+            287.3925
+          ],
+          "nativeScore": 0.9987,
+          "sourceProbability": 0.9073461890220642,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:3:32",
+      "time": 308.8025,
+      "evidence": {
+        "start": 308.8025,
+        "reasonStart": "Independent focused same word with end 308.87, CTC strong onset after initially.",
+        "evidenceStart": {
+          "raw": [
+            308.01,
+            308.95
+          ],
+          "native": [
+            308.8025,
+            308.9425
+          ],
+          "nativeScore": 0.9485,
+          "sourceProbability": 0.9999527931213379,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-005.json",
+              "matchBlock": 16,
+              "matchedIndex": 8,
+              "word": " said,",
+              "start": 307.83,
+              "end": 308.87,
+              "prob": 0.9992092847824097,
+              "context": "singularity and initially said, well, these things"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:3:40",
+      "time": 311.9025,
+      "evidence": {
+        "start": 311.9025,
+        "reasonStart": "Native and strong; prior nature ends 311.00, raw begins during prior word.",
+        "evidenceStart": {
+          "raw": [
+            310.95,
+            312.01
+          ],
+          "native": [
+            311.9025,
+            311.9825
+          ],
+          "nativeScore": 0.9846,
+          "sourceProbability": 0.9999399185180664,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:4:52",
+      "time": 342.1325,
+      "evidence": {
+        "start": 342.1325,
+        "reasonStart": "Focused exact 26-word context and native what followed by was, starts near end of stretched focused word.",
+        "evidenceStart": {
+          "raw": [
+            341.23,
+            342.21
+          ],
+          "native": [
+            342.1325,
+            342.2125
+          ],
+          "nativeScore": 0.3582,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-007.json",
+              "matchBlock": 26,
+              "matchedIndex": 8,
+              "word": " what",
+              "start": 341.03,
+              "end": 342.15,
+              "prob": 0.9882616400718689,
+              "context": "researching quantum space what was it maybe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:4:59",
+      "time": 344.5925,
+      "evidence": {
+        "start": 344.5925,
+        "reasonStart": "Independent focus confirms and with end 344.55; native onset after pause.",
+        "evidenceStart": {
+          "raw": [
+            343.55,
+            344.47
+          ],
+          "native": [
+            344.5925,
+            344.6525
+          ],
+          "nativeScore": 0.9567,
+          "sourceProbability": 0.999876856803894,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-007.json",
+              "matchBlock": 26,
+              "matchedIndex": 15,
+              "word": " and",
+              "start": 343.34999999999997,
+              "end": 344.55,
+              "prob": 0.9975777268409729,
+              "context": "10 years ago and one of the"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:003:5:12",
+      "time": 352.6325,
+      "evidence": {
+        "start": 352.6325,
+        "reasonStart": "Strong CTC the, preceding of and context anchored.",
+        "evidenceStart": {
+          "raw": [
+            351.95,
+            352.19
+          ],
+          "native": [
+            352.6325,
+            352.6925
+          ],
+          "nativeScore": 0.9721,
+          "sourceProbability": 0.9937356114387512,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:2:11",
+      "time": 391.8475,
+      "evidence": {
+        "start": 391.8475,
+        "reasonStart": "Native areas high score near raw end, adjacent on/in and order clear.",
+        "evidenceStart": {
+          "raw": [
+            391.15,
+            392.19
+          ],
+          "native": [
+            391.8475,
+            392.1875
+          ],
+          "nativeScore": 0.8202,
+          "focusedContext": []
+        },
+        "end": 395.01,
+        "reasonEnd": "Independent clock-003 ends previous sentence 394.85, raw 395.01; native tail stretches into silence toward 396.79.",
+        "evidenceEnd": {
+          "raw": [
+            394.65,
+            395.01
+          ],
+          "native": [
+            394.7475,
+            396.7875
+          ],
+          "nativeScore": 0.4771,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:2:18",
+      "time": 396.63,
+      "evidence": {
+        "start": 396.63,
+        "reasonStart": "Independent clock-003 starts This 396.63, raw 396.65; weak native drift.",
+        "evidenceStart": {
+          "raw": [
+            396.65,
+            397.41
+          ],
+          "native": [
+            398.0875,
+            398.5675
+          ],
+          "nativeScore": 0.3773,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-003.json",
+              "matchBlock": 1,
+              "matchedIndex": 0,
+              "word": " This",
+              "start": 396.63,
+              "end": 397.11,
+              "prob": 0.7638704776763916,
+              "context": "are not proud. This is how I"
+            }
+          ]
+        },
+        "end": 401.39,
+        "reasonEnd": "Exact independent physics end 401.39, supported by raw 401.51 and native 401.53.",
+        "evidenceEnd": {
+          "raw": [
+            401.09,
+            401.51
+          ],
+          "native": [
+            401.2675,
+            401.5275
+          ],
+          "nativeScore": 0.1015,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-003.json",
+              "matchBlock": 9,
+              "matchedIndex": 0,
+              "word": " physics.",
+              "start": 401.19,
+              "end": 401.39,
+              "prob": 0.9998483657836914,
+              "context": "the art of physics. It's the most"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:2:35",
+      "time": 406.1425,
+      "evidence": {
+        "start": 406.1425,
+        "reasonStart": "Strong But after prior fundamental, raw start includes silence.",
+        "evidenceStart": {
+          "raw": [
+            405.49,
+            406.25
+          ],
+          "native": [
+            406.1425,
+            406.2625
+          ],
+          "nativeScore": 0.9771,
+          "sourceProbability": 0.9874606728553772,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:3:56",
+      "time": 436.3525,
+      "evidence": {
+        "start": 436.3525,
+        "reasonStart": "High native with .99, adjacent context anchored; raw onset stretched.",
+        "evidenceStart": {
+          "raw": [
+            435.66,
+            436.58
+          ],
+          "native": [
+            436.3525,
+            436.5125
+          ],
+          "nativeScore": 0.9877,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:4:53",
+      "time": 465.5425,
+      "evidence": {
+        "start": 465.5425,
+        "reasonStart": "Strong in, raw onset overlaps quality anchored unitary; native onset fixes it.",
+        "evidenceStart": {
+          "raw": [
+            464.19,
+            465.55
+          ],
+          "native": [
+            465.5425,
+            465.5625
+          ],
+          "nativeScore": 0.9994,
+          "sourceProbability": 0.9254544377326965,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:004:4:63",
+      "time": 471.3125,
+      "evidence": {
+        "start": 471.3125,
+        "reasonStart": "Native wind high score followed by up; preceding done before long pause.",
+        "evidenceStart": {
+          "raw": [
+            470.27,
+            471.53
+          ],
+          "native": [
+            471.3125,
+            471.6525
+          ],
+          "nativeScore": 0.951,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:1:9",
+      "time": 480.46,
+      "evidence": {
+        "start": 480.46,
+        "reasonStart": "Independent exact And 480.46 starts after previous extreme 480.35; raw similar and native weak.",
+        "evidenceStart": {
+          "raw": [
+            480.68,
+            481.24
+          ],
+          "native": [
+            481.1675,
+            481.2275
+          ],
+          "nativeScore": 0.3345,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-005.json",
+              "matchBlock": 26,
+              "matchedIndex": 5,
+              "word": " And",
+              "start": 480.46,
+              "end": 481.14,
+              "prob": 0.9255053997039795,
+              "context": "are very extreme. And the second reason,"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:1:26",
+      "time": 489.03,
+      "evidence": {
+        "start": 489.03,
+        "reasonStart": "Independent exact a 488.96 with 26 matching words, raw 489.03, after previous that native 488.9875; weak single-vowel native alignment.",
+        "evidenceStart": {
+          "raw": [
+            489.03,
+            489.49
+          ],
+          "native": [
+            489.3275,
+            489.3275
+          ],
+          "nativeScore": 0.0824,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-005.json",
+              "matchBlock": 26,
+              "matchedIndex": 22,
+              "word": " a",
+              "start": 488.96,
+              "end": 489.3,
+              "prob": 0.7319707274436951,
+              "context": "greater power that a Feynman path integral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:1:28",
+      "time": 491.6675,
+      "evidence": {
+        "start": 491.6675,
+        "reasonStart": "Native path high score .95; exact independent word ends 491.68 and previous Feynman anchored; raw stretch.",
+        "evidenceStart": {
+          "raw": [
+            490.73,
+            491.85
+          ],
+          "native": [
+            491.6675,
+            491.9275
+          ],
+          "nativeScore": 0.9526,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-005.json",
+              "matchBlock": 26,
+              "matchedIndex": 24,
+              "word": " path",
+              "start": 490.6,
+              "end": 491.68,
+              "prob": 0.7538467049598694,
+              "context": "that a Feynman path integral"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:2:1",
+      "time": 505.1125,
+      "evidence": {
+        "start": 505.1125,
+        "reasonStart": "Strong The, focused confirms complete local phrase; both indicate raw starts late, native resolves.",
+        "evidenceStart": {
+          "raw": [
+            505.88,
+            506.64
+          ],
+          "native": [
+            505.1125,
+            505.2725
+          ],
+          "nativeScore": 0.9715,
+          "sourceProbability": 0.8723786473274231,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-009.json",
+              "matchBlock": 39,
+              "matchedIndex": 0,
+              "word": " the",
+              "start": 504.3,
+              "end": 504.74,
+              "prob": 0.9810020327568054,
+              "context": "formulation, that the path integral approach"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:2:11",
+      "time": 511.6125,
+      "evidence": {
+        "start": 511.6125,
+        "reasonStart": "Focused matches complete 39-word sequence and and; CTC short fraction placed after previous universe, preserves order.",
+        "evidenceStart": {
+          "raw": [
+            511.14,
+            511.68
+          ],
+          "native": [
+            511.6125,
+            511.6525
+          ],
+          "nativeScore": 0.0734,
+          "sourceProbability": 0.8219239115715027,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-009.json",
+              "matchBlock": 39,
+              "matchedIndex": 10,
+              "word": " and",
+              "start": 510.88,
+              "end": 511.34,
+              "prob": 0.5878075957298279,
+              "context": "the entire universe and deal with an"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:2:23",
+      "time": 516.3125,
+      "evidence": {
+        "start": 516.3125,
+        "reasonStart": "Focused exact as with adjacent words, CTC end near focused end.",
+        "evidenceStart": {
+          "raw": [
+            515.76,
+            516.44
+          ],
+          "native": [
+            516.3125,
+            516.3725
+          ],
+          "nativeScore": 0.5818,
+          "sourceProbability": 0.9936906099319458,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-009.json",
+              "matchBlock": 39,
+              "matchedIndex": 22,
+              "word": " as",
+              "start": 515.6,
+              "end": 516.28,
+              "prob": 0.9949276447296143,
+              "context": "that's been quantized, as in Hartle and"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:2:28",
+      "time": 519.24,
+      "evidence": {
+        "start": 519.24,
+        "reasonStart": "Independent large-v3 exact 39-word context plus close raw start; weak CTC word match.",
+        "evidenceStart": {
+          "focused": {
+            "file": "ep238-focused-flag-009.json",
+            "matchBlock": 39,
+            "matchedIndex": 27,
+            "word": " I'm",
+            "start": 519.24,
+            "end": 519.62,
+            "prob": 0.9982559084892273,
+            "context": "Hartle and Galvan. I'm very sensitive to"
+          },
+          "raw": [
+            519.16,
+            519.72
+          ],
+          "native": [
+            519.5925,
+            519.6325
+          ],
+          "nativeScore": 0.1489
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:3:1",
+      "time": 534.2125,
+      "evidence": {
+        "start": 534.2125,
+        "reasonStart": "Focused confirms I; strong single-vowel CTC at end of extended raw timestamp.",
+        "evidenceStart": {
+          "raw": [
+            533.27,
+            534.21
+          ],
+          "native": [
+            534.2125,
+            534.2125
+          ],
+          "nativeScore": 0.9998,
+          "sourceProbability": 0.8972432613372803,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-010.json",
+              "matchBlock": 7,
+              "matchedIndex": 4,
+              "word": " I",
+              "start": 533.12,
+              "end": 533.88,
+              "prob": 0.8043363690376282,
+              "context": "for studying cosmology. I knew both Galman"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:3:9",
+      "time": 538.0725,
+      "evidence": {
+        "start": 538.0725,
+        "reasonStart": "Native high-score so after previous well; exact focused word ends 538.06 confirming stretch.",
+        "evidenceStart": {
+          "raw": [
+            537.19,
+            538.15
+          ],
+          "native": [
+            538.0725,
+            538.1325
+          ],
+          "nativeScore": 0.9985,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-010.json",
+              "matchBlock": 11,
+              "matchedIndex": 4,
+              "word": " so",
+              "start": 537.12,
+              "end": 538.06,
+              "prob": 0.8382460474967957,
+              "context": "Feynman extremely well, so that also carried"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:3:23",
+      "time": 548.5625,
+      "evidence": {
+        "start": 548.5625,
+        "reasonStart": "Native high-score path follows prior do; exact focused word ends 548.61.",
+        "evidenceStart": {
+          "raw": [
+            547.49,
+            548.79
+          ],
+          "native": [
+            548.5625,
+            548.8225
+          ],
+          "nativeScore": 0.9619,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-011.json",
+              "matchBlock": 13,
+              "matchedIndex": 5,
+              "word": " path",
+              "start": 547.35,
+              "end": 548.61,
+              "prob": 0.9830526113510132,
+              "context": "perfectly well do path integrals in a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:4:1",
+      "time": 562.7125,
+      "evidence": {
+        "start": 562.7125,
+        "reasonStart": "Independent clock-006 confirms non-causal space-times directly after previous are; short filler and is weak in both ASR and CTC, use its native local boundary immediately before high-score non at 562.8125, without asserting independent conjunction.",
+        "evidenceStart": {
+          "raw": [
+            562.39,
+            562.77
+          ],
+          "native": [
+            562.7125,
+            562.7525
+          ],
+          "nativeScore": 0.0582,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:005:5:11",
+      "time": 594.9525,
+      "evidence": {
+        "start": 594.9525,
+        "reasonStart": "Native about high score after side and pause, before information.",
+        "evidenceStart": {
+          "raw": [
+            593.85,
+            595.07
+          ],
+          "native": [
+            594.9525,
+            595.1925
+          ],
+          "nativeScore": 0.9845,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:006:1:33",
+      "time": 611.2825,
+      "evidence": {
+        "start": 611.2825,
+        "reasonStart": "Strong CTC But, preceding was ends later than raw onset.",
+        "evidenceStart": {
+          "raw": [
+            610.26,
+            611.34
+          ],
+          "native": [
+            611.2825,
+            611.3825
+          ],
+          "nativeScore": 0.8252,
+          "sourceProbability": 0.8574269413948059,
+          "focusedContext": []
+        },
+        "end": 613.1425,
+        "reasonEnd": "Strong native so, raw end stretched into ensuing speaker start.",
+        "evidenceEnd": {
+          "raw": [
+            613.02,
+            614.12
+          ],
+          "native": [
+            613.0225,
+            613.1425
+          ],
+          "nativeScore": 0.9849,
+          "sourceProbability": 0.9755813479423523,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:006:2:1",
+      "time": 625.02,
+      "evidence": {
+        "start": 625.02,
+        "reasonStart": "Independent clock-007 confirms surrounding You well mentioned sequence; isolated I source has weak alignment, raw 625.02 between anchored well end 624.66 and mentioned start 625.26.",
+        "evidenceStart": {
+          "raw": [
+            625.02,
+            625.3
+          ],
+          "native": [
+            624.7025,
+            624.7025
+          ],
+          "nativeScore": 0.0001,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:006:2:19",
+      "time": 631.1225,
+      "evidence": {
+        "start": 631.1225,
+        "reasonStart": "Focused exact which amid short context, ASR both stretch; native near focused end and basically anchored.",
+        "evidenceStart": {
+          "raw": [
+            629.92,
+            631.18
+          ],
+          "native": [
+            631.1225,
+            631.2025
+          ],
+          "nativeScore": 0.2001,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-012.json",
+              "matchBlock": 3,
+              "matchedIndex": 0,
+              "word": " which",
+              "start": 629.98,
+              "end": 631.16,
+              "prob": 0.9992375373840332,
+              "context": "timeline curves yeah which basically are impossibly"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:006:5:28",
+      "time": 717.1725,
+      "evidence": {
+        "start": 717.1725,
+        "reasonStart": "Exact independent phrase and native onset near focused end; raw stretches start.",
+        "evidenceStart": {
+          "raw": [
+            716.69,
+            717.27
+          ],
+          "native": [
+            717.1725,
+            717.2525
+          ],
+          "nativeScore": 0.7425,
+          "sourceProbability": 0.9913850426673889,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-014.json",
+              "matchBlock": 20,
+              "matchedIndex": 9,
+              "word": " it's",
+              "start": 715.87,
+              "end": 717.21,
+              "prob": 0.7224394083023071,
+              "context": "you would feel it's difficult to rub"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:2:12",
+      "time": 752.2925,
+      "evidence": {
+        "start": 752.2925,
+        "reasonStart": "Independent clock-extra-218 confirms phrase define it as toward the meeting point but merges filler is; native low-score is near high-confidence locally ordered toward; choose native after prior it and pause, retain uncertain filler only in timing.",
+        "evidenceStart": {
+          "raw": [
+            751.26,
+            751.26
+          ],
+          "native": [
+            752.2925,
+            752.3725
+          ],
+          "nativeScore": 0.4827,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:2:24",
+      "time": 757.5125,
+      "evidence": {
+        "start": 757.5125,
+        "reasonStart": "Native what low score but exact focused match and raw/native near; choose native after prior question end, before happens.",
+        "evidenceStart": {
+          "raw": [
+            757.4,
+            757.56
+          ],
+          "native": [
+            757.5125,
+            757.5725
+          ],
+          "nativeScore": 0.1109,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-016.json",
+              "matchBlock": 13,
+              "matchedIndex": 11,
+              "word": " what",
+              "start": 757.36,
+              "end": 757.5,
+              "prob": 0.9988304972648621,
+              "context": "very interesting question, what happens at the"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:3:23",
+      "time": 784.1725,
+      "evidence": {
+        "start": 784.1725,
+        "reasonStart": "High-confidence single-vowel I after prior interface, raw timestamp stretched.",
+        "evidenceStart": {
+          "raw": [
+            783.18,
+            783.74
+          ],
+          "native": [
+            784.1725,
+            784.1725
+          ],
+          "nativeScore": 0.9975,
+          "sourceProbability": 0.9974556565284729,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:3:41",
+      "time": 792.5075,
+      "evidence": {
+        "start": 792.5075,
+        "reasonStart": "High-score in follows physics and stretched raw start.",
+        "evidenceStart": {
+          "raw": [
+            791.57,
+            792.55
+          ],
+          "native": [
+            792.5075,
+            792.5275
+          ],
+          "nativeScore": 0.9997,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:3:52",
+      "time": 797.8275,
+      "evidence": {
+        "start": 797.8275,
+        "reasonStart": "Strong though at end of extended raw interval.",
+        "evidenceStart": {
+          "raw": [
+            797.13,
+            797.93
+          ],
+          "native": [
+            797.8275,
+            797.9675
+          ],
+          "nativeScore": 0.9968,
+          "sourceProbability": 0.9993391633033752,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:4:1",
+      "time": 803.49,
+      "evidence": {
+        "start": 803.49,
+        "reasonStart": "Strong independent matched phrase, raw and focused starts agree; native weaker.",
+        "evidenceStart": {
+          "focused": {
+            "file": "ep238-focused-flag-017.json",
+            "matchBlock": 19,
+            "matchedIndex": 10,
+            "word": " But",
+            "start": 803.49,
+            "end": 804.09,
+            "prob": 0.9842463731765747,
+            "context": "dug into it. But I find these"
+          },
+          "raw": [
+            803.69,
+            804.21
+          ],
+          "native": [
+            804.1325,
+            804.1925
+          ],
+          "nativeScore": 0.3742
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:007:4:17",
+      "time": 812.5525,
+      "evidence": {
+        "start": 812.5525,
+        "reasonStart": "Focused matches word and native strong onset at end of stretched raw start.",
+        "evidenceStart": {
+          "raw": [
+            811.77,
+            812.99
+          ],
+          "native": [
+            812.5525,
+            813.2525
+          ],
+          "nativeScore": 0.972,
+          "sourceProbability": 0.9698255658149719,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-017.json",
+              "matchBlock": 19,
+              "matchedIndex": 7,
+              "word": " fascinating",
+              "start": 811.5300000000001,
+              "end": 812.6300000000001,
+              "prob": 0.9694729447364807,
+              "context": "and global issues fascinating and potentially quite"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:2:23",
+      "time": 877.4925,
+      "evidence": {
+        "start": 877.4925,
+        "reasonStart": "Strong who; preceding filmmaker native ends after raw start.",
+        "evidenceStart": {
+          "raw": [
+            876.42,
+            877.68
+          ],
+          "native": [
+            877.4925,
+            878.6325
+          ],
+          "nativeScore": 0.9838,
+          "sourceProbability": 0.6016750335693359,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:3:10",
+      "time": 894.9775,
+      "evidence": {
+        "start": 894.9775,
+        "reasonStart": "Strong force follows anchored and, raw starts before preceding and.",
+        "evidenceStart": {
+          "raw": [
+            894.17,
+            895.17
+          ],
+          "native": [
+            894.9775,
+            895.1775
+          ],
+          "nativeScore": 0.9986,
+          "sourceProbability": 0.9680013656616211,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:3:25",
+      "time": 899.0975,
+      "evidence": {
+        "start": 899.0975,
+        "reasonStart": "Native And spans extended onset with solid match, both clocks share end.",
+        "evidenceStart": {
+          "raw": [
+            900.31,
+            900.87
+          ],
+          "native": [
+            899.0975,
+            900.8775
+          ],
+          "nativeScore": 0.8369,
+          "sourceProbability": 0.5898278951644897,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:3:51",
+      "time": 911.4625,
+      "evidence": {
+        "start": 911.4625,
+        "reasonStart": "High-confidence I at end of stretched raw interval.",
+        "evidenceStart": {
+          "raw": [
+            910.69,
+            911.49
+          ],
+          "native": [
+            911.4625,
+            911.4625
+          ],
+          "nativeScore": 0.9997,
+          "sourceProbability": 0.9998501539230347,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:4:36",
+      "time": 935.8325,
+      "evidence": {
+        "start": 935.8325,
+        "reasonStart": "Native should moderate confidence followed by I, prior like before; close raw and native end.",
+        "evidenceStart": {
+          "raw": [
+            935.54,
+            935.94
+          ],
+          "native": [
+            935.8325,
+            935.9525
+          ],
+          "nativeScore": 0.662,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:008:4:51",
+      "time": 941.6525,
+      "evidence": {
+        "start": 941.6525,
+        "reasonStart": "Independent focused confirms Well stretched from prior silence ending 941.62; strong CTC.",
+        "evidenceStart": {
+          "raw": [
+            940.82,
+            941.4
+          ],
+          "native": [
+            941.6525,
+            941.7725
+          ],
+          "nativeScore": 0.9995,
+          "sourceProbability": 0.46741145849227905,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-019.json",
+              "matchBlock": 22,
+              "matchedIndex": 0,
+              "word": " well",
+              "start": 939.34,
+              "end": 941.62,
+              "prob": 0.9769534468650818,
+              "context": "or Interstellar and well usually I don't"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:1:26",
+      "time": 965.6025,
+      "evidence": {
+        "start": 965.6025,
+        "reasonStart": "Strong short and, matches raw end.",
+        "evidenceStart": {
+          "raw": [
+            964.72,
+            965.64
+          ],
+          "native": [
+            965.6025,
+            965.6425
+          ],
+          "nativeScore": 0.9775,
+          "sourceProbability": 0.99997878074646,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:1:35",
+      "time": 968.6425,
+      "evidence": {
+        "start": 968.6425,
+        "reasonStart": "Native physics nearly perfect, prior from and next we firmly anchored.",
+        "evidenceStart": {
+          "raw": [
+            967.82,
+            968.92
+          ],
+          "native": [
+            968.6425,
+            968.9425
+          ],
+          "nativeScore": 0.9957,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:1:40",
+      "time": 970.6225,
+      "evidence": {
+        "start": 970.6225,
+        "reasonStart": "Strong short to, CTC follows preceding sure of; raw onset too early.",
+        "evidenceStart": {
+          "raw": [
+            969.94,
+            970.34
+          ],
+          "native": [
+            970.6225,
+            970.6825
+          ],
+          "nativeScore": 0.7551,
+          "sourceProbability": 0.9161355495452881,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:2:13",
+      "time": 991.6525,
+      "evidence": {
+        "start": 991.6525,
+        "reasonStart": "Strong I at native end of raw timestamp; previous phrase anchored.",
+        "evidenceStart": {
+          "raw": [
+            990.78,
+            991.5
+          ],
+          "native": [
+            991.6525,
+            991.6525
+          ],
+          "nativeScore": 0.9961,
+          "sourceProbability": 0.9997288584709167,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:2:24",
+      "time": 995.7525,
+      "evidence": {
+        "start": 995.7525,
+        "reasonStart": "Strong there near raw end, follows movie.",
+        "evidenceStart": {
+          "raw": [
+            994.88,
+            995.82
+          ],
+          "native": [
+            995.7525,
+            995.8725
+          ],
+          "nativeScore": 0.9472,
+          "sourceProbability": 0.9984365105628967,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:2:58",
+      "time": 1006.9825,
+      "evidence": {
+        "start": 1006.9825,
+        "reasonStart": "Independent exact Christopher Nolan’s with stretched Christopher onset 1005.78/end1007.22, previous was and possible uh filler; native onset close to matched word end, context confirmed.",
+        "evidenceStart": {
+          "raw": [
+            1005.74,
+            1007.22
+          ],
+          "native": [
+            1006.9825,
+            1007.3025
+          ],
+          "nativeScore": 0.5045,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-extra-293.json",
+              "matchBlock": 6,
+              "matchedIndex": 0,
+              "word": " christopher",
+              "start": 1005.78,
+              "end": 1007.22,
+              "prob": 0.9640519320964813,
+              "context": "with was uh christopher nolan's version of"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:3:3",
+      "time": 1016.4275,
+      "evidence": {
+        "start": 1016.4275,
+        "reasonStart": "After comparing both clock edges, focused start 1015.56 overlaps prior strong native that end 1015.7475. Native onset 1016.4275 on exact but with score .6666 and corroborated local context preserves speech order; raw/ASR start appears stretched.",
+        "evidenceStart": {
+          "focused": {
+            "file": "ep238-focused-flag-020.json",
+            "matchBlock": 13,
+            "matchedIndex": 2,
+            "word": " but",
+            "start": 1015.56,
+            "end": 1015.7399999999999,
+            "prob": 0.9983676075935364,
+            "context": "that explain that, but the rationale for"
+          },
+          "raw": [
+            1015.73,
+            1015.79
+          ],
+          "native": [
+            1016.4275,
+            1016.5675
+          ],
+          "nativeScore": 0.6666
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:3:24",
+      "time": 1024.5675,
+      "evidence": {
+        "start": 1024.5675,
+        "reasonStart": "Strong short for near raw end and follows him.",
+        "evidenceStart": {
+          "raw": [
+            1023.43,
+            1024.63
+          ],
+          "native": [
+            1024.5675,
+            1024.6675
+          ],
+          "nativeScore": 0.9403,
+          "sourceProbability": 0.9725404977798462,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:3:33",
+      "time": 1028.4275,
+      "evidence": {
+        "start": 1028.4275,
+        "reasonStart": "Native that nearly perfect followed by I, previous form strongly anchored.",
+        "evidenceStart": {
+          "raw": [
+            1027.67,
+            1027.91
+          ],
+          "native": [
+            1028.4275,
+            1028.5475
+          ],
+          "nativeScore": 0.9881,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:009:4:30",
+      "time": 1055.5525,
+      "evidence": {
+        "start": 1055.5525,
+        "reasonStart": "Strong had and preceding that, exact order.",
+        "evidenceStart": {
+          "raw": [
+            1054.88,
+            1055.72
+          ],
+          "native": [
+            1055.5525,
+            1055.6925
+          ],
+          "nativeScore": 0.9974,
+          "sourceProbability": 0.9999631643295288,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:010:2:48",
+      "time": 1121.88,
+      "evidence": {
+        "start": 1121.88,
+        "reasonStart": "Independent clock-extra-327 exact and coming back and forth at 1121.88; strong focus, raw stretched, native weak.",
+        "evidenceStart": {
+          "raw": [
+            1121.48,
+            1122.48
+          ],
+          "native": [
+            1122.4325,
+            1122.4725
+          ],
+          "nativeScore": 0.403,
+          "focused": "ep238-focused-clock-extra-327.json, onset1121.88, prob .91"
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:010:3:49",
+      "time": 1145.53,
+      "evidence": {
+        "start": 1145.53,
+        "reasonStart": "Independent exact And as you mentioned brainstorming with 19 matching words, raw onset identical; weak CTC shifted.",
+        "evidenceStart": {
+          "raw": [
+            1145.53,
+            1146.09
+          ],
+          "native": [
+            1146.0425,
+            1146.0825
+          ],
+          "nativeScore": 0.1398,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-012.json",
+              "matchBlock": 19,
+              "matchedIndex": 8,
+              "word": " And",
+              "start": 1145.53,
+              "end": 1145.97,
+              "prob": 0.7336441874504089,
+              "context": "point of view. And as you mentioned"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:010:3:71",
+      "time": 1156.1025,
+      "evidence": {
+        "start": 1156.1025,
+        "reasonStart": "Focused exact 38-word block, native aligned after speaker Wheeler.",
+        "evidenceStart": {
+          "raw": [
+            1155.41,
+            1156.19
+          ],
+          "native": [
+            1156.1025,
+            1156.2625
+          ],
+          "nativeScore": 0.9701,
+          "sourceProbability": 0.9643183350563049,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-024.json",
+              "matchBlock": 38,
+              "matchedIndex": 9,
+              "word": " about",
+              "start": 1155.3500000000001,
+              "end": 1156.1100000000001,
+              "prob": 0.9009946584701538,
+              "context": "question from Wheeler about what happens with"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:010:4:8",
+      "time": 1162.0025,
+      "evidence": {
+        "start": 1162.0025,
+        "reasonStart": "Focused exact 38-word block, and CTC near end 1161.93; word short after conjecture.",
+        "evidenceStart": {
+          "raw": [
+            1161.67,
+            1162.11
+          ],
+          "native": [
+            1162.0025,
+            1162.0825
+          ],
+          "nativeScore": 0.5221,
+          "sourceProbability": 0.9371404051780701,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-024.json",
+              "matchBlock": 38,
+              "matchedIndex": 27,
+              "word": " and",
+              "start": 1161.43,
+              "end": 1161.93,
+              "prob": 0.9949353337287903,
+              "context": "the Hop Conjecture, and then you also"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:011:2:27",
+      "time": 1235.0025,
+      "evidence": {
+        "start": 1235.0025,
+        "reasonStart": "Strong but after preceding separately; raw starts before previous word ends.",
+        "evidenceStart": {
+          "raw": [
+            1233.86,
+            1234.16
+          ],
+          "native": [
+            1235.0025,
+            1235.1425
+          ],
+          "nativeScore": 0.998,
+          "sourceProbability": 0.9999070167541504,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:011:4:9",
+      "time": 1285.21,
+      "evidence": {
+        "start": 1285.21,
+        "reasonStart": "Independent exact Well onset 1285.21 within .08 native, prior speaker pause.",
+        "evidenceStart": {
+          "raw": [
+            1284.85,
+            1285.37
+          ],
+          "native": [
+            1285.2825,
+            1285.4225
+          ],
+          "nativeScore": 0.3295,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-013.json",
+              "matchBlock": 9,
+              "matchedIndex": 8,
+              "word": " Well,",
+              "start": 1285.2099999999998,
+              "end": 1285.53,
+              "prob": 0.7698540687561035,
+              "context": "home in Pasadena. Well, you were very"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:011:4:35",
+      "time": 1295.7625,
+      "evidence": {
+        "start": 1295.7625,
+        "reasonStart": "Strong which near focused end, raw stretches onset.",
+        "evidenceStart": {
+          "raw": [
+            1295.04,
+            1295.9
+          ],
+          "native": [
+            1295.7625,
+            1295.8825
+          ],
+          "nativeScore": 0.9604,
+          "sourceProbability": 0.999919056892395,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-026.json",
+              "matchBlock": 8,
+              "matchedIndex": 0,
+              "word": " which",
+              "start": 1295.46,
+              "end": 1295.8600000000001,
+              "prob": 0.7168930768966675,
+              "context": "which at some point"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:1:29",
+      "time": 1324.85,
+      "evidence": {
+        "start": 1324.85,
+        "reasonStart": "Exact independently recognized whether at 1324.85, raw close, CTC lower confidence.",
+        "evidenceStart": {
+          "focused": {
+            "file": "ep238-focused-flag-028.json",
+            "matchBlock": 11,
+            "matchedIndex": 0,
+            "word": " whether",
+            "start": 1324.85,
+            "end": 1324.97,
+            "prob": 0.9998218417167664,
+            "context": "-one success. Now, whether it was 30"
+          },
+          "raw": [
+            1324.76,
+            1324.94
+          ],
+          "native": [
+            1324.8625,
+            1325.0225
+          ],
+          "nativeScore": 0.4234
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:1:36",
+      "time": 1327.2225,
+      "evidence": {
+        "start": 1327.2225,
+        "reasonStart": "Exact focused but ends 1327.27 nearly matching CTC 1327.30. Native onset near end of stretched focused word.",
+        "evidenceStart": {
+          "raw": [
+            1326.7,
+            1327.32
+          ],
+          "native": [
+            1327.2225,
+            1327.3025
+          ],
+          "nativeScore": 0.6757,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-028.json",
+              "matchBlock": 11,
+              "matchedIndex": 6,
+              "word": " but",
+              "start": 1326.67,
+              "end": 1327.27,
+              "prob": 0.9987686276435852,
+              "context": "30 or 70%, but at least it"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:2:41",
+      "time": 1361.4625,
+      "evidence": {
+        "start": 1361.4625,
+        "reasonStart": "Exact independent when end 1361.46, raw stretched over preceding investment; native onset after pause, local sequence verified.",
+        "evidenceStart": {
+          "raw": [
+            1360.56,
+            1361.72
+          ],
+          "native": [
+            1361.4625,
+            1361.7025
+          ],
+          "nativeScore": 0.4853,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-014.json",
+              "matchBlock": 23,
+              "matchedIndex": 5,
+              "word": " when",
+              "start": 1360.44,
+              "end": 1361.46,
+              "prob": 0.9190579652786255,
+              "context": "of private investment when federal funding agencies"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:2:53",
+      "time": 1367.6025,
+      "evidence": {
+        "start": 1367.6025,
+        "reasonStart": "Independent confirms And so we made, but focus/ASR onset overlaps prior it; native local onset after prior word, subsequent so/we high score, weak isolated And noted.",
+        "evidenceStart": {
+          "raw": [
+            1366.5,
+            1366.64
+          ],
+          "native": [
+            1367.6025,
+            1367.6625
+          ],
+          "nativeScore": 0.2692,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-014.json",
+              "matchBlock": 23,
+              "matchedIndex": 17,
+              "word": " And",
+              "start": 1366.34,
+              "end": 1366.56,
+              "prob": 0.44295233488082886,
+              "context": "money into it. And so we made"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:4:51",
+      "time": 1428.4125,
+      "evidence": {
+        "start": 1428.4125,
+        "reasonStart": "Native when nearly perfect after 2001 and short pause.",
+        "evidenceStart": {
+          "raw": [
+            1427.68,
+            1428.48
+          ],
+          "native": [
+            1428.4125,
+            1428.5125
+          ],
+          "nativeScore": 0.9978,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:012:5:17",
+      "time": 1437.3875,
+      "evidence": {
+        "start": 1437.3875,
+        "reasonStart": "High native next at end of stretched raw start, sequence anchored.",
+        "evidenceStart": {
+          "raw": [
+            1436.47,
+            1437.61
+          ],
+          "native": [
+            1437.3875,
+            1437.6075
+          ],
+          "nativeScore": 0.9959,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:1:14",
+      "time": 1441.7075,
+      "evidence": {
+        "start": 1441.7075,
+        "reasonStart": "Exact independent we ends 1441.72; native starts after preceding strongly anchored something which belongs previous source row.",
+        "evidenceStart": {
+          "raw": [
+            1441.04,
+            1441.84
+          ],
+          "native": [
+            1441.7075,
+            1441.8475
+          ],
+          "nativeScore": 0.4103,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-015.json",
+              "matchBlock": 12,
+              "matchedIndex": 1,
+              "word": " we",
+              "start": 1441.48,
+              "end": 1441.72,
+              "prob": 0.9913902282714844,
+              "context": "things like something we considered impossible at"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:1:44",
+      "time": 1453.9525,
+      "evidence": {
+        "start": 1453.9525,
+        "reasonStart": "Native was near raw end high score, prior myself confidently before.",
+        "evidenceStart": {
+          "raw": [
+            1453.17,
+            1454.15
+          ],
+          "native": [
+            1453.9525,
+            1454.0925
+          ],
+          "nativeScore": 0.9913,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:1:49",
+      "time": 1456.4325,
+      "evidence": {
+        "start": 1456.4325,
+        "reasonStart": "Strong to follows beginning; raw begins earlier than previous word end.",
+        "evidenceStart": {
+          "raw": [
+            1455.73,
+            1456.53
+          ],
+          "native": [
+            1456.4325,
+            1456.5125
+          ],
+          "nativeScore": 0.9999,
+          "sourceProbability": 0.9874496459960938,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:1:54",
+      "time": 1459.8125,
+      "evidence": {
+        "start": 1459.8125,
+        "reasonStart": "Native and moderate confidence near raw end, adjacent preceding opportunities and evaluate are strong.",
+        "evidenceStart": {
+          "raw": [
+            1458.63,
+            1459.85
+          ],
+          "native": [
+            1459.8125,
+            1459.8525
+          ],
+          "nativeScore": 0.6409,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:2:12",
+      "time": 1471.5425,
+      "evidence": {
+        "start": 1471.5425,
+        "reasonStart": "Strong until near raw end, after waves.",
+        "evidenceStart": {
+          "raw": [
+            1470.66,
+            1471.68
+          ],
+          "native": [
+            1471.5425,
+            1471.8225
+          ],
+          "nativeScore": 0.9862,
+          "sourceProbability": 0.8663005828857422,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:2:34",
+      "time": 1482.3725,
+      "evidence": {
+        "start": 1482.3725,
+        "reasonStart": "Independent exact and, native high score aligned near matched focus end.",
+        "evidenceStart": {
+          "raw": [
+            1481.52,
+            1482.46
+          ],
+          "native": [
+            1482.3725,
+            1482.4325
+          ],
+          "nativeScore": 0.8423,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-030.json",
+              "matchBlock": 30,
+              "matchedIndex": 28,
+              "word": " and",
+              "start": 1481.44,
+              "end": 1482.38,
+              "prob": 0.9603708386421204,
+              "context": "talking with him and Vladimir Berginsky in"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:2:45",
+      "time": 1488.3125,
+      "evidence": {
+        "start": 1488.3125,
+        "reasonStart": "Strong to near raw end after own.",
+        "evidenceStart": {
+          "raw": [
+            1487.34,
+            1488.36
+          ],
+          "native": [
+            1488.3125,
+            1488.4125
+          ],
+          "nativeScore": 0.9667,
+          "sourceProbability": 0.9915659427642822,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:013:4:15",
+      "time": 1530.5825,
+      "evidence": {
+        "start": 1530.5825,
+        "reasonStart": "Strong depending after light; raw onset absorbs silence.",
+        "evidenceStart": {
+          "raw": [
+            1529.92,
+            1530.76
+          ],
+          "native": [
+            1530.5825,
+            1531.0025
+          ],
+          "nativeScore": 0.9956,
+          "sourceProbability": 0.8721398115158081,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:1:41",
+      "time": 1572.78,
+      "evidence": {
+        "start": 1572.78,
+        "reasonStart": "Exact independent so at 1572.78; native matching weak, previous 50 ends 1571.48.",
+        "evidenceStart": {
+          "raw": [
+            1572.4,
+            1572.92
+          ],
+          "native": [
+            1572.4825,
+            1572.6625
+          ],
+          "nativeScore": 0.0556,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-033.json",
+              "matchBlock": 22,
+              "matchedIndex": 0,
+              "word": " so",
+              "start": 1572.7800000000002,
+              "end": 1572.88,
+              "prob": 0.9029794931411743,
+              "context": "you're telling me so what do you"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:1:70",
+      "time": 1580.48,
+      "evidence": {
+        "start": 1580.48,
+        "reasonStart": "Focused I starts 1580.40, raw 1580.48, both close and previous you native ends 1580.4225; native single character late/weak.",
+        "evidenceStart": {
+          "raw": [
+            1580.48,
+            1581.38
+          ],
+          "native": [
+            1581.3825,
+            1581.3825
+          ],
+          "nativeScore": 0.3926,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-033.json",
+              "matchBlock": 18,
+              "matchedIndex": 4,
+              "word": " I",
+              "start": 1580.4,
+              "end": 1581.0,
+              "prob": 0.9785112738609314,
+              "context": "won't blame you I don't have enough"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:2:49",
+      "time": 1607.1825,
+      "evidence": {
+        "start": 1607.1825,
+        "reasonStart": "Native to high score between years and make, raw onset early.",
+        "evidenceStart": {
+          "raw": [
+            1606.44,
+            1606.76
+          ],
+          "native": [
+            1607.1825,
+            1607.2425
+          ],
+          "nativeScore": 0.985,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:3:8",
+      "time": 1615.6125,
+      "evidence": {
+        "start": 1615.6125,
+        "reasonStart": "Strong Not after quickly and pause, raw stretched.",
+        "evidenceStart": {
+          "raw": [
+            1614.78,
+            1615.42
+          ],
+          "native": [
+            1615.6125,
+            1615.7925
+          ],
+          "nativeScore": 0.9383,
+          "sourceProbability": 0.9969357252120972,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:3:26",
+      "time": 1623.1725,
+      "evidence": {
+        "start": 1623.1725,
+        "reasonStart": "Native for high score near raw end, previous career and 10 clear.",
+        "evidenceStart": {
+          "raw": [
+            1622.04,
+            1623.28
+          ],
+          "native": [
+            1623.1725,
+            1623.3525
+          ],
+          "nativeScore": 0.8117,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:014:3:56",
+      "time": 1636.68,
+      "evidence": {
+        "start": 1636.68,
+        "reasonStart": "Independent exact looking start 1636.68 and 4-word context, previous is ends 1635.84; low native score and stretched raw start.",
+        "evidenceStart": {
+          "raw": [
+            1635.88,
+            1637.4
+          ],
+          "native": [
+            1637.2425,
+            1637.5025
+          ],
+          "nativeScore": 0.296,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-017.json",
+              "matchBlock": 4,
+              "matchedIndex": 0,
+              "word": " looking",
+              "start": 1636.68,
+              "end": 1637.2800000000002,
+              "prob": 0.9881392121315002,
+              "context": "first step was looking at things like"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:2:7",
+      "time": 1706.52,
+      "evidence": {
+        "start": 1706.52,
+        "reasonStart": "Exact focused And matches raw onset within .16 seconds, weak native word score.",
+        "evidenceStart": {
+          "raw": [
+            1706.68,
+            1707.2
+          ],
+          "native": [
+            1707.1175,
+            1707.1975
+          ],
+          "nativeScore": 0.1837,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-035.json",
+              "matchBlock": 47,
+              "matchedIndex": 6,
+              "word": " And",
+              "start": 1706.52,
+              "end": 1707.04,
+              "prob": 0.917772114276886,
+              "context": "of doing it. And the interesting thing"
+            }
+          ]
+        },
+        "end": 1710.02,
+        "reasonEnd": "Exact focused NSF end 1710.02, raw 1710.10; native acronym stretches beyond word.",
+        "evidenceEnd": {
+          "raw": [
+            1709.52,
+            1710.1
+          ],
+          "native": [
+            1709.5775,
+            1710.9375
+          ],
+          "nativeScore": 0.463,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-035.json",
+              "matchBlock": 47,
+              "matchedIndex": 15,
+              "word": " NSF,",
+              "start": 1709.44,
+              "end": 1710.02,
+              "prob": 0.9999001026153564,
+              "context": "funding officer at NSF, he didn't tell"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:2:17",
+      "time": 1711.5575,
+      "evidence": {
+        "start": 1711.5575,
+        "reasonStart": "Strong he after NSF; raw begins during prior NSF.",
+        "evidenceStart": {
+          "raw": [
+            1710.2,
+            1710.5
+          ],
+          "native": [
+            1711.5575,
+            1711.5975
+          ],
+          "nativeScore": 0.917,
+          "sourceProbability": 0.9997476935386658,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:2:27",
+      "time": 1715.8775,
+      "evidence": {
+        "start": 1715.8775,
+        "reasonStart": "Strong why near raw end; preceding people clear.",
+        "evidenceStart": {
+          "raw": [
+            1714.84,
+            1716.02
+          ],
+          "native": [
+            1715.8775,
+            1716.0175
+          ],
+          "nativeScore": 0.9644,
+          "sourceProbability": 0.9377598762512207,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:2:36",
+      "time": 1718.6775,
+      "evidence": {
+        "start": 1718.6775,
+        "reasonStart": "Strong He after prior question, raw begins during pause.",
+        "evidenceStart": {
+          "raw": [
+            1717.94,
+            1718.46
+          ],
+          "native": [
+            1718.6775,
+            1718.7375
+          ],
+          "nativeScore": 0.9552,
+          "sourceProbability": 0.9886422753334045,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:3:45",
+      "time": 1754.1125,
+      "evidence": {
+        "start": 1754.1125,
+        "reasonStart": "Native worked high score after prior was and long pause.",
+        "evidenceStart": {
+          "raw": [
+            1753.1,
+            1754.26
+          ],
+          "native": [
+            1754.1125,
+            1754.2925
+          ],
+          "nativeScore": 0.9793,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:015:5:1",
+      "time": 1792.8225,
+      "evidence": {
+        "start": 1792.8225,
+        "reasonStart": "Strong In near raw end.",
+        "evidenceStart": {
+          "raw": [
+            1792.11,
+            1792.83
+          ],
+          "native": [
+            1792.8225,
+            1792.8425
+          ],
+          "nativeScore": 0.9988,
+          "sourceProbability": 0.5484318733215332,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:1:19",
+      "time": 1804.5025,
+      "evidence": {
+        "start": 1804.5025,
+        "reasonStart": "Strong But near raw end.",
+        "evidenceStart": {
+          "raw": [
+            1803.84,
+            1804.56
+          ],
+          "native": [
+            1804.5025,
+            1804.6025
+          ],
+          "nativeScore": 0.8669,
+          "sourceProbability": 0.9445322155952454,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:1:38",
+      "time": 1814.4425,
+      "evidence": {
+        "start": 1814.4425,
+        "reasonStart": "Native But moderate confidence near raw end, preceding difficult and following the strong.",
+        "evidenceStart": {
+          "raw": [
+            1813.91,
+            1814.55
+          ],
+          "native": [
+            1814.4425,
+            1814.5625
+          ],
+          "nativeScore": 0.4944,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:1:48",
+      "time": 1820.0225,
+      "evidence": {
+        "start": 1820.0225,
+        "reasonStart": "Strong In after previous phrase; raw starts early.",
+        "evidenceStart": {
+          "raw": [
+            1819.19,
+            1819.83
+          ],
+          "native": [
+            1820.0225,
+            1820.0425
+          ],
+          "nativeScore": 0.997,
+          "sourceProbability": 0.9755801558494568,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:2:10",
+      "time": 1833.2925,
+      "evidence": {
+        "start": 1833.2925,
+        "reasonStart": "Native that high score near raw end, after engineering.",
+        "evidenceStart": {
+          "raw": [
+            1832.57,
+            1833.41
+          ],
+          "native": [
+            1833.2925,
+            1833.4125
+          ],
+          "nativeScore": 0.974,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:3:59",
+      "time": 1881.2225,
+      "evidence": {
+        "start": 1881.2225,
+        "reasonStart": "Native So moderate confidence at raw end after process; next hopefully distinct.",
+        "evidenceStart": {
+          "raw": [
+            1880.73,
+            1881.29
+          ],
+          "native": [
+            1881.2225,
+            1881.2825
+          ],
+          "nativeScore": 0.6146,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:016:4:75",
+      "time": 1908.1125,
+      "evidence": {
+        "start": 1908.1125,
+        "reasonStart": "Native And moderate confidence close raw end after start, next I clear.",
+        "evidenceStart": {
+          "raw": [
+            1907.69,
+            1908.13
+          ],
+          "native": [
+            1908.1125,
+            1908.1525
+          ],
+          "nativeScore": 0.698,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:017:1:9",
+      "time": 1921.3125,
+      "evidence": {
+        "start": 1921.3125,
+        "reasonStart": "Independent clock-021 if at 1921.88–1922.40; raw repeated false start if it’s if, native first if spans 1921.31–1922.45 after thoroughly. Use earliest supported native start, uncertainty on filler only.",
+        "evidenceStart": {
+          "raw": [
+            1920.58,
+            1922.5
+          ],
+          "native": [
+            1921.3125,
+            1922.4525
+          ],
+          "nativeScore": 0.1934,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:017:2:1",
+      "time": 1926.8725,
+      "evidence": {
+        "start": 1926.8725,
+        "reasonStart": "Exact independent and ends 1926.78, native onset 1926.87 after preceding ambitious, raw onset too early; following strong anchors.",
+        "evidenceStart": {
+          "raw": [
+            1926.0,
+            1926.92
+          ],
+          "native": [
+            1926.8725,
+            1926.9125
+          ],
+          "nativeScore": 0.5403,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-021.json",
+              "matchBlock": 27,
+              "matchedIndex": 6,
+              "word": " and",
+              "start": 1926.22,
+              "end": 1926.78,
+              "prob": 0.8315547704696655,
+              "context": "are really ambitious, and that means working"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceFirst": "en:017:3:1",
+      "time": 1931.7725,
+      "evidence": {
+        "start": 1931.7725,
+        "reasonStart": "Independent clock-021 confirms thanks begins 1931.80; raw yeah and native 1931.77 short interjection, independent omits it, use local anchored timing without overclaiming word.",
+        "evidenceStart": {
+          "raw": [
+            1931.64,
+            1931.94
+          ],
+          "native": [
+            1931.7725,
+            1931.9125
+          ],
+          "nativeScore": 0.2304,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceFirst": "sk:017:9:1",
+      "time": 1953.5125,
+      "evidence": {
+        "start": 1953.5125,
+        "reasonStart": "Both native/ASR agree within 0.03 seconds for short Slovak No, weak isolated word but same clock.",
+        "evidenceStart": {
+          "raw": [
+            1953.54,
+            1953.6
+          ],
+          "native": [
+            1953.5125,
+            1953.5325
+          ],
+          "nativeScore": 0.1246,
+          "sourceProbability": 0.404806911945343,
+          "focusedContext": []
+        }
+      }
+    }
+  ],
+  "manualEndDecisions": [
+    {
+      "sourceLast": "en:003:3:23",
+      "time": 304.0025,
+      "evidence": {
+        "end": 304.0025,
+        "reasonEnd": "Independent clock-002 matches phrase boundary 303.95 though disputed wording, CTC and raw agree within .06.",
+        "evidenceEnd": {
+          "raw": [
+            303.59,
+            303.95
+          ],
+          "native": [
+            303.6225,
+            304.0025
+          ],
+          "nativeScore": 0.5549,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:004:2:17",
+      "time": 395.01,
+      "evidence": {
+        "start": 391.8475,
+        "reasonStart": "Native areas high score near raw end, adjacent on/in and order clear.",
+        "evidenceStart": {
+          "raw": [
+            391.15,
+            392.19
+          ],
+          "native": [
+            391.8475,
+            392.1875
+          ],
+          "nativeScore": 0.8202,
+          "focusedContext": []
+        },
+        "end": 395.01,
+        "reasonEnd": "Independent clock-003 ends previous sentence 394.85, raw 395.01; native tail stretches into silence toward 396.79.",
+        "evidenceEnd": {
+          "raw": [
+            394.65,
+            395.01
+          ],
+          "native": [
+            394.7475,
+            396.7875
+          ],
+          "nativeScore": 0.4771,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:004:2:26",
+      "time": 401.39,
+      "evidence": {
+        "start": 396.63,
+        "reasonStart": "Independent clock-003 starts This 396.63, raw 396.65; weak native drift.",
+        "evidenceStart": {
+          "raw": [
+            396.65,
+            397.41
+          ],
+          "native": [
+            398.0875,
+            398.5675
+          ],
+          "nativeScore": 0.3773,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-003.json",
+              "matchBlock": 1,
+              "matchedIndex": 0,
+              "word": " This",
+              "start": 396.63,
+              "end": 397.11,
+              "prob": 0.7638704776763916,
+              "context": "are not proud. This is how I"
+            }
+          ]
+        },
+        "end": 401.39,
+        "reasonEnd": "Exact independent physics end 401.39, supported by raw 401.51 and native 401.53.",
+        "evidenceEnd": {
+          "raw": [
+            401.09,
+            401.51
+          ],
+          "native": [
+            401.2675,
+            401.5275
+          ],
+          "nativeScore": 0.1015,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-003.json",
+              "matchBlock": 9,
+              "matchedIndex": 0,
+              "word": " physics.",
+              "start": 401.19,
+              "end": 401.39,
+              "prob": 0.9998483657836914,
+              "context": "the art of physics. It's the most"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:004:2:52",
+      "time": 414.95,
+      "evidence": {
+        "end": 414.95,
+        "reasonEnd": "Independent clock-004 exact on end 414.95 and raw 415.07; native stretched.",
+        "evidenceEnd": {
+          "raw": [
+            414.75,
+            415.07
+          ],
+          "native": [
+            415.8625,
+            415.9025
+          ],
+          "nativeScore": 0.4895,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-004.json",
+              "matchBlock": 7,
+              "matchedIndex": 6,
+              "word": " on",
+              "start": 414.63,
+              "end": 414.95,
+              "prob": 0.9962891340255737,
+              "context": "understand what's going on and very sensitive"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:005:3:60",
+      "time": 561.99,
+      "evidence": {
+        "end": 561.99,
+        "reasonEnd": "Strong independent exact are end 561.99 matches native 562.05.",
+        "evidenceEnd": {
+          "raw": [
+            561.95,
+            562.49
+          ],
+          "native": [
+            561.9925,
+            562.0525
+          ],
+          "nativeScore": 0.425,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-006.json",
+              "matchBlock": 8,
+              "matchedIndex": 7,
+              "word": " are",
+              "start": 561.8725000000001,
+              "end": 561.9925000000001,
+              "prob": 0.9996438026428223,
+              "context": "space times that are non -causal space"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:006:1:40",
+      "time": 613.1425,
+      "evidence": {
+        "start": 611.2825,
+        "reasonStart": "Strong CTC But, preceding was ends later than raw onset.",
+        "evidenceStart": {
+          "raw": [
+            610.26,
+            611.34
+          ],
+          "native": [
+            611.2825,
+            611.3825
+          ],
+          "nativeScore": 0.8252,
+          "sourceProbability": 0.8574269413948059,
+          "focusedContext": []
+        },
+        "end": 613.1425,
+        "reasonEnd": "Strong native so, raw end stretched into ensuing speaker start.",
+        "evidenceEnd": {
+          "raw": [
+            613.02,
+            614.12
+          ],
+          "native": [
+            613.0225,
+            613.1425
+          ],
+          "nativeScore": 0.9849,
+          "sourceProbability": 0.9755813479423523,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:006:1:43",
+      "time": 615.2,
+      "evidence": {
+        "end": 615.2,
+        "reasonEnd": "Independent exact stubborn end 615.20 aligns raw 615.26; native weak and stretched.",
+        "evidenceEnd": {
+          "raw": [
+            614.88,
+            615.26
+          ],
+          "native": [
+            614.9625,
+            615.6225
+          ],
+          "nativeScore": 0.3897,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-007.json",
+              "matchBlock": 19,
+              "matchedIndex": 5,
+              "word": " stubborn",
+              "start": 614.78,
+              "end": 615.2,
+              "prob": 0.9973161816596985,
+              "context": "so I'm more stubborn I'm even more"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:006:1:58",
+      "time": 620.28,
+      "evidence": {
+        "end": 620.28,
+        "reasonEnd": "Clock-007 independently confirms believe followed by separate okay through 620.50, weak raw in it-tail. Retain raw end 620.28 before next actual phrase, explicitly uncertain short syllable.",
+        "evidenceEnd": {
+          "raw": [
+            620.24,
+            620.28
+          ],
+          "native": [
+            620.5825,
+            620.7225
+          ],
+          "nativeScore": 0.3589,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:006:3:23",
+      "time": 665.5,
+      "evidence": {
+        "end": 665.5,
+        "reasonEnd": "Independent clock-008 sense end 665.50, close raw and native onset; CTC tail stretched.",
+        "evidenceEnd": {
+          "raw": [
+            665.26,
+            665.8
+          ],
+          "native": [
+            665.4325,
+            666.2525
+          ],
+          "nativeScore": 0.503,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-008.json",
+              "matchBlock": 8,
+              "matchedIndex": 2,
+              "word": " sense.",
+              "start": 665.12,
+              "end": 665.5,
+              "prob": 0.6113647818565369,
+              "context": "at a local sense. So there's an"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:007:2:11",
+      "time": 751.06,
+      "evidence": {
+        "end": 751.06,
+        "reasonEnd": "Exact focused it ends 751.06 and raw end 751.14; native shifted late.",
+        "evidenceEnd": {
+          "raw": [
+            750.96,
+            751.14
+          ],
+          "native": [
+            751.6525,
+            751.6925
+          ],
+          "nativeScore": 0.471,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-016.json",
+              "matchBlock": 17,
+              "matchedIndex": 16,
+              "word": " it",
+              "start": 750.7800000000001,
+              "end": 751.0600000000001,
+              "prob": 0.9785317182540894,
+              "context": "would normally divide it as toward the"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:008:3:9",
+      "time": 894.07,
+      "evidence": {
+        "end": 894.07,
+        "reasonEnd": "Independent exact and in sequence challenge me on things I might claim and force…; end 894.07 close raw 894.17, native weak.",
+        "evidenceEnd": {
+          "raw": [
+            893.87,
+            894.17
+          ],
+          "native": [
+            894.8375,
+            894.8775
+          ],
+          "nativeScore": 0.4209,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-009.json",
+              "matchBlock": 24,
+              "matchedIndex": 8,
+              "word": " and",
+              "start": 893.7099999999999,
+              "end": 894.0699999999999,
+              "prob": 0.8318143486976624,
+              "context": "I might claim and force me to"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:008:4:27",
+      "time": 931.72,
+      "evidence": {
+        "end": 931.72,
+        "reasonEnd": "Independent previous phrase ending 931.72, ASR misrecognizes Nolan as Miller but surrounding words match; raw end 931.86, native weak.",
+        "evidenceEnd": {
+          "raw": [
+            931.58,
+            931.86
+          ],
+          "native": [
+            931.7325,
+            932.3725
+          ],
+          "nativeScore": 0.1326,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:009:1:57",
+      "time": 976.12,
+      "evidence": {
+        "end": 976.12,
+        "reasonEnd": "Independent exact movie end 976.12 and raw976.18, CTC extended into three-second silent gap.",
+        "evidenceEnd": {
+          "raw": [
+            975.94,
+            976.18
+          ],
+          "native": [
+            975.9925,
+            979.2925
+          ],
+          "nativeScore": 0.6757,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-clock-011.json",
+              "matchBlock": 15,
+              "matchedIndex": 7,
+              "word": " movie?",
+              "start": 975.88,
+              "end": 976.12,
+              "prob": 0.9998914003372192,
+              "context": "hypothetical for the movie? I don't think"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceLast": "en:009:4:29",
+      "time": 1055.4125,
+      "evidence": {
+        "end": 1055.4125,
+        "reasonEnd": "Strong that ending immediately before had, raw ends before native starts.",
+        "evidenceEnd": {
+          "raw": [
+            1054.68,
+            1054.88
+          ],
+          "native": [
+            1055.3125,
+            1055.4125
+          ],
+          "nativeScore": 0.7489,
+          "sourceProbability": 0.7457680702209473,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:009:5:11",
+      "time": 1078.24,
+      "evidence": {
+        "end": 1078.24,
+        "reasonEnd": "Independent interruption finish end 1078.24 matches raw; weak CTC stretches into next turn.",
+        "evidenceEnd": {
+          "focused": {
+            "file": "ep238-focused-flag-022.json",
+            "matchBlock": 10,
+            "matchedIndex": 1,
+            "word": " finish",
+            "start": 1077.52,
+            "end": 1078.24,
+            "prob": 0.9995637536048889,
+            "context": "some point please finish it's just to"
+          },
+          "raw": [
+            1078.04,
+            1078.32
+          ],
+          "native": [
+            1079.0925,
+            1079.8325
+          ],
+          "nativeScore": 0.1517
+        }
+      }
+    },
+    {
+      "sourceLast": "en:010:4:88",
+      "time": 1189.8225,
+      "evidence": {
+        "end": 1189.8225,
+        "reasonEnd": "Strong native just; raw extends into pause.",
+        "evidenceEnd": {
+          "raw": [
+            1189.57,
+            1190.49
+          ],
+          "native": [
+            1189.6425,
+            1189.8225
+          ],
+          "nativeScore": 0.7858,
+          "sourceProbability": 0.9370754361152649,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:011:4:47",
+      "time": 1300.4125,
+      "evidence": {
+        "end": 1300.4125,
+        "reasonEnd": "Independent tight flag50 confirms impossible before but, native and raw end within .03 seconds; raw misrecognizes final syllables, timing valid.",
+        "evidenceEnd": {
+          "raw": [
+            1300.18,
+            1300.44
+          ],
+          "native": [
+            1300.3325,
+            1300.4125
+          ],
+          "nativeScore": 0.4132,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:015:1:43",
+      "time": 1693.5525,
+      "evidence": {
+        "end": 1693.5525,
+        "reasonEnd": "High-score short pronoun I (interrupted) after experimenters; no long ASR hold.",
+        "evidenceEnd": {
+          "raw": [
+            1693.46,
+            1694.26
+          ],
+          "native": [
+            1693.5525,
+            1693.5525
+          ],
+          "nativeScore": 0.9996,
+          "sourceProbability": 0.6545225083827972,
+          "focusedContext": []
+        }
+      }
+    },
+    {
+      "sourceLast": "en:015:2:16",
+      "time": 1710.02,
+      "evidence": {
+        "start": 1706.52,
+        "reasonStart": "Exact focused And matches raw onset within .16 seconds, weak native word score.",
+        "evidenceStart": {
+          "raw": [
+            1706.68,
+            1707.2
+          ],
+          "native": [
+            1707.1175,
+            1707.1975
+          ],
+          "nativeScore": 0.1837,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-035.json",
+              "matchBlock": 47,
+              "matchedIndex": 6,
+              "word": " And",
+              "start": 1706.52,
+              "end": 1707.04,
+              "prob": 0.917772114276886,
+              "context": "of doing it. And the interesting thing"
+            }
+          ]
+        },
+        "end": 1710.02,
+        "reasonEnd": "Exact focused NSF end 1710.02, raw 1710.10; native acronym stretches beyond word.",
+        "evidenceEnd": {
+          "raw": [
+            1709.52,
+            1710.1
+          ],
+          "native": [
+            1709.5775,
+            1710.9375
+          ],
+          "nativeScore": 0.463,
+          "focusedContext": [
+            {
+              "file": "ep238-focused-flag-035.json",
+              "matchBlock": 47,
+              "matchedIndex": 15,
+              "word": " NSF,",
+              "start": 1709.44,
+              "end": 1710.02,
+              "prob": 0.9999001026153564,
+              "context": "funding officer at NSF, he didn't tell"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "recoveredSourcePrefixes": [],
+  "sourceBoundLayoutSplits": 225,
+  "layoutWordingDecisions": {
+    "splits": "ep238 source-bound manual split plans; actual cross-font candidate selections in final proof"
+  },
+  "sourceGapDecisions": [
+    {
+      "sourceLast": "en:009:1:57",
+      "nextSourceFirst": "en:009:1:58",
+      "speechEnd": 976.12,
+      "nextSpeechStart": 980.4525,
+      "keepGap": false,
+      "reason": "Real conversational pause after question, keep prior subtitle visible through pause as requested.",
+      "evidence": "Independent original audio clock-011 shows question ends 976.12 and no speech until answer onset; native CTC then anchors exact answer I and following words."
+    },
+    {
+      "sourceLast": "sk:017:10:6",
+      "nextSourceFirst": "sk:017:11:1",
+      "speechEnd": 1956.8125,
+      "nextSpeechStart": 1963.5325,
+      "keepGap": true,
+      "reason": "Spoken episode ends with goodbye; subsequent separately spoken Všesvet cross-promo begins after a non-speech transition. Do not retain goodbye over the separate program.",
+      "evidence": "Independent VAD gap-outro-promo ends goodbye at 1956.74 with no intervening speech, independent focus flag42 begins promo 1963.02; native edges match respective portions."
+    }
+  ],
+  "referenceProof": {
+    "status": "verified earlier published episode reference; final exact caption and chapter anchored",
+    "targetEpisode": 236,
+    "targetGuid": "vedatorskypodcast.podbean.com/312b7f3b-7ee5-36e7-a20f-078b78685100",
+    "targetReleased": "18 June 2024",
+    "targetUrl": "https://bernio.cz/vedator/#episode=236",
+    "targetCaptionHash": "0b329c1984fc50f9f96b52b2df7604f1eb5878c27aa964871f149925d8c8dab9",
+    "targetEvidenceCueTimes": [
+      2767.282,
+      2771.262
+    ],
+    "targetEvidenceMeaning": "Steven Chu stated it will take half to three quarters of a century to turn the ship; same distinctive 75-year ship metaphor in current host discussion. Prior #236 interview published before #238. Reference supported by exact specific match rather than thematic similarity.",
+    "sourceEpisode": 238,
+    "sourceWordIds": [
+      "en:015:4:45",
+      "en:015:4:46",
+      "en:015:4:47",
+      "en:015:4:48",
+      "en:015:4:49",
+      "en:015:4:50",
+      "en:015:4:51",
+      "en:015:4:52",
+      "en:015:4:53",
+      "en:015:4:54",
+      "en:015:4:55",
+      "en:015:4:56",
+      "en:015:4:57",
+      "en:015:4:58"
+    ],
+    "sourceDraftTime": 1777.11,
+    "chapterAtCandidate": 1645,
+    "chapterTitle": "Jakou radu dává Thorne pro velmi dlouhé a ambiciózní projekty?",
+    "otherMentions": "Full review completed: Jane Goodall upcoming STARMUS for Schools talk, films, books and scientific people: not eligible prior Vedátor episodes without unique earlier podcast evidence.",
+    "chapterAtVerified": 1645,
+    "sourceCueCandidate": 380,
+    "nativeCandidateAt": 1777.5425,
+    "exactSelectedPhrase": {
+      "cs": "Od Stevena Chua",
+      "sk": "Od Stevena Chua"
+    },
+    "sourceContext": "Wider remarks about time to turn the ship in climate action followed by asking courage for long-term projects. The final chapter at 27:25 explicitly covers long-horizon projects and Thorne’s advice. Read earlier Chu exact speech and matching release dates.",
+    "at": 1777.543,
+    "chapterAt": 1645,
+    "sourceCue": 525,
+    "sourceFirst": "en:015:4:45",
+    "sourceLast": "en:015:4:49"
+  },
+  "youtubeAcousticEquivalence": "Not independently established: verified official ID and duration, standard auto-caption fetch empty. All timings from registered original RSS MP3.",
+  "layoutProofSha256": "fe221c340ae6e1e990885502575dda3711c7c6d1733322c3d1279e7ecf299a5c"
+}

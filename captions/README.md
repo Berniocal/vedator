@@ -375,6 +375,9 @@ Na Janovo přání používej v titulcích pro částicová zařízení „urych
 
 960 českých a slovenských bloků vychází z doloženého nativního slovního časování anglického rozhovoru a slovenského úvodu/závěru. Audit zahrnuje 7 294 zdrojových slov, 208 nativních skupin, 95 redakčních rozhodnutí, 110 ověřených začátků a 24 konců, sedm rozhodnutí o mezerách (zachovány dvě skutečné programové mezery), přesný MP3 index s 3 139 kotvami a úplnou mobilní kontrolu ve třech fontových sadách. Oba SRT mají totožný text a časy jako JSON. Nezávislé akustické ověření shody YouTube s MP3 ani úplný lidský poslech netvrdíme. Nebyla nalezena jednoznačná zmínka o dříve vydané epizodě, která by opravňovala nový odkaz. Shrnutí zachovává 25 původních kapitol a doplňuje jednu původním zvukem doloženou kapitolu v čase 49:36.
 
+### Epizoda 238 – Kip Thorne (STARMUS)
+
+České a slovenské titulky z původního registrovaného RSS MP3. 593 dvojjazyčných úseků, 4 627 zdrojových slov, nezávislé časování a kontrola skutečného mobilního zobrazení ve třech sadách písem. Původní MP3 má délku 1989,955918 s. YouTube ID je ověřené, shoda zvukových stop nikoli. Odkaz na dřívější rozhovor se Stevenem Chuem (236) je doložen konkrétní pasáží v obou nahrávkách.
 
 ## Díl 368 – Fotky černých děr (23. 12. 2026)
 
