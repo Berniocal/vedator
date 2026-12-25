@@ -30,3 +30,4 @@ html=html[:m.start(2)]+json.dumps(d,ensure_ascii=False,separators=(',',':'))+htm
 print('917 findings; main and episode368 preserved; only 367 audit supplemented.')
 
 # Keep source-identity assertions in sync with two added public plans.
+# Reconciled expression uses originalFindings plus the two reviewed source identities.
