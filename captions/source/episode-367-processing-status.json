@@ -6,12 +6,12 @@
   "link": "https://vedatorskypodcast.podigee.io/411-vedatorsky-podcast-367-kvantove-snurky",
   "guid": "ad70f394d02418208e3ba3abca1656ac",
   "audio": "https://audio.podigee-cdn.net/2675388-m-59ca03e96dc72a60d0ad9dfb9230ba3a.mp3?source=feed",
-  "status": "native-content-live-youtube-source-archive-pending",
+  "status": "native-content-live-youtube-source-archived-review-pending",
   "sourceFeed": "https://vedatorskypodcast.podigee.io/feed/mp3",
   "checkedAt": "2026-12-25",
   "officialArticle": "https://vedator.space/vedatorsky-podcast-367-kvantove-snurky/",
   "videoVerification": "Official Vedátor SK Atom feed confirms video ID, channel and episode title; MP3 vs YouTube acoustic clock not compared.",
-  "sourceRepositorySHA": "58fdc4be742c21f93079f32b4e3c6f93f80c936a",
+  "sourceRepositorySHA": "1f4a666eb6e142452c9b20659b8026d1b7377418",
   "sourceSrt": "captions/episode-367.sk.srt",
   "sourceSrtSha256": "49fa5ce515315e5afd1244af667b69790f190b10924cb4245ace75403f58ab9f",
   "fullRead": true,
@@ -27,8 +27,8 @@
   "published": true,
   "blockers": [
     {
-      "type": "youtube-source-archive",
-      "reason": "Direct SK caption endpoint returns 0 bytes; standard yt-dlp ends with HTTP 403. No YouTube SRT or hash obtained."
+      "type": "youtube-native-editorial-and-acoustic-comparison",
+      "reason": "Original YouTube SK SRT obtained and archived, but not yet read in full or independently compared acoustically against native RSS MP3. Do not equate metadata/structure checks with full editorial or acoustic review."
     }
   ],
   "seriesReview": {
@@ -42,7 +42,7 @@
     ],
     "verifiedAgainst": "full native transcript and deployed data"
   },
-  "nextAction": "Finish PR423 conflict resolution and exact-head CI/deploy, then source YouTube SRT and acoustic equivalence for 367 before starting 369. Existing manually published 368 must be preserved.",
+  "nextAction": "Finish exact-head PR423 CI and deployment. Then read full newly archived YouTube SRT, compare content/timing against existing native captions and resolve unverified 24:19 reference before 369. Preserve manual 368.",
   "priorEpisode366": {
     "complete": true,
     "merge": "ec36e08b6e70ce7fe02e23490b9e20120f5c8419",
@@ -85,14 +85,22 @@
   "sourceSrtOrigin": "Original publisher MP3; not a YouTube transcript.",
   "youtubeSourceCaptions": {
     "fullRead": false,
-    "path": null,
-    "sha256": null,
-    "status": "download-blocked",
+    "path": "titulky/vedatorsky-podcast-367-kvantove-snurky.sk.srt",
+    "sha256": "7887c49093fcfdb044b902c0fa5ceab234bc8735a7f35d1d84c01291567bb067",
+    "status": "archived-editorial-and-acoustic-comparison-pending",
     "checkedAt": "2026-12-18",
     "metadata": "video ID 8Ft39pkGcjE, correct channel UCMryZl6xsxq4s54FvTgdtbA and title verified; public player OK, SK automatic captionTrack present",
     "directTimedtextResult": "HTTP success but 0 bytes; no valid JSON3 or SRT",
-    "downloaderResult": "yt-dlp: Unable to download API page: HTTP Error 403: Forbidden; only images available; requested format not available",
-    "verification": "TLS verified with the provided trusted CA bundle; certificate validation was not disabled; no authentication bypass or alternate client after refusal"
+    "downloaderResult": "Standard yt-dlp successfully downloaded full SK JSON3. CS optional track returned HTTP429; no retry or authentication bypass.",
+    "verification": "TLS verified with the provided trusted CA bundle; certificate validation was not disabled; no authentication bypass or alternate client after refusal",
+    "sourceCommit": "1f4a666eb6e142452c9b20659b8026d1b7377418",
+    "cueCount": 1575,
+    "language": "sk",
+    "type": "automatic",
+    "firstCue": "00:00:01,309 --> 00:00:03,329",
+    "lastCue": "00:52:53,785 --> 00:52:56,825",
+    "conversion": "Exact text and original JSON3 event start/duration preserved; nontext window/newline events omitted; no speech or timing invented. Rolling display overlaps preserved in source archive.",
+    "githubReadbackVerified": true
   },
   "backwardPromiseReview": {
     "date": "2026-12-18",
