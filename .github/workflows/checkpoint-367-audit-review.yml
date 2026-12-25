@@ -1,0 +1,27 @@
+name: Preserve verified supplementary 367 promise audit
+on:
+  push:
+    branches: [content/367-audit-review-20261218]
+    paths: [tools/checkpoint-367-audit-review.py, .github/workflows/checkpoint-367-audit-review.yml]
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: |
+          python tools/checkpoint-367-audit-review.py
+          node tools/consolidate-sliby.cjs
+          node tools/test-sliby-content-scope.cjs
+          node tools/test-sliby-player.cjs
+          node tools/test-sliby-personal-state.cjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sliby/index.html
+          git commit -m 'Record two explicit 367 plans and preserve earlier promise identities'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
