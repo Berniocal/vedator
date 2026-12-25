@@ -28,3 +28,5 @@ for a in [d,d['archive']]:
  a['sections']['review']['reviewedFindings']=len(a['findings']);a['consolidation']['uniqueFindings']=len(a['findings'])
 html=html[:m.start(2)]+json.dumps(d,ensure_ascii=False,separators=(',',':'))+html[m.end(2):];html=re.sub(r'Vedátor · průběžný přehled · [^<]+','Vedátor · průběžný přehled · 25. prosince 2026',html,count=1);page.write_text(html)
 print('917 findings; main and episode368 preserved; only 367 audit supplemented.')
+
+# Keep source-identity assertions in sync with two added public plans.
