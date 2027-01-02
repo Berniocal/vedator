@@ -1418,11 +1418,26 @@
     }
     node.style.fontSize=size+'px';
     let offset=0;
+    const rendered=[];
     for(let i=0;i<lines.length;i++){
       if(i)node.append(document.createTextNode('\n'));
       const line=document.createElement('span');line.className='caption-reader-line-v2';
       appendReferencedCaption(line,value,captionReaderReferenceMarks,offset,offset+lines[i].length);node.append(line);
+      rendered.push(line);
       offset+=lines[i].length+1;
+    }
+    // Canvas metrics at the original size are only a rough estimate. Optical
+    // font sizing, hinting and reference links can change the real line width
+    // after resizing. Measure the actual DOM and correct only if necessary.
+    // Keep the selected line breaks (including expanded-size rows) and links.
+    const available=Math.max(1,node.clientWidth-2);
+    for(let attempt=0;attempt<6;attempt++){
+      const actual=Math.max(...rendered.map(line=>line.getBoundingClientRect().width));
+      const actualHeight=node.getBoundingClientRect().height;
+      const factor=Math.min(1,available/Math.max(available,actual),Math.max(1,height)/Math.max(1,actualHeight));
+      if(factor>=1)break;
+      size=Math.max(.5,size*factor*.98);
+      node.style.fontSize=size+'px';
     }
   }
   function syncCaptionReaderControls(){
