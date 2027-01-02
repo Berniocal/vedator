@@ -63,6 +63,12 @@ function prepare(root=process.cwd()){
   replace(/render\(\);\n\/\/ Separate, durable manual ratings[\s\S]*?\n(?=<\/script><script src="episode-topics)/,'','Remove legacy first render and separate admin response');
   new vm.Script(html.match(/<script>\n('use strict';[\s\S]*?)<\/script>/)[1]);
   const rootHtml=fs.readFileSync(top,'utf8'),marker='data-src="./sliby/"';
+  // Share the same voice-search control with the standalone Sliby page.
+  const voiceStyle=rootHtml.match(/<style id="vedator-voice-search-style">[\s\S]*?<\/style>/)?.[0];
+  const voiceScript=rootHtml.match(/<script id="vedator-voice-search-script">[\s\S]*?<\/script>/)?.[0];
+  assert(voiceStyle&&voiceScript,'Voice search component missing');
+  assert(html.includes('</body>'),'Sliby body end missing');
+  html=html.replace('</body>',()=>voiceStyle+'\n'+voiceScript+'\n</body>');
   assert.equal(rootHtml.split(marker).length-1,1,'Root Sliby iframe marker missing');
   const rootNext=rootHtml.replace(marker,'data-src="./sliby/?v='+hash(html)+'"');
   fs.writeFileSync(file,html);

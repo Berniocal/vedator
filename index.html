@@ -1223,5 +1223,54 @@ html[data-theme="dark"] input:focus-visible,html[data-theme="dark"] select:focus
   });
 })();
 </script>
+<style id="vedator-voice-search-style">
+.vedator-voice-wrap{position:relative;width:100%;min-width:0}.toolbar>.vedator-voice-wrap{flex:1;min-width:210px;width:auto}.vedator-voice-wrap>input{width:100%;min-width:0!important;padding-right:48px!important}.search-clear-wrap.vedator-voice-wrap>input{padding-right:86px!important}.search-clear-wrap.vedator-voice-wrap>.search-clear-button{right:44px}.vedator-voice-wrap>input[type=search]::-webkit-search-cancel-button{margin-right:0}
+.vedator-voice-mic{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:transparent;color:var(--muted,var(--ink,#64748b));cursor:pointer;z-index:3;touch-action:manipulation}.vedator-voice-mic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.vedator-voice-mic:hover,.vedator-voice-mic:focus-visible{background:var(--accent2,#dbe4e9)}.vedator-voice-mic[aria-pressed=true]{color:#fff;background:#b42336}.vedator-voice-mic[aria-pressed=true] svg{animation:vedator-voice-pulse 1s ease-in-out infinite}@keyframes vedator-voice-pulse{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.vedator-voice-mic[aria-pressed=true] svg{animation:none}}
+#vedator-voice-status{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);max-width:90vw;padding:9px 14px;border:1px solid var(--line,#ddd);border-radius:16px;background:var(--card,#fff);color:var(--ink,#162033);font:500 14px/1.35 system-ui,sans-serif;box-shadow:0 3px 15px #0003;z-index:10001;text-align:center}#vedator-voice-status[hidden]{display:none}
+</style>
+<script id="vedator-voice-search-script">
+(()=>{
+  'use strict';
+  // Embedded Sliby uses the main page's search and microphone.
+  if(window.top!==window.self&&document.getElementById('q'))return;
+  const selector='#search-v2,.editor-search,#q[type="search"]';
+  const consentKey='vedator-voice-search-consent-v1';
+  const sk=()=>String(document.documentElement.lang||'').toLowerCase().startsWith('sk');
+  const t=(cs,sl)=>sk()?sl:cs;
+  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12.5" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5M9 21.5h6"/></svg>';
+  let current=null,toastTimer=0;
+  const status=document.createElement('div');status.id='vedator-voice-status';status.hidden=true;status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.append(status);
+  function tell(message,keep=false){clearTimeout(toastTimer);status.textContent=message;status.hidden=!message;if(message&&!keep)toastTimer=setTimeout(()=>{status.hidden=true},3800)}
+  function label(button,active=false){const value=active?t('Ukončit diktování','Ukončiť diktovanie'):t('Diktovat hledaný výraz','Diktovať hľadaný výraz');button.title=value;button.setAttribute('aria-label',value);button.setAttribute('aria-pressed',String(active))}
+  function finish(session){if(current!==session)return false;current=null;clearTimeout(session.timer);label(session.button);return true}
+  function cancel(){if(!current)return;const s=current;finish(s);try{s.recognition.abort()}catch{}tell('')}
+  function stop(s){if(current!==s||s.stopping)return;s.stopping=true;try{s.recognition.stop()}catch{}clearTimeout(s.timer);s.timer=setTimeout(()=>{if(finish(s)){try{s.recognition.abort()}catch{}tell(t('Diktování skončilo. Zkus to znovu.','Diktovanie skončilo. Skús to znova.'))}},4500)}
+  function permitted(){try{if(localStorage.getItem(consentKey)==='1')return true}catch{}const ok=confirm(t('Povolit hlasové vyhledávání? Prohlížeč může posílat hlas své rozpoznávací službě. Vedátor zvuk neukládá.','Povoliť hlasové vyhľadávanie? Prehliadač môže posielať hlas svojej rozpoznávacej službe. Vedátor zvuk neukladá.'));if(ok)try{localStorage.setItem(consentKey,'1')}catch{}return ok}
+  function begin(input,button){
+    if(current?.input===input){stop(current);return}cancel();
+    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!Recognition){tell(t('Hlasové hledání tento prohlížeč nepodporuje. Použij mikrofon klávesnice.','Hlasové hľadanie tento prehliadač nepodporuje. Použi mikrofón klávesnice.'));return}
+    if(!permitted())return;
+    const r=new Recognition();r.lang=sk()?'sk-SK':'cs-CZ';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+    const session={input,button,recognition:r,final:'',draft:'',writing:false,timer:0,stopping:false};current=session;label(button,true);tell(t('Čekám na mikrofon…','Čakám na mikrofón…'),true);
+    r.onstart=()=>{if(current===session)tell(t('Poslouchám…','Počúvam…'),true)};
+    r.onresult=event=>{if(current!==session)return;let final='',interim='';for(let i=0;i<event.results.length;i++){const result=event.results[i];if(result.isFinal)final+=' '+result[0].transcript;else interim+=' '+result[0].transcript}session.final=final.trim();session.draft=(final+interim).trim();if(session.draft&&input.isConnected){input.value=session.draft;/* Main/standalone filters update live; playlist editor rerenders its input on every event, so commit it only at end. */if(!input.matches('.editor-search')){session.writing=true;try{input.dispatchEvent(new Event('input',{bubbles:true}))}finally{session.writing=false}}}tell(t('Poslouchám…','Počúvam…'),true)};
+    r.onspeechend=()=>stop(session);
+    r.onerror=event=>{if(!finish(session))return;const denied=['not-allowed','service-not-allowed'].includes(event.error);tell(denied?t('Povol mikrofon v nastavení webu.','Povoľ mikrofón v nastaveniach webu.'):t('Diktování se nezdařilo. Zkus to znovu.','Diktovanie sa nepodarilo. Skús to znova.'))};
+    r.onend=()=>{if(!finish(session))return;tell('');const recognized=session.final||session.draft;if(!input.isConnected||!recognized||!input.getClientRects().length)return;input.value=recognized;input.dispatchEvent(new Event('input',{bubbles:true}));if(input.id==='search-v2'){const submit=document.getElementById('ask-submit-v2');if(submit&&!submit.classList.contains('hidden')&&submit.getClientRects().length)submit.click()}};
+    try{r.start();session.timer=setTimeout(()=>stop(session),20000)}catch{finish(session);tell(t('Mikrofon se nepodařilo spustit.','Mikrofón sa nepodarilo spustiť.'))}
+  }
+  function decorate(root=document){if(current&&!current.input.isConnected)cancel();root.querySelectorAll(selector).forEach(input=>{if(input.disabled||input.readOnly||input.closest('.vedator-voice-wrap'))return;let wrap=input.parentElement;if(!wrap.classList.contains('search-clear-wrap')){const node=document.createElement('div');input.before(node);node.append(input);wrap=node}wrap.classList.add('vedator-voice-wrap');const button=document.createElement('button');button.type='button';button.className='vedator-voice-mic';button.innerHTML=icon;label(button);button.addEventListener('pointerdown',event=>event.preventDefault());button.addEventListener('click',()=>begin(input,button));input.addEventListener('input',()=>{if(current?.input===input&&!current.writing)cancel()});wrap.append(button)})}
+  // The main and standalone Sliby search fields are static. Only the playlist
+  // editor replaces its input after rendering, so observe that small subtree.
+  // Avoid scheduling another microtask at page teardown and scanning the whole
+  // episode catalog after each render (MutationObserver already batches changes).
+  const editor=document.getElementById('playlist-editor-v2');
+  if(editor){const observer=new MutationObserver(()=>{if(editor.isConnected)decorate(editor)});observer.observe(editor,{childList:true,subtree:true});window.addEventListener('pagehide',event=>{if(!event.persisted)observer.disconnect()})}
+  decorate();
+  window.addEventListener('vedatorviewchange',cancel);window.addEventListener('vedatorlanguagechange',()=>{cancel();document.querySelectorAll('.vedator-voice-mic').forEach(button=>label(button))});window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});document.addEventListener('keydown',event=>{if(current&&event.key==='Escape')cancel()});
+})();
+</script>
+
 </body>
 </html>

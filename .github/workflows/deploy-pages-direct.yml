@@ -63,6 +63,35 @@ jobs:
           node --check sw.js
           node tools/test-production-pwa.mjs
 
+      - name: Obnovit předpočítané vektory AI
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vedator-semantic
+          key: vedator-e5-small-v1-${{ github.sha }}
+          restore-keys: |
+            vedator-e5-small-v1-
+
+      - name: Vytvořit sémantický index veřejného archivu
+        id: semantic-index
+        continue-on-error: true
+        run: |
+          python -m pip install --disable-pip-version-check 'onnxruntime==1.23.2' 'tokenizers==0.21.4' 'numpy>=1.26,<3'
+          python tools/build-semantic-index.py --cache "$RUNNER_TEMP/vedator-semantic"
+          rm -rf "$RUNNER_TEMP/vedator-semantic/last-index"
+          cp -a semantic "$RUNNER_TEMP/vedator-semantic/last-index"
+
+      - name: Zachovat poslední dostupný AI index při chybě sestavení
+        if: steps.semantic-index.outcome == 'failure'
+        run: |
+          rm -rf semantic
+          if test -f "$RUNNER_TEMP/vedator-semantic/last-index/manifest.json"; then
+            cp -a "$RUNNER_TEMP/vedator-semantic/last-index" semantic
+            python -c "import json; from pathlib import Path; p=Path('semantic/manifest.json'); d=json.loads(p.read_text()); d['stale']=True; p.write_text(json.dumps(d))"
+            echo '::warning::Semantic index uses the previous successful snapshot.'
+          else
+            echo '::warning::Semantic index unavailable; original lexical search remains available.'
+          fi
+
       - name: Nahrát statické soubory
         id: upload
         uses: actions/upload-pages-artifact@v4
