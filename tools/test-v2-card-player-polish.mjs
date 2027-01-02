@@ -44,7 +44,14 @@ window.eval(app);window.document.dispatchEvent(new window.Event('DOMContentLoade
 
 const cards=[...window.document.querySelectorAll('#episodes-v2 .episode-card-v2')];
 assert(cards.length>0,'No episode cards rendered');
-const card=cards.find(node=>node.querySelector('.episode-more-v2'))||cards[0];
+// The newest feed item may legitimately have no description yet (e.g. #370).
+// Exercise a rendered episode with a genuinely longer full description instead.
+const card=cards.find(node=>{
+  const episode=data.episodes.find(e=>Number(e.number)===Number(node.dataset.episode));
+  const full=episode?.i18n?.cs?.fullDescription||episode?.fullDescription||episode?.i18n?.sk?.fullDescription||'';
+  return node.querySelector('.episode-more-v2')&&full.length>node.querySelector('.desc-v2').textContent.length+20;
+});
+assert(card,'No rendered episode with an expandable full description');
 assert(card.querySelector('.episode-summary-slot-v2')!==null,'Summary slot missing');
 const summary=card.querySelector('.episode-summary-slot-v2');
 const actions=card.querySelector('.actions');

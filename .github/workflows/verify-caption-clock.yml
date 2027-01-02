@@ -111,6 +111,11 @@ jobs:
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode240-mobile-layout-browser.mjs
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="Arial, sans-serif" node tools/test-episode240-mobile-layout-browser.mjs
           VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" VEDATOR_CAPTION_TEST_FONT="DejaVu Sans" node tools/test-episode240-mobile-layout-browser.mjs
+      - name: Verify actual fullscreen reader fit across fonts and screen sizes
+        run: VEDATOR_READER_SAMPLE=1 VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-caption-reader-fit-browser.mjs
+      - name: Verify episode 242 source playback and bilingual reader clock
+        if: ${{ hashFiles('captions/episode-242.json') != '' }}
+        run: VEDATOR_CAPTION_AUDIO="$RUNNER_TEMP/caption-audio" VEDATOR_TEST_DEPS="$RUNNER_TEMP/caption-deps" node tools/test-episode242-clock-browser.mjs
       - name: Verify episode 368 mobile caption layout in both languages and font stacks
         if: ${{ hashFiles('captions/episode-368.json') != '' }}
         run: |
@@ -262,6 +267,9 @@ jobs:
       - name: Check both episode 238 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-238.json') != '' }}
         run: python3 tools/validate-episode238-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-238.mp3" --registered
+      - name: Check both episode 242 SRT files against native MP3 and caption track
+        if: ${{ hashFiles('captions/episode-242.json') != '' }}
+        run: python3 tools/validate-episode242-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-242.mp3" --registered
       - name: Check both episode 240 SRT files against native MP3 and caption track
         if: ${{ hashFiles('captions/episode-240.json') != '' }}
         run: python3 tools/validate-episode240-captions.py --audio "$RUNNER_TEMP/caption-audio/episode-240.mp3" --registered
