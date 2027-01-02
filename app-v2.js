@@ -5002,8 +5002,8 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     overlay.classList.remove('hidden');
     const title=$('#ask-ai-dialog-title-v2'),desc=$('#ask-ai-dialog-desc-v2'),actions=$('#ask-ai-dialog-actions-v2');
     title.textContent=text('AI – chytré vyhledávání','AI – inteligentné vyhľadávanie');
-    desc.textContent=text('Malá AI (přibližně 140 MB) pomůže zpřesnit pořadí nalezených kapitol podle významu otázky. Vychází z chytrého vyhledávače „Zeptej se“ a porovnává pouze 30 nejlepších výsledků. Negeneruje vlastní odpovědi a nepoužívá placené API. Model se stahuje pouze na vyžádání.',
-      'Malá AI (približne 140 MB) spresní poradie nájdených kapitol podľa významu otázky. Využíva vyhľadávač „Spýtaj sa“ a porovnáva len 30 najlepších výsledkov. Nevytvára vlastné odpovede ani nepoužíva platené API. Model sa sťahuje iba na vyžiadanie.');
+    desc.textContent=text('Malá AI (přibližně 140 MB + databáze pasáží) hledá podle významu v popiscích, kapitolách, otázkách a dostupných titulcích. Zpracovává pouze dotaz, nikoli celý archiv. Negeneruje vlastní odpovědi. Model se stahuje pouze na vyžádání.',
+      'Malá AI (približne 140 MB + databáza pasáží) hľadá podľa významu v popisoch, kapitolách, otázkach a dostupných titulkoch. Spracúva iba dotaz, nie celý archív. Nevytvára vlastné odpovede. Model sa sťahuje iba na vyžiadanie.');
     actions.replaceChildren();
     askAiDialogMessage(text('Kontroluji uložený model…','Kontrolujem uložený model…'));
     try{
@@ -5109,6 +5109,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
         const cache=await caches.open(name);
         for(const request of (await cache.keys()).filter(askAiModelFile))await cache.delete(request);
       }
+      askSemanticIndex=null;try{await caches.delete(ASK_SEMANTIC_CACHE)}catch{}
       askAi.installed=await askAiCached();
       if(askAi.installed)throw Error(text('Některé soubory modelu zůstaly uložené.','Niektoré súbory modelu zostali uložené.'));
       askAiBaseResults();
@@ -5120,18 +5121,6 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
       if(state.view==='ask')syncParityControls();
     }
   }
-  function askAiPassage(result,query){
-    const item=result.entry.item,copy=sk()?item.sk:item.cs;
-    const title=String(copy.title||'');
-    const terms=String(query).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[];
-    const score=point=>{
-      const raw=String(point||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-      return terms.reduce((n,t)=>n+(raw.includes(t)?1:0),0);
-    };
-    const ranked=(copy.points||[]).map((point,i)=>({point,weight:score(point),i})).sort((a,b)=>b.weight-a.weight||a.i-b.i);
-    const selected=ranked.slice(0,3).sort((a,b)=>a.i-b.i).map(item=>item.point);
-    return (title+'. '+selected.join(' ')).slice(0,480);
-  }
   async function askAiVectors(texts){
     const result=await askAi.extractor(texts,{pooling:'mean',normalize:true});
     const size=result.data.length/texts.length;
@@ -5140,55 +5129,63 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     if(typeof result.dispose==='function')result.dispose();
     return vectors;
   }
-  function askAiApplyFirst30Only(original,ranks){
-    // The original search determines the complete result set. AI can reorder
-    // only entries #1–#30; every later result must retain its original place.
-    const count=Math.min(ASK_AI_RERANK_LIMIT,original.length);
-    const expected=new Set(original.slice(0,count).map(row=>row.entry.item.id));
-    const ordered=ranks.slice().sort((a,b)=>b.value-a.value || a.position-b.position)
-      .map(row=>row.result);
-    const actual=new Set(ordered.map(row=>row.entry.item.id));
-    if(ordered.length!==count||actual.size!==count||[...actual].some(id=>!expected.has(id)))
-      throw Error('AI pořadí neodpovídá původním 30 výsledkům.');
-    return [...ordered,...original.slice(count)];
+  // The same E5-small model now encodes only the spoken/written query. The
+  // public corpus is embedded once during deployment, never on a user's phone.
+  const ASK_SEMANTIC_CACHE='vedator-semantic-index-v1';
+  let askSemanticIndex=null,askSemanticLoading=null;
+  async function askSemanticFetch(path,refresh=false){
+    const url=new URL('./semantic/'+path,location.href);let cache=null;
+    try{if('caches' in window)cache=await caches.open(ASK_SEMANTIC_CACHE)}catch{}
+    const cached=async()=>cache&&await cache.match(url.href);
+    if(!refresh){const prior=await cached();if(prior)return prior}
+    try{const response=await fetch(url.href,{cache:refresh?'no-cache':'default'});if(!response.ok)throw Error('HTTP '+response.status);if(cache)try{await cache.put(url.href,response.clone())}catch{}return response}catch(error){const prior=await cached();if(prior)return prior;throw error}
+  }
+  async function askSemanticLoad(){
+    if(askSemanticIndex)return askSemanticIndex;
+    if(askSemanticLoading)return askSemanticLoading;
+    askSemanticLoading=(async()=>{
+      const manifest=await (await askSemanticFetch('manifest.json',true)).json();
+      if(manifest.version!==1||manifest.model!==ASK_AI_MODEL||manifest.dimension!==384||manifest.count<1||manifest.count>50000||!/^rows-[a-f0-9]{16}\.json$/.test(manifest.rows)||!/^vectors-[a-f0-9]{16}\.bin$/.test(manifest.vectors))throw Error('Neplatný index AI');
+      const [rows,buffer]=await Promise.all([askSemanticFetch(manifest.rows).then(r=>r.json()),askSemanticFetch(manifest.vectors).then(r=>r.arrayBuffer())]);
+      if(!Array.isArray(rows)||rows.length!==manifest.count||buffer.byteLength!==manifest.count*manifest.dimension)throw Error('Neúplný index AI');
+      const vectors=new Int8Array(buffer),norms=new Float32Array(rows.length),d=manifest.dimension;
+      for(let i=0;i<rows.length;i++){let norm=0;for(let j=0;j<d;j++){const v=vectors[i*d+j];norm+=v*v}norms[i]=Math.sqrt(norm)||1}
+      // Remove only stale files in this dedicated cache after a complete fetch.
+      try{const cache=await caches.open(ASK_SEMANTIC_CACHE);for(const request of await cache.keys()){if(![manifest.rows,manifest.vectors,'manifest.json'].includes(new URL(request.url).pathname.split('/').pop()))await cache.delete(request)}}catch{}
+      return askSemanticIndex={manifest,rows,vectors,norms};
+    })().finally(()=>{askSemanticLoading=null});return askSemanticLoading;
+  }
+  function askSemanticRank(index,query,filter,original){
+    const {manifest,rows,vectors,norms}=index,d=manifest.dimension,ranked=[];
+    const validEpisodes=new Set((state.data?.episodes||[]).map(e=>Number(e.number)));let qnorm=0;for(const value of query)qnorm+=value*value;qnorm=Math.sqrt(qnorm)||1;
+    for(let i=0;i<rows.length;i++){
+      const item=rows[i];if(!validEpisodes.has(Number(item.episode))||filter!=='all'&&item.type!==filter)continue;
+      let dot=0,offset=i*d;for(let j=0;j<d;j++)dot+=query[j]*vectors[offset+j];const score=dot/(qnorm*norms[i])-(item.type==='caption'?.022:item.type==='episode'?.009:0);
+      if(score>=.75)ranked.push({item,score});
+    }
+    ranked.sort((a,b)=>b.score-a.score);const best=ranked[0]?.score||0,cutoff=Math.max(.75,best-.08);
+    const ids=new Set(),perEpisode=new Map(),bestSemantic=[];
+    for(const result of ranked){if(result.score<cutoff||bestSemantic.length>=24)break;const item=result.item;if(ids.has(item.id))continue;const count=perEpisode.get(item.episode)||0;if(count>=3)continue;perEpisode.set(item.episode,count+1);ids.add(item.id);bestSemantic.push({entry:{item,termSet:new Set()},reason:'e5-semantic',score:result.score,tier:5,aiSemantic:true})}
+    // Exact phrase hits retain absolute priority. Keep the complete lexical set,
+    // adding genuinely novel semantic candidates even when the lexical set is empty.
+    const exact=original.filter(r=>r.tier<=1),rest=original.filter(r=>r.tier>1);const seen=new Set(exact.map(r=>r.entry.item.id));
+    return [...exact,...bestSemantic.filter(r=>!seen.has(r.entry.item.id)&&(seen.add(r.entry.item.id),true)),...rest.filter(r=>!seen.has(r.entry.item.id)&&(seen.add(r.entry.item.id),true))];
   }
   async function askAiRerank(){
     if(!askAi.enabled||!askAi.installed||!askUi.ready||!askUi.query||state.view!=='ask')return;
-    const token=++askAi.sequence,query=askUi.query,filter=askUi.filter;
-    const original=askEngine().search(query,filter),sample=original.slice(0,ASK_AI_RERANK_LIMIT);
-    if(sample.length<2){askAiStatus(text('AI nemá co přerovnat: ','AI nemá čo preusporiadať: ')+sample.length+'/'+sample.length+'.');return;}
-    askAiStatus(text('Zatím vidíš původní pořadí. AI připravuje výsledky…','Zatiaľ vidíš pôvodné poradie. AI pripravuje výsledky…'),0,sample.length);
+    const token=++askAi.sequence,query=askUi.query,filter=askUi.filter,original=askEngine().search(query,filter);
+    // A quoted query is a deliberate hard phrase constraint; no AI expansion.
+    if(/["„“”]/.test(query)){askAiStatus(text('Hledání přesné fráze.','Hľadanie presnej frázy.'));return}
+    const active=()=>token===askAi.sequence&&askAi.enabled&&askUi.query===query&&askUi.filter===filter&&state.view==='ask';
+    askAiStatus(text('Vyhledávám podle významu…','Vyhľadávam podľa významu…'));
     try{
-      await askAiExtractor(false);
-      if(token!==askAi.sequence||!askAi.enabled||askUi.query!==query||askUi.filter!==filter||state.view!=='ask')return;
-      const question=(await askAiVectors(['query: '+query]))[0];
-      const ranks=[];
-      for(let i=0;i<sample.length;i+=3){
-        if(token!==askAi.sequence||!askAi.enabled||askUi.query!==query||askUi.filter!==filter||state.view!=='ask')return;
-        const batch=sample.slice(i,i+3);
-        const embeddings=await askAiVectors(batch.map(item=>'passage: '+askAiPassage(item,query)));
-        for(let j=0;j<batch.length;j++){
-          let cosine=0;const v=embeddings[j];
-          for(let k=0;k<v.length;k++)cosine+=question[k]*v[k];
-          // Zachovej důležitost přesné shody a synonym z původního vyhledávače.
-          const tier=1-Math.min(8,batch[j].tier)/8,originalScore=Number(batch[j].score)||0;
-          ranks.push({result:batch[j],position:i+j,value:.63*(.7*tier+.3*originalScore)+.37*cosine});
-        }
-        askAiStatus(text('Zatím vidíš původní pořadí. AI porovnává ','Zatiaľ vidíš pôvodné poradie. AI porovnáva ')+Math.min(i+3,sample.length)+'/'+sample.length+'.',Math.min(i+3,sample.length),sample.length);
-        await new Promise(resolve=>setTimeout(resolve,0));
-      }
-      if(token!==askAi.sequence||!askAi.enabled||askUi.query!==query||askUi.filter!==filter||state.view!=='ask')return;
-      askUi.ranked=askAiApplyFirst30Only(original,ranks);askAi.lastError='';
-      renderAskResults();
-      askAiStatus(text('Hotovo – AI seřadila ','Hotovo – AI zoradila ')+sample.length+'/'+sample.length+text(' výsledků z původního vyhledávání (nejvýše 30).',' výsledkov z pôvodného vyhľadávania (najviac 30).'),sample.length,sample.length);
-    }catch(error){
-      console.warn('Ask AI search failed; original results preserved',error);
-      if(token===askAi.sequence){
-        askAi.lastError=String(error?.message||error).replace(/\s+/g,' ').slice(0,180);
-        askUi.ranked=original;renderAskResults();
-        askAiStatus(text('AI selhala: ','AI zlyhala: ')+askAi.lastError+text('. Původní výsledky zůstávají. Pro opakování otevři ✦ AI.','. Pôvodné výsledky zostávajú. Pre zopakovanie otvor ✦ AI.'));
-      }
-    }
+      const [index]=await Promise.all([askSemanticLoad(),askAiExtractor(false)]);if(!active())return;
+      const question=(await askAiVectors(['query: '+query]))[0];if(!active())return;
+      if(question.length!==index.manifest.dimension)throw Error('Rozměr modelu a indexu nesouhlasí');
+      askUi.ranked=askSemanticRank(index,question,filter,original);askAi.lastError='';renderAskResults();
+      const newHits=askUi.ranked.length-original.length;
+      askAiStatus(text('AI: prohledáno ','AI: prehľadaných ')+index.manifest.count.toLocaleString(sk()?'sk-SK':'cs-CZ')+text(' pasáží · titulky ',' pasáží · titulky ')+index.manifest.captionEpisodes+text(' dílů · nové shody: ',' dielov · nové zhody: ')+Math.max(0,newHits)+((index.manifest.stale||index.manifest.catalogGeneratedAt&&state.data?.generatedAt&&index.manifest.catalogGeneratedAt!==state.data.generatedAt)?text(' · starší index',' · starší index'):''));
+    }catch(error){if(!active())return;askAi.lastError=String(error?.message||error).slice(0,160);askUi.ranked=original;renderAskResults();askAiStatus(text('AI momentálně nedostupná. Původní výsledky zůstávají.','AI momentálne nedostupná. Pôvodné výsledky zostávajú.'))}
   }
 
   const askUi={engine:null,data:null,draft:'',query:'',filter:'all',ranked:[],visible:30,open:new Set(),ready:false,loading:false,progress:0,error:'',loadPromise:null,loadToken:0};
@@ -5247,6 +5244,7 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
   }
   function askReason(result){
     const labels={
+      'e5-semantic':text('AI · významová shoda','AI · významová zhoda'),
       'exact-title':text('Přesná shoda v názvu','Presná zhoda v názve'),
       'exact-any':text('Přesná shoda v textu','Presná zhoda v texte'),
       'same-meaning':text('Stejný význam / synonymum','Rovnaký význam / synonymum'),
@@ -5299,12 +5297,12 @@ return {load(data){state.items=flattenData(data);state.index=buildIndex(state.it
     status.textContent=noMatch?text('Nenašel jsem použitelnou shodu. Zkus otázku přeformulovat.','Nenašiel som použiteľnú zhodu. Skús otázku preformulovať.'):'';
     status.classList.toggle('hidden',!noMatch);
     results.innerHTML=askUi.ranked.slice(0,askUi.visible).map(result=>{
-      const item=result.entry.item,copy=sk()?item.sk:item.cs,open=askUi.open.has(item.id),kind=item.type==='question'?'question':'nonquestion';
+      const item=result.entry.item,copy=sk()?item.sk:item.cs,open=askUi.open.has(item.id),kind=item.type;
       const q=kind==='question'?state.data.questions.find(q=>Number(q.episode)===item.episode&&Number(q.order)===item.order):null;
       const ref=q?qRef(q):'',keys=askEngine().highlightKeys(askUi.query,result);
       const highlight=value=>summaryMathHtml(value,plain=>askUi.engine.highlightText(plain,keys));
       const percent=Math.max(1,Math.round(Math.min(result.reason==='semantic'?.69:result.reason==='distant-semantic'?.49:1,result.score)*100));
-      return '<article class="card ask-card-v2 '+(open?'ask-open-v2':'')+'" data-ask-id="'+esc(item.id)+'"><div class="meta">'+text('Díl','Diel')+' '+episodeDisplayNumber(episodeByNumber(item.episode))+' · '+(kind==='question'?'Otázka':'Neotázka')+(item.time?' · '+esc(item.time):'')+'</div><h2>'+highlight(copy.title)+'</h2><div class="ask-answer-v2"><ul>'+copy.points.map(point=>'<li>'+highlight(point)+'</li>').join('')+'</ul></div><div class="tags"><span class="tag">'+esc(askReason(result))+'</span><span class="tag">'+text('Podobnost','Podobnosť')+' '+percent+' %</span></div><div class="ask-actions-v2"><button type="button" class="play" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(ref)+'">▶ '+text('Přehrát','Prehrať')+'</button>'+(copy.points.length?'<button type="button" class="secondary" data-ask-answer="'+esc(item.id)+'" aria-expanded="'+open+'">'+(open?text('Číst méně','Čítať menej'):text('Číst více','Čítať viac'))+'</button>':'')+'<a class="secondary" href="#'+kind+'='+item.episode+':'+item.order+'">'+text('Zobrazit v katalogu','Zobraziť v katalógu')+'</a></div></article>';
+      return '<article class="card ask-card-v2 '+(open?'ask-open-v2':'')+'" data-ask-id="'+esc(item.id)+'"><div class="meta">'+text('Díl','Diel')+' '+episodeDisplayNumber(episodeByNumber(item.episode))+' · '+(kind==='question'?'Otázka':kind==='caption'?text('Titulky','Titulky'):kind==='episode'?text('Popisek','Popis'):'Neotázka')+((item.time||item.seconds)?' · '+esc(item.time||Math.floor(item.seconds/60)+':'+String(Math.floor(item.seconds%60)).padStart(2,'0')):'')+'</div><h2>'+highlight(copy.title)+'</h2><div class="ask-answer-v2"><ul>'+copy.points.map(point=>'<li>'+highlight(point)+'</li>').join('')+'</ul></div><div class="tags"><span class="tag">'+esc(askReason(result))+'</span>'+(result.aiSemantic?'':'<span class="tag">'+text('Podobnost','Podobnosť')+' '+percent+' %</span>')+'</div><div class="ask-actions-v2"><button type="button" class="play" data-episode="'+item.episode+'" data-seconds="'+item.seconds+'" data-ref="'+esc(ref)+'">▶ '+text('Přehrát','Prehrať')+'</button>'+(copy.points.length?'<button type="button" class="secondary" data-ask-answer="'+esc(item.id)+'" aria-expanded="'+open+'">'+(open?text('Číst méně','Čítať menej'):text('Číst více','Čítať viac'))+'</button>':'')+'<a class="secondary" href="#'+((kind==='caption'||kind==='episode')?'episode='+item.episode:kind+'='+item.episode+':'+item.order)+'">'+text('Zobrazit v katalogu','Zobraziť v katalógu')+'</a></div></article>';
     }).join('');
     parityTypeset(results);
     moreButton.textContent=text('Zobrazit další','Zobraziť ďalšie');
